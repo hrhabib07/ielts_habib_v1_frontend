@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMissionStore } from "@/src/features/chat-lesson/hooks/useMissionStore";
 import { useLearner } from "@/src/features/learner/LearnerContext";
 import {
@@ -15,7 +15,6 @@ import {
 } from "@/src/features/learner/lib/interleaveProgress";
 import { nextAfterContent } from "@/src/features/learner/lib/nextContent";
 import { personalizeDeep } from "@/src/features/learner/lib/personalize";
-import { missionHref } from "@/src/features/learner/lib/routes";
 import { GameLoading } from "@/src/features/playground/components/GameLoading";
 import { PlaygroundPlayer } from "@/src/features/playground/components/PlaygroundPlayer";
 import { usePlaygroundEntry } from "@/src/features/playground/hooks/usePlaygroundEntry";
@@ -39,7 +38,7 @@ export type PlaygroundInterleave = {
 /**
  * Plays one playground for the current learner and saves a passing score to the mission store.
  * After a pass, Continue opens the next topic instead of dumping to the map.
- * `trackAnswers` sends every checked answer to the learner's weakness tracker (signed-in route only).
+ * Rounds already finished during note→game interleave are skipped on the full playground.
  */
 export function LabPlaygroundPlayer({
   playgroundId,
@@ -55,11 +54,19 @@ export function LabPlaygroundPlayer({
   interleave?: PlaygroundInterleave;
 }) {
   const router = useRouter();
+  const search = useSearchParams();
+  const forceReplay = search.get("replay") === "1";
   const loaded = usePlaygroundEntry(playgroundId);
   const entry = loaded?.entry ?? null;
-  const { saveResult, partials } = useMissionStore();
+  const { saveResult, partials, results } = useMissionStore();
   const learner = useLearner();
   const tasteRounds = taste?.rounds ?? null;
+  const stepHref = useCallback((stepId: string) => `${levelHref}/${stepId}`, [levelHref]);
+
+  const doneInterleaveRounds = useMemo(
+    () => (forceReplay || interleave || taste ? [] : getInterleaveRoundsDone(playgroundId)),
+    [forceReplay, interleave, taste, playgroundId],
+  );
 
   const playground = useMemo(() => {
     if (!entry) return null;
@@ -69,22 +76,45 @@ export function LabPlaygroundPlayer({
       game = round ? { ...game, rounds: [round] } : game;
     } else if (tasteRounds) {
       game = { ...game, rounds: game.rounds.slice(0, tasteRounds) };
+    } else if (doneInterleaveRounds.length > 0) {
+      const remaining = game.rounds.filter((round) => !doneInterleaveRounds.includes(round.id));
+      game = { ...game, rounds: remaining };
     }
     return personalizeDeep(game, learner);
-  }, [entry, learner, tasteRounds, interleave]);
+  }, [entry, learner, tasteRounds, interleave, doneInterleaveRounds]);
 
-  const partial = taste || interleave ? undefined : partials[playgroundId];
-  // Decided when the game opens: a passing finish clears the partial, which must not restart the session.
+  const allInterleaveAlreadyDone =
+    !forceReplay &&
+    !interleave &&
+    !taste &&
+    Boolean(entry) &&
+    entry !== null &&
+    doneInterleaveRounds.length > 0 &&
+    entry.playground.rounds.every((round) => doneInterleaveRounds.includes(round.id));
+
+  // Fresh replay: do not resume a half-finished attempt.
+  const partial = forceReplay || taste || interleave ? undefined : partials[playgroundId];
   const [resumeOnOpen, setResumeOnOpen] = useState<{ id: string; point: ResumePoint | null } | null>(null);
-  if (playground && resumeOnOpen?.id !== playgroundId) {
+  if (playground && playground.rounds.length > 0 && resumeOnOpen?.id !== playgroundId) {
     setResumeOnOpen({ id: playgroundId, point: partial ? resumePoint(playground.rounds, partial) : null });
   }
   const resume = resumeOnOpen?.id === playgroundId ? resumeOnOpen.point : null;
   const resultId = taste?.resultId ?? playgroundId;
   const next = useMemo(
-    () => (taste || interleave ? null : nextAfterContent(playgroundId)),
-    [taste, interleave, playgroundId],
+    () => (taste || interleave || forceReplay ? null : nextAfterContent(playgroundId)),
+    [taste, interleave, forceReplay, playgroundId],
   );
+
+  /** Note journey already finished every round: credit the playground and move on (no replay). */
+  useEffect(() => {
+    if (!allInterleaveAlreadyDone || !entry) return;
+    if (!results[playgroundId]) {
+      const roundCount = entry.playground.rounds.length;
+      saveResult(playgroundId, roundCount, roundCount);
+    }
+    const after = nextAfterContent(playgroundId);
+    router.replace(after ? stepHref(after.stepId) : `${levelHref}?completed=${encodeURIComponent(playgroundId)}`);
+  }, [allInterleaveAlreadyDone, entry, playgroundId, results, saveResult, router, stepHref, levelHref]);
 
   const handleComplete = useCallback(
     (score: number, max: number) => {
@@ -92,10 +122,16 @@ export function LabPlaygroundPlayer({
         markInterleaveRoundDone(playgroundId, interleave.roundId);
         return;
       }
-      saveResult(resultId, score, max);
+      // Residual playground: credit full topic once remaining rounds pass.
+      if (doneInterleaveRounds.length > 0 && entry) {
+        const totalRounds = entry.playground.rounds.length;
+        saveResult(resultId, totalRounds, totalRounds);
+      } else {
+        saveResult(resultId, score, max);
+      }
       if (trackAnswers) void flushAnswers();
     },
-    [saveResult, resultId, trackAnswers, interleave, playgroundId],
+    [saveResult, resultId, trackAnswers, interleave, playgroundId, doneInterleaveRounds.length, entry],
   );
 
   const handleContinue = useCallback(
@@ -106,7 +142,7 @@ export function LabPlaygroundPlayer({
       }
       if (interleave) {
         if (!passed) {
-          router.push(missionHref(interleave.returnStepId));
+          router.push(stepHref(interleave.returnStepId));
           return;
         }
         markInterleaveRoundDone(playgroundId, interleave.roundId);
@@ -120,23 +156,21 @@ export function LabPlaygroundPlayer({
           const roundCount = interleaveLinksForStep(lessonId).length;
           saveResult(playgroundId, roundCount, roundCount);
           const after = nextAfterContent(playgroundId);
-          router.push(after ? missionHref(after.stepId) : `${levelHref}?completed=${encodeURIComponent(playgroundId)}`);
+          router.push(after ? stepHref(after.stepId) : `${levelHref}?completed=${encodeURIComponent(playgroundId)}`);
           return;
         }
-        router.push(missionHref(interleave.returnStepId));
+        router.push(stepHref(interleave.returnStepId));
         return;
       }
       if (passed && next) {
-        router.push(missionHref(next.stepId));
+        router.push(stepHref(next.stepId));
         return;
       }
       router.push(
-        passed
-          ? `${levelHref}?completed=${encodeURIComponent(playgroundId)}`
-          : levelHref,
+        passed ? `${levelHref}?completed=${encodeURIComponent(playgroundId)}` : levelHref,
       );
     },
-    [taste, interleave, next, router, levelHref, playgroundId, saveResult],
+    [taste, interleave, next, router, levelHref, playgroundId, saveResult, stepHref],
   );
 
   useEffect(() => {
@@ -148,11 +182,14 @@ export function LabPlaygroundPlayer({
 
   if (!loaded) return <GameLoading />;
   if (!entry || !playground) return null;
+  if (allInterleaveAlreadyDone) return <GameLoading />;
+  if (playground.rounds.length === 0) return <GameLoading />;
+
   return (
     <PlaygroundPlayer
       playground={playground}
       audio={entry.audio}
-      backHref={interleave ? missionHref(interleave.returnStepId) : levelHref}
+      backHref={interleave ? stepHref(interleave.returnStepId) : levelHref}
       onComplete={handleComplete}
       onAnswerEvent={trackAnswers ? trackAnswer : undefined}
       onContinue={handleContinue}

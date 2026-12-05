@@ -7,7 +7,7 @@ type EnabledState = Extract<ChatMissionState, { enabled: true }>;
 
 const LESSON_IDS = Object.keys(LESSON_STEPS);
 const LEVEL_NUMBER = Number(/\d+/.exec(LEVEL_1.id)?.[0] ?? 1);
-const GAME_IDS = ALL_PLAYGROUNDS.map((p) => p.id);
+const GAME_IDS = ALL_PLAYGROUNDS.filter((p) => p.id.startsWith("level-1-playground-")).map((p) => p.id);
 
 /** What the profile card shows: the current map stop, lessons and games done, the Final Test and the badge. */
 export function learnerProgressOf(state: EnabledState): LearnerProgress {

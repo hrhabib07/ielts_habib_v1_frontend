@@ -62,6 +62,8 @@ export type MissionShellContext = {
   /** Right after sign-up: open this step once (Start Here when coming from the free taste). */
   resumeStepId: string | null;
   clearResume: () => void;
+  /** Local optimistic update of the chat-mission state (Level 2 final test, etc.). */
+  patchState: (update: (current: EnabledState) => EnabledState) => void;
 };
 
 /** Only shown during onboarding, before the learner has told us their name. */
@@ -262,7 +264,11 @@ export function MissionShell({
       paymentPending: enabled.payment.latest?.status === "PENDING",
       isPaywalled: (stepId) => {
         if (enabled.hasPaidAccess || free.has(stepId)) return false;
-        return stepId !== PERSON_GAME_ID || Boolean(enabled.results[PERSON_TASTE_ID]);
+        // Legacy: Person taste then lock. Skipped when the full Person game is free.
+        if (stepId === PERSON_GAME_ID && !free.has(PERSON_GAME_ID)) {
+          return Boolean(enabled.results[PERSON_TASTE_ID]);
+        }
+        return true;
       },
       saveResult: (stepId, score, max) => {
         patch((current) => {
@@ -285,12 +291,15 @@ export function MissionShell({
   const finalTestStore = useMemo<FinalTestStore | null>(() => {
     if (!enabled) return null;
     const testId = MISSION_1_FINAL_TEST.id;
+    const fromMap = enabled.finalTests?.[testId];
+    const source = fromMap ?? enabled.finalTest;
     return {
       record: {
-        official: enabled.finalTest.official as FinalTestResult | null,
-        inProgress: enabled.finalTest.inProgress,
-        practiceBest: enabled.finalTest.practiceBest,
-        practiceCount: enabled.finalTest.practiceCount,
+        official: (source.official as FinalTestResult | null) ?? null,
+        officialAttemptCount: source.officialAttemptCount ?? (source.official ? 1 : 0),
+        inProgress: source.inProgress,
+        practiceBest: source.practiceBest,
+        practiceCount: source.practiceCount,
       },
       startOfficial: async (attempt) => {
         const started = await startChatMissionFinalTest({
@@ -298,15 +307,32 @@ export function MissionShell({
           order: attempt.order,
           optionOrder: attempt.optionOrder,
         });
-        patch((current) => ({ ...current, finalTest: { ...current.finalTest, inProgress: started } }));
+        patch((current) => {
+          const prev = current.finalTests?.[testId] ?? current.finalTest;
+          const next = {
+            ...prev,
+            officialAttemptCount: prev.officialAttemptCount ?? (prev.official ? 1 : 0),
+            inProgress: started,
+          };
+          return {
+            ...current,
+            finalTest: next,
+            finalTests: { ...(current.finalTests ?? {}), [testId]: next },
+          };
+        });
         return started;
       },
       saveOfficialAnswers: (answers) => {
-        patch((current) =>
-          current.finalTest.inProgress
-            ? { ...current, finalTest: { ...current.finalTest, inProgress: { ...current.finalTest.inProgress, answers } } }
-            : current,
-        );
+        patch((current) => {
+          const prev = current.finalTests?.[testId] ?? current.finalTest;
+          if (!prev.inProgress) return current;
+          const next = { ...prev, inProgress: { ...prev.inProgress, answers } };
+          return {
+            ...current,
+            finalTest: next,
+            finalTests: { ...(current.finalTests ?? {}), [testId]: next },
+          };
+        });
         answerSaver.run(() => {
           void saveChatMissionFinalTestAnswers(testId, answers).catch(() => undefined);
         });
@@ -322,16 +348,35 @@ export function MissionShell({
             sections: result.sections as Record<string, { score: number; max: number }>,
             answers: result.answers,
             timedOut: result.timedOut,
+            order: result.order,
           },
         });
-        patch((current) => ({
-          ...current,
-          finalTest: { ...current.finalTest, official: saved.official, inProgress: null },
-          results: saved.official
-            ? { ...current.results, [testId]: { score: saved.official.score, max: saved.official.max, completedAt: saved.official.submittedAt } }
-            : current.results,
-        }));
-        return (saved.official ?? result) as FinalTestResult;
+        patch((current) => {
+          const next = {
+            ...(current.finalTests?.[testId] ?? current.finalTest),
+            official: saved.official,
+            officialAttemptCount: saved.officialAttemptCount,
+            inProgress: null,
+            practiceBest: saved.practiceBest,
+            practiceCount: saved.practiceCount,
+          };
+          return {
+            ...current,
+            finalTest: next,
+            finalTests: { ...(current.finalTests ?? {}), [testId]: next },
+            results: saved.official
+              ? {
+                  ...current.results,
+                  [testId]: {
+                    score: saved.official.score,
+                    max: saved.official.max,
+                    completedAt: saved.official.submittedAt,
+                  },
+                }
+              : current.results,
+          };
+        });
+        return (saved.attempt ?? result) as FinalTestResult;
       },
       recordPractice: (result) => {
         void submitChatMissionFinalTest({
@@ -343,13 +388,23 @@ export function MissionShell({
             sections: result.sections as Record<string, { score: number; max: number }>,
             answers: result.answers,
             timedOut: result.timedOut,
+            order: result.order,
           },
         })
           .then((saved) =>
-            patch((current) => ({
-              ...current,
-              finalTest: { ...current.finalTest, practiceBest: saved.practiceBest, practiceCount: saved.practiceCount },
-            })),
+            patch((current) => {
+              const prev = current.finalTests?.[testId] ?? current.finalTest;
+              const next = {
+                ...prev,
+                practiceBest: saved.practiceBest,
+                practiceCount: saved.practiceCount,
+              };
+              return {
+                ...current,
+                finalTest: next,
+                finalTests: { ...(current.finalTests ?? {}), [testId]: next },
+              };
+            }),
           )
           .catch(() => undefined);
       },
@@ -409,6 +464,7 @@ export function MissionShell({
     freeClaimed,
     resumeStepId,
     clearResume,
+    patchState: patch,
   };
 
   return (

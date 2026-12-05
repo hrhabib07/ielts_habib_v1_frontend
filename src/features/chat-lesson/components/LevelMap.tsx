@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeftRight,
+  ArrowRight,
   BookOpen,
   Check,
   Dumbbell,
@@ -33,7 +34,17 @@ import { useMissionStore } from "@/src/features/chat-lesson/hooks/useMissionStor
 import { useLearner } from "@/src/features/learner/LearnerContext";
 import { PlayALittleCtaContent } from "@/src/components/shared/PlayALittleCtaContent";
 import { LEARNER_UI, MAP_GUIDE_UI, PAY_UI } from "@/src/features/learner/lib/copy";
+import { isBeforeLevel2 } from "@/src/features/learner/lib/offer";
 import { addressed, personalizeText, type Learner } from "@/src/features/learner/lib/personalize";
+import {
+  LEVEL_2_BASE,
+  LEVEL_3_BASE,
+  LEVEL_4_BASE,
+  LEVEL_5_BASE,
+  LEVEL_6_BASE,
+  LEVEL_7_BASE,
+  LEVEL_8_BASE,
+} from "@/src/features/learner/lib/routes";
 import { setLessonLanguage, useLessonLanguage } from "@/src/features/chat-lesson/hooks/useLessonLanguage";
 import { starCount } from "@/src/features/chat-lesson/lib/format";
 import {
@@ -262,13 +273,43 @@ function stopStatuses(stops: readonly Stop[]): StopStatus[] {
 function primaryHrefOf(stop: Stop): string | null {
   if (stop.test && isOpen(stop.test) && !isDone(stop.test)) return stop.test.summary?.href ?? null;
   if (stop.lesson && isOpen(stop.lesson) && !isDone(stop.lesson)) return stop.lesson.summary?.href ?? null;
-  const game = stop.games.find((item) => isOpen(item) && !isDone(item));
+  // Prefer the unfinished game even when locked/paywalled so Continue does not reopen a done note.
+  const game = stop.games.find((item) => !isDone(item));
   return game?.summary?.href ?? stop.lesson?.summary?.href ?? stop.games[0]?.summary?.href ?? null;
+}
+
+const NEXT_LEVEL_BY_ID: Record<string, { number: 2 | 3 | 4 | 5 | 6 | 7 | 8; href: string }> = {
+  "level-1": { number: 2, href: LEVEL_2_BASE },
+  "level-2": { number: 3, href: LEVEL_3_BASE },
+  "level-3": { number: 4, href: LEVEL_4_BASE },
+  "level-4": { number: 5, href: LEVEL_5_BASE },
+  "level-5": { number: 6, href: LEVEL_6_BASE },
+  "level-6": { number: 7, href: LEVEL_7_BASE },
+  "level-7": { number: 8, href: LEVEL_8_BASE },
+};
+
+function nextLevelLink(levelId: string): { number: 2 | 3 | 4 | 5 | 6 | 7 | 8; href: string } | null {
+  const next = NEXT_LEVEL_BY_ID[levelId];
+  if (!next) return null;
+  if (next.number === 2 && isBeforeLevel2()) return null;
+  return next;
 }
 
 /** Revisit a finished topic (lesson first, then test / first game). */
 function reopenHrefOf(stop: Stop): string | null {
   return stop.lesson?.summary?.href ?? stop.test?.summary?.href ?? stop.games[0]?.summary?.href ?? null;
+}
+
+function noteHrefOf(stop: Stop): string | null {
+  return stop.lesson?.summary?.href ?? null;
+}
+
+/** Full playground replay · `replay=1` skips the note→game auto-advance. */
+function playAgainHrefOf(stop: Stop): string | null {
+  const gameHref = stop.games[0]?.summary?.href ?? null;
+  if (!gameHref) return null;
+  const join = gameHref.includes("?") ? "&" : "?";
+  return `${gameHref}${join}replay=1`;
 }
 
 /** Topics are English terms the learner must know, so English leads and Bangla is a helper line. */
@@ -342,6 +383,7 @@ function StopNode({
   celebrating,
   lang,
   onSelect,
+  onContinue,
 }: {
   stop: Stop;
   status: StopStatus;
@@ -349,6 +391,8 @@ function StopNode({
   celebrating: boolean;
   lang: LessonLanguage;
   onSelect: () => void;
+  /** Current / open stops jump straight into the step (one tap). */
+  onContinue?: (href: string) => void;
 }) {
   const Icon = status === "complete" && !stop.test ? Check : ICONS[stop.icon];
   const locked = status === "locked";
@@ -357,6 +401,7 @@ function StopNode({
   const partlyDone = stopParts(stop).some(isDone);
   const helper = titleHelper(stop.title, lang);
   const stars = status === "complete" && !isTest ? topicStars(stop) : null;
+  const continueHref = inProgress ? primaryHrefOf(stop) : null;
 
   return (
     <div data-node-id={stop.id} className={cn("relative flex w-32 flex-col items-center", status === "current" && "pt-10")}>
@@ -400,7 +445,13 @@ function StopNode({
         ) : null}
         <button
           type="button"
-          onClick={onSelect}
+          onClick={() => {
+            if (continueHref && onContinue) {
+              onContinue(continueHref);
+              return;
+            }
+            onSelect();
+          }}
           aria-expanded={selected}
           aria-label={`${stop.title.en}${helper ? ` (${helper})` : ""}`}
           className={cn(
@@ -574,6 +625,8 @@ function StopCard({
   const entry = stop.test ?? stop.lesson ?? stop.games[0];
   const paywalled = Boolean(entry?.paywalled);
   const href = primaryHrefOf(stop);
+  const noteHref = noteHrefOf(stop);
+  const playAgainHref = playAgainHrefOf(stop);
   const reopenHref = reopenHrefOf(stop);
   const partlyDone = parts.some(isDone);
   const cta = stop.test
@@ -628,17 +681,44 @@ function StopCard({
           </Link>
         ) : null}
 
-        {!paywalled && status === "complete" && reopenHref ? (
-          <Link
-            href={reopenHref}
-            onClick={onClose}
-            className={cn(
-              face,
-              "mx-auto flex w-fit items-center justify-center rounded-full px-3 py-1.5 text-xs font-bold text-accent ring-1 ring-accent/30 transition-colors hover:bg-accent/5",
-            )}
-          >
-            {pick(MAP_GUIDE_UI.openAgain, lang)}
-          </Link>
+        {!paywalled && status === "complete" && (noteHref || playAgainHref || reopenHref) ? (
+          <div className={cn("grid gap-2", noteHref && playAgainHref ? "grid-cols-2" : "grid-cols-1")}>
+            {noteHref ? (
+              <Link
+                href={noteHref}
+                onClick={onClose}
+                className={cn(
+                  face,
+                  "flex h-11 items-center justify-center rounded-xl bg-sky-50 text-sm font-bold text-sky-900 ring-1 ring-sky-200 transition-colors hover:bg-sky-100",
+                )}
+              >
+                {pick(MAP_GUIDE_UI.readNoteAgain, lang)}
+              </Link>
+            ) : null}
+            {playAgainHref ? (
+              <Link
+                href={playAgainHref}
+                onClick={onClose}
+                className={cn(
+                  face,
+                  "flex h-11 items-center justify-center rounded-xl bg-amber-50 text-sm font-bold text-amber-950 ring-1 ring-amber-200 transition-colors hover:bg-amber-100",
+                )}
+              >
+                {pick(MAP_GUIDE_UI.playGameAgain, lang)}
+              </Link>
+            ) : reopenHref && !noteHref ? (
+              <Link
+                href={reopenHref}
+                onClick={onClose}
+                className={cn(
+                  face,
+                  "flex h-11 items-center justify-center rounded-xl bg-slate-50 text-sm font-bold text-slate-800 ring-1 ring-slate-200 transition-colors hover:bg-slate-100",
+                )}
+              >
+                {pick(MAP_GUIDE_UI.openAgain, lang)}
+              </Link>
+            ) : null}
+          </div>
         ) : null}
 
         {status === "complete" && (stop.test || !next) ? (
@@ -675,6 +755,7 @@ function MapHeroCard({
   const href = stop ? primaryHrefOf(stop) : null;
   const helper = stop ? titleHelper(stop.title, lang) : undefined;
   const partlyDone = stop ? stopParts(stop).some(isDone) : false;
+  const nextLevel = !stop || !href ? nextLevelLink(level.id) : null;
 
   return (
     <section className="sticky top-2 z-20 overflow-hidden rounded-2xl border-b-4 border-primary bg-accent px-4 pb-3.5 pt-3 text-white shadow-lg shadow-primary/10">
@@ -712,6 +793,22 @@ function MapHeroCard({
             ) : (
               <PlayALittleCtaContent label={pick(MAP_GUIDE_UI.startStep, lang)} size="sm" badge={false} />
             )}
+          </Link>
+        </div>
+      ) : nextLevel ? (
+        <div className="mt-3">
+          <p className={cn(face, "text-[11px] font-black uppercase tracking-[0.14em] text-accent-foreground/80")}>
+            {pick(MAP_GUIDE_UI.levelComplete, lang)}
+          </p>
+          <Link
+            href={nextLevel.href}
+            className={cn(
+              face,
+              "mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-amber-600 bg-amber-400 text-base font-black text-slate-900 transition-transform active:translate-y-0.5 active:border-b-2",
+            )}
+          >
+            {pick(MAP_GUIDE_UI.goNextLevel(nextLevel.number), lang)}
+            <ArrowRight className="size-5" aria-hidden />
           </Link>
         </div>
       ) : (
@@ -836,6 +933,9 @@ function LevelMapScreen({ level, summaries, celebrateStepId, contentSource, back
   const celebrateStopId = celebrateStop?.id;
   const nextStopId = nextStop?.id;
   const celebrateDone = celebrateIndex >= 0 && statuses[celebrateIndex] === "complete";
+  const continueHref = currentStop ? primaryHrefOf(currentStop) : null;
+  const nextLevel = nextLevelLink(level.id);
+  const showNextLevelCta = Boolean(nextLevel) && (!currentStop || !continueHref);
 
   const toast: { title: Bilingual; sub: Bilingual } | null = (() => {
     if (!celebrateItem?.summary || !celebrateStop) return null;
@@ -905,7 +1005,7 @@ function LevelMapScreen({ level, summaries, celebrateStepId, contentSource, back
         ) : null}
       </AnimatePresence>
 
-      <div className="mx-auto w-full max-w-md px-4 pb-16 pt-4">
+      <div className="mx-auto w-full max-w-md px-4 pb-28 pt-4">
         <div className="mb-3 flex items-center justify-between">
           {backHref ? (
             <Link
@@ -967,6 +1067,7 @@ function LevelMapScreen({ level, summaries, celebrateStepId, contentSource, back
                 onSelect={() => setSelectedId((id) => (id === stop.id ? null : stop.id))}
                 onClose={() => setSelectedId(null)}
                 onOpenStop={openStop}
+                onContinue={(href) => router.push(href)}
               />
             );
           })}
@@ -974,6 +1075,39 @@ function LevelMapScreen({ level, summaries, celebrateStepId, contentSource, back
 
         {store.testingTools ? <TestingTools unlockAll={store.unlockAll} contentSource={contentSource} /> : null}
       </div>
+
+      {continueHref && currentStop ? (
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-background via-background/95 to-transparent pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-8">
+          <div className="pointer-events-auto mx-auto w-full max-w-md px-4">
+            <Link
+              href={continueHref}
+              className={cn(
+                face,
+                "flex h-14 w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-amber-700 bg-amber-400 text-base font-black text-slate-900 shadow-lg shadow-amber-900/20 transition-transform active:translate-y-0.5 active:border-b-2",
+              )}
+            >
+              {pick(MAP_GUIDE_UI.continueWithTopic(currentStop.title.en), lang)}
+              <ArrowRight className="size-5 shrink-0" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      ) : showNextLevelCta && nextLevel ? (
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-background via-background/95 to-transparent pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-8">
+          <div className="pointer-events-auto mx-auto w-full max-w-md px-4">
+            <Link
+              href={nextLevel.href}
+              className={cn(
+                face,
+                "flex h-14 w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-amber-700 bg-amber-400 text-base font-black text-slate-900 shadow-lg shadow-amber-900/20 transition-transform active:translate-y-0.5 active:border-b-2",
+              )}
+            >
+              {pick(MAP_GUIDE_UI.goNextLevel(nextLevel.number), lang)}
+              <ArrowRight className="size-5 shrink-0" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      ) : null}
+
       <GuideSheets level={level} lang={lang} />
     </div>
   );
@@ -993,6 +1127,7 @@ function StopRow({
   onSelect,
   onClose,
   onOpenStop,
+  onContinue,
 }: {
   stop: Stop;
   status: StopStatus;
@@ -1007,13 +1142,22 @@ function StopRow({
   onSelect: () => void;
   onClose: () => void;
   onOpenStop: (id: string) => void;
+  onContinue: (href: string) => void;
 }) {
   return (
     <>
       <li className="relative flex w-full justify-center">
         {mascot ? <Mascot side={mascot.side} line={mascot.line} learner={learner} lang={lang} /> : null}
         <div className={offset}>
-          <StopNode stop={stop} status={status} selected={selected} celebrating={celebrating} lang={lang} onSelect={onSelect} />
+          <StopNode
+            stop={stop}
+            status={status}
+            selected={selected}
+            celebrating={celebrating}
+            lang={lang}
+            onSelect={onSelect}
+            onContinue={onContinue}
+          />
         </div>
       </li>
       {selected ? (

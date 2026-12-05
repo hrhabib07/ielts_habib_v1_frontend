@@ -234,7 +234,7 @@ const SCRIPTS: Partial<Record<SessionRound["kind"], DemoScript>> = {
   "team-up": { top: "Rafi and I", chips: ["First", "Second", "Third", "We", "You", "They"], picks: [0, 3] },
   "six-box": { top: "The children", chips: ["Singular · Third", "Plural · Third", "Plural · First"], picks: [1] },
   "code-lock": { chips: ["The keys", "on the table", "are mine.", "Plural", "Third"], picks: [0, 1, 3, 4] },
-  "odd-one-out": { chips: ["He", "My uncle", "We", "The boy"], picks: [2] },
+  "code-pick": { top: "She", chips: ["Singular · First", "Singular · Third", "Plural · Third"], picks: [1] },
   "build-order": { top: "Plural · First", chips: ["My", "friend", "and", "I", "you"], picks: [0, 1, 2, 3] },
   "verb-spotlight": { chips: ["The", "cook", "makes", "tea."], picks: [2] },
   "fix-bridge": {
@@ -260,12 +260,17 @@ const SCRIPTS: Partial<Record<SessionRound["kind"], DemoScript>> = {
     top: "আমরা ভাত খাই।",
     topBangla: true,
     chips: ["We", "rice", "eat"],
-    picks: [2],
-    fill: { 1: "eat", 2: "rice" },
+    // Tap Who · Action · What from the Bangla-order bank.
+    picks: [0, 2, 1],
   },
   "grow-sentence": { chips: ["We play football", "in the field", "after class"], picks: [1, 2] },
   "sentence-doctor": { top: "We football play.", chips: ["Wrong order", "Missing Verb", "We play football."], picks: [0, 2] },
-  "my-diary": { top: "আমরা ভাত খাই।", topBangla: true, chips: ["type here"], picks: [0], fill: { 0: "We eat rice." } },
+  "my-diary": {
+    top: "আমরা ভাত খাই।",
+    topBangla: true,
+    chips: ["rice", "We", "eat"],
+    picks: [1, 2, 0],
+  },
 };
 
 function ScriptDemo({ script, step }: { script: DemoScript; step: number }) {

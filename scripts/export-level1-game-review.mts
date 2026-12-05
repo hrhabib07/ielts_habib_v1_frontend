@@ -139,12 +139,12 @@ function rowsFor(round: PlaygroundRound): Row[] {
         answer: `${it.subject.map((i) => it.words[i]).join(" ")}<br>${NUMBER[it.number]} · ${PERSON[it.person]}`,
         wrong: `Why: ${bi(it.why)}`,
       }));
-    case "odd-one-out":
+    case "code-pick":
       return round.items.map((it) => ({
-        sees: it.cards.map((c) => `[${c}]`).join(" "),
-        does: "Tap the one that is different",
-        answer: `${it.cards[it.odd] ?? ""}<br>Codes: ${it.cards.map((c, i) => `${c} = ${it.codes[i] ?? ""}`).join("; ")}`,
-        wrong: `Why: ${bi({ en: `${it.cards[it.odd] ?? ""} ${it.why.en}`, bn: `${it.cards[it.odd] ?? ""} ${it.why.bn}` })}`,
+        sees: join(it.card, `BN: ${it.bn}`, `Options: ${list(it.options)}`),
+        does: "Pick the Number · Person code",
+        answer: `${NUMBER[it.number]} · ${PERSON[it.person]}`,
+        wrong: `Why: ${bi(it.why)}`,
       }));
     case "build-order":
       return round.items.map((it) => ({

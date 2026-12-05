@@ -46,3 +46,19 @@ export const PAUSE_AFTER_MISSION_15 = false;
 export const PAUSE_AFTER_MISSION_10 = PAUSE_AFTER_MISSION_15;
 
 export const CONTENT_PAUSE_AFTER_MISSION_ORDER = 15;
+
+/**
+ * Dec 2026 release (placement, Level 10, finisher offer, blurred cert).
+ * Keep off on live until Habib finishes QA.
+ * Env `NEXT_PUBLIC_GAMLISH_RELEASE_V2_MODE`: off | testers | on
+ * Backend twin: `GAMLISH_RELEASE_V2_MODE` (+ optional tester emails).
+ */
+export type ReleaseV2Mode = "off" | "testers" | "on";
+
+export function releaseV2Mode(): ReleaseV2Mode {
+  const raw = process.env.NEXT_PUBLIC_GAMLISH_RELEASE_V2_MODE?.trim().toLowerCase();
+  return raw === "testers" || raw === "on" ? raw : "off";
+}
+
+/** True when the new release UI may be shown (still per-user gated on the API). */
+export const RELEASE_V2_UI_ENABLED = releaseV2Mode() !== "off";

@@ -189,9 +189,9 @@ const DIARY: DiaryItem[] = [
   {
     id: "lunch-noon",
     time: { en: "Noon", bn: "দুপুর" },
-    bangla: "আমি দুপুরে টিফিন খাই।",
+    bangla: "আমি দুপুরে টিফিন / দুপুরের খাবার খাই।",
     accepted: ["I eat lunch at noon.", "I have lunch at noon.", "At noon, I eat lunch."],
-    hint: { en: "I + eat + lunch + at noon.", bn: "I + eat + lunch + at noon।" },
+    hint: { en: "I + eat + lunch + at noon.", bn: "I + eat + lunch + at noon। lunch = টিফিন / দুপুরের খাবার।" },
   },
   {
     id: "cricket-afternoon",
@@ -245,10 +245,13 @@ export const WORD_ORDER_PLAYGROUND: Playground = {
       kind: "bangla-flip",
       title: { en: "Bangla Flip", bn: "বাংলা থেকে উল্টে দিন" },
       goal: {
-        en: "Bangla: Subject + Object + Verb. English: Subject + Verb + Object. Move the Verb!",
-        bn: "বাংলা: Subject + Object + Verb। ইংরেজি: Subject + Verb + Object। Verb-টি সরান!",
+        en: "Bangla: Subject + Object + Verb. English: Subject + Verb + Object. Tap Who · Action · What.",
+        bn: "বাংলা: Subject + Object + Verb। ইংরেজি: Subject + Verb + Object। ট্যাপ করুন: কে · কাজ · কী।",
       },
-      instruction: { en: "Put the tiles in English order.", bn: "টাইলগুলো ইংরেজি ক্রমে সাজান।" },
+      instruction: {
+        en: "Tap the words below in English order.",
+        bn: "নিচের শব্দগুলো ইংরেজি ক্রমে ট্যাপ করুন।",
+      },
       rule: {
         text: { en: "The Verb comes right after the Subject.", bn: "Subject-এর ঠিক পরে Verb বসে।" },
         example: "I eat rice.",
@@ -296,10 +299,13 @@ export const WORD_ORDER_PLAYGROUND: Playground = {
       kind: "my-diary",
       title: { en: "My Day Diary", bn: "আমার দিনের ডায়েরি" },
       goal: {
-        en: "{name}, write your own English! Subject + Verb + Object + Place + Time.",
-        bn: "{name}, নিজেই ইংরেজি লিখুন! Subject + Verb + Object + Place + Time।",
+        en: "{name}, build your day in English! Subject + Verb + Object + Place + Time.",
+        bn: "{name}, ইংরেজিতে নিজের দিন গড়ুন! Subject + Verb + Object + Place + Time।",
       },
-      instruction: { en: "Write this sentence in English.", bn: "বাক্যটি ইংরেজিতে লিখুন।" },
+      instruction: {
+        en: "Tap the words in English order.",
+        bn: "শব্দগুলো ইংরেজি ক্রমে ট্যাপ করুন।",
+      },
       rule: {
         text: { en: "Who + Verb + What + Where + When.", bn: "কে + Verb + কী + কোথায় + কখন।" },
         example: "I brush my teeth in the morning.",

@@ -11,6 +11,7 @@ import { useLearner } from "@/src/features/learner/LearnerContext";
 import {
   allInterleaveRoundsDone,
   interleaveAfterChunk,
+  interleaveLinksForStep,
   interleavePlayHref,
 } from "@/src/features/learner/lib/interleave";
 import {
@@ -20,7 +21,6 @@ import {
 } from "@/src/features/learner/lib/interleaveProgress";
 import { nextAfterContent } from "@/src/features/learner/lib/nextContent";
 import { personalizeDeep } from "@/src/features/learner/lib/personalize";
-import { missionHref } from "@/src/features/learner/lib/routes";
 
 /** Plays one lesson for the current learner and saves the score to the mission store. */
 export function LabStepPlayer({
@@ -32,27 +32,41 @@ export function LabStepPlayer({
   audio?: StepAudio;
   levelHref: string;
 }) {
-  const { saveResult } = useMissionStore();
+  const { saveResult, results } = useMissionStore();
   const learner = useLearner();
   const personal = useMemo(() => personalizeDeep(step, learner), [step, learner]);
+  const stepHref = useCallback((stepId: string) => `${levelHref}/${stepId}`, [levelHref]);
 
-  const nextPlayHref = useMemo(() => {
-    // If Subject interleave finished every round, skip dumping into the full playground again.
+  const skippedPlaygroundId = useMemo(() => {
     const playgroundNext = nextAfterContent(step.id);
     if (
       playgroundNext?.kind === "playground" &&
       allInterleaveRoundsDone(step.id, getInterleaveRoundsDone(playgroundNext.stepId))
     ) {
-      const afterPlay = nextAfterContent(playgroundNext.stepId);
-      return afterPlay ? missionHref(afterPlay.stepId) : levelHref;
+      return playgroundNext.stepId;
+    }
+    return null;
+  }, [step.id]);
+
+  const nextPlayHref = useMemo(() => {
+    // Note→game already covered every round: credit the playground and open the next stop.
+    if (skippedPlaygroundId) {
+      const afterPlay = nextAfterContent(skippedPlaygroundId);
+      return afterPlay ? stepHref(afterPlay.stepId) : levelHref;
     }
     const next = nextAfterContent(step.id);
-    return next ? missionHref(next.stepId) : null;
-  }, [step.id, levelHref]);
+    return next ? stepHref(next.stepId) : null;
+  }, [step.id, levelHref, stepHref, skippedPlaygroundId]);
 
   const handleComplete = useCallback(
-    (score: number, max: number) => saveResult(step.id, score, max),
-    [saveResult, step.id],
+    (score: number, max: number) => {
+      saveResult(step.id, score, max);
+      if (skippedPlaygroundId && !results[skippedPlaygroundId]) {
+        const rounds = interleaveLinksForStep(step.id).length;
+        saveResult(skippedPlaygroundId, rounds, rounds);
+      }
+    },
+    [saveResult, step.id, skippedPlaygroundId, results],
   );
 
   const playAfterChunk = useCallback(
@@ -60,9 +74,18 @@ export function LabStepPlayer({
       const link = interleaveAfterChunk(step.id, chunkId);
       if (!link) return null;
       if (isInterleaveRoundDone(link.playgroundId, link.roundId)) return null;
-      return interleavePlayHref(link, step.id);
+      return interleavePlayHref(link, step.id, levelHref);
     },
-    [step.id],
+    [step.id, levelHref],
+  );
+
+  const replayAfterChunk = useCallback(
+    (chunkId: string) => {
+      const link = interleaveAfterChunk(step.id, chunkId);
+      if (!link) return null;
+      return interleavePlayHref(link, step.id, levelHref);
+    },
+    [step.id, levelHref],
   );
 
   const onLeaveChunkForPlay = useCallback(
@@ -85,6 +108,7 @@ export function LabStepPlayer({
       backHref={levelHref}
       nextPlayHref={nextPlayHref}
       playAfterChunk={playAfterChunk}
+      replayAfterChunk={replayAfterChunk}
       onLeaveChunkForPlay={onLeaveChunkForPlay}
       onComplete={handleComplete}
     />

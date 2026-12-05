@@ -1,6 +1,6 @@
 import type { ChatLessonStep } from "@/src/features/chat-lesson/types";
 // Relative `.ts` import so the Node audio/export scripts can load this file directly.
-import { options, PRAISE, table } from "./helpers.ts";
+import { options, PRAISE, table, vocab } from "./helpers.ts";
 
 export const OBJECT_STEP: ChatLessonStep = {
   id: "level-1-step-8-object",
@@ -530,6 +530,7 @@ export const OBJECT_STEP: ChatLessonStep = {
           title: { en: "After the Verb", bn: "Verb-এর পরে" },
           prompt: { en: "Which English sentence is correct?", bn: "কোন ইংরেজি বাক্যটি সঠিক?" },
           sourceBn: "আমি তাকে চিনি। (রাফিকে)",
+          vocabulary: vocab(["I", "আমি"], ["him", "তাকে (রাফিকে)"], ["know", "চিনি"]),
           options: options(["I know he."], ["I know him."], ["Me know him."]),
           englishOptions: true,
           correctOptionId: "b",

@@ -26,6 +26,8 @@ export function isImmersivePlayerPath(pathname: string | null): boolean {
     pathname === "/play" ||
     pathname === "/player/mission-1" ||
     pathname.startsWith("/player/mission-1/") ||
+    pathname === "/player/level" ||
+    pathname.startsWith("/player/level/") ||
     pathname === "/player/mission-one-lab" ||
     pathname === "/player/mission-one-lab-test" ||
     pathname === "/player/mission-zero-test" ||

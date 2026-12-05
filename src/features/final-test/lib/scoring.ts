@@ -2,11 +2,35 @@ import { matchesTyped, normalizeTyped } from "@/src/features/chat-lesson/lib/typ
 import type {
   FinalTest,
   FinalTestAttempt,
+  FinalTestChoiceOption,
+  FinalTestChoiceOptionInput,
   FinalTestQuestion,
   FinalTestResult,
   FinalTestSectionKey,
   SectionScore,
 } from "@/src/features/final-test/types";
+
+export function choiceEn(option: FinalTestChoiceOptionInput): string {
+  return typeof option === "string" ? option : option.en;
+}
+
+export function choiceBn(option: FinalTestChoiceOptionInput): string | undefined {
+  return typeof option === "string" ? undefined : option.bn;
+}
+
+export function asChoiceOption(option: FinalTestChoiceOptionInput): FinalTestChoiceOption {
+  return typeof option === "string" ? { en: option } : option;
+}
+
+/** Resolve shuffled English keys back to full options (with optional Bangla). */
+export function resolveChoiceOptions(
+  question: Extract<FinalTestQuestion, { kind: "choice" }>,
+  orderedEns: readonly string[] | undefined,
+): FinalTestChoiceOption[] {
+  const byEn = new Map(question.options.map((option) => [choiceEn(option), asChoiceOption(option)]));
+  const keys = orderedEns && orderedEns.length > 0 ? orderedEns : question.options.map(choiceEn);
+  return keys.map((en) => byEn.get(en) ?? { en });
+}
 
 /** Arranged tiles are stored joined by this separator so the board can be rebuilt when the learner comes back. */
 export const ARRANGE_JOIN = " | ";
@@ -25,21 +49,63 @@ export function isAnswerCorrect(question: FinalTestQuestion, answer: string | un
   }
 }
 
+export function attemptQuestionCount(test: FinalTest): number {
+  const n = test.questionsPerAttempt ?? test.questions.length;
+  return Math.min(Math.max(1, n), test.questions.length);
+}
+
+export function maxOfficialAttemptsOf(test: FinalTest): number {
+  return Math.max(1, test.maxOfficialAttempts ?? 1);
+}
+
+export function hasPassedFinal(result: FinalTestResult | null | undefined, passMark: number): boolean {
+  if (!result || result.max <= 0) return false;
+  return result.score / result.max >= passMark;
+}
+
+/** Soft unlock: any official submit opens the next level; pass is separate. */
+export function canStartOfficialAttempt(
+  record: { official: FinalTestResult | null; officialAttemptCount: number; inProgress: FinalTestAttempt | null },
+  test: FinalTest,
+): boolean {
+  if (record.inProgress) return false;
+  if (hasPassedFinal(record.official, test.passMark)) return false;
+  return record.officialAttemptCount < maxOfficialAttemptsOf(test);
+}
+
 export function scoreAttempt(
   test: FinalTest,
   answers: Record<string, string>,
   submittedAt: number,
   timedOut: boolean,
+  order?: readonly string[],
 ): FinalTestResult {
+  const ids = order && order.length > 0 ? order : test.questions.map((q) => q.id);
+  const byId = new Map(test.questions.map((q) => [q.id, q]));
   const sections: Partial<Record<FinalTestSectionKey, SectionScore>> = {};
+  const scoredAnswers: Record<string, string> = {};
   let score = 0;
-  for (const question of test.questions) {
-    const correct = isAnswerCorrect(question, answers[question.id]);
+
+  for (const id of ids) {
+    const question = byId.get(id);
+    if (!question) continue;
+    const raw = answers[id];
+    if (raw !== undefined) scoredAnswers[id] = raw;
+    const correct = isAnswerCorrect(question, raw);
     const section = sections[question.section] ?? { score: 0, max: 0 };
     sections[question.section] = { score: section.score + (correct ? 1 : 0), max: section.max + 1 };
     if (correct) score += 1;
   }
-  return { score, max: test.questions.length, sections, answers: { ...answers }, submittedAt, timedOut };
+
+  return {
+    score,
+    max: ids.filter((id) => byId.has(id)).length,
+    sections,
+    answers: scoredAnswers,
+    submittedAt,
+    timedOut,
+    order: [...ids],
+  };
 }
 
 export type Grade = "excellent" | "veryGood" | "passed" | "notYet";
@@ -52,10 +118,10 @@ export function gradeFor(score: number, max: number, passMark: number): Grade {
   return "notYet";
 }
 
-function shuffled<T>(items: readonly T[]): T[] {
+function shuffled<T>(items: readonly T[], rand: () => number = Math.random): T[] {
   const out = [...items];
   for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     const a = out[i];
     const b = out[j];
     if (a === undefined || b === undefined) continue;
@@ -65,14 +131,80 @@ function shuffled<T>(items: readonly T[]): T[] {
   return out;
 }
 
-/** Sections keep their order; questions inside a section and every option list are shuffled. */
-export function newAttempt(test: FinalTest, now: number): FinalTestAttempt {
-  const order = test.sections.flatMap((section) =>
-    shuffled(test.questions.filter((q) => q.section === section.key).map((q) => q.id)),
-  );
-  const optionOrder: Record<string, string[]> = {};
-  for (const question of test.questions) {
-    if (question.kind !== "type") optionOrder[question.id] = shuffled(question.options);
+/** Deterministic RNG so each official attempt draws a stable, different subset. */
+function mulberry32(seed: number): () => number {
+  let t = seed >>> 0;
+  return () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function seedFrom(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
   }
-  return { startedAt: now, deadline: now + test.minutes * 60_000, order, optionOrder, answers: {} };
+  return h >>> 0;
+}
+
+/**
+ * Picks up to `questionsPerAttempt` questions: one from each section first (when possible),
+ * then fills from the leftover pool. Seeded by attempt index so retries feel different.
+ */
+export function pickAttemptQuestions(test: FinalTest, attemptIndex: number): FinalTestQuestion[] {
+  const n = attemptQuestionCount(test);
+  if (n >= test.questions.length) return [...test.questions];
+
+  const rand = mulberry32(seedFrom(`${test.id}:attempt:${attemptIndex}`));
+  const picked: FinalTestQuestion[] = [];
+  const leftover: FinalTestQuestion[] = [];
+
+  for (const section of test.sections) {
+    const pool = shuffled(
+      test.questions.filter((q) => q.section === section.key),
+      rand,
+    );
+    const first = pool[0];
+    if (first) picked.push(first);
+    leftover.push(...pool.slice(1));
+  }
+
+  for (const question of shuffled(leftover, rand)) {
+    if (picked.length >= n) break;
+    picked.push(question);
+  }
+
+  const chosen = new Set(picked.slice(0, n).map((q) => q.id));
+  return test.sections.flatMap((section) =>
+    test.questions.filter((q) => q.section === section.key && chosen.has(q.id)),
+  );
+}
+
+/**
+ * Builds a timed attempt. `attemptIndex` 0, 1, 2… selects different official question sets.
+ * Practice can pass a large or time-based index for variety.
+ */
+export function newAttempt(test: FinalTest, now: number, attemptIndex = 0): FinalTestAttempt {
+  const selected = pickAttemptQuestions(test, attemptIndex);
+  const order = selected.map((q) => q.id);
+  const optionOrder: Record<string, string[]> = {};
+  const rand = mulberry32(seedFrom(`${test.id}:opts:${attemptIndex}:${now}`));
+  for (const question of selected) {
+    if (question.kind === "choice") {
+      optionOrder[question.id] = shuffled(question.options.map(choiceEn), rand);
+    } else if (question.kind === "arrange") {
+      optionOrder[question.id] = shuffled(question.options, rand);
+    }
+  }
+  return {
+    startedAt: now,
+    deadline: now + test.minutes * 60_000,
+    order,
+    optionOrder,
+    answers: {},
+  };
 }

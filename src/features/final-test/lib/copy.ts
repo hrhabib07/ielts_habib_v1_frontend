@@ -4,36 +4,46 @@ import type { Grade } from "@/src/features/final-test/lib/scoring";
 export const FT_UI = {
   badge: { en: "Final Test", bn: "ফাইনাল টেস্ট" },
   intro: {
-    en: "{name}, this test checks everything you learned in Mission 1. Take it when you are ready.",
-    bn: "{name}, এই টেস্টে মিশন 1-এ আপনি যা শিখেছেন, সবকিছু যাচাই হবে। প্রস্তুত হলে শুরু করুন।",
+    en: "{name}, this short test checks what you learned in Mission 1. Take it when you feel ready.",
+    bn: "{name}, এই ছোট টেস্টে মিশন 1-এ আপনি যা শিখেছেন, তা যাচাই হবে। প্রস্তুত হলে শুরু করুন।",
   },
-  facts: (questions: number, minutes: number, pass: number): Bilingual[] => [
-    { en: `${questions} questions, 1 mark each`, bn: `${questions}টি প্রশ্ন, প্রতিটিতে 1 নম্বর` },
+  facts: (questions: number, minutes: number, pass: number, maxAttempts: number): Bilingual[] => [
+    { en: `${questions} questions each try · 1 mark each`, bn: `প্রতি চেষ্টায় ${questions}টি প্রশ্ন · প্রতিটিতে 1 নম্বর` },
     { en: `${minutes} minutes. The timer keeps running even if you leave.`, bn: `${minutes} মিনিট। পেজ ছেড়ে গেলেও সময় চলতে থাকবে।` },
-    { en: `Pass mark: ${pass}%`, bn: `পাস নম্বর: ${pass}%` },
-    { en: "No hints and no right or wrong signs until you submit.", bn: "জমা দেওয়ার আগে কোনো হিন্ট বা সঠিক-ভুল দেখানো হবে না।" },
-    { en: "You can go back and change answers before you submit.", bn: "জমা দেওয়ার আগে ফিরে গিয়ে উত্তর বদলাতে পারবেন।" },
+    { en: `Pass mark: ${pass}% (friendly for beginners)`, bn: `পাস নম্বর: ${pass}% (বিগিনারদের জন্য সহজ)` },
+    {
+      en: `Up to ${maxAttempts} official tries, with different questions each time.`,
+      bn: `অফিশিয়াল চেষ্টা সর্বোচ্চ ${maxAttempts} বার · প্রতিবার আলাদা প্রশ্ন।`,
+    },
+    { en: "You can practise lessons between tries. Level 2 opens after your first submit.", bn: "চেষ্টার মাঝে লেসন অনুশীলন করতে পারবেন। প্রথম জমার পরই লেভেল 2 খুলে যাবে।" },
+    { en: "No hints until you submit. You can change answers before you submit.", bn: "জমা দেওয়ার আগে হিন্ট নেই। জমা দেওয়ার আগে উত্তর বদলাতে পারবেন।" },
   ],
   firstCounts: {
-    en: "Only your FIRST attempt counts. It is saved as your official score and never changes.",
-    bn: "শুধু আপনার প্রথম চেষ্টাই গণনা হবে। এটাই আপনার অফিশিয়াল স্কোর, যা কখনো বদলাবে না।",
+    en: "You get up to 3 official tries. Your best score is saved. Level 2 still opens after the first try.",
+    bn: "অফিশিয়াল চেষ্টা পাবেন ৩ বার পর্যন্ত। সেরা স্কোর সংরক্ষিত থাকবে। প্রথম চেষ্টার পরই লেভেল 2 খুলে যাবে।",
   },
   practiceNote: {
-    en: "After that, you can retake the test as practice as many times as you like.",
-    bn: "এরপর যতবার খুশি অনুশীলনের জন্য আবার দিতে পারবেন।",
+    en: "Between tries, practise weak topics. After 3 official tries, you can still take unlimited practice.",
+    bn: "চেষ্টার মাঝে দুর্বল টপিক অনুশীলন করুন। ৩টি অফিশিয়াল চেষ্টার পরও যতবার খুশি অনুশীলন দিতে পারবেন।",
   },
+  attemptsLeft: (left: number, max: number): Bilingual => ({
+    en: `Official tries left: ${left} of ${max}`,
+    bn: `অফিশিয়াল চেষ্টা বাকি: ${left} / ${max}`,
+  }),
   startOfficial: { en: "Start official test", bn: "অফিশিয়াল টেস্ট শুরু করুন" },
+  startRetry: { en: "Try official test again", bn: "অফিশিয়াল টেস্ট আবার দিন" },
   confirmTitle: { en: "Are you ready, {name}?", bn: "{name}, আপনি কি প্রস্তুত?" },
   confirmBody: {
-    en: "Once you start, this attempt counts. Leaving the page will not reset it.",
-    bn: "শুরু করলেই এই চেষ্টাটি গণনা হবে। পেজ ছেড়ে গেলেও এটি রিসেট হবে না।",
+    en: "This uses one official try. Leaving the page will not reset the timer.",
+    bn: "এতে একটি অফিশিয়াল চেষ্টা খরচ হবে। পেজ ছেড়ে গেলেও টাইমার রিসেট হবে না।",
   },
   confirmYes: { en: "Yes, start now", bn: "হ্যাঁ, এখনই শুরু করুন" },
   confirmNo: { en: "Not yet", bn: "এখন না" },
   resume: { en: "Continue your official test", bn: "অফিশিয়াল টেস্ট চালিয়ে যান" },
   startPractice: { en: "Practice attempt", bn: "অনুশীলনের জন্য আবার দিন" },
-  viewResult: { en: "View my official result", bn: "আমার অফিশিয়াল ফলাফল দেখুন" },
-  officialScore: { en: "Official score", bn: "অফিশিয়াল স্কোর" },
+  viewResult: { en: "View my best official result", bn: "সেরা অফিশিয়াল ফলাফল দেখুন" },
+  officialScore: { en: "Best official score", bn: "সেরা অফিশিয়াল স্কোর" },
+  thisAttemptScore: { en: "This official attempt", bn: "এই অফিশিয়াল চেষ্টা" },
   practiceScore: { en: "Practice score", bn: "অনুশীলনের স্কোর" },
   practiceBest: (best: number, max: number): Bilingual => ({
     en: `Best practice score: ${best} / ${max}`,
@@ -73,8 +83,16 @@ export const FT_UI = {
   } satisfies Record<Grade, Bilingual>,
   graduate: { en: "Mission 1 Graduate", bn: "মিশন 1 গ্র্যাজুয়েট" },
   notYetNote: {
-    en: "{name}, practise the topics below, then take a practice attempt.",
-    bn: "{name}, নিচের বিষয়গুলো অনুশীলন করুন, তারপর আবার অনুশীলনের জন্য টেস্ট দিন।",
+    en: "{name}, practise the topics below, then try again. Level 2 is already open for you.",
+    bn: "{name}, নিচের বিষয়গুলো অনুশীলন করুন, তারপর আবার চেষ্টা করুন। লেভেল 2 ইতোমধ্যে আপনার জন্য খোলা।",
+  },
+  retryNote: (left: number): Bilingual => ({
+    en: `You still have ${left} official ${left === 1 ? "try" : "tries"} left with new questions.`,
+    bn: `নতুন প্রশ্ন নিয়ে আরও ${left}টি অফিশিয়াল চেষ্টা বাকি আছে।`,
+  }),
+  exhaustedNote: {
+    en: "{name}, your 3 official tries are done. Keep practising any time. Level 2 stays open.",
+    bn: "{name}, ৩টি অফিশিয়াল চেষ্টা শেষ। যেকোনো সময় অনুশীলন চালিয়ে যান। লেভেল 2 খোলা থাকবে।",
   },
   byTopic: { en: "Score by topic", bn: "বিষয় অনুযায়ী স্কোর" },
   practise: { en: "Practise", bn: "অনুশীলন" },
@@ -90,7 +108,7 @@ export const FT_UI = {
     bn: "ফাইনাল টেস্ট খুলতে মিশন 1-এর সব ধাপ আর প্লেগ্রাউন্ড শেষ করুন।",
   },
   labNote: {
-    en: "Demo: the official attempt is saved in this browser.",
+    en: "Demo: official tries are saved in this browser.",
     bn: "ডেমো: অফিশিয়াল চেষ্টা এই ব্রাউজারে সংরক্ষিত থাকে।",
   },
 } as const;

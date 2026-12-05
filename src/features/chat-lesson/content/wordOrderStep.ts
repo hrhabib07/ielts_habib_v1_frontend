@@ -1,6 +1,6 @@
 import type { ChatLessonStep } from "@/src/features/chat-lesson/types";
 // Relative `.ts` import so the Node audio/export scripts can load this file directly.
-import { options, PRAISE, table } from "./helpers.ts";
+import { options, PRAISE, table, vocab } from "./helpers.ts";
 
 const COL = {
   subject: { en: "Subject", bn: "Subject" },
@@ -101,6 +101,7 @@ export const WORD_ORDER_STEP: ChatLessonStep = {
             bn: "কোন ইংরেজি বাক্যটির শব্দের ক্রম সঠিক?",
           },
           sourceBn: "আমরা ফুটবল খেলি।",
+          vocabulary: vocab(["We", "আমরা"], ["football", "ফুটবল"], ["play", "খেলি"]),
           options: options(["We football play."], ["We play football."], ["Football play we."]),
           englishOptions: true,
           correctOptionId: "b",
@@ -211,7 +212,12 @@ export const WORD_ORDER_STEP: ChatLessonStep = {
           title: { en: "Build the Sentence", bn: "বাক্যটি তৈরি করুন" },
           prompt: { en: "Tap the pieces in the right order.", bn: "টুকরোগুলো সঠিক ক্রমে ট্যাপ করুন।" },
           sourceBn: "তারা পত্রিকা পড়ে।",
-          options: options(["the newspaper"], ["They"], ["read"]),
+          vocabulary: vocab(["They", "তারা"], ["the newspaper", "পত্রিকাটি"], ["read", "পড়ে"]),
+          options: options(
+            ["the newspaper", "পত্রিকাটি"],
+            ["They", "তারা"],
+            ["read", "পড়ে"],
+          ),
           correctOptionId: "b c a",
           praise: PRAISE.excellent,
           hint: {
@@ -344,6 +350,11 @@ export const WORD_ORDER_STEP: ChatLessonStep = {
             { text: "play", bn: "খেলি" },
             { text: "football", bn: "ফুটবল" },
           ],
+          vocabulary: vocab(
+            ["We", "আমরা"],
+            ["after class", "ক্লাসের পর"],
+            ["play football", "ফুটবল খেলি"],
+          ),
           options: options(
             ["after class", "ক্লাসের পর"],
             ["football after", "ফুটবলের পরে"],
@@ -388,7 +399,18 @@ export const WORD_ORDER_STEP: ChatLessonStep = {
           title: { en: "Unlock the Correct Sentence", bn: "সঠিক বাক্যটি আনলক করুন" },
           prompt: { en: "Tap the pieces in the right order.", bn: "টুকরোগুলো সঠিক ক্রমে ট্যাপ করুন।" },
           sourceBn: "আমরা বিকেলে মাঠে ফুটবল খেলি।",
-          options: options(["in the field"], ["We"], ["in the afternoon"], ["play football"]),
+          vocabulary: vocab(
+            ["We", "আমরা"],
+            ["in the afternoon", "বিকেলে"],
+            ["in the field", "মাঠে"],
+            ["play football", "ফুটবল খেলি"],
+          ),
+          options: options(
+            ["in the field", "মাঠে"],
+            ["We", "আমরা"],
+            ["in the afternoon", "বিকেলে"],
+            ["play football", "ফুটবল খেলি"],
+          ),
           correctOptionId: "b d a c",
           praise: PRAISE.excellent,
           hint: {
@@ -423,6 +445,7 @@ export const WORD_ORDER_STEP: ChatLessonStep = {
           title: { en: "Write It in English", bn: "ইংরেজিতে লিখুন" },
           prompt: { en: "Type this sentence in English.", bn: "বাক্যটি ইংরেজিতে লিখুন।" },
           sourceBn: "আমরা পানি পান করি।",
+          vocabulary: vocab(["We", "আমরা"], ["water", "পানি"], ["drink", "পান করি"]),
           options: options(["We drink water."]),
           correctOptionId: "a",
           praise: PRAISE.correct,
@@ -441,6 +464,12 @@ export const WORD_ORDER_STEP: ChatLessonStep = {
           title: { en: "Add a Place and a Time", bn: "স্থান ও সময় যোগ করুন" },
           prompt: { en: "Type this sentence in English.", bn: "বাক্যটি ইংরেজিতে লিখুন।" },
           sourceBn: "আমি সকালে স্কুলে যাই।",
+          vocabulary: vocab(
+            ["I", "আমি"],
+            ["in the morning", "সকালে"],
+            ["to school", "স্কুলে"],
+            ["go", "যাই"],
+          ),
           options: options(["I go to school in the morning."], ["In the morning, I go to school."]),
           correctOptionId: "a",
           praise: { en: "Great, {name}!", bn: "দারুণ, {name}!" },
@@ -459,6 +488,12 @@ export const WORD_ORDER_STEP: ChatLessonStep = {
           title: { en: "The Full Formula", bn: "পুরো ফর্মুলা" },
           prompt: { en: "Type this sentence in English.", bn: "বাক্যটি ইংরেজিতে লিখুন।" },
           sourceBn: "তারা বিকেলে মাঠে ফুটবল খেলে।",
+          vocabulary: vocab(
+            ["They", "তারা"],
+            ["in the afternoon", "বিকেলে"],
+            ["in the field", "মাঠে"],
+            ["play football", "ফুটবল খেলে"],
+          ),
           options: options(
             ["They play football in the field in the afternoon."],
             ["In the afternoon, they play football in the field."],
@@ -505,6 +540,13 @@ export const WORD_ORDER_STEP: ChatLessonStep = {
           title: { en: "Fix the Sentence", bn: "বাক্যটি ঠিক করুন" },
           prompt: { en: "Choose the correct English sentence.", bn: "সঠিক ইংরেজি বাক্যটি বেছে নিন।" },
           sourceBn: "আমরা সকালে বাড়িতে নাশতা খাই।",
+          vocabulary: vocab(
+            ["We", "আমরা"],
+            ["in the morning", "সকালে"],
+            ["at home", "বাড়িতে"],
+            ["breakfast", "নাশতা"],
+            ["eat", "খাই"],
+          ),
           options: options(
             ["We breakfast eat at home in the morning."],
             ["We eat breakfast at home in the morning."],
@@ -569,8 +611,19 @@ export const WORD_ORDER_STEP: ChatLessonStep = {
           kind: "arrange",
           title: { en: "The Final Formula Challenge", bn: "চূড়ান্ত ফর্মুলা চ্যালেঞ্জ" },
           prompt: { en: "Tap the pieces in the right order.", bn: "টুকরোগুলো সঠিক ক্রমে ট্যাপ করুন।" },
-          sourceBn: "আমরা দুপুরে স্কুলে টিফিন খাই।",
-          options: options(["at noon"], ["We"], ["at school"], ["eat lunch"]),
+          sourceBn: "আমরা দুপুরে স্কুলে টিফিন / দুপুরের খাবার খাই।",
+          vocabulary: vocab(
+            ["We", "আমরা"],
+            ["at noon", "দুপুরে"],
+            ["at school", "স্কুলে"],
+            ["eat lunch", "টিফিন / দুপুরের খাবার খাই"],
+          ),
+          options: options(
+            ["at noon", "দুপুরে"],
+            ["We", "আমরা"],
+            ["at school", "স্কুলে"],
+            ["eat lunch", "টিফিন / দুপুরের খাবার খাই"],
+          ),
           correctOptionId: "b d c a",
           praise: { en: "Formula mastered!", bn: "ফর্মুলা আয়ত্ত হয়েছে!" },
           hint: {

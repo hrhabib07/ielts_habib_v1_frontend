@@ -84,8 +84,8 @@ export function GameFrame({
 }
 
 const BIG_TONES: Record<ChipTone, string> = {
-  idle: "border-slate-300 border-b-slate-400 bg-white text-slate-800 shadow-sm enabled:hover:-translate-y-0.5 enabled:hover:border-accent/50 enabled:hover:bg-accent/5 enabled:cursor-pointer",
-  selected: "border-accent/70 border-b-accent bg-accent/10 text-accent",
+  idle: "border-slate-300 border-b-slate-400 bg-white text-slate-800 shadow-sm enabled:hover:-translate-y-0.5 enabled:hover:border-sky-400 enabled:hover:bg-sky-50 enabled:cursor-pointer",
+  selected: "border-sky-500 border-b-sky-600 bg-sky-100 text-sky-950",
   lit: "border-amber-400 border-b-amber-500 bg-amber-200 text-amber-950",
   subject: "border-accent border-b-primary bg-accent text-white",
   wrong: "border-orange-300 border-b-orange-400 bg-orange-50 text-orange-700",
@@ -133,9 +133,10 @@ export function BigChoice({
       className={cn(
         "relative flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-b-[5px] px-3 py-2 text-center transition-[color,background-color,border-color,translate] duration-150",
         "enabled:active:translate-y-0.5 enabled:active:border-b-2 disabled:cursor-default",
+        // Layout extras first; tone colors last so callers cannot wash out selected/correct text.
+        className,
         BIG_TONES[tone],
         guide && "ring-4 ring-amber-300/70",
-        className,
       )}
     >
       {guide ? <GuideHand /> : null}

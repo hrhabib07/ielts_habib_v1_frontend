@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: frontendRoot,
   },
+  /** Keep scheduled blog markdown available if any route still reads content/blog. */
+  outputFileTracingIncludes: {
+    "/blog": ["./content/blog/**/*", "./lib/blog/**/*"],
+    "/blog/[slug]": ["./content/blog/**/*", "./lib/blog/**/*"],
+    "/sitemap.xml": ["./lib/blog/**/*"],
+  },
   /**
    * Production public URL fallbacks when Vercel env was only set on Preview.
    * JWT_SECRET remains optional (sync can validate via Railway API).

@@ -1,4 +1,10 @@
-import type { Bilingual, LessonOption, LessonTable, LessonTableCell } from "@/src/features/chat-lesson/types";
+import type {
+  Bilingual,
+  LessonOption,
+  LessonTable,
+  LessonTableCell,
+  WordGloss,
+} from "@/src/features/chat-lesson/types";
 
 const LABELS = ["A", "B", "C", "D"] as const;
 
@@ -8,6 +14,14 @@ export function options(...items: ([en: string, bn: string] | [en: string])[]): 
     const label = LABELS[i] ?? String(i + 1);
     return { id: label.toLowerCase(), label, text: { en, bn: bn ?? en } };
   });
+}
+
+/**
+ * Beginner vocabulary (English meaning + Bangla piece).
+ * Pass items in **Bangla sentence order**, not English SVO order.
+ */
+export function vocab(...items: [en: string, bn: string][]): WordGloss[] {
+  return items.map(([text, bn]) => ({ text, bn }));
 }
 
 export const PRAISE = {
@@ -31,7 +45,8 @@ export function table(columns: Bilingual[], rows: LessonTableCell[][], wrongColu
   return wrongColumns?.length ? { columns, rows, wrongColumns } : { columns, rows };
 }
 
+/** Intro line before in-note MCQs. Not the playground game. */
 export const LETS_TEST: Bilingual = {
-  en: "Now, let's test your understanding!",
-  bn: "চলুন, এবার নিজের বোঝাপড়া যাচাই করি!",
+  en: "Quick quiz · not the game yet. This checks the note only.",
+  bn: "ছোট কুইজ · এখনো গেম নয়। শুধু এই নোট যাচাই।",
 };

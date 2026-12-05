@@ -5,8 +5,13 @@ import { ChevronLeft, ChevronRight, Timer } from "lucide-react";
 import { BN_FACE, EN_FACE } from "@/src/features/chat-lesson/components/ChatPrimitives";
 import { LANG_FACE, pick, type LessonLanguage } from "@/src/features/chat-lesson/lib/uiCopy";
 import { FT_UI } from "@/src/features/final-test/lib/copy";
-import { ARRANGE_JOIN } from "@/src/features/final-test/lib/scoring";
-import type { FinalTest, FinalTestAttempt, FinalTestQuestion } from "@/src/features/final-test/types";
+import { ARRANGE_JOIN, resolveChoiceOptions } from "@/src/features/final-test/lib/scoring";
+import type {
+  FinalTest,
+  FinalTestAttempt,
+  FinalTestChoiceOption,
+  FinalTestQuestion,
+} from "@/src/features/final-test/types";
 import { cn } from "@/lib/utils";
 
 const LETTERS = ["A", "B", "C", "D", "E"] as const;
@@ -21,23 +26,26 @@ function formatClock(ms: number): string {
 function ChoiceInput({
   options,
   value,
+  lang,
   onChange,
 }: {
-  options: readonly string[];
+  options: readonly FinalTestChoiceOption[];
   value: string | undefined;
+  lang: LessonLanguage;
   onChange: (value: string) => void;
 }) {
+  const showBn = lang === "bn";
   return (
     <div role="radiogroup" className="space-y-2.5">
       {options.map((option, i) => {
-        const selected = value === option;
+        const selected = value === option.en;
         return (
           <button
-            key={option}
+            key={option.en}
             type="button"
             role="radio"
             aria-checked={selected}
-            onClick={() => onChange(option)}
+            onClick={() => onChange(option.en)}
             className={cn(
               "flex w-full items-center gap-3 rounded-2xl border-2 px-3 py-3 text-left transition-all active:translate-y-0.5",
               selected
@@ -54,7 +62,16 @@ function ChoiceInput({
             >
               {LETTERS[i] ?? i + 1}
             </span>
-            <span className={cn(EN_FACE, "text-[15px] font-semibold leading-snug text-slate-800 sm:text-base")}>{option}</span>
+            <span className="min-w-0 flex-1">
+              <span className={cn(EN_FACE, "block text-[15px] font-semibold leading-snug text-slate-800 sm:text-base")}>
+                {option.en}
+              </span>
+              {showBn && option.bn ? (
+                <span className={cn(BN_FACE, "mt-0.5 block text-[13px] font-semibold leading-snug text-slate-500")}>
+                  ({option.bn})
+                </span>
+              ) : null}
+            </span>
           </button>
         );
       })}
@@ -182,7 +199,12 @@ function QuestionBody({
         </div>
       ) : null}
       {question.kind === "choice" ? (
-        <ChoiceInput options={attempt.optionOrder[question.id] ?? question.options} value={value} onChange={onChange} />
+        <ChoiceInput
+          options={resolveChoiceOptions(question, attempt.optionOrder[question.id])}
+          value={value}
+          lang={lang}
+          onChange={onChange}
+        />
       ) : question.kind === "arrange" ? (
         <ArrangeInput tiles={attempt.optionOrder[question.id] ?? question.options} value={value} lang={lang} onChange={onChange} />
       ) : (

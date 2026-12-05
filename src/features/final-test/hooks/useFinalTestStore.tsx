@@ -8,18 +8,19 @@ import {
   submitOfficialAttempt,
   useFinalTestRecord,
   type FinalTestRecord,
+  type OfficialAttemptRules,
 } from "@/src/features/final-test/hooks/useFinalTestRecord";
 import type { FinalTestAttempt, FinalTestResult } from "@/src/features/final-test/types";
 
 /**
  * Where the Final Test attempts live. The lab keeps them in the browser; the logged-in route keeps
- * them on the server, which locks the first (official) attempt.
+ * them on the server, which allows up to `maxOfficialAttempts` official tries.
  */
 export type FinalTestStore = {
   record: FinalTestRecord;
-  startOfficial: (attempt: FinalTestAttempt) => Promise<FinalTestAttempt>;
+  startOfficial: (attempt: FinalTestAttempt, rules: OfficialAttemptRules) => Promise<FinalTestAttempt>;
   saveOfficialAnswers: (answers: Record<string, string>) => void;
-  submitOfficial: (result: FinalTestResult) => Promise<FinalTestResult>;
+  submitOfficial: (result: FinalTestResult, rules: OfficialAttemptRules) => Promise<FinalTestResult>;
   recordPractice: (result: FinalTestResult) => void;
 };
 
@@ -35,9 +36,9 @@ export function useFinalTestStore(testId: string): FinalTestStore {
   const labStore = useMemo<FinalTestStore>(
     () => ({
       record,
-      startOfficial: async (attempt) => startOfficialAttempt(attempt),
+      startOfficial: async (attempt, rules) => startOfficialAttempt(attempt, rules),
       saveOfficialAnswers,
-      submitOfficial: async (result) => submitOfficialAttempt(testId, result),
+      submitOfficial: async (result, rules) => submitOfficialAttempt(testId, result, rules),
       recordPractice: (result) => recordPracticeAttempt(result.score),
     }),
     [record, testId],

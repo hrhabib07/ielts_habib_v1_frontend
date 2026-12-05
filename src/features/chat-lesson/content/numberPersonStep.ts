@@ -25,14 +25,17 @@ const DECODES = (...pairs: [NumberKey, PersonKey][]): LessonOption[] =>
     ]),
   );
 
-/** Replaced by the Number & Person Playground; its He, She, It, They part now ends the Person lesson. */
+/**
+ * Number + Person together: short notes interleaved with Decode playground rounds.
+ * The He/She/It/They chunk is also reused at the end of the Person lesson.
+ */
 export const NUMBER_PERSON_STEP: ChatLessonStep = {
   id: "level-1-step-6-number-person",
   missionLabel: "Level 1",
-  stepLabel: "Step 6",
-  title: { en: "Decode the Subject", bn: "Subject-এর Number ও Person চিহ্নিত করুন" },
+  stepLabel: "Lesson 5",
+  title: { en: "Number & Person", bn: "নাম্বার ও পারসন" },
   guideName: "Gamlish",
-  status: "draft",
+  status: "published",
   chunks: [
     {
       id: "quick-decode",
@@ -660,4 +663,16 @@ export const NUMBER_PERSON_STEP: ChatLessonStep = {
 /** "Decode He, She, It and They": the part the Person lesson keeps from this step. */
 export const DECODE_PRONOUNS_CHUNK: LessonChunk | undefined = NUMBER_PERSON_STEP.chunks.find(
   (chunk) => chunk.id === "decode-pronouns",
+);
+
+/** Keep the Person reuse chunk, but ship only the four note→game stops on this lesson. */
+const DECODE_INTERLEAVE_CHUNK_IDS = new Set([
+  "quick-decode",
+  "longer-subjects",
+  "find-the-subject",
+  "decoder-guide",
+]);
+
+NUMBER_PERSON_STEP.chunks = NUMBER_PERSON_STEP.chunks.filter((chunk) =>
+  DECODE_INTERLEAVE_CHUNK_IDS.has(chunk.id),
 );

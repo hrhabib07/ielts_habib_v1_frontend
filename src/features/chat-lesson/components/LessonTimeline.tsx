@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { BookOpen, Check, CheckCircle2, ChevronDown, EyeOff, X } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, Check, CheckCircle2, ChevronDown, EyeOff, Gamepad2, X } from "lucide-react";
 import {
   BN_FACE,
   EN_FACE,
@@ -39,7 +40,7 @@ export function PartDivider({
   gameInNotes?: number | null;
 }) {
   const face = LANG_FACE[lang];
-  const showGameTeaser = gameInNotes !== null && gameInNotes >= 0 && gameInNotes <= 3;
+  const showGameTeaser = gameInNotes !== null && gameInNotes >= 0 && gameInNotes <= 5;
   const gameLine =
     gameInNotes === 0
       ? UI.gameAfterThisNote
@@ -48,6 +49,7 @@ export function PartDivider({
         : gameInNotes !== null
           ? UI.gameInNotes(gameInNotes)
           : null;
+  const hasQuiz = chunk.questions.length > 0;
 
   return (
     <div className="flex flex-col items-center gap-1.5 py-2 text-center animate-in fade-in duration-500">
@@ -60,6 +62,16 @@ export function PartDivider({
         {pick(UI.partOf(partNumber, partCount), lang)}
       </span>
       <h2 className={cn(face, "text-lg font-black text-slate-900")}>{chunk.title[lang]}</h2>
+      {hasQuiz ? (
+        <p
+          className={cn(
+            face,
+            "mt-0.5 rounded-full bg-sky-50 px-3 py-1 text-[11px] font-bold text-sky-800 ring-1 ring-sky-200/80",
+          )}
+        >
+          {pick(UI.quizNotGame, lang)}
+        </p>
+      ) : null}
       {showGameTeaser && gameLine ? (
         <p
           className={cn(
@@ -121,19 +133,22 @@ export function CompletedPartCard({
   score,
   max,
   lang,
+  playAgainHref = null,
 }: {
   chunk: LessonChunk;
   partNumber: number;
   score: number;
   max: number;
   lang: LessonLanguage;
+  /** Interleaved practice round for this note · lets learners replay after finishing. */
+  playAgainHref?: string | null;
 }) {
   const [open, setOpen] = useState(false);
   const perfect = score === max;
   const face = LANG_FACE[lang];
 
   return (
-    <div className="mx-auto w-full max-w-md">
+    <div className="mx-auto w-full max-w-md space-y-2">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -153,6 +168,9 @@ export function CompletedPartCard({
           <span className={cn(face, "block truncate text-sm font-bold text-slate-800")}>
             {chunk.title[lang]}
           </span>
+          <span className={cn(face, "mt-0.5 block text-[11px] font-semibold text-emerald-700/90")}>
+            {pick(open ? UI.hideNote : UI.readNoteAgain, lang)}
+          </span>
         </span>
         {max > 0 ? (
           <span
@@ -170,8 +188,20 @@ export function CompletedPartCard({
           aria-hidden
         />
       </button>
+      {playAgainHref ? (
+        <Link
+          href={playAgainHref}
+          className={cn(
+            face,
+            "flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 text-sm font-bold text-amber-900 transition-colors hover:bg-amber-100",
+          )}
+        >
+          <Gamepad2 className="size-4 shrink-0" aria-hidden />
+          {pick(UI.playGameAgain, lang)}
+        </Link>
+      ) : null}
       {open ? (
-        <div className="mt-3 space-y-2.5 animate-in fade-in duration-200">
+        <div className="space-y-2.5 animate-in fade-in duration-200">
           {chunk.messages.map((message, i) => (
             <GuideRow key={i} showAvatar={i === 0}>
               <Flaggable target={messageTarget(chunk, i, message, lang)}>

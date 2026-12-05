@@ -71,6 +71,12 @@ export type LessonQuestion = {
   /** English sentence the question is about, shown as a highlighted card. */
   sentence?: string;
   sentenceGlosses?: WordGloss[];
+  /**
+   * Optional beginner vocabulary. Hidden behind See vocabulary.
+   * List pieces in **Bangla sentence order** (not English SVO), so learners still must reorder.
+   * `text` = English, `bn` = Bangla. For `arrange`, option `text.bn` is used when this is omitted.
+   */
+  vocabulary?: WordGloss[];
   /** For `arrange`, the pieces in the (shuffled) order they are shown. */
   options: LessonOption[];
   /** Options are English words or sentences being studied: always shown in English. */

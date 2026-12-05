@@ -1,0 +1,204 @@
+"use client";
+
+import { useMemo } from "react";
+import Link from "next/link";
+import { FinalTestPlayer } from "@/src/features/final-test/components/FinalTestPlayer";
+import {
+  FinalTestStoreProvider,
+  type FinalTestStore,
+} from "@/src/features/final-test/hooks/useFinalTestStore";
+import { LEVEL_10_FINAL_TEST } from "@/src/features/final-test/content/level10FinalTest";
+import type { FinalTestResult } from "@/src/features/final-test/types";
+import {
+  MissionShell,
+  type MissionShellContext,
+} from "@/src/features/learner/components/MissionShell";
+import {
+  saveChatMissionFinalTestAnswers,
+  startChatMissionFinalTest,
+  submitChatMissionFinalTest,
+} from "@/src/lib/api/chatMission";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
+
+const TEST_ID = LEVEL_10_FINAL_TEST.id;
+const BACK = "/player";
+
+function practiceHref(id: string): string {
+  if (id.startsWith("level-1-")) return `/player/mission-1/${id}`;
+  const match = /^(level-\d+)/.exec(id);
+  if (match) return `/player/level/${match[1]}/${id}`;
+  return "/player";
+}
+
+function useLevel10FinalTestStore(ctx: MissionShellContext): FinalTestStore {
+  const raw = ctx.state.finalTests?.[TEST_ID];
+  const record = {
+    official: (raw?.official as FinalTestResult | null) ?? null,
+    officialAttemptCount: raw?.officialAttemptCount ?? (raw?.official ? 1 : 0),
+    inProgress: raw?.inProgress ?? null,
+    practiceBest: raw?.practiceBest ?? null,
+    practiceCount: raw?.practiceCount ?? 0,
+  };
+  const { patchState } = ctx;
+
+  return useMemo(
+    () => ({
+      record,
+      startOfficial: async (attempt) => {
+        const started = await startChatMissionFinalTest({
+          testId: TEST_ID,
+          order: attempt.order,
+          optionOrder: attempt.optionOrder,
+        });
+        patchState((current) => {
+          const prev = current.finalTests?.[TEST_ID];
+          return {
+            ...current,
+            finalTests: {
+              ...(current.finalTests ?? {}),
+              [TEST_ID]: {
+                official: prev?.official ?? null,
+                officialAttemptCount: prev?.officialAttemptCount ?? (prev?.official ? 1 : 0),
+                inProgress: started,
+                practiceBest: prev?.practiceBest ?? null,
+                practiceCount: prev?.practiceCount ?? 0,
+              },
+            },
+          };
+        });
+        return started;
+      },
+      saveOfficialAnswers: (answers) => {
+        patchState((current) => {
+          const prev = current.finalTests?.[TEST_ID];
+          if (!prev?.inProgress) return current;
+          return {
+            ...current,
+            finalTests: {
+              ...(current.finalTests ?? {}),
+              [TEST_ID]: { ...prev, inProgress: { ...prev.inProgress, answers } },
+            },
+          };
+        });
+        void saveChatMissionFinalTestAnswers(TEST_ID, answers).catch(() => undefined);
+      },
+      submitOfficial: async (result) => {
+        const saved = await submitChatMissionFinalTest({
+          testId: TEST_ID,
+          official: true,
+          result: {
+            score: result.score,
+            max: result.max,
+            sections: result.sections as Record<string, { score: number; max: number }>,
+            answers: result.answers,
+            timedOut: result.timedOut,
+            order: result.order,
+          },
+        });
+        const attemptResult = (saved.attempt ?? result) as FinalTestResult;
+        patchState((current) => ({
+          ...current,
+          finalTests: {
+            ...(current.finalTests ?? {}),
+            [TEST_ID]: {
+              official: saved.official,
+              officialAttemptCount: saved.officialAttemptCount,
+              inProgress: null,
+              practiceBest: saved.practiceBest,
+              practiceCount: saved.practiceCount,
+            },
+          },
+          results: saved.official
+            ? {
+                ...current.results,
+                [TEST_ID]: {
+                  score: saved.official.score,
+                  max: saved.official.max,
+                  completedAt: saved.official.submittedAt,
+                },
+              }
+            : current.results,
+        }));
+        return attemptResult;
+      },
+      recordPractice: (result) => {
+        void submitChatMissionFinalTest({
+          testId: TEST_ID,
+          official: false,
+          result: {
+            score: result.score,
+            max: result.max,
+            sections: result.sections as Record<string, { score: number; max: number }>,
+            answers: result.answers,
+            timedOut: result.timedOut,
+            order: result.order,
+          },
+        })
+          .then((saved) =>
+            patchState((current) => ({
+              ...current,
+              finalTests: {
+                ...(current.finalTests ?? {}),
+                [TEST_ID]: {
+                  official: current.finalTests?.[TEST_ID]?.official ?? null,
+                  officialAttemptCount:
+                    current.finalTests?.[TEST_ID]?.officialAttemptCount ??
+                    (current.finalTests?.[TEST_ID]?.official ? 1 : 0),
+                  inProgress: current.finalTests?.[TEST_ID]?.inProgress ?? null,
+                  practiceBest: saved.practiceBest,
+                  practiceCount: saved.practiceCount,
+                },
+              },
+            })),
+          )
+          .catch(() => undefined);
+      },
+    }),
+    [
+      record.official,
+      record.officialAttemptCount,
+      record.inProgress,
+      record.practiceBest,
+      record.practiceCount,
+      patchState,
+    ],
+  );
+}
+
+function BossScreen({ ctx }: { ctx: MissionShellContext }) {
+  const store = useLevel10FinalTestStore(ctx);
+  return (
+    <FinalTestStoreProvider store={store}>
+      <div className="mx-auto max-w-3xl px-4 py-6">
+        <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
+          Level 10 · Tense Graduation (release switch)
+        </p>
+        <h1 className="mt-2 text-2xl font-semibold text-slate-900">Final Boss</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          Reused questions from Levels 1-9. Pass at 70%. Use practice links after the result if a topic is weak.
+        </p>
+        <div className="mt-6">
+          <FinalTestPlayer test={LEVEL_10_FINAL_TEST} backHref={BACK} practiceHref={practiceHref} />
+        </div>
+      </div>
+    </FinalTestStoreProvider>
+  );
+}
+
+export function Level10BossClient() {
+  if (!RELEASE_V2_UI_ENABLED) {
+    return (
+      <main className="mx-auto max-w-lg px-4 py-16 text-center">
+        <h1 className="text-2xl font-semibold text-slate-900">Level 10 is not live yet</h1>
+        <p className="mt-3 text-sm text-slate-600">
+          Turn on release tester mode to try Tense Graduation. Until then, keep testing Levels 1-9.
+        </p>
+        <Link href="/player" className="mt-6 inline-block text-sm font-medium text-slate-900 underline">
+          Back to levels
+        </Link>
+      </main>
+    );
+  }
+
+  return <MissionShell>{(ctx) => <BossScreen ctx={ctx} />}</MissionShell>;
+}

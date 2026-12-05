@@ -482,19 +482,21 @@ export function GuideMessageBubble({
           ) : null}
         </div>
         <div className="flex items-start gap-2">
-          <p className={cn(EN_FACE, "min-w-0 flex-1 text-lg font-bold leading-snug text-slate-900")}>
+          <p className={cn(EN_FACE, "min-w-0 flex-1 whitespace-pre-line text-lg font-bold leading-snug text-slate-900")}>
             <SpokenText text={message.en} speechId={`${speechId}-en`} glosses={message.glosses} />
           </p>
           <SpeakButton id={`${speechId}-en`} text={messageSpeech(message, "en")} lang="en" />
         </div>
         {lang === "bn" ? (
           <div className="mt-1.5 flex items-start gap-2">
-            <p className={cn(BN_FACE, "min-w-0 flex-1 text-[15px] leading-relaxed text-slate-600")}>
+            <p className={cn(BN_FACE, "min-w-0 flex-1 whitespace-pre-line text-[15px] leading-relaxed text-slate-600")}>
               <SpokenText text={message.bn} speechId={`${speechId}-bn`} />
             </p>
             <SpeakButton id={`${speechId}-bn`} text={messageSpeech(message, "bn")} lang="bn" />
           </div>
         ) : null}
+        {message.items ? <TermList items={message.items} lang={lang} /> : null}
+        {message.table ? <LessonTableView table={message.table} lang={lang} /> : null}
       </div>
     );
   }

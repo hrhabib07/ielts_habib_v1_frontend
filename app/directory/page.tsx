@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getPublishedBlogPosts } from "@/lib/blog-data";
 import { PROGRAM_SEO_PAGES } from "@/lib/seo-data";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
 
 const directoryUrl = `${GAMLISH_CANONICAL_ORIGIN}/directory`;
+
+/** Keep directory blog links in sync with the auto-publish schedule. */
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Site directory",
@@ -148,7 +151,7 @@ export default function DirectoryPage() {
         </ul>
         <h2 className="mt-12 text-lg font-semibold text-foreground">Blog posts</h2>
         <ul className="mt-4 space-y-4">
-          {BLOG_POSTS.map((post) => (
+          {getPublishedBlogPosts().map((post) => (
             <li key={post.slug}>
               <Link
                 href={`/blog/${post.slug}`}

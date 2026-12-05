@@ -68,6 +68,8 @@ type ScreenProps = {
    * Null keeps the normal next-note flow.
    */
   playAfterChunk?: (chunkId: string) => string | null;
+  /** Replay URL for a finished note's paired game (even after that round was already played). */
+  replayAfterChunk?: (chunkId: string) => string | null;
   /** Called just before leaving a chunk for an interleaved game (so resume lands on the next note). */
   onLeaveChunkForPlay?: (chunkIndex: number, lessonState: ChatLessonState) => void;
   /**
@@ -96,6 +98,7 @@ function ChatLessonScreen({
   onBack,
   nextPlayHref,
   playAfterChunk,
+  replayAfterChunk,
   onLeaveChunkForPlay,
   onOpenPlayHref,
   onContinue,
@@ -318,6 +321,7 @@ function ChatLessonScreen({
                 score={s.score}
                 max={s.max}
                 lang={lang}
+                playAgainHref={replayAfterChunk?.(done.id) ?? null}
               />
             );
           })}

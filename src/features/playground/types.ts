@@ -177,6 +177,13 @@ export type NameSwapItem = {
   bn: string;
   why: Bilingual;
   trap?: Bilingual;
+  /**
+   * `replace` (default): swap the focused word for the answer in the sentence.
+   * `label`: keep the sentence; the answer is a category label (Person / Noun / …).
+   */
+  mode?: "replace" | "label";
+  /** Optional Bangla gloss per option (Bangla UI only). Falls back to shared label glosses. */
+  optionBn?: Readonly<Record<string, string>>;
 };
 
 /** Person · Respect Trap: a Bangla line (আপনি, তুমি, তুই, সে, তিনি...) becomes one English Subject. */
@@ -228,13 +235,15 @@ export type CodeLockItem = {
   why: Bilingual;
 };
 
-/** Decode · Odd One Out: three cards share a code, one does not. */
-export type OddOneOutItem = {
+/** Decode · Code Pick: one Subject, pick its Number · Person code from three options. */
+export type CodePickItem = {
   id: string;
-  cards: readonly string[];
-  /** The decoded code of each card, shown after answering, e.g. "Singular · Third". */
-  codes: readonly string[];
-  odd: number;
+  card: string;
+  bn: string;
+  number: NumberKey;
+  person: PersonKey;
+  /** Three Number · Person codes; one is correct. */
+  options: readonly string[];
   why: Bilingual;
 };
 
@@ -257,6 +266,14 @@ export type SpotlightItem = {
   bn: string;
   why: Bilingual;
   traps?: readonly WordTrap[];
+  /**
+   * Optional Bangla gloss per tile for Word Help. Prefer these over the shared lexicon
+   * when a word is a homonym in this sentence (cook the person, water the action).
+   * Never mark the answer with focus: Word Help must not reveal which tile to tap.
+   */
+  glosses?: readonly { text: string; bn: string }[];
+  /** Shown after a correct tap, e.g. "Noun" for Level 2 noun-spot or "Article" for Level 3. Defaults to Verb. */
+  role?: "Verb" | "Noun" | "Article" | "Preposition";
 };
 
 export type BeVerb = "am" | "is" | "are";
@@ -292,6 +309,12 @@ export type CameraItem = {
   after: string;
   answer: string;
   accepted?: readonly string[];
+  /** Common wrong types (e.g. go for walk) get a focused hint. */
+  traps?: readonly TypedTrap[];
+  /** Opt-in Word Help glosses for visible frame words. Never gloss the blank Verb. */
+  glosses?: readonly { text: string; bn: string }[];
+  /** Soft picture tip shown only when Word Help is open. Must not name the answer. */
+  helpTip?: Bilingual;
 };
 
 /** Object · Pass the Ball: ask What or Whom, then tap the Object (or "No catcher"). */
@@ -341,7 +364,7 @@ export type CompleteItem = {
   why: Bilingual;
 };
 
-/** Word Order · Bangla Flip: the English tiles arrive in Bangla order; move the Verb. */
+/** Word Order · Bangla Flip: bank words start in Bangla order; tap into an English SVO line. */
 export type FlipItem = {
   id: string;
   bangla: string;
@@ -372,7 +395,7 @@ export type DoctorItem = {
   why: Bilingual;
 };
 
-/** Word Order · My Day Diary: type the English sentence for one moment of the day. */
+/** Word Order · My Day Diary: tap chips into English order (optional type path). */
 export type DiaryItem = {
   id: string;
   time: Bilingual;
@@ -420,7 +443,7 @@ export type PlaygroundRound =
   | (RoundBase & { kind: "team-up"; items: readonly TeamUpItem[] })
   | (RoundBase & { kind: "six-box"; items: readonly SixBoxItem[] })
   | (RoundBase & { kind: "code-lock"; items: readonly CodeLockItem[] })
-  | (RoundBase & { kind: "odd-one-out"; items: readonly OddOneOutItem[] })
+  | (RoundBase & { kind: "code-pick"; items: readonly CodePickItem[] })
   | (RoundBase & { kind: "build-order"; items: readonly BuildOrderItem[] })
   | (RoundBase & { kind: "verb-spotlight"; items: readonly SpotlightItem[] })
   | (RoundBase & { kind: "fix-bridge"; items: readonly BridgeItem[] })

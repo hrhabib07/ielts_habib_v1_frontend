@@ -1,7 +1,10 @@
 /**
  * Public blog posts for SEO and AI discovery.
  * Keep claims factual. Mark upcoming features as coming soon.
+ * Markdown series live in content/blog and auto-publish on publishedAt (Asia/Dhaka).
  */
+
+import { loadMarkdownBlogPosts } from "@/lib/blog/load-markdown-posts";
 
 export interface BlogSection {
   readonly heading: string;
@@ -301,18 +304,69 @@ const BLOG_POSTS_CONST = [
   },
 ] as const satisfies readonly BlogPost[];
 
-export const BLOG_POSTS: readonly BlogPost[] = BLOG_POSTS_CONST;
+/** Calendar date in Asia/Dhaka as YYYY-MM-DD. */
+export function dhakaDateISO(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Dhaka",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
 
-const SLUG_SET = new Set(BLOG_POSTS.map((p) => p.slug));
+export function isBlogPublished(
+  post: Pick<BlogPost, "publishedAt">,
+  now: Date = new Date(),
+): boolean {
+  return post.publishedAt <= dhakaDateISO(now);
+}
+
+function mergeAllPosts(): readonly BlogPost[] {
+  const legacy = BLOG_POSTS_CONST as unknown as BlogPost[];
+  const fromMd = loadMarkdownBlogPosts();
+  const bySlug = new Map<string, BlogPost>();
+  for (const post of legacy) bySlug.set(post.slug, post);
+  for (const post of fromMd) bySlug.set(post.slug, post);
+  return [...bySlug.values()].sort((a, b) =>
+    a.publishedAt < b.publishedAt ? 1 : a.publishedAt > b.publishedAt ? -1 : 0,
+  );
+}
+
+/** Every post including future scheduled markdown posts. */
+export const ALL_BLOG_POSTS: readonly BlogPost[] = mergeAllPosts();
+
+/**
+ * Published posts only (scheduled posts appear automatically on publishedAt
+ * in Asia/Dhaka). Prefer getPublishedBlogPosts() at request time.
+ */
+export function getPublishedBlogPosts(now: Date = new Date()): BlogPost[] {
+  return ALL_BLOG_POSTS.filter((post) => isBlogPublished(post, now));
+}
+
+/** @deprecated Use getPublishedBlogPosts() so schedule dates are respected. */
+export const BLOG_POSTS: readonly BlogPost[] = ALL_BLOG_POSTS;
+
+const SLUG_SET = new Set(ALL_BLOG_POSTS.map((p) => p.slug));
 
 export function isBlogSlug(slug: string): boolean {
   return SLUG_SET.has(slug);
 }
 
-export function getBlogPost(slug: string): BlogPost | undefined {
-  return BLOG_POSTS.find((p) => p.slug === slug);
+/** Published post only. Future scheduled slugs return undefined. */
+export function getBlogPost(
+  slug: string,
+  now: Date = new Date(),
+): BlogPost | undefined {
+  const post = ALL_BLOG_POSTS.find((p) => p.slug === slug);
+  if (!post || !isBlogPublished(post, now)) return undefined;
+  return post;
+}
+
+/** Any known slug including not-yet-published scheduled posts. */
+export function getScheduledBlogPost(slug: string): BlogPost | undefined {
+  return ALL_BLOG_POSTS.find((p) => p.slug === slug);
 }
 
 export function getBlogStaticParams(): { slug: string }[] {
-  return BLOG_POSTS.map((p) => ({ slug: p.slug }));
+  return ALL_BLOG_POSTS.map((p) => ({ slug: p.slug }));
 }

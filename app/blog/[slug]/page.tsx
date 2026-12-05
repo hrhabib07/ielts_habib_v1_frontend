@@ -4,13 +4,15 @@ import { notFound } from "next/navigation";
 import {
   getBlogPost,
   getBlogStaticParams,
+  getScheduledBlogPost,
   isBlogSlug,
   type BlogPost,
 } from "@/lib/blog-data";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
 import { BlogPostJsonLd } from "@/src/components/seo/BlogJsonLd";
 
-export const dynamic = "force-static";
+/** Revalidate so scheduled posts go live on publishedAt without redeploying. */
+export const revalidate = 300;
 export const dynamicParams = false;
 
 const PROSE =
@@ -28,7 +30,16 @@ export async function generateMetadata({
   const { slug } = await params;
   if (!isBlogSlug(slug)) return {};
   const post = getBlogPost(slug);
-  if (!post) return {};
+  if (!post) {
+    const scheduled = getScheduledBlogPost(slug);
+    if (scheduled) {
+      return {
+        title: scheduled.title,
+        robots: { index: false, follow: false },
+      };
+    }
+    return {};
+  }
   const canonical = `${GAMLISH_CANONICAL_ORIGIN}/blog/${post.slug}`;
   return {
     title: post.title,
@@ -109,9 +120,9 @@ function BlogArticle({ post }: Readonly<{ post: BlogPost }>) {
       </section>
       <footer className="mt-12 border-t border-border pt-8 text-sm text-muted-foreground">
         <p>
-          Start Foundations on{" "}
-          <Link href="/" className="text-primary underline-offset-4 hover:underline">
-            Gamlish
+          Start free Levels 1-10 on{" "}
+          <Link href="/play" className="text-primary underline-offset-4 hover:underline">
+            Gamlish Play
           </Link>
           {" · "}
           <Link href="/pricing" className="text-primary underline-offset-4 hover:underline">

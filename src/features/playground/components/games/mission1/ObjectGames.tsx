@@ -104,8 +104,8 @@ export function PassBallGame({
     <div className="space-y-3 sm:space-y-5">
       <div
         className={cn(
-          "rounded-3xl border-2 border-b-[5px] border-lime-600 bg-gradient-to-b from-lime-400 to-lime-500 p-3.5 shadow-sm sm:p-6",
-          !locked && "ring-4 ring-lime-100",
+          "rounded-3xl border-2 border-b-[5px] border-accent/40 bg-gradient-to-b from-sky-100 to-indigo-50 p-3.5 shadow-sm sm:p-6",
+          !locked && "ring-4 ring-accent/15",
         )}
       >
         <div className="mb-2 flex min-h-9 items-center justify-between gap-2">
@@ -116,7 +116,7 @@ export function PassBallGame({
           />
           <ListenButtons idPrefix={`${itemKey}:s:`} text={sentence} lang={lang} />
         </div>
-        <div className="rounded-2xl bg-white/85 p-3 pt-5">
+        <div className="rounded-2xl bg-white p-3 pt-5 ring-1 ring-slate-200/80">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-5">
             <span className="text-2xl" aria-hidden>
               🏏
@@ -344,7 +344,7 @@ export function CompleteOrNotGame({
   return (
     <div className="space-y-3 sm:space-y-5">
       <GameFrame
-        tone="emerald"
+        tone="sky"
         active={!locked}
         header={
           <>

@@ -10,6 +10,10 @@ import {
   SpokenText,
 } from "@/src/features/chat-lesson/components/ChatPrimitives";
 import { Flaggable } from "@/src/features/chat-lesson/components/Flaggable";
+import {
+  VocabularyHelper,
+  vocabularyEntries,
+} from "@/src/features/chat-lesson/components/VocabularyHelper";
 import type { QuestionDraft } from "@/src/features/chat-lesson/lib/chatLessonReducer";
 import {
   optionTarget,
@@ -161,6 +165,8 @@ export function QuestionCard({
             </div>
           ) : null}
         </Flaggable>
+
+        <VocabularyHelper entries={vocabularyEntries(question)} lang={lang} />
 
         {question.kind === "arrange" ? (
           <ArrangeBoard question={question} lang={lang} partTitle={partTitle} onChange={onSelect} />

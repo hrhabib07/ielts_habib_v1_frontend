@@ -32,13 +32,14 @@ import {
   PERSON_KEYS,
   PERSON_LABEL,
   PERSON_SHORT,
+  PERSON_SUB,
 } from "@/src/features/playground/lib/mission1Copy";
 import { buildLine } from "@/src/features/playground/lib/speech";
 import type {
   BuildOrderItem,
   CodeLockItem,
+  CodePickItem,
   NumberKey,
-  OddOneOutItem,
   PersonKey,
   SixBoxItem,
 } from "@/src/features/playground/types";
@@ -60,23 +61,63 @@ function ContextTag({ text, lang }: { text: Bilingual; lang: "en" | "bn" }) {
   );
 }
 
-type Box = `${NumberKey}:${PersonKey}`;
-
 export function SixBoxGame({ item, itemKey, lang, status, attempt, onReady, onAnswer }: GameProps<SixBoxItem>) {
   const reduceMotion = useReducedMotion();
-  const [selected, setSelected] = useAttemptChoice<Box>(attempt);
+  const [wheels, setWheels] = useState<{
+    attempt: number;
+    number: NumberKey | null;
+    person: PersonKey | null;
+  }>({ attempt, number: null, person: null });
   const locked = status !== "answering";
-  const answer: Box = `${item.number}:${item.person}`;
+  const done = isDone(status);
+  const current = wheels.attempt === attempt ? wheels : { attempt, number: null, person: null };
+  const codeReady = Boolean(current.number && current.person);
 
-  const choose = (box: Box) => {
-    if (locked) return;
-    setSelected(box);
-    void playUiClickSfx();
+  const commit = (number: NumberKey, person: PersonKey) => {
     const body = decodeBody(item.card, item.number, item.person, item.why);
     onReady(() =>
-      onAnswer(box === answer ? { correct: true, body } : { correct: false, hint: M1_UI.sixBoxHint, reveal: body }),
+      onAnswer(
+        number === item.number && person === item.person
+          ? { correct: true, body }
+          : { correct: false, hint: M1_UI.sixBoxHint, reveal: body },
+      ),
     );
   };
+
+  const setNumber = (number: NumberKey) => {
+    if (locked) return;
+    void playUiClickSfx();
+    const merged = { attempt, number, person: current.person };
+    setWheels(merged);
+    if (merged.person) commit(number, merged.person);
+  };
+
+  const setPerson = (person: PersonKey) => {
+    if (locked || !current.number) return;
+    void playUiClickSfx();
+    const merged = { attempt, number: current.number, person };
+    setWheels(merged);
+    commit(current.number, person);
+  };
+
+  const numberTone = (value: NumberKey) => {
+    if (done) return value === item.number ? "subject" : "dim";
+    if (status === "retry" && value === current.number) return "wrong";
+    return value === current.number ? "selected" : "idle";
+  };
+
+  const personTone = (value: PersonKey) => {
+    if (done) return value === item.person ? "subject" : "dim";
+    if (status === "retry" && value === current.person) return "wrong";
+    return value === current.person ? "selected" : "idle";
+  };
+
+  const liveCode =
+    current.number && current.person
+      ? codeLabel(current.number, current.person)
+      : current.number
+        ? `${NUMBER_LABEL[current.number]} · …`
+        : null;
 
   return (
     <div className="space-y-3 sm:space-y-5">
@@ -105,37 +146,80 @@ export function SixBoxGame({ item, itemKey, lang, status, attempt, onReady, onAn
         </div>
       </GameFrame>
 
-      <div className="grid grid-cols-[auto_1fr_1fr_1fr] items-stretch gap-1.5 sm:gap-2.5">
-        <span />
-        {PERSON_KEYS.map((person) => (
-          <span key={person} className={cn(EN_FACE, "text-center text-[11px] font-black uppercase tracking-wider text-slate-400 sm:text-xs")}>
-            {PERSON_SHORT[person]}
-          </span>
-        ))}
-        {NUMBER_KEYS.map((number) => (
-          <div key={number} className="contents">
-            <span className="flex flex-col items-end justify-center pr-1">
-              <span className={cn(EN_FACE, "text-xs font-black text-slate-600 sm:text-sm")}>{NUMBER_LABEL[number]}</span>
-              <span className={cn(LANG_FACE[lang], "text-[10.5px] font-semibold text-slate-400")}>{pick(NUMBER_SUB[number], lang)}</span>
-            </span>
-            {PERSON_KEYS.map((person) => {
-              const box: Box = `${number}:${person}`;
-              return (
-                <BigChoice
-                  key={box}
-                  label={PERSON_SHORT[person]}
-                  sub={{ en: NUMBER_LABEL[number], bn: NUMBER_LABEL[number] }}
-                  tone={optionTone(box, selected, status, answer)}
-                  disabled={locked}
-                  lang={lang}
-                  shakeKey={attempt}
-                  onClick={() => choose(box)}
-                  className="min-h-16 px-1 text-sm"
-                />
-              );
-            })}
+      <div className="space-y-3 rounded-3xl border border-slate-200 bg-slate-50/90 p-2.5 sm:p-3">
+        <div className="flex items-center justify-between gap-2 rounded-2xl bg-white px-3 py-2 ring-1 ring-slate-200">
+          <div className="min-w-0">
+            <p className={cn(LANG_FACE[lang], "text-[10px] font-black uppercase tracking-wide text-slate-400")}>
+              {pick(M1_UI.sixBoxCodeLabel, lang)}
+            </p>
+            <p className={cn(EN_FACE, "truncate text-sm font-black text-slate-800")}>
+              {liveCode ?? pick(M1_UI.sixBoxCodeEmpty, lang)}
+            </p>
           </div>
-        ))}
+          <StepPill
+            text={current.number ? M1_UI.sixBoxStepPerson : M1_UI.sixBoxStepNumber}
+            lang={lang}
+            tone={done ? "done" : codeReady ? "done" : "now"}
+          />
+        </div>
+
+        <section className="space-y-2">
+          <div className="flex items-start gap-2 px-0.5">
+            <span className="mt-0.5 shrink-0 rounded-md bg-sky-100 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-sky-800">
+              1
+            </span>
+            <div className="min-w-0">
+              <p className={cn(EN_FACE, "text-xs font-black uppercase tracking-wide text-sky-800")}>Number</p>
+              <p className={cn(LANG_FACE[lang], "text-sm font-semibold text-slate-700")}>
+                {pick(M1_UI.sixBoxNumberAsk, lang)}
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {NUMBER_KEYS.map((number) => (
+              <BigChoice
+                key={number}
+                label={NUMBER_LABEL[number]}
+                sub={NUMBER_SUB[number]}
+                tone={numberTone(number)}
+                disabled={locked}
+                lang={lang}
+                shakeKey={attempt}
+                onClick={() => setNumber(number)}
+                className="min-h-16"
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className={cn("space-y-2", !current.number && !done ? "opacity-45" : null)}>
+          <div className="flex items-start gap-2 px-0.5">
+            <span className="mt-0.5 shrink-0 rounded-md bg-violet-100 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-violet-800">
+              2
+            </span>
+            <div className="min-w-0">
+              <p className={cn(EN_FACE, "text-xs font-black uppercase tracking-wide text-violet-800")}>Person</p>
+              <p className={cn(LANG_FACE[lang], "text-sm font-semibold text-slate-700")}>
+                {pick(M1_UI.sixBoxPersonAsk, lang)}
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {PERSON_KEYS.map((person) => (
+              <BigChoice
+                key={person}
+                label={pick(PERSON_LABEL[person], lang)}
+                sub={PERSON_SUB[person]}
+                tone={personTone(person)}
+                disabled={locked || !current.number}
+                lang={lang}
+                shakeKey={attempt}
+                onClick={() => setPerson(person)}
+                className="min-h-16 px-2 text-sm"
+              />
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );
@@ -270,9 +354,9 @@ export function CodeLockGame({
           {pick(M1_UI.lockConfirm, lang)}
         </button>
       ) : (
-        <div className="space-y-2.5 rounded-3xl bg-slate-800 p-3 sm:p-4">
+        <div className="space-y-2.5 rounded-3xl border border-slate-200 bg-slate-50 p-3 sm:p-4">
           <div className="grid grid-cols-[4.5rem_1fr_1fr] items-center gap-2">
-            <span className={cn(LANG_FACE[lang], "text-xs font-black uppercase tracking-wider text-amber-300")}>
+            <span className={cn(LANG_FACE[lang], "text-xs font-black uppercase tracking-wider text-sky-700")}>
               {pick(M1_UI.numberWheel, lang)}
             </span>
             {NUMBER_KEYS.map((number) => (
@@ -288,7 +372,7 @@ export function CodeLockGame({
             ))}
           </div>
           <div className="grid grid-cols-[4.5rem_1fr_1fr_1fr] items-center gap-2">
-            <span className={cn(LANG_FACE[lang], "text-xs font-black uppercase tracking-wider text-amber-300")}>
+            <span className={cn(LANG_FACE[lang], "text-xs font-black uppercase tracking-wider text-violet-700")}>
               {pick(M1_UI.personWheel, lang)}
             </span>
             {PERSON_KEYS.map((person) => (
@@ -309,45 +393,77 @@ export function CodeLockGame({
   );
 }
 
-export function OddOneOutGame({ item, lang, status, attempt, onReady, onAnswer }: GameProps<OddOneOutItem>) {
-  const [selected, setSelected] = useAttemptChoice<number>(attempt);
-  const done = isDone(status);
+export function CodePickGame({ item, itemKey, lang, status, attempt, onReady, onAnswer }: GameProps<CodePickItem>) {
+  const reduceMotion = useReducedMotion();
+  const [selected, setSelected] = useAttemptChoice<string>(attempt);
   const locked = status !== "answering";
-  const odd = item.cards[item.odd] ?? "";
+  const answer = codeLabel(item.number, item.person);
 
-  const choose = (index: number) => {
+  const choose = (option: string) => {
     if (locked) return;
-    setSelected(index);
+    setSelected(option);
     void playUiClickSfx();
-    const body: Bilingual = { en: `**${odd}** ${item.why.en}`, bn: `**${odd}** ${item.why.bn}` };
+    const body = decodeBody(item.card, item.number, item.person, item.why);
     onReady(() =>
-      onAnswer(index === item.odd ? { correct: true, body } : { correct: false, hint: M1_UI.oddHint, reveal: body }),
+      onAnswer(
+        option === answer
+          ? { correct: true, body }
+          : { correct: false, hint: M1_UI.codePickHint, reveal: body },
+      ),
     );
   };
 
   return (
     <div className="space-y-3 sm:space-y-5">
-      <GameFrame tone="teal" active={!locked}>
-        <p className={cn(LANG_FACE[lang], "mb-3 text-center text-sm font-bold text-teal-800")}>{pick(M1_UI.oddPick, lang)}</p>
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-          {item.cards.map((card, i) => {
-            const code = item.codes[i] ?? "";
-            return (
-              <BigChoice
-                key={card}
-                label={card}
-                sub={done ? { en: code, bn: code } : undefined}
-                tone={optionTone(i, selected, status, item.odd)}
-                disabled={locked}
-                lang={lang}
-                shakeKey={attempt}
-                onClick={() => choose(i)}
-                className="min-h-20"
-              />
-            );
-          })}
+      <GameFrame
+        tone="teal"
+        active={!locked}
+        header={
+          <>
+            <span />
+            <ListenButtons idPrefix={`${itemKey}:s:`} text={item.card} lang={lang} />
+          </>
+        }
+      >
+        <motion.div
+          className="flex justify-center"
+          initial={reduceMotion ? false : { y: 16, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 260, damping: 22 }}
+        >
+          <span className={cn(EN_FACE, "rounded-2xl border-2 border-b-[5px] border-teal-300 bg-white px-5 py-2.5 text-2xl font-black text-slate-900 shadow-sm sm:text-3xl")}>
+            {item.card}
+          </span>
+        </motion.div>
+        <div className="mt-2 text-center">
+          <BanglaLine id={`${itemKey}:bn`} text={item.bn} lang={lang} />
         </div>
       </GameFrame>
+
+      <div className="space-y-2.5 rounded-3xl border border-teal-100 bg-teal-50/70 p-3">
+        <div className="px-0.5 text-center">
+          <p className={cn(LANG_FACE[lang], "text-sm font-black text-teal-900")}>
+            {pick(M1_UI.codePickAsk, lang)}
+          </p>
+          <p className={cn(LANG_FACE[lang], "mt-1 text-xs font-semibold leading-snug text-teal-800/85")}>
+            {pick(M1_UI.codePickHowTo, lang)}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-2">
+          {item.options.map((option) => (
+            <BigChoice
+              key={option}
+              label={option}
+              tone={optionTone(option, selected, status, answer)}
+              disabled={locked}
+              lang={lang}
+              shakeKey={attempt}
+              onClick={() => choose(option)}
+              className="min-h-14"
+            />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

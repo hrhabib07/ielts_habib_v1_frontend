@@ -251,10 +251,14 @@ function StepScreen({ ctx, stepId }: { ctx: MissionShellContext; stepId: string 
     search.get("interleave") === "1" && Boolean(search.get("round"));
   const interleaveRound = search.get("round");
   const interleaveReturn = search.get("returnStep");
-  // Decided on arrival: winning the taste saves a result, which must not swap the finish screen away.
-  const [tasteOnArrival] = useState(() => stepId === PERSON_GAME_ID && !ctx.state.results[PERSON_TASTE_ID]);
+  const replayOn = search.get("replay") === "1";
+  // Legacy Person free-taste → paywall. Off while Level 1 is fully free (Levels 1-10 rollout).
+  const personFullyFree = ctx.state.freeStepIds.includes(PERSON_GAME_ID);
+  const [tasteOnArrival] = useState(
+    () => stepId === PERSON_GAME_ID && !ctx.state.results[PERSON_TASTE_ID] && !personFullyFree,
+  );
   const [justWon, setJustWon] = useState(false);
-  const taste = tasteOnArrival && !ctx.state.hasPaidAccess;
+  const taste = tasteOnArrival && !ctx.state.hasPaidAccess && !personFullyFree;
 
   if (!ctx.learner) return <NameGate ctx={ctx} />;
   if (justWon) return <PaywallScreen ctx={ctx} won />;
@@ -262,9 +266,9 @@ function StepScreen({ ctx, stepId }: { ctx: MissionShellContext; stepId: string 
   const playground = PLAYGROUNDS[stepId];
   if (playground) {
     const lessonId = playground.playground.afterStepId;
-    // Learn-first: open the matching lesson before any playground URL (deep links included).
-    // Interleaved note→game deep links are allowed mid-lesson.
-    if (lessonId && !ctx.state.results[lessonId] && !interleaveOn) {
+    // Learn-first only when the paired lesson is playable. Replay skips the gate.
+    const pairedLesson = lessonId ? LESSON_STEPS[lessonId] : undefined;
+    if (pairedLesson && !ctx.state.results[lessonId] && !interleaveOn && !replayOn) {
       return <Redirect href={missionHref(lessonId)} />;
     }
   }

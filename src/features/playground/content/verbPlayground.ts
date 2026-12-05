@@ -21,6 +21,12 @@ const SPOTLIGHT: SpotlightItem[] = [
     bn: "রাঁধুনি চা বানান।",
     why: { en: "Here “cook” is a person. The action is “makes”.", bn: "এখানে “cook” একজন মানুষ। কাজটি হলো “makes”।" },
     traps: [{ index: 1, hint: { en: "Here “cook” is a person: the Subject. What does the cook do?", bn: "এখানে “cook” একজন মানুষ: Subject। রাঁধুনি কী করেন?" } }],
+    glosses: [
+      { text: "The", bn: "টি / নির্দিষ্ট" },
+      { text: "cook", bn: "রাঁধুনি" },
+      { text: "makes", bn: "বানায়" },
+      { text: "tea", bn: "চা" },
+    ],
   },
   {
     id: "we-play-cricket",
@@ -57,6 +63,12 @@ const SPOTLIGHT: SpotlightItem[] = [
     bn: "তারা গাছে পানি দেয়।",
     why: { en: "Here “water” is an action: giving water to plants.", bn: "এখানে “water” একটি কাজ: গাছে পানি দেওয়া।" },
     traps: [{ index: 3, hint: { en: "Plants are things. What do they do to the plants?", bn: "গাছ একটি জিনিস। তারা গাছের সঙ্গে কী করে?" } }],
+    glosses: [
+      { text: "They", bn: "তারা" },
+      { text: "water", bn: "পানি দেয়" },
+      { text: "the", bn: "টি / নির্দিষ্ট" },
+      { text: "plants", bn: "গাছপালা" },
+    ],
   },
   {
     id: "phone-is-table",
@@ -79,6 +91,11 @@ const SPOTLIGHT: SpotlightItem[] = [
     bn: "রাফি পানি পান করে।",
     why: { en: "Here “water” is a thing. The action is “drinks”.", bn: "এখানে “water” একটি জিনিস। কাজটি হলো “drinks”।" },
     traps: [{ index: 2, hint: { en: "Here “water” is a thing. What does Rafi do with it?", bn: "এখানে “water” একটি জিনিস। রাফি এটা দিয়ে কী করে?" } }],
+    glosses: [
+      { text: "Rafi", bn: "রাফি" },
+      { text: "drinks", bn: "পান করে" },
+      { text: "water", bn: "পানি" },
+    ],
   },
   {
     id: "students-are-library",
@@ -205,11 +222,59 @@ const CAMERA: CameraItem[] = [
   { id: "letter", emoji: "✍️", bangla: "তুমি একটি চিঠি লেখো।", before: "You", after: "a letter.", answer: "write" },
   { id: "eggs", emoji: "🍳", bangla: "আমরা নাশতায় ডিম রান্না করি।", before: "We", after: "eggs for breakfast.", answer: "cook", accepted: ["fry"] },
   { id: "floor", emoji: "🧹", bangla: "তারা মেঝে পরিষ্কার করে।", before: "They", after: "the floor.", answer: "clean", accepted: ["sweep"] },
-  { id: "bicycle", emoji: "🚲", bangla: "আমি সাইকেল চালিয়ে স্কুলে যাই।", before: "I", after: "a bicycle to school.", answer: "ride" },
+  {
+    id: "bicycle",
+    emoji: "🚲",
+    bangla: "আমি স্কুলে সাইকেল চালাই।",
+    before: "I",
+    after: "a bicycle to school.",
+    answer: "ride",
+    helpTip: {
+      en: "The picture is a bicycle. Which Verb goes with a bike?",
+      bn: "ছবিতে সাইকেল। সাইকেলের সঙ্গে কোন Verb বসে?",
+    },
+    traps: [
+      {
+        text: "go",
+        hint: {
+          en: "The picture is a bike. English uses ride for a bicycle, not go.",
+          bn: "ছবিতে সাইকেল। সাইকেলের সঙ্গে ইংরেজিতে ride, go নয়।",
+        },
+      },
+    ],
+  },
   { id: "run-park", emoji: "🏃", bangla: "আমরা পার্কে দৌড়াই।", before: "We", after: "in the park.", answer: "run" },
   { id: "babies-sleep", emoji: "😴", bangla: "বাচ্চারা ঘুমায়।", before: "The babies", after: ".", answer: "sleep" },
   { id: "call-grandmother", emoji: "📞", bangla: "আমি দাদিকে ফোন করি।", before: "I", after: "my grandmother.", answer: "call" },
-  { id: "walk-school", emoji: "🚶", bangla: "তারা হেঁটে স্কুলে যায়।", before: "They", after: "to school.", answer: "walk" },
+  {
+    id: "walk-school",
+    emoji: "🚶",
+    // হাঁটে as the main Verb (not যায়), so learners do not reach for go.
+    bangla: "তারা স্কুলে হাঁটে।",
+    before: "They",
+    after: "to school.",
+    answer: "walk",
+    helpTip: {
+      en: "The picture shows walking on foot. Which Verb means that?",
+      bn: "ছবিতে পায়ে হাঁটা। সেই কাজের Verb কোনটি?",
+    },
+    traps: [
+      {
+        text: "go",
+        hint: {
+          en: "The picture shows walking. Type walk. Go does not show how they move.",
+          bn: "ছবিতে হাঁটার কাজ। walk লিখুন। go বললে কীভাবে যাচ্ছে, তা বোঝায় না।",
+        },
+      },
+      {
+        text: "goes",
+        hint: {
+          en: "With They, use walk (no -s). And the picture shows walking, not just going.",
+          bn: "They-এর সঙ্গে walk ( -s নয়)। আর ছবিতে হাঁটা, শুধু যাওয়া নয়।",
+        },
+      },
+    ],
+  },
   { id: "wash-hands", emoji: "🧼", bangla: "আমরা হাত ধুই।", before: "We", after: "our hands.", answer: "wash" },
   { id: "eat-rice", emoji: "🍚", bangla: "আমরা ভাত খাই।", before: "We", after: "rice.", answer: "eat" },
   { id: "water-plants", emoji: "🌱", bangla: "আমি গাছে পানি দিই।", before: "I", after: "the plants.", answer: "water" },

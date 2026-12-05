@@ -50,8 +50,11 @@ export function questionSummary(play: PlayItem): { sees: string; answer: string 
         sees: play.item.words.join(" "),
         answer: `${play.item.subject.map((i) => at(play.item.words, i)).join(" ")} · ${NUMBER[play.item.number] ?? ""} · ${PERSON[play.item.person] ?? ""}`,
       };
-    case "odd-one-out":
-      return { sees: play.item.cards.join(" / "), answer: at(play.item.cards, play.item.odd) };
+    case "code-pick":
+      return {
+        sees: play.item.card,
+        answer: `${NUMBER[play.item.number] ?? ""} · ${PERSON[play.item.person] ?? ""}`,
+      };
     case "build-order":
       return { sees: `${NUMBER[play.item.number] ?? ""} · ${PERSON[play.item.person] ?? ""}`, answer: play.item.accepted[0] ?? "" };
     case "verb-spotlight":

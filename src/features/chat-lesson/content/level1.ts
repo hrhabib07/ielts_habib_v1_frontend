@@ -31,7 +31,7 @@ export const LESSON_STEPS: Readonly<Record<string, ChatLessonStep>> = Object.fro
 /** The Final Test is not a chat lesson: the map gives it its own route and summary. */
 export const FINAL_TEST_NODE_ID = "final-test";
 
-/** A stop with no lesson of its own: the map shows its playground on its own. */
+/** Decode playground id (attached after the Number & Person lesson). */
 export const NUMBER_PERSON_PLAYGROUND_ID = "level-1-playground-decode";
 
 /**
@@ -49,9 +49,9 @@ export const LEVEL_1: ChatLessonLevel = {
     { id: "person", icon: "person", stepId: PERSON_STEP.id, title: { en: "Person", bn: "পারসন" } },
     {
       id: "number-person",
-      icon: "playground",
-      stepId: NUMBER_PERSON_PLAYGROUND_ID,
-      title: { en: "Number & Person Playground", bn: "নাম্বার ও পারসন প্লেগ্রাউন্ড" },
+      icon: "number",
+      stepId: NUMBER_PERSON_STEP.id,
+      title: { en: "Number & Person", bn: "নাম্বার ও পারসন" },
     },
     { id: "verb", icon: "verb", stepId: VERB_STEP.id, title: { en: "Verb", bn: "ভার্ব" } },
     { id: "object", icon: "object", stepId: OBJECT_STEP.id, title: { en: "Object", bn: "অবজেক্ট" } },

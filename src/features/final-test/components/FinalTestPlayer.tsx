@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Award, CheckCircle2, ClipboardCheck, GraduationCap, Info, X, XCircle } from "lucide-react";
@@ -15,7 +15,19 @@ import { FT_UI } from "@/src/features/final-test/lib/copy";
 import { useLearner } from "@/src/features/learner/LearnerContext";
 import { NextLevelSoon } from "@/src/features/learner/components/NextLevelSoon";
 import { addressed, personalizeText } from "@/src/features/learner/lib/personalize";
-import { arrangedText, gradeFor, isAnswerCorrect, newAttempt, scoreAttempt } from "@/src/features/final-test/lib/scoring";
+import {
+  attemptQuestionCount,
+  canStartOfficialAttempt,
+  gradeFor,
+  hasPassedFinal,
+  isAnswerCorrect,
+  maxOfficialAttemptsOf,
+  newAttempt,
+  scoreAttempt,
+  arrangedText,
+  choiceBn,
+  choiceEn,
+} from "@/src/features/final-test/lib/scoring";
 import type { FinalTest, FinalTestAttempt, FinalTestQuestion, FinalTestResult } from "@/src/features/final-test/types";
 import { playCelebrateSfx, playThinkAgainEvalSfx } from "@/src/lib/player-eval-sfx";
 import { cn } from "@/lib/utils";
@@ -38,6 +50,10 @@ function useSay(lang: LessonLanguage) {
   return (text: Bilingual, l: LessonLanguage = lang) => pick(personalizeText(text, learner), l);
 }
 
+function rulesOf(test: FinalTest) {
+  return { passMark: test.passMark, maxAttempts: maxOfficialAttemptsOf(test) };
+}
+
 export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
   const lang = useLessonLanguage();
   const say = useSay(lang);
@@ -46,19 +62,25 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
   const [screen, setScreen] = useState<Screen>({ name: "intro" });
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
+  const rules = useMemo(() => rulesOf(test), [test]);
+  const canOfficial = canStartOfficialAttempt(record, test);
+  const passed = hasPassedFinal(record.official, test.passMark);
+  const attemptsLeft = Math.max(0, rules.maxAttempts - record.officialAttemptCount);
 
-  const expired = record.inProgress && !record.official && Date.now() >= record.inProgress.deadline ? record.inProgress : null;
+  const expired = record.inProgress && Date.now() >= record.inProgress.deadline ? record.inProgress : null;
   useEffect(() => {
     if (screen.name !== "intro" || !expired) return;
-    void store.submitOfficial(scoreAttempt(test, expired.answers, expired.deadline, true)).catch(() => undefined);
-  }, [screen.name, expired, store, test]);
+    void store
+      .submitOfficial(scoreAttempt(test, expired.answers, expired.deadline, true, expired.order), rules)
+      .catch(() => undefined);
+  }, [screen.name, expired, store, test, rules.passMark, rules.maxAttempts]);
 
   const startOfficial = async () => {
-    if (busy) return;
+    if (busy || !canOfficial) return;
     setBusy(true);
     setConfirming(false);
     try {
-      const attempt = await store.startOfficial(newAttempt(test, Date.now()));
+      const attempt = await store.startOfficial(newAttempt(test, Date.now(), record.officialAttemptCount), rules);
       setScreen({ name: "test", official: true, attempt });
     } finally {
       setBusy(false);
@@ -69,13 +91,14 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
     if (record.inProgress) setScreen({ name: "test", official: true, attempt: record.inProgress });
   };
 
-  const startPractice = () => setScreen({ name: "test", official: false, attempt: newAttempt(test, Date.now()) });
+  const startPractice = () =>
+    setScreen({ name: "test", official: false, attempt: newAttempt(test, Date.now(), 1000 + (Date.now() % 9000)) });
 
-  const finish = async (official: boolean, answers: Record<string, string>, timedOut: boolean) => {
-    const result = scoreAttempt(test, answers, Date.now(), timedOut);
+  const finish = async (official: boolean, attempt: FinalTestAttempt, answers: Record<string, string>, timedOut: boolean) => {
+    const result = scoreAttempt(test, answers, Date.now(), timedOut, attempt.order);
     let saved = result;
     if (official) {
-      saved = await store.submitOfficial(result).catch(() => result);
+      saved = await store.submitOfficial(result, rules).catch(() => result);
     } else {
       store.recordPractice(result);
     }
@@ -106,7 +129,11 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
             test={test}
             lang={lang}
             official={record.official}
-            running={Boolean(record.inProgress && !record.official)}
+            officialAttemptCount={record.officialAttemptCount}
+            canOfficial={canOfficial}
+            passed={passed}
+            attemptsLeft={attemptsLeft}
+            running={Boolean(record.inProgress)}
             practiceBest={record.practiceBest}
             confirming={confirming}
             onAskStart={() => setConfirming(true)}
@@ -128,7 +155,7 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
             onAnswersChange={(answers) => {
               if (screen.official) store.saveOfficialAnswers(answers);
             }}
-            onSubmit={(answers, timedOut) => void finish(screen.official, answers, timedOut)}
+            onSubmit={(answers, timedOut) => void finish(screen.official, screen.attempt, answers, timedOut)}
           />
         ) : null}
 
@@ -138,10 +165,17 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
             result={screen.result}
             official={screen.official}
             officialScore={record.official}
+            canRetry={canStartOfficialAttempt(record, test)}
+            attemptsLeft={Math.max(0, rules.maxAttempts - record.officialAttemptCount)}
             lang={lang}
             backHref={backHref}
             practiceHref={practiceHref}
             onPractice={startPractice}
+            onRetryOfficial={() => {
+              setConfirming(false);
+              setScreen({ name: "intro" });
+              setConfirming(true);
+            }}
           />
         ) : null}
       </main>
@@ -153,6 +187,10 @@ function Intro({
   test,
   lang,
   official,
+  officialAttemptCount,
+  canOfficial,
+  passed,
+  attemptsLeft,
   running,
   practiceBest,
   confirming,
@@ -166,6 +204,10 @@ function Intro({
   test: FinalTest;
   lang: LessonLanguage;
   official: FinalTestResult | null;
+  officialAttemptCount: number;
+  canOfficial: boolean;
+  passed: boolean;
+  attemptsLeft: number;
   running: boolean;
   practiceBest: number | null;
   confirming: boolean;
@@ -178,8 +220,10 @@ function Intro({
 }) {
   const say = useSay(lang);
   const face = LANG_FACE[lang];
-  const max = test.questions.length;
-  const facts = FT_UI.facts(max, test.minutes, Math.round(test.passMark * 100));
+  const max = attemptQuestionCount(test);
+  const maxAttempts = maxOfficialAttemptsOf(test);
+  const facts = FT_UI.facts(max, test.minutes, Math.round(test.passMark * 100), maxAttempts);
+  const hasStarted = officialAttemptCount > 0 || Boolean(official);
 
   return (
     <div className="mx-auto w-full max-w-md space-y-5 px-4 pb-12 pt-8 text-center">
@@ -203,6 +247,10 @@ function Intro({
             {official.score} / {official.max}
             <span className="ml-2 text-base font-bold text-slate-500">{Math.round((official.score / official.max) * 100)}%</span>
           </p>
+          <p className={cn(face, "mt-1 text-xs font-semibold text-slate-500")}>
+            {say(FT_UI.attemptsLeft(attemptsLeft, maxAttempts), lang)}
+            {passed ? ` · ${say(FT_UI.passed, lang)}` : ""}
+          </p>
           {practiceBest !== null ? (
             <p className={cn(face, "mt-1 text-xs font-semibold text-slate-500")}>{say(FT_UI.practiceBest(practiceBest, max), lang)}</p>
           ) : null}
@@ -218,7 +266,7 @@ function Intro({
         </ul>
       )}
 
-      {!official ? (
+      {canOfficial ? (
         <div className="rounded-2xl bg-amber-50 p-3.5 text-left ring-1 ring-amber-200">
           <p className={cn(face, "flex items-start gap-2 text-sm font-bold text-amber-900")}>
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -229,14 +277,9 @@ function Intro({
       ) : null}
 
       <div className="space-y-2.5">
-        {official ? (
-          <>
-            <BigButton tone="indigo" label={say(FT_UI.viewResult, lang)} lang={lang} onClick={onViewResult} />
-            <BigButton tone="white" label={say(FT_UI.startPractice, lang)} lang={lang} onClick={onPractice} />
-          </>
-        ) : running ? (
+        {running ? (
           <BigButton tone="indigo" label={say(FT_UI.resume, lang)} lang={lang} onClick={onResume} />
-        ) : confirming ? (
+        ) : confirming && canOfficial ? (
           <div className="rounded-3xl bg-white p-4 text-left shadow-lg ring-2 ring-indigo-200">
             <p className={cn(face, "text-base font-black text-slate-900")}>{say(FT_UI.confirmTitle, lang)}</p>
             <p className={cn(face, "mt-1 text-sm font-semibold text-slate-600")}>{say(FT_UI.confirmBody, lang)}</p>
@@ -246,7 +289,22 @@ function Intro({
             </div>
           </div>
         ) : (
-          <BigButton tone="indigo" label={say(FT_UI.startOfficial, lang)} lang={lang} onClick={onAskStart} />
+          <>
+            {hasStarted && official ? (
+              <BigButton tone="white" label={say(FT_UI.viewResult, lang)} lang={lang} onClick={onViewResult} />
+            ) : null}
+            {canOfficial ? (
+              <BigButton
+                tone="indigo"
+                label={say(hasStarted ? FT_UI.startRetry : FT_UI.startOfficial, lang)}
+                lang={lang}
+                onClick={onAskStart}
+              />
+            ) : null}
+            {hasStarted || !canOfficial ? (
+              <BigButton tone="white" label={say(FT_UI.startPractice, lang)} lang={lang} onClick={onPractice} />
+            ) : null}
+          </>
         )}
       </div>
       <p className={cn(face, "text-[11px] font-semibold text-slate-400")}>{say(FT_UI.labNote, lang)}</p>
@@ -282,9 +340,26 @@ function BigButton({
   );
 }
 
-function shownAnswer(question: FinalTestQuestion, answer: string | undefined): string | null {
+function shownAnswer(
+  question: FinalTestQuestion,
+  answer: string | undefined,
+  lang: LessonLanguage,
+): string | null {
   if (!answer || !answer.trim()) return null;
-  return question.kind === "arrange" ? arrangedText(answer) : answer;
+  if (question.kind === "arrange") return arrangedText(answer);
+  if (question.kind === "choice" && lang === "bn") {
+    const match = question.options.find((option) => choiceEn(option) === answer);
+    const bn = match ? choiceBn(match) : undefined;
+    return bn ? `${answer} (${bn})` : answer;
+  }
+  return answer;
+}
+
+function shownCorrect(question: FinalTestQuestion, lang: LessonLanguage): string {
+  if (question.kind !== "choice" || lang !== "bn") return question.answer;
+  const match = question.options.find((option) => choiceEn(option) === question.answer);
+  const bn = match ? choiceBn(match) : undefined;
+  return bn ? `${question.answer} (${bn})` : question.answer;
 }
 
 function ResultView({
@@ -292,19 +367,25 @@ function ResultView({
   result,
   official,
   officialScore,
+  canRetry,
+  attemptsLeft,
   lang,
   backHref,
   practiceHref,
   onPractice,
+  onRetryOfficial,
 }: {
   test: FinalTest;
   result: FinalTestResult;
   official: boolean;
   officialScore: FinalTestResult | null;
+  canRetry: boolean;
+  attemptsLeft: number;
   lang: LessonLanguage;
   backHref: string;
   practiceHref: (id: string) => string;
   onPractice: () => void;
+  onRetryOfficial: () => void;
 }) {
   const say = useSay(lang);
   const learner = useLearner();
@@ -312,7 +393,9 @@ function ResultView({
   const pct = Math.round((result.score / result.max) * 100);
   const passed = result.score / result.max >= test.passMark;
   const grade = gradeFor(result.score, result.max, test.passMark);
-  const mistakes = test.questions.filter((q) => !isAnswerCorrect(q, result.answers[q.id]));
+  const attemptIds = new Set(result.order ?? Object.keys(result.answers));
+  const mistakes = test.questions.filter((q) => attemptIds.has(q.id) && !isAnswerCorrect(q, result.answers[q.id]));
+  const softUnlocked = official || Boolean(officialScore);
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-5 px-4 pb-12 pt-6">
@@ -326,7 +409,7 @@ function ResultView({
         transition={{ type: "spring", stiffness: 300, damping: 22 }}
       >
         <p className={cn(face, "text-xs font-black uppercase tracking-[0.16em] text-white/80")}>
-          {pick(official ? FT_UI.officialScore : FT_UI.practiceScore, lang)}
+          {pick(official ? FT_UI.thisAttemptScore : FT_UI.practiceScore, lang)}
         </p>
         <p className={cn(EN_FACE, "mt-1 text-5xl font-black")}>
           {result.score} / {result.max}
@@ -352,9 +435,40 @@ function ResultView({
         ) : null}
       </motion.section>
 
-      {!passed ? <p className={cn(face, "text-center text-sm font-semibold text-slate-600")}>{say(FT_UI.notYetNote, lang)}</p> : null}
+      {!passed ? (
+        <p className={cn(face, "text-center text-sm font-semibold text-slate-600")}>
+          {canRetry
+            ? say(FT_UI.retryNote(attemptsLeft), lang)
+            : official
+              ? say(FT_UI.exhaustedNote, lang)
+              : say(FT_UI.notYetNote, lang)}
+        </p>
+      ) : null}
 
-      {official || officialScore ? <NextLevelSoon learner={learner} lang={lang} /> : null}
+      {test.id === "level-1-final-test" && softUnlocked ? (
+        <NextLevelSoon learner={learner} lang={lang} nextLevel={2} />
+      ) : null}
+      {test.id === "level-2-final-test" && softUnlocked ? (
+        <NextLevelSoon learner={learner} lang={lang} nextLevel={3} />
+      ) : null}
+      {test.id === "level-3-final-test" && softUnlocked ? (
+        <NextLevelSoon learner={learner} lang={lang} nextLevel={4} />
+      ) : null}
+      {test.id === "level-4-final-test" && softUnlocked ? (
+        <NextLevelSoon learner={learner} lang={lang} nextLevel={5} />
+      ) : null}
+      {test.id === "level-5-final-test" && softUnlocked ? (
+        <NextLevelSoon learner={learner} lang={lang} nextLevel={6} />
+      ) : null}
+      {test.id === "level-6-final-test" && softUnlocked ? (
+        <NextLevelSoon learner={learner} lang={lang} nextLevel={7} />
+      ) : null}
+      {test.id === "level-7-final-test" && softUnlocked ? (
+        <NextLevelSoon learner={learner} lang={lang} nextLevel={8} />
+      ) : null}
+      {test.id === "level-8-final-test" && softUnlocked ? (
+        <NextLevelSoon learner={learner} lang={lang} nextLevel={9} />
+      ) : null}
 
       <section className="rounded-3xl bg-white p-4 ring-1 ring-slate-200 sm:p-5">
         <h2 className={cn(face, "text-base font-black text-slate-900")}>{say(FT_UI.byTopic, lang)}</h2>
@@ -399,7 +513,7 @@ function ResultView({
           {mistakes.length > 0 ? say(FT_UI.reviewTitle(mistakes.length), lang) : say(FT_UI.noMistakes, lang)}
         </h2>
         {mistakes.map((question) => {
-          const yours = shownAnswer(question, result.answers[question.id]);
+          const yours = shownAnswer(question, result.answers[question.id], lang);
           return (
             <article key={question.id} className="rounded-2xl bg-white p-4 ring-1 ring-slate-200">
               <p className={cn(face, "text-sm font-bold text-slate-900")}>{pick(question.prompt, lang)}</p>
@@ -416,7 +530,7 @@ function ResultView({
                 <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
                 <span>
                   <span className="font-bold">{say(FT_UI.correctAnswer, lang)}:</span>{" "}
-                  <span className={EN_FACE}>{question.answer}</span>
+                  <span className={EN_FACE}>{shownCorrect(question, lang)}</span>
                 </span>
               </p>
               <p className={cn(face, "mt-1.5 text-sm text-slate-600")}>
@@ -429,12 +543,16 @@ function ResultView({
 
       <div className="grid gap-2.5 sm:grid-cols-2">
         <Link
-          href={official ? `${backHref}?completed=${encodeURIComponent(test.id)}` : backHref}
+          href={softUnlocked ? `${backHref}?completed=${encodeURIComponent(test.id)}` : backHref}
           className={cn(face, "flex h-12 items-center justify-center rounded-2xl border-b-4 border-indigo-700 bg-indigo-500 text-base font-extrabold text-white")}
         >
           {say(FT_UI.backToMap, lang)}
         </Link>
-        <BigButton tone="white" label={say(FT_UI.startPractice, lang)} lang={lang} onClick={onPractice} />
+        {official && canRetry ? (
+          <BigButton tone="white" label={say(FT_UI.startRetry, lang)} lang={lang} onClick={onRetryOfficial} />
+        ) : (
+          <BigButton tone="white" label={say(FT_UI.startPractice, lang)} lang={lang} onClick={onPractice} />
+        )}
       </div>
     </div>
   );

@@ -80,13 +80,23 @@ export const UI = {
     bn: `পার্ট ${n} / ${total}`,
   }),
   partDone: (n: number): Bilingual => ({ en: `Part ${n} done`, bn: `পার্ট ${n} শেষ` }),
-  /** Quiet teaser when a paired game is close (0 = after this note). Only show when ≤3. */
-  gameAfterThisNote: { en: "Game right after this note", bn: "এই নোটের ঠিক পরেই গেম" },
-  gameInOneNote: { en: "Game in 1 note", bn: "আর 1 নোট · তারপর গেম" },
+  readNoteAgain: { en: "Read note again", bn: "নোট আবার পড়ুন" },
+  hideNote: { en: "Hide note", bn: "নোট লুকান" },
+  playGameAgain: { en: "Play this game again", bn: "এই গেম আবার খেলুন" },
+  /** Teaser when a paired practice game is close (0 = after this note's quiz). */
+  gameAfterThisNote: {
+    en: "Practice game right after this quiz",
+    bn: "এই কুইজের ঠিক পরেই প্র্যাকটিস গেম",
+  },
+  gameInOneNote: { en: "Practice game in 1 note", bn: "আর 1 নোট · তারপর প্র্যাকটিস গেম" },
   gameInNotes: (n: number): Bilingual => ({
-    en: `Game in ${n} notes`,
-    bn: `আর ${n} নোট · তারপর গেম`,
+    en: `Practice game in ${n} notes`,
+    bn: `আর ${n} নোট · তারপর প্র্যাকটিস গেম`,
   }),
+  quizNotGame: {
+    en: "Quiz · checks the note (not the game)",
+    bn: "কুইজ · নোট যাচাই (গেম নয়)",
+  },
   tapWordsForBangla: {
     en: "Tap a word for Bangla",
     bn: "বাংলা অর্থের জন্য শব্দে ট্যাপ করুন",
@@ -94,7 +104,7 @@ export const UI = {
   lessonHidden: { en: "Lesson hidden while you answer", bn: "উত্তর দেওয়ার সময় লেখাটি লুকানো থাকবে" },
   readAgainClose: { en: "Read again (the question will close)", bn: "আবার পড়ুন (প্রশ্নটি বন্ধ হবে)" },
   readLessonAgain: { en: "Read the lesson again", bn: "লেখাটি আবার পড়ুন" },
-  askingYou: { en: "Gamlish is asking you", bn: "Gamlish আপনাকে জিজ্ঞেস করছে" },
+  askingYou: { en: "Quiz question", bn: "কুইজ প্রশ্ন" },
   lastTry: {
     en: "Last try · a correct answer now gives 0.5 points",
     bn: "শেষ সুযোগ · এবার সঠিক হলে পাবেন 0.5 পয়েন্ট",
@@ -113,6 +123,12 @@ export const UI = {
   inBangla: { en: "In Bangla", bn: "বাংলায়" },
   arrangeEmpty: { en: "Tap the pieces below in order", bn: "নিচের টুকরোগুলো ক্রমমতো ট্যাপ করুন" },
   arrangeRemove: { en: "Tap a piece to take it back", bn: "কোনো টুকরো ফেরত নিতে সেটিতে ট্যাপ করুন" },
+  seeVocabulary: { en: "See vocabulary", bn: "শব্দের মানে দেখুন" },
+  hideVocabulary: { en: "Hide vocabulary", bn: "মানে লুকান" },
+  vocabularyHint: {
+    en: "Optional · Bangla order. Meanings only, not the English sentence order.",
+    bn: "ঐচ্ছিক · বাংলা ক্রমে। শুধু মানে, ইংরেজি বাক্যের ক্রম নয়।",
+  },
   typePlaceholder: { en: "Type the English sentence", bn: "ইংরেজি বাক্যটি লিখুন" },
   typeNote: {
     en: "Capital letters and the full stop don't matter. Spelling does.",
@@ -138,7 +154,7 @@ export const UI = {
   tapWord: { en: "Tap a word", bn: "শব্দে ট্যাপ করুন" },
   rememberTag: { en: "Remember", bn: "মনে রাখবেন" },
   trayShowAll: { en: "Show all now", bn: "সব এখনই দেখাও" },
-  trayAsk: { en: "Got it! Ask me", bn: "বুঝেছি! প্রশ্ন করো" },
+  trayAsk: { en: "Got it! Start the quiz", bn: "বুঝেছি! কুইজ শুরু করো" },
   trayBackToQuestion: { en: "Back to the question", bn: "প্রশ্নে ফিরে যান" },
   trayCheck: { en: "Check", bn: "যাচাই করুন" },
   trayChecking: { en: "Checking...", bn: "যাচাই হচ্ছে..." },
@@ -146,12 +162,12 @@ export const UI = {
   trayContinue: { en: "Continue", bn: "চালিয়ে যান" },
   trayPlayAgain: { en: "Play again", bn: "আবার খেলুন" },
   noteReading: {
-    en: "Read carefully. The lesson hides when the question comes.",
-    bn: "মন দিয়ে পড়ুন। প্রশ্ন এলে লেখাটি লুকিয়ে যাবে।",
+    en: "Read the note. Next comes a short quiz (not the game yet).",
+    bn: "নোট পড়ুন। এরপর ছোট কুইজ আসবে (এখনো গেম নয়)।",
   },
   noteReady: {
-    en: "The lesson will hide while you answer.",
-    bn: "উত্তর দেওয়ার সময় লেখাটি লুকানো থাকবে।",
+    en: "Quiz next · not the practice game. The note hides while you answer.",
+    bn: "এবার কুইজ · প্র্যাকটিস গেম নয়। উত্তর দেওয়ার সময় নোট লুকানো থাকবে।",
   },
   headline: {
     3: { en: "Excellent!", bn: "অসাধারণ!" },
@@ -201,8 +217,8 @@ export const UI = {
   partGames: { en: "Games", bn: "গেইম" },
   partLearnFirst: { en: "Learn first (recommended)", bn: "আগে শিখুন (আমাদের পরামর্শ)" },
   learnThenPlay: {
-    en: "You just learned it · play a little!",
-    bn: "এইমাত্র শিখলেন · এবার একটু খেলে দেখুন!",
+    en: "Quiz done · now the practice game!",
+    bn: "কুইজ শেষ · এবার প্র্যাকটিস গেম!",
   },
   inFullGame: { en: "In the full game", bn: "পুরো গেইমে আছে" },
   unlock: { en: "Unlock", bn: "আনলক করুন" },

@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getPublishedBlogPosts } from "@/lib/blog-data";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
 import { BlogIndexJsonLd } from "@/src/components/seo/BlogJsonLd";
 
 const blogUrl = `${GAMLISH_CANONICAL_ORIGIN}/blog`;
 
+/** Revalidate so scheduled posts appear on their publishedAt without a redeploy. */
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Gamlish blog for Bangladeshi English learners: Foundations guides, practice systems, and coming-soon updates for speaking, writing, listening, and AI practice.",
+    "Gamlish blog for Bangladeshi English learners: IELTS grammar path, Foundations guides, and practice systems.",
   alternates: { canonical: blogUrl },
   openGraph: {
     title: "Gamlish Blog",
     description:
-      "Guides for Bangla-speaking learners and updates on Gamlish English Foundations plus upcoming speaking, writing, and listening tools.",
+      "Guides for Bangla-speaking learners: free IELTS grammar Levels 1-10, Foundations, and Band 7 sentence structure.",
     url: blogUrl,
     type: "website",
     siteName: "Gamlish",
@@ -24,15 +27,13 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Gamlish Blog",
     description:
-      "Guides for Bangla-speaking learners and updates on Gamlish English Foundations plus upcoming skill tools.",
+      "Guides for Bangla-speaking learners: free IELTS grammar Levels 1-10 and Foundations.",
   },
   robots: { index: true, follow: true },
 };
 
 export default function BlogIndexPage() {
-  const posts = [...BLOG_POSTS].sort((a, b) =>
-    a.publishedAt < b.publishedAt ? 1 : -1,
-  );
+  const posts = getPublishedBlogPosts();
 
   return (
     <>
@@ -46,8 +47,8 @@ export default function BlogIndexPage() {
             English learning guides for Bangladesh
           </h1>
           <p className="mt-4 text-muted-foreground">
-            Practical articles for Bangla-speaking learners. Foundations is live.
-            Speaking, writing, listening, and human + AI practice are coming soon.
+            Practical articles for Bangla-speaking learners. Free IELTS grammar
+            path: Levels 1-10. Band 7 sentence structure: Levels 11-21.
           </p>
         </header>
         <ul className="space-y-8">
@@ -77,6 +78,10 @@ export default function BlogIndexPage() {
         <footer className="mt-12 text-sm text-muted-foreground">
           <p>
             Also explore{" "}
+            <Link href="/play" className="text-primary underline-offset-4 hover:underline">
+              Play free
+            </Link>
+            {" · "}
             <Link href="/about" className="text-primary underline-offset-4 hover:underline">
               About
             </Link>

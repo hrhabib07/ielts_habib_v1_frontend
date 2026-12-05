@@ -23,6 +23,7 @@ import {
   useAttemptChoice,
 } from "@/src/features/playground/components/games/mission1/kit";
 import { M1_UI, PERSON_KEYS, PERSON_LABEL, PERSON_SUB } from "@/src/features/playground/lib/mission1Copy";
+import { optionGlossBn } from "@/src/features/playground/lib/optionGloss";
 import { swappedSentence, teamLine, teamPhrase } from "@/src/features/playground/lib/speech";
 import type {
   AnswerResult,
@@ -133,14 +134,23 @@ export function NameSwapGame({ item, itemKey, lang, status, attempt, onReady, on
   const done = isDone(status);
   const locked = status !== "answering";
 
+  const labelMode = item.mode === "label";
+  const doneSentence = labelMode ? item.words.join(" ") : swappedSentence(item);
+  const previewWord = !labelMode ? (done ? item.answer : selected) : null;
+  const previewSentence = previewWord
+    ? item.words.map((word, i) => (i === item.focus ? previewWord : word)).join(" ")
+    : item.words.join(" ");
+
   const choose = (option: string) => {
     if (locked) return;
     setSelected(option);
     void playUiClickSfx();
-    const body: Bilingual = {
-      en: `**${swappedSentence(item)}** ${item.why.en}`,
-      bn: `**${swappedSentence(item)}** ${item.why.bn}`,
-    };
+    const body: Bilingual = labelMode
+      ? { en: `**${item.answer}**. ${item.why.en}`, bn: `**${item.answer}**। ${item.why.bn}` }
+      : {
+          en: `**${swappedSentence(item)}** ${item.why.en}`,
+          bn: `**${swappedSentence(item)}** ${item.why.bn}`,
+        };
     onReady(() => onAnswer(judge(option === item.answer, body, item.trap ?? M1_UI.swapHint)));
   };
 
@@ -148,7 +158,7 @@ export function NameSwapGame({ item, itemKey, lang, status, attempt, onReady, on
     <div className="space-y-3 sm:space-y-5">
       <SentenceCard
         itemKey={itemKey}
-        sentence={done ? swappedSentence(item) : item.words.join(" ")}
+        sentence={done ? doneSentence : previewSentence}
         bangla={item.bn}
         lang={lang}
         active={!locked}
@@ -157,13 +167,16 @@ export function NameSwapGame({ item, itemKey, lang, status, attempt, onReady, on
         {item.words.map((word, i) =>
           i === item.focus ? (
             <motion.span
-              key={done ? "swapped" : "original"}
-              initial={done && !reduceMotion ? { rotateX: 90, opacity: 0 } : false}
+              key={previewWord ?? "blank"}
+              initial={!labelMode && previewWord && !reduceMotion ? { rotateX: 90, opacity: 0 } : false}
               animate={{ rotateX: 0, opacity: 1 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
-              <WordChip tone={done ? "subject" : "lit"} disabled>
-                {done ? item.answer : word}
+              <WordChip
+                tone={done ? "subject" : previewWord ? "selected" : "lit"}
+                disabled
+              >
+                {previewWord ?? word}
               </WordChip>
             </motion.span>
           ) : (
@@ -175,18 +188,28 @@ export function NameSwapGame({ item, itemKey, lang, status, attempt, onReady, on
       </SentenceCard>
 
       <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
-        {options.map((option) => (
-          <WordChip
-            key={option}
-            tone={optionTone(option, selected, status, item.answer)}
-            disabled={locked}
-            shakeKey={attempt}
-            onClick={() => choose(option)}
-            className="min-w-20 justify-center"
-          >
-            {option}
-          </WordChip>
-        ))}
+        {options.map((option) => {
+          const gloss = labelMode && lang === "bn" ? optionGlossBn(option, item.optionBn) : undefined;
+          return (
+            <WordChip
+              key={option}
+              tone={optionTone(option, selected, status, item.answer)}
+              disabled={locked}
+              shakeKey={attempt}
+              onClick={() => choose(option)}
+              className={cn("min-w-20 justify-center", gloss && "py-2 sm:py-2.5")}
+            >
+              <span className="flex flex-col items-center gap-0.5">
+                <span>{option}</span>
+                {gloss ? (
+                  <span className={cn(BN_FACE, "text-[11px] font-semibold leading-none text-current opacity-75 sm:text-xs")}>
+                    ({gloss})
+                  </span>
+                ) : null}
+              </span>
+            </WordChip>
+          );
+        })}
       </div>
     </div>
   );

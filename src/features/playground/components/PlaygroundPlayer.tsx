@@ -27,7 +27,7 @@ import { TalkGame } from "@/src/features/playground/components/games/TalkGame";
 import {
   BuildOrderGame,
   CodeLockGame,
-  OddOneOutGame,
+  CodePickGame,
   SixBoxGame,
 } from "@/src/features/playground/components/games/mission1/DecodeGames";
 import {
@@ -559,8 +559,8 @@ function PlaygroundScreen({
         return <SixBoxGame key={current.key} item={current.item} {...common} />;
       case "code-lock":
         return <CodeLockGame key={current.key} item={current.item} {...common} onMistake={actions.mistake} />;
-      case "odd-one-out":
-        return <OddOneOutGame key={current.key} item={current.item} {...common} />;
+      case "code-pick":
+        return <CodePickGame key={current.key} item={current.item} {...common} />;
       case "build-order":
         return <BuildOrderGame key={current.key} item={current.item} {...common} />;
       case "verb-spotlight":

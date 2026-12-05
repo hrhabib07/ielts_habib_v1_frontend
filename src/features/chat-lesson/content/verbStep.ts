@@ -1,6 +1,6 @@
 import type { ChatLessonStep } from "@/src/features/chat-lesson/types";
 // Relative `.ts` import so the Node audio/export scripts can load this file directly.
-import { LETS_TEST, options, PRAISE, table } from "./helpers.ts";
+import { LETS_TEST, options, PRAISE, table, vocab } from "./helpers.ts";
 
 const VERB_COLUMN = { en: "Verb", bn: "Verb" };
 const EXAMPLE_COLUMN = { en: "Example", bn: "উদাহরণ" };
@@ -288,6 +288,7 @@ export const VERB_STEP: ChatLessonStep = {
           id: "q-verb-kora-help",
           prompt: { en: "Which English sentence is correct?", bn: "কোন ইংরেজি বাক্যটি সঠিক?" },
           sourceBn: "আমি মাকে সাহায্য করি।",
+          vocabulary: vocab(["I", "আমি"], ["my mother", "মাকে"], ["help", "সাহায্য করি"]),
           options: options(["I do help my mother."], ["I help my mother."], ["I help do my mother."]),
           englishOptions: true,
           correctOptionId: "b",
@@ -312,6 +313,7 @@ export const VERB_STEP: ChatLessonStep = {
           id: "q-verb-kora-study",
           prompt: { en: "Which English sentence is correct?", bn: "কোন ইংরেজি বাক্যটি সঠিক?" },
           sourceBn: "তারা প্রতিদিন পড়াশোনা করে।",
+          vocabulary: vocab(["They", "তারা"], ["every day", "প্রতিদিন"], ["study", "পড়াশোনা করে"]),
           options: options(["They do study every day."], ["They study every day."], ["They study do every day."]),
           englishOptions: true,
           correctOptionId: "b",
@@ -378,6 +380,7 @@ export const VERB_STEP: ChatLessonStep = {
           id: "q-verb-being-ready",
           prompt: { en: "Which English sentence is correct?", bn: "কোন ইংরেজি বাক্যটি সঠিক?" },
           sourceBn: "আমি প্রস্তুত।",
+          vocabulary: vocab(["I", "আমি"], ["ready", "প্রস্তুত"], ["am", "আছি / হই"]),
           options: options(["I ready."], ["I am ready."], ["I is ready."]),
           englishOptions: true,
           correctOptionId: "b",
@@ -529,6 +532,7 @@ export const VERB_STEP: ChatLessonStep = {
           id: "q-verb-review-tired",
           prompt: { en: "Which English sentence is correct?", bn: "কোন ইংরেজি বাক্যটি সঠিক?" },
           sourceBn: "আমি ক্লান্ত।",
+          vocabulary: vocab(["I", "আমি"], ["tired", "ক্লান্ত"], ["am", "আছি / হই"]),
           options: options(["I tired."], ["I am tired."], ["I are tired."]),
           englishOptions: true,
           correctOptionId: "b",
@@ -540,6 +544,7 @@ export const VERB_STEP: ChatLessonStep = {
           id: "q-verb-review-cook",
           prompt: { en: "Which English sentence is correct?", bn: "কোন ইংরেজি বাক্যটি সঠিক?" },
           sourceBn: "আমরা ভাত রান্না করি।",
+          vocabulary: vocab(["We", "আমরা"], ["rice", "ভাত"], ["cook", "রান্না করি"]),
           options: options(["We do cook rice."], ["We cook rice."], ["We rice cook."]),
           englishOptions: true,
           correctOptionId: "b",

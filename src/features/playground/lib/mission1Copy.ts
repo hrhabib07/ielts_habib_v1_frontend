@@ -59,6 +59,24 @@ export const M1_UI = {
     bn: "আগে I খুঁজুন (First Person)। I নেই কিন্তু You আছে? Second Person। কোনোটাই নেই? Third Person।",
   },
   dropInBox: { en: "Tap the right box", bn: "সঠিক বাক্সে ট্যাপ করুন" },
+  sixBoxStepNumber: {
+    en: "Step 1 of 2 · Number",
+    bn: "ধাপ ১/২ · Number",
+  },
+  sixBoxStepPerson: {
+    en: "Step 2 of 2 · Person",
+    bn: "ধাপ ২/২ · Person",
+  },
+  sixBoxNumberAsk: {
+    en: "Is this one, or more than one?",
+    bn: "এটা একজন/একটি, নাকি একাধিক?",
+  },
+  sixBoxPersonAsk: {
+    en: "Who is this Subject talking about?",
+    bn: "এই Subject কার কথা বলছে?",
+  },
+  sixBoxCodeLabel: { en: "Your code", bn: "আপনার কোড" },
+  sixBoxCodeEmpty: { en: "Pick Number, then Person", bn: "আগে Number, তারপর Person" },
   sixBoxHint: {
     en: "Two clues: one or more than one? Speaker, listener, or someone else?",
     bn: "দুটি সূত্র: একজন, নাকি একাধিক? যে বলছে, যাকে বলা হচ্ছে, নাকি অন্য কেউ?",
@@ -80,10 +98,17 @@ export const M1_UI = {
   },
   numberWheel: { en: "Number", bn: "Number" },
   personWheel: { en: "Person", bn: "Person" },
-  oddPick: { en: "Tap the odd one", bn: "যেটি আলাদা, সেটিতে ট্যাপ করুন" },
-  oddHint: {
-    en: "Decode all four: one or more? Speaker, listener, or someone else?",
-    bn: "চারটিই চিহ্নিত করুন: একজন, নাকি একাধিক? যে বলছে, যাকে বলা হচ্ছে, নাকি অন্য কেউ?",
+  codePickAsk: {
+    en: "What is the Number · Person code?",
+    bn: "Number · Person কোড কী?",
+  },
+  codePickHowTo: {
+    en: "Ask two things: one or many? Speaker, listener, or someone else? Then tap the matching code.",
+    bn: "দুটো প্রশ্ন করুন: একজন নাকি একাধিক? যে বলছে, যাকে বলা হচ্ছে, নাকি অন্য কেউ? তারপর মিল কোডে ট্যাপ করুন।",
+  },
+  codePickHint: {
+    en: "Number first (one or many?), then Person (speaker, listener, or someone else).",
+    bn: "আগে Number (একজন নাকি একাধিক?), তারপর Person (যে বলছে, যাকে বলা হচ্ছে, নাকি অন্য কেউ)।",
   },
   buildEmpty: { en: "Tap the tiles to build the Subject", bn: "টাইলে ট্যাপ করে Subject তৈরি করুন" },
   canHelp: "can help.",
@@ -164,12 +189,24 @@ export const M1_UI = {
     bn: "Object উত্তর দেয় “কী?” বা “কাকে?”, কোথায় বা কখন নয়।",
   },
   flipHelp: {
-    en: "Tap a tile to pick it up, then tap a gap to drop it.",
-    bn: "একটি টাইলে ট্যাপ করে তুলুন, তারপর ফাঁকা জায়গায় ট্যাপ করে বসান।",
+    en: "Tap words below in English order: Who · Action · What",
+    bn: "নিচের শব্দগুলো ইংরেজি ক্রমে ট্যাপ করুন: কে · কাজ · কী",
+  },
+  flipEmpty: {
+    en: "Tap the words below to build the sentence",
+    bn: "বাক্য গড়তে নিচের শব্দগুলোতে ট্যাপ করুন",
+  },
+  flipRemove: {
+    en: "Tap a word here to send it back",
+    bn: "ফেরত পাঠাতে এখানের কোনো শব্দে ট্যাপ করুন",
   },
   flipHint: {
     en: "In English the Verb comes right after the Subject.",
     bn: "ইংরেজিতে Verb বসে Subject-এর ঠিক পরে।",
+  },
+  flipPattern: {
+    en: "Who · Action · What",
+    bn: "কে · কাজ · কী",
   },
   roleSubject: "Subject",
   roleVerb: "Verb",
@@ -190,8 +227,18 @@ export const M1_UI = {
   doctorCureHint: { en: "Pick the sentence that fixes exactly that problem.", bn: "যে বাক্যটি ঠিক ওই সমস্যাটি সারায়, সেটি বেছে নিন।" },
   patient: { en: "Patient", bn: "রোগী" },
   diaryType: { en: "type the English sentence", bn: "ইংরেজি বাক্যটি লিখুন" },
-  diaryTiles: { en: "Tap the words in order", bn: "শব্দগুলো ক্রমমতো ট্যাপ করুন" },
+  diaryTiles: { en: "Tap the words in English order", bn: "শব্দগুলো ইংরেজি ক্রমে ট্যাপ করুন" },
+  diaryEmpty: {
+    en: "Tap the words below to build your sentence",
+    bn: "বাক্য গড়তে নিচের শব্দগুলোতে ট্যাপ করুন",
+  },
+  diaryRemove: {
+    en: "Tap a word here to send it back",
+    bn: "ফেরত পাঠাতে এখানের কোনো শব্দে ট্যাপ করুন",
+  },
   diaryClear: { en: "Clear", bn: "মুছে ফেলুন" },
+  diaryTypeInstead: { en: "Prefer to type?", bn: "নিজে লিখতে চান?" },
+  diaryBuildInstead: { en: "Back to word chips", bn: "শব্দ চিপে ফিরুন" },
   myDay: { en: "My Day", bn: "আমার দিন" },
   answerIs: (answer: string): Bilingual => ({ en: `The answer is **${answer}**.`, bn: `উত্তর হলো **${answer}**।` }),
 } as const;

@@ -44,9 +44,11 @@ const joinWords = (...parts: string[]): string =>
     .join(" ")
     .replace(/\s+([.,!?])/g, "$1");
 
-/** "Rahim is my cousin." becomes "He is my cousin." */
+/** "Rahim is my cousin." becomes "He is my cousin." Label-mode items keep the original sentence. */
 export const swappedSentence = (item: NameSwapItem): string =>
-  item.words.map((word, i) => (i === item.focus ? item.answer : word)).join(" ");
+  item.mode === "label"
+    ? item.words.join(" ")
+    : item.words.map((word, i) => (i === item.focus ? item.answer : word)).join(" ");
 
 export const teamPhrase = (item: TeamUpItem): string => {
   const { members } = item;
@@ -93,6 +95,7 @@ export function startLine(play: PlayItem): string | null {
     case "team-up":
       return teamPhrase(play.item);
     case "six-box":
+    case "code-pick":
       return play.item.card;
     case "grow-sentence":
       return growBase(play.item);
@@ -114,8 +117,9 @@ export function afterLine(play: PlayItem): string | null {
     case "object-place":
       return play.item.words.join(" ");
     case "talk":
-    case "odd-one-out":
       return null;
+    case "code-pick":
+      return play.item.card;
     case "count-build":
       return countPhrase(play.item);
     case "plural-machine":
@@ -179,7 +183,8 @@ export function banglaLine(play: PlayItem): string | null {
     case "hidden-you":
     case "count-build":
       return play.item.meaningBn;
-    case "odd-one-out":
+    case "code-pick":
+      return play.item.bn;
     case "build-order":
       return null;
     default:

@@ -14,6 +14,12 @@ import {
   WordChip,
   type ChipTone,
 } from "@/src/features/playground/components/PlaygroundParts";
+import {
+  useWordHelpOpen,
+  WordHelpChip,
+  WordHelpList,
+  WordHelpToggle,
+} from "@/src/features/playground/components/WordHelp";
 import { isDone, type GameProps } from "@/src/features/playground/components/games/gameProps";
 import {
   BanglaStrip,
@@ -27,6 +33,7 @@ import {
 import { PG_UI } from "@/src/features/playground/lib/copy";
 import { M1_UI } from "@/src/features/playground/lib/mission1Copy";
 import { bridgeSentence, cameraSentence } from "@/src/features/playground/lib/speech";
+import { hasWordHelp, wordHelpFor, wordHelpForCamera } from "@/src/features/playground/lib/wordHelp";
 import type {
   AnswerResult,
   BeVerb,
@@ -42,6 +49,9 @@ const bare = (word: string) => word.replace(/[.,!?]+$/, "");
 
 export function VerbSpotlightGame({ item, itemKey, lang, status, attempt, onReady, onAnswer }: GameProps<SpotlightItem>) {
   const [selected, setSelected] = useAttemptChoice<number>(attempt);
+  const [helpOpen, toggleHelp] = useWordHelpOpen(itemKey);
+  const meanings = wordHelpFor(item);
+  const helpAvailable = hasWordHelp(meanings);
   const done = isDone(status);
   const locked = status !== "answering";
   const sentence = item.words.join(" ");
@@ -51,9 +61,10 @@ export function VerbSpotlightGame({ item, itemKey, lang, status, attempt, onRead
     if (locked) return;
     setSelected(index);
     void playUiClickSfx();
+    const role = item.role ?? "Verb";
     const body: Bilingual = {
-      en: `**${verb}** is the Verb. ${item.why.en}`,
-      bn: `**${verb}** হলো Verb। ${item.why.bn}`,
+      en: `**${verb}** is the ${role}. ${item.why.en}`,
+      bn: `**${verb}** হলো ${role}। ${item.why.bn}`,
     };
     const hint = item.traps?.find((trap) => trap.index === index)?.hint ?? M1_UI.spotlightHint;
     onReady(() => onAnswer(index === item.verb ? { correct: true, body } : { correct: false, hint, reveal: body }));
@@ -74,24 +85,40 @@ export function VerbSpotlightGame({ item, itemKey, lang, status, attempt, onRead
         )}
       >
         <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto size-64 rounded-full bg-amber-200/10 blur-3xl" aria-hidden />
-        <div className="relative flex items-center justify-end">
-          <ListenButtons idPrefix={`${itemKey}:s:`} text={sentence} lang={lang} />
+        <div className="relative flex items-center gap-2">
+          <WordHelpToggle
+            open={helpOpen}
+            onToggle={toggleHelp}
+            lang={lang}
+            available={helpAvailable}
+            onDark
+          />
+          <div className="ml-auto">
+            <ListenButtons idPrefix={`${itemKey}:s:`} text={sentence} lang={lang} />
+          </div>
         </div>
-        <div className="relative mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-4 pb-2">
+        <div
+          className={cn(
+            "relative mt-3 flex flex-wrap items-center justify-center gap-x-2 pb-2",
+            helpOpen ? "gap-y-5" : "gap-y-4",
+          )}
+        >
           {item.words.map((word, i) => (
-            <WordChip
-              key={i}
-              tone={tone(i)}
-              disabled={locked}
-              shakeKey={attempt}
-              onClick={() => choose(i)}
-              className={cn(tone(i) === "lit" && "shadow-[0_0_28px_6px_rgba(253,230,138,0.55)]")}
-            >
-              {word}
-            </WordChip>
+            <WordHelpChip key={i} meaning={meanings[i] ?? null} show={helpOpen}>
+              <WordChip
+                tone={tone(i)}
+                disabled={locked}
+                shakeKey={attempt}
+                onClick={() => choose(i)}
+                className={cn(tone(i) === "lit" && "shadow-[0_0_28px_6px_rgba(253,230,138,0.55)]")}
+              >
+                {word}
+              </WordChip>
+            </WordHelpChip>
           ))}
         </div>
       </div>
+      <WordHelpList words={item.words} meanings={meanings} open={helpOpen} lang={lang} />
       <BanglaLine id={`${itemKey}:bn`} text={item.bn} lang={lang} />
     </div>
   );
@@ -162,7 +189,7 @@ export function FixBridgeGame({ item, itemKey, lang, status, attempt, onReady, o
             lang={lang}
             shakeKey={attempt}
             onClick={() => choose(verb)}
-            className="min-h-16 bg-amber-50"
+            className="min-h-16"
           />
         ))}
       </div>
@@ -260,18 +287,25 @@ function evaluateCamera(item: CameraItem, typed: string): AnswerResult {
   const body: Bilingual = { en: `**${sentence}**`, bn: `**${sentence}** (${item.bangla})` };
   if (matchesTyped(typed, accepted)) return { correct: true, body };
   const value = normalizeTyped(typed);
-  const hint = value.startsWith("do ")
-    ? M1_UI.cameraOneWord
-    : accepted.some((answer) => value === `${answer}s` || value === `${answer}es`)
-      ? M1_UI.cameraNoS
-      : M1_UI.cameraLook;
+  const trap = item.traps?.find((entry) => normalizeTyped(entry.text) === value);
+  const hint = trap
+    ? trap.hint
+    : value.startsWith("do ")
+      ? M1_UI.cameraOneWord
+      : accepted.some((answer) => value === `${answer}s` || value === `${answer}es`)
+        ? M1_UI.cameraNoS
+        : M1_UI.cameraLook;
   return { correct: false, hint, reveal: body };
 }
 
 export function ActionCameraGame({ item, itemKey, lang, status, attempt, onReady, onAnswer }: GameProps<CameraItem>) {
   const reduceMotion = useReducedMotion();
   const [text, setText] = useState("");
+  const [helpOpen, toggleHelp] = useWordHelpOpen(itemKey);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { words: helpWords, meanings: helpMeanings } = wordHelpForCamera(item);
+  const helpTip = item.helpTip ? pick(item.helpTip, lang) : pick(PG_UI.cameraHelpTip, lang);
+  const helpAvailable = hasWordHelp(helpMeanings) || Boolean(helpTip);
   const done = isDone(status);
   const locked = status !== "answering";
 
@@ -315,6 +349,19 @@ export function ActionCameraGame({ item, itemKey, lang, status, attempt, onReady
           </BanglaStrip>
         </div>
       </div>
+
+      {done ? null : (
+        <div className="space-y-2">
+          <WordHelpToggle open={helpOpen} onToggle={toggleHelp} lang={lang} available={helpAvailable} />
+          <WordHelpList
+            words={helpWords}
+            meanings={helpMeanings}
+            open={helpOpen}
+            lang={lang}
+            tip={helpTip}
+          />
+        </div>
+      )}
 
       <GameFrame
         tone="sky"

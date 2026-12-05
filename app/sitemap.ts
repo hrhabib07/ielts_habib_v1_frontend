@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getPublishedBlogPosts } from "@/lib/blog-data";
 import { PROGRAM_SEO_PAGES } from "@/lib/seo-data";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+
+/** Refresh so newly dated blog posts enter the sitemap without a full redeploy. */
+export const revalidate = 300;
 
 /** Public marketing, blog, and legal pages only. No auth, dashboard, API, or player routes. */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -96,10 +99,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  const blogPosts: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+  const blogPosts: MetadataRoute.Sitemap = getPublishedBlogPosts().map((post) => ({
     url: `${base}/blog/${post.slug}`,
     lastModified: new Date(post.updatedAt),
-    changeFrequency: "monthly" as const,
+    changeFrequency: "weekly" as const,
     priority: 0.75,
   }));
 

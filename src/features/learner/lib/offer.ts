@@ -10,7 +10,7 @@ export const DOUBLE_DURATION_ENDS_AT = Date.parse("2026-11-30T18:00:00.000Z");
 /** Mirrors backend `v2Offer.util.ts`: the Legacy Learner badge closes at the first moment of 1 January 2027 (Dhaka). */
 export const LEGACY_BADGE_ENDS_AT = Date.parse("2026-12-31T18:00:00.000Z");
 
-/** The full Person game; before payment only its first game is played, saved as `PERSON_TASTE_ID`. */
+/** Full Person playground id. Legacy taste id kept for older progress rows. */
 export const PERSON_GAME_ID = "level-1-playground-person";
 export const PERSON_TASTE_ID = "level-1-playground-person-taste";
 

@@ -29,6 +29,7 @@ export type ChatMissionFinalTestResult = {
   answers: Record<string, string>;
   submittedAt: number;
   timedOut: boolean;
+  order?: string[];
 };
 
 export type ChatMissionFinalTestAttempt = {
@@ -93,10 +94,22 @@ export type ChatMissionState =
       partials: ChatMissionPartials;
       finalTest: {
         official: ChatMissionFinalTestResult | null;
+        officialAttemptCount?: number;
         inProgress: ChatMissionFinalTestAttempt | null;
         practiceBest: number | null;
         practiceCount: number;
       };
+      /** Per-test records (Level 1 + Level 2). Older caches may omit this. */
+      finalTests?: Record<
+        string,
+        {
+          official: ChatMissionFinalTestResult | null;
+          officialAttemptCount?: number;
+          inProgress: ChatMissionFinalTestAttempt | null;
+          practiceBest: number | null;
+          practiceCount: number;
+        }
+      >;
     };
 
 /** Only the fields sent are saved: sign-up sends the name alone, Bhaiya or Apu comes later. */
@@ -198,11 +211,27 @@ export async function submitChatMissionFinalTest(input: {
   result: Omit<ChatMissionFinalTestResult, "submittedAt">;
 }): Promise<{
   official: ChatMissionFinalTestResult | null;
+  /** This submit's result (official tries). Null for practice. */
+  attempt: ChatMissionFinalTestResult | null;
+  officialAttemptCount: number;
   practiceBest: number | null;
   practiceCount: number;
 }> {
   const res = await apiClient.post<
-    ApiResponse<{ official: ChatMissionFinalTestResult | null; practiceBest: number | null; practiceCount: number }>
+    ApiResponse<{
+      official: ChatMissionFinalTestResult | null;
+      attempt?: ChatMissionFinalTestResult | null;
+      officialAttemptCount?: number;
+      practiceBest: number | null;
+      practiceCount: number;
+    }>
   >(`${BASE}/me/final-test/submit`, input);
-  return res.data.data;
+  const data = res.data.data;
+  return {
+    official: data.official,
+    attempt: data.attempt ?? null,
+    officialAttemptCount: data.officialAttemptCount ?? (data.official ? 1 : 0),
+    practiceBest: data.practiceBest,
+    practiceCount: data.practiceCount,
+  };
 }

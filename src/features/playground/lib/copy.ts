@@ -43,6 +43,13 @@ export const PG_UI = {
   brave: { en: "Brave answer!", bn: "সাহসী উত্তর!" },
   subjectTag: { en: "Subject", bn: "Subject" },
   showMeaning: { en: "Show Bangla meaning", bn: "বাংলা অর্থ দেখুন" },
+  wordHelp: { en: "Word help", bn: "শব্দের অর্থ" },
+  hideWordHelp: { en: "Hide word help", bn: "অর্থ লুকান" },
+  wordHelpTitle: { en: "Word meanings", bn: "শব্দের অর্থ" },
+  cameraHelpTip: {
+    en: "Read the known words. Then type only the action you see in the picture.",
+    bn: "জানা শব্দগুলো পড়ুন। তারপর শুধু ছবির কাজটি লিখুন।",
+  },
   listen: { en: "Listen", bn: "শুনুন" },
   listenSlow: { en: "Listen slowly", bn: "ধীরে শুনুন" },
   autoVoiceOn: { en: "Auto voice on", bn: "অটো ভয়েস চালু" },
