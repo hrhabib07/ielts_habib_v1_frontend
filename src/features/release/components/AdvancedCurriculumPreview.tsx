@@ -28,20 +28,20 @@ export function AdvancedCurriculumPreview({
       : "31 March 2027";
 
   return (
-    <section className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
+    <section className="rounded-2xl border-2 border-b-4 border-emerald-200 bg-emerald-50/80 p-4">
+      <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-800">
         {bn ? "Advanced · Level 11-21" : "Advanced · Levels 11-21"}
       </p>
-      <h3 className="mt-1 text-base font-semibold text-emerald-950">
+      <h3 className="mt-1 text-base font-black text-emerald-950">
         {bn ? "সাবস্ক্রাইব করলে যা শিখবে" : "What you will learn if you take this"}
       </h3>
-      <p className="mt-2 text-sm text-emerald-950/90">{pick(ADVANCED_PATH_INTRO, lang)}</p>
+      <p className="mt-2 text-sm font-semibold text-emerald-950/90">{pick(ADVANCED_PATH_INTRO, lang)}</p>
 
       <ol className="mt-4 space-y-3">
         {ADVANCED_CURRICULUM.map((level) => (
           <li
             key={level.number}
-            className="rounded-xl border border-emerald-100 bg-white px-3 py-2.5"
+            className="rounded-2xl border-2 border-b-4 border-emerald-100 bg-white px-3 py-2.5"
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-emerald-700 px-1.5 py-0.5 text-[11px] font-bold text-white">

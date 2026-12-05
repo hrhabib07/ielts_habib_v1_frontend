@@ -20,6 +20,15 @@ import {
 } from "@/src/lib/api/chatMission";
 import { graduateReleaseLevel10 } from "@/src/lib/api/release";
 import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
+import {
+  GAME_CARD,
+  GAME_EYEBROW,
+  GAME_PAGE,
+  GAME_SECONDARY_BTN,
+} from "@/src/lib/game-chrome";
+import { LANG_FACE } from "@/src/features/chat-lesson/lib/uiCopy";
+import { useLessonLanguage } from "@/src/features/chat-lesson/hooks/useLessonLanguage";
+import { cn } from "@/lib/utils";
 
 const TEST_ID = LEVEL_10_FINAL_TEST.id;
 const BACK = "/player";
@@ -184,18 +193,24 @@ function useLevel10FinalTestStore(ctx: MissionShellContext): FinalTestStore {
 
 function BossScreen({ ctx }: { ctx: MissionShellContext }) {
   const store = useLevel10FinalTestStore(ctx);
+  const lang = useLessonLanguage();
+  const face = LANG_FACE[lang];
   return (
     <FinalTestStoreProvider store={store}>
-      <div className="mx-auto max-w-3xl px-4 py-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-          Level 10 · Tense Graduation
-        </p>
-        <h1 className="mt-2 text-2xl font-semibold text-slate-900">You learned 12 tenses. Now prove it.</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          New mixed questions · about 70% tenses, 30% basics. Pass at 70% (7/10). Weak topic tags send you back to the
-          right level. Pass opens your certificate checkout.
-        </p>
-        <div className="mt-6">
+      <div className={cn(GAME_PAGE, "px-4 py-6")}>
+        <div className="mx-auto max-w-3xl space-y-4">
+          <div className={cn(GAME_CARD, "p-5 sm:p-6")}>
+            <p className={cn(face, GAME_EYEBROW, "text-amber-800")}>
+              Level 10 · Tense Graduation
+            </p>
+            <h1 className={cn(face, "mt-2 text-2xl font-black text-slate-900")}>
+              You learned 12 tenses. Now prove it.
+            </h1>
+            <p className={cn(face, "mt-2 text-sm font-semibold text-slate-600")}>
+              New mixed questions · about 70% tenses, 30% basics. Pass at 70% (7/10). Weak topic tags send you back to
+              the right level. Pass opens your certificate checkout.
+            </p>
+          </div>
           <FinalTestPlayer test={LEVEL_10_FINAL_TEST} backHref={BACK} practiceHref={practiceHref} />
         </div>
       </div>
@@ -206,14 +221,16 @@ function BossScreen({ ctx }: { ctx: MissionShellContext }) {
 export function Level10BossClient() {
   if (!RELEASE_V2_UI_ENABLED) {
     return (
-      <main className="mx-auto max-w-lg px-4 py-16 text-center">
-        <h1 className="text-2xl font-semibold text-slate-900">Level 10 is not live yet</h1>
-        <p className="mt-3 text-sm text-slate-600">
-          Turn on release tester mode to try Tense Graduation. Until then, keep testing Levels 1-9.
-        </p>
-        <Link href="/player" className="mt-6 inline-block text-sm font-medium text-slate-900 underline">
-          Back to levels
-        </Link>
+      <main className={cn(GAME_PAGE, "px-4 py-16")}>
+        <div className={cn(GAME_CARD, "mx-auto max-w-lg p-6 text-center")}>
+          <h1 className="text-2xl font-black text-slate-900">Level 10 is not live yet</h1>
+          <p className="mt-3 text-sm font-semibold text-slate-600">
+            Turn on release tester mode to try Tense Graduation. Until then, keep testing Levels 1-9.
+          </p>
+          <Link href="/player" className={cn(GAME_SECONDARY_BTN, "mt-6")}>
+            Back to levels
+          </Link>
+        </div>
       </main>
     );
   }

@@ -16,8 +16,13 @@ import { useCheckoutCopy } from "@/src/hooks/useLocalizedCopy";
 import { useUiLocale } from "@/src/contexts/UiLocaleContext";
 import { waitForClientAuthReady } from "@/src/lib/auth-session-ready";
 import type { CurrentUser } from "@/src/lib/auth-server";
-import { Button } from "@/components/ui/button";
 import { brandStatus } from "@/src/lib/brand-theme";
+import {
+  GAME_CARD,
+  GAME_PAGE,
+  GAME_PRIMARY_BTN,
+  GAME_SECONDARY_BTN,
+} from "@/src/lib/game-chrome";
 import { cn } from "@/lib/utils";
 
 const PAYMENT_BOOT_WAIT_MS = 2000;
@@ -138,8 +143,8 @@ export function CheckoutContent({
 
   if (bootLoading) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+      <div className={cn(GAME_PAGE, "flex items-center justify-center")}>
+        <Loader2 className="h-8 w-8 animate-spin text-accent" />
       </div>
     );
   }
@@ -148,19 +153,23 @@ export function CheckoutContent({
     return (
       <div
         className={cn(
+          GAME_PAGE,
           "mx-auto max-w-lg px-4 py-16 text-center",
           bn && "font-bengali",
         )}
       >
-        <p className="text-destructive">
-          {pricingError ?? (bn ? "মূল্য পাওয়া যায়নি" : "Pricing unavailable")}
-        </p>
-        <Button
-          className="mt-4 rounded-xl"
-          onClick={() => void loadPricing(false)}
-        >
-          {bn ? "আবার চেষ্টা করুন" : "Try again"}
-        </Button>
+        <div className={cn(GAME_CARD, "space-y-4 p-6")}>
+          <p className="font-bold text-destructive">
+            {pricingError ?? (bn ? "মূল্য পাওয়া যায়নি" : "Pricing unavailable")}
+          </p>
+          <button
+            type="button"
+            className={GAME_PRIMARY_BTN}
+            onClick={() => void loadPricing(false)}
+          >
+            {bn ? "আবার চেষ্টা করুন" : "Try again"}
+          </button>
+        </div>
       </div>
     );
   }
@@ -169,6 +178,7 @@ export function CheckoutContent({
     return (
       <div
         className={cn(
+          GAME_PAGE,
           "mx-auto max-w-3xl space-y-6 px-4 py-8 md:py-12",
           bn && "font-bengali",
         )}
@@ -180,18 +190,17 @@ export function CheckoutContent({
         {hasActiveAccess ? (
           <div
             className={cn(
-              "rounded-3xl border p-8 text-center",
+              GAME_CARD,
+              "p-8 text-center",
               brandStatus.success.card,
             )}
           >
-            <h2 className="text-xl font-bold text-foreground">
+            <h2 className="text-xl font-black text-foreground">
               {bn ? "প্রিমিয়াম অ্যাক্সেস সক্রিয়" : "Premium access is active"}
             </h2>
-            <Button asChild className="mt-4 rounded-xl">
-              <Link href="/player">
-                {bn ? "খেলা চালিয়ে যান" : "Continue playing"}
-              </Link>
-            </Button>
+            <Link href="/player" className={cn(GAME_PRIMARY_BTN, "mt-4")}>
+              {bn ? "খেলা চালিয়ে যান" : "Continue playing"}
+            </Link>
           </div>
         ) : null}
       </div>
@@ -202,35 +211,33 @@ export function CheckoutContent({
     return (
       <div
         className={cn(
+          GAME_PAGE,
           "mx-auto max-w-lg px-4 py-16 text-center",
           bn && "font-bengali",
         )}
       >
-        <Loader2 className="mx-auto h-8 w-8 animate-spin text-muted-foreground" />
-        <p className="mt-4 text-sm text-muted-foreground">{copy.sessionPreparing}</p>
-        <Button asChild variant="outline" className="mt-6 rounded-xl">
-          <Link href="/payment/confirmation">{copy.statusNext}</Link>
-        </Button>
+        <Loader2 className="mx-auto h-8 w-8 animate-spin text-accent" />
+        <p className="mt-4 text-sm font-semibold text-muted-foreground">{copy.sessionPreparing}</p>
+        <Link href="/payment/confirmation" className={cn(GAME_SECONDARY_BTN, "mt-6")}>
+          {copy.statusNext}
+        </Link>
       </div>
     );
   }
 
   return (
     <div
-      className={cn(
-        "relative isolate overflow-x-hidden bg-[radial-gradient(120%_80%_at_50%_-10%,#dbeafe_0%,transparent_42%)]",
-        bn && "font-bengali",
-      )}
+      className={cn(GAME_PAGE, "overflow-x-hidden", bn && "font-bengali")}
       lang={locale}
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(148,163,184,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.08)_1px,transparent_1px)] bg-[size:28px_28px] opacity-50"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,rgba(30,58,138,0.1)_1px,transparent_0)] bg-[length:22px_22px] opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]"
       />
 
       <div className="mx-auto max-w-xl space-y-5 px-4 py-6 sm:max-w-2xl sm:px-6 sm:py-10">
         {forceCheckoutForm && isTestPending ? (
-          <p className="text-center text-xs font-semibold text-amber-700 dark:text-amber-300">
+          <p className="text-center text-xs font-black text-amber-700">
             QA test mode: you can submit again. This will not create a real Founder purchase.
           </p>
         ) : null}
@@ -242,10 +249,7 @@ export function CheckoutContent({
           />
         ) : null}
 
-        <div
-          id="bkash-checkout"
-          className="scroll-mt-24 overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 p-4 shadow-[0_24px_60px_-36px_rgba(15,23,42,0.35)] sm:p-6 dark:border-slate-700 dark:bg-slate-900/90"
-        >
+        <div id="bkash-checkout" className={cn(GAME_CARD, "scroll-mt-24 p-4 sm:p-6")}>
           <BkashCheckoutForm
             pricing={pricing}
             onClose={() => router.push("/pricing")}
