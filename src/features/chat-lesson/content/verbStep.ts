@@ -37,18 +37,18 @@ export const VERB_STEP: ChatLessonStep = {
           bn: "এখানে eat, play, read এবং sleep হলো Verb। এগুলো দিয়ে বোঝা যায় কেউ কী করে।",
         },
         {
-          en: "You may see an **-s** on some Verbs, like “Rahim learns”. Don't worry about it now. You will learn why in a later mission.",
-          bn: "কিছু Verb-এর শেষে -s দেখতে পারেন, যেমন “Rahim learns”। এখন এটা নিয়ে চিন্তা করবেন না। কেন -s বসে, তা পরের একটি মিশনে শিখবেন।",
+          en: "You may see an **-s** on some Verbs, like “Ibrahim learns”. Don't worry about it now. You will learn why in a later mission.",
+          bn: "কিছু Verb-এর শেষে -s দেখতে পারেন, যেমন “Ibrahim learns”। এখন এটা নিয়ে চিন্তা করবেন না। কেন -s বসে, তা পরের একটি মিশনে শিখবেন।",
         },
       ],
       questions: [
         {
-          id: "q-verb-rafi-morning",
+          id: "q-verb-Abdullah-morning",
           prompt: {
-            en: "Rafi wants to describe what he does every morning. Which word can he use to show an action?",
-            bn: "রাফি প্রতিদিন সকালে সে কী করে, তা বোঝাতে চায়। কাজ বোঝানোর জন্য সে কোন শব্দটি ব্যবহার করতে পারে?",
+            en: "Abdullah wants to describe what he does every morning. Which word can he use to show an action?",
+            bn: "আবদুল্লাহ প্রতিদিন সকালে সে কী করে, তা বোঝাতে চায়। কাজ বোঝানোর জন্য সে কোন শব্দটি ব্যবহার করতে পারে?",
           },
-          options: options(["Morning", "সকাল"], ["Study", "পড়াশোনা করা"], ["Rafi", "রাফি"]),
+          options: options(["Morning", "সকাল"], ["Study", "পড়াশোনা করা"], ["Abdullah", "আবদুল্লাহ"]),
           englishOptions: true,
           correctOptionId: "b",
           praise: PRAISE.correct,
@@ -184,10 +184,10 @@ export const VERB_STEP: ChatLessonStep = {
       ],
       questions: [
         {
-          id: "q-verb-rafi-water",
+          id: "q-verb-Abdullah-water",
           prompt: {
-            en: "Rafi is thirsty. Which Verb does he need?",
-            bn: "রাফির পিপাসা পেয়েছে। তার কোন Verb দরকার?",
+            en: "Abdullah is thirsty. Which Verb does he need?",
+            bn: "আবদুল্লাহর পিপাসা পেয়েছে। তার কোন Verb দরকার?",
           },
           options: options(["Eat", "খাওয়া"], ["Drink", "পান করা"], ["Write", "লেখা"]),
           englishOptions: true,
@@ -223,10 +223,10 @@ export const VERB_STEP: ChatLessonStep = {
           },
         },
         {
-          id: "q-verb-mina-paper",
+          id: "q-verb-Aisha-paper",
           prompt: {
-            en: "Mina wants to put her ideas on paper. Which Verb can she use?",
-            bn: "মিনা তার চিন্তাগুলো কাগজে লিখতে চায়। সে কোন Verb ব্যবহার করতে পারে?",
+            en: "Aisha wants to put her ideas on paper. Which Verb can she use?",
+            bn: "আয়শা তার চিন্তাগুলো কাগজে লিখতে চায়। সে কোন Verb ব্যবহার করতে পারে?",
           },
           options: options(["Sleep", "ঘুমানো"], ["Eat", "খাওয়া"], ["Write", "লেখা"]),
           englishOptions: true,
@@ -349,7 +349,7 @@ export const VERB_STEP: ChatLessonStep = {
               [
                 { en: "He / She / It, one person or thing", bn: "He / She / It, একজন বা একটি" },
                 "is",
-                { en: "Rafi is tall. The rice is hot.", bn: "Rafi is tall. (রাফি লম্বা।) The rice is hot. (ভাত গরম।)" },
+                { en: "Abdullah is tall. The rice is hot.", bn: "Abdullah is tall. (আবদুল্লাহ লম্বা।) The rice is hot. (ভাত গরম।)" },
               ],
               [
                 { en: "We / You / They, more than one", bn: "We / You / They, একাধিক" },

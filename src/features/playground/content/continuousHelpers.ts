@@ -22,7 +22,7 @@ export function beFor(subject: string): "am" | "is" | "are" {
   return "is";
 }
 
-/** `[Subject, helper]` such as `["Rafi", "is"]`, `["We", "were"]` or `["I", "will be"]`. */
+/** `[Subject, helper]` such as `["Abdullah", "is"]`, `["We", "were"]` or `["I", "will be"]`. */
 export type HelperPair = readonly [subject: string, helper: string];
 
 /** Expected typed slips (any case) that share one hint. */

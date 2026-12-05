@@ -44,11 +44,11 @@ function spot(
 }
 
 const ARTICLE_SPOT: SpotlightItem[] = [
-  spot("rafi-bike", ["Rafi", "has", "a", "bike."], 2, [3], "রাফির একটি বাইক আছে।", {
+  spot("Abdullah-bike", ["Abdullah", "has", "a", "bike."], 2, [3], "আবদুল্লাহর একটি বাইক আছে।", {
     en: "A sits before the Noun bike. It means one bike.",
     bn: "A Noun bike-এর আগে বসেছে। এর মানে একটি বাইক।",
   }),
-  spot("mina-apple", ["Mina", "eats", "an", "apple."], 2, [3], "মিনা একটি আপেল খায়।", {
+  spot("Aisha-apple", ["Aisha", "eats", "an", "apple."], 2, [3], "আয়শা একটি আপেল খায়।", {
     en: "An sits before apple, which starts with a vowel sound.",
     bn: "An বসেছে apple-এর আগে, যা vowel sound দিয়ে শুরু।",
   }),
@@ -76,7 +76,7 @@ const ARTICLE_SPOT: SpotlightItem[] = [
     en: "An sits before old, and old has a vowel sound. That only points.",
     bn: "An বসেছে old-এর আগে, আর old-এ vowel sound আছে। That শুধু দেখায়।",
   }),
-  spot("mina-tea", ["Mina", "drinks", "the", "tea."], 2, [3], "মিনা চা-টা পান করছে।", {
+  spot("Aisha-tea", ["Aisha", "drinks", "the", "tea."], 2, [3], "আয়শা চা-টা পান করছে।", {
     en: "The sits before tea. It means the exact tea we know.",
     bn: "The বসেছে tea-এর আগে। এর মানে আমাদের জানা নির্দিষ্ট চা।",
   }),
@@ -84,7 +84,7 @@ const ARTICLE_SPOT: SpotlightItem[] = [
     en: "An sits before honest. The h is silent, so it starts with a vowel sound.",
     bn: "An বসেছে honest-এর আগে। h শোনা যায় না, তাই vowel sound।",
   }),
-  spot("cricket-park", ["Rafi", "plays", "cricket", "in", "the", "park."], 4, [2, 5], "রাফি পার্কে ক্রিকেট খেলে।", {
+  spot("cricket-park", ["Abdullah", "plays", "cricket", "in", "the", "park."], 4, [2, 5], "আবদুল্লাহ পার্কে ক্রিকেট খেলে।", {
     en: "The sits before park. Cricket takes no article here.",
     bn: "The বসেছে park-এর আগে। এখানে cricket-এর আগে article নেই।",
   }),
@@ -129,16 +129,16 @@ function pickItem(
 }
 
 const A_AN_PICK: NameSwapItem[] = [
-  pickItem("orange", "Rafi eats", "orange every morning.", "an", "রাফি প্রতিদিন সকালে একটি কমলা খায়।", {
+  pickItem("orange", "Abdullah eats", "orange every morning.", "an", "আবদুল্লাহ প্রতিদিন সকালে একটি কমলা খায়।", {
     en: "Orange starts with the vowel sound o: an orange.",
     bn: "Orange শুরু হয় vowel sound o দিয়ে: an orange।",
   }),
   pickItem(
     "university",
-    "Mina studies at",
+    "Aisha studies at",
     "university in Dhaka.",
     "a",
-    "মিনা ঢাকার একটি বিশ্ববিদ্যালয়ে পড়ে।",
+    "আয়শা ঢাকার একটি বিশ্ববিদ্যালয়ে পড়ে।",
     { en: "University starts with the sound yoo, a consonant sound: a university.", bn: "University শুরু হয় ইউ শব্দে, এটি consonant sound: a university।" },
     { en: "Do not trust the letter u. What do you hear first? Yoo. That is a consonant sound.", bn: "u অক্ষরে ভরসা করবেন না। প্রথমে কী শোনেন? ইউ। এটি consonant sound।" },
   ),
@@ -176,11 +176,11 @@ const A_AN_PICK: NameSwapItem[] = [
     en: "The word right after the article is old, a vowel sound: an old bus.",
     bn: "Article-এর ঠিক পরের শব্দ old, vowel sound: an old bus।",
   }),
-  pickItem("big-mango", "Mina has", "big mango.", "a", "মিনার কাছে একটি বড় আম আছে।", {
+  pickItem("big-mango", "Aisha has", "big mango.", "a", "আয়েশার কাছে একটি বড় আম আছে।", {
     en: "The next word is big, a consonant sound: a big mango. Mango does not decide.",
     bn: "পরের শব্দ big, consonant sound: a big mango। Mango ঠিক করে না।",
   }),
-  pickItem("honest", "Rafi is", "honest boy.", "an", "রাফি একজন সৎ ছেলে।", {
+  pickItem("honest", "Abdullah is", "honest boy.", "an", "আবদুল্লাহ একজন সৎ ছেলে।", {
     en: "Honest starts with a silent h, so you hear a vowel sound: an honest boy.",
     bn: "Honest শুরু হয় নীরব h দিয়ে, তাই শোনা যায় vowel sound: an honest boy।",
   }),
@@ -336,7 +336,7 @@ export const A_AN_PLAYGROUND: Playground = {
       instruction: { en: "Tap the article.", bn: "Article-এ ট্যাপ করুন।" },
       rule: {
         text: { en: "An article is a, an or the. It sits before a Noun.", bn: "Article হলো a, an বা the। এটি Noun-এর আগে বসে।" },
-        example: "Rafi has a bike.",
+        example: "Abdullah has a bike.",
         mark: "a",
       },
       pick: 5,

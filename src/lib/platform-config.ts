@@ -49,7 +49,7 @@ export const CONTENT_PAUSE_AFTER_MISSION_ORDER = 15;
 
 /**
  * Dec 2026 release (placement, Level 10, finisher offer, blurred cert).
- * Keep off on live until Habib finishes QA.
+ * Production student product: set to `on` (with backend twin).
  * Env `NEXT_PUBLIC_GAMLISH_RELEASE_V2_MODE`: off | testers | on
  * Backend twin: `GAMLISH_RELEASE_V2_MODE` (+ optional tester emails).
  */

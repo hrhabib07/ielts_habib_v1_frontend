@@ -24,7 +24,12 @@ export type ConversionFunnelEventName =
   | "pricing_viewed"
   | "trxid_submitted"
   | "paid"
-  | "level_completed";
+  | "level_completed"
+  | "placement_done"
+  | "first_lesson_done"
+  | "level_10_done"
+  | "payment_started"
+  | "payment_approved";
 
 export type ConversionFunnelSource =
   | "meta_ad"

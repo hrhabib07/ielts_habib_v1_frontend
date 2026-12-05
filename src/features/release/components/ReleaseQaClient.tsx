@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   createReleaseTesters,
   extendReleaseDeadline,
@@ -13,7 +14,8 @@ import {
   type ReleaseState,
 } from "@/src/lib/api/release";
 import { getApiErrorMessage } from "@/src/lib/api-error";
-import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
+import { RELEASE_V2_UI_ENABLED, releaseV2Mode } from "@/src/lib/platform-config";
+import { useAuth } from "@/src/hooks/useAuth";
 
 function formatCountdown(ms: number): string {
   const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -23,7 +25,11 @@ function formatCountdown(ms: number): string {
   return `${days}d ${hours}h ${mins}m`;
 }
 
+/** Admin-only ops tools. Hidden from students when release mode is on. */
 export function ReleaseQaClient() {
+  const { user, isLoading, isAuthenticated } = useAuth();
+  const mode = releaseV2Mode();
+  const isAdmin = user?.role === "ADMIN";
   const [state, setState] = useState<ReleaseState | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -45,24 +51,49 @@ export function ReleaseQaClient() {
   }, []);
 
   useEffect(() => {
-    if (!RELEASE_V2_UI_ENABLED) return;
+    if (!RELEASE_V2_UI_ENABLED || !isAdmin) return;
     void reload();
-  }, [reload]);
+  }, [reload, isAdmin]);
 
   if (!RELEASE_V2_UI_ENABLED) {
     return (
       <main className="mx-auto max-w-lg px-4 py-16 text-center">
-        <h1 className="text-2xl font-semibold text-slate-900">Release QA is off</h1>
+        <h1 className="text-2xl font-semibold text-slate-900">Ops tools are off</h1>
+        <Link href="/player" className="mt-6 inline-block text-sm underline">
+          Back to player
+        </Link>
+      </main>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <main className="mx-auto max-w-lg px-4 py-16 text-center">
+        <p className="text-sm text-slate-500">Checking access…</p>
+      </main>
+    );
+  }
+
+  if (!isAuthenticated || !isAdmin) {
+    return (
+      <main className="mx-auto max-w-lg px-4 py-16 text-center">
+        <h1 className="text-2xl font-semibold text-slate-900">Admin only</h1>
         <p className="mt-3 text-sm text-slate-600">
-          Set <code>NEXT_PUBLIC_GAMLISH_RELEASE_V2_MODE=testers</code> on the frontend and{" "}
-          <code>GAMLISH_RELEASE_V2_MODE=testers</code> on the backend to test.
+          Students use the normal game and certificate page. This page is for Habib only.
         </p>
+        <Link
+          href="/player"
+          className="mt-6 inline-block rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
+        >
+          Go to player
+        </Link>
       </main>
     );
   }
 
   const selectedPlan = state?.plans.find((item) => item.code === plan);
   const amountDue = selectedPlan?.priceBdt ?? 0;
+  const allowSimulate = mode !== "on";
 
   async function run(label: string, action: () => Promise<void>) {
     setBusy(true);
@@ -81,13 +112,10 @@ export function ReleaseQaClient() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
-      <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-        Tester only · hidden from live learners
-      </p>
-      <h1 className="mt-2 text-3xl font-semibold text-slate-900">Release payment QA</h1>
+      <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">Admin ops</p>
+      <h1 className="mt-2 text-3xl font-semibold text-slate-900">Release tools</h1>
       <p className="mt-2 text-sm text-slate-600">
-        Fake bKash → admin approve → certificate unlock → email. Live Double Duration stays
-        unchanged while mode is <code>testers</code>.
+        Friend accounts, payment check, certificate PDF. Students never see this page.
       </p>
 
       {error ? (
@@ -106,10 +134,11 @@ export function ReleaseQaClient() {
       ) : (
         <div className="mt-8 space-y-6">
           <section className="rounded-xl border border-slate-200 bg-white p-4">
-            <h2 className="font-semibold text-slate-900">1. Finisher clock</h2>
+            <h2 className="font-semibold text-slate-900">Finisher clock</h2>
             <p className="mt-2 text-sm text-slate-600">
-              Deadline: {new Date(state.finisher.deadlineAt).toLocaleString("en-GB", { timeZone: "Asia/Dhaka" })}{" "}
-              (Dhaka)
+              {state.finisher.started && state.finisher.deadlineAt
+                ? `Deadline: ${new Date(state.finisher.deadlineAt).toLocaleString("en-GB", { timeZone: "Asia/Dhaka" })} (Dhaka)`
+                : "Clock not started yet."}
             </p>
             <p className="mt-1 text-sm text-slate-600">
               Remaining: {formatCountdown(state.finisher.msRemaining)} · Founding price now: ৳
@@ -131,114 +160,90 @@ export function ReleaseQaClient() {
             ) : null}
           </section>
 
+          {allowSimulate ? (
+            <section className="rounded-xl border border-slate-200 bg-white p-4">
+              <h2 className="font-semibold text-slate-900">Simulate graduation (testers mode only)</h2>
+              <button
+                type="button"
+                disabled={busy || Boolean(state.certificate)}
+                className="mt-3 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+                onClick={() =>
+                  void run("Locked certificate created", async () => {
+                    await simulateReleaseGraduation();
+                  })
+                }
+              >
+                {state.certificate ? "Certificate already created" : "Simulate graduation"}
+              </button>
+            </section>
+          ) : null}
+
           <section className="rounded-xl border border-slate-200 bg-white p-4">
-            <h2 className="font-semibold text-slate-900">2. Simulate Tense Graduation</h2>
+            <h2 className="font-semibold text-slate-900">Certificate PDF</h2>
             <p className="mt-2 text-sm text-slate-600">
-              Creates a locked certificate so you can test checkout before Level 10 ships.
+              Status: {state.certificate?.downloadStatus ?? "none"} · bKash:{" "}
+              <strong>{state.bkashNumber || "(set in admin pricing)"}</strong>
             </p>
-            <button
-              type="button"
-              disabled={busy || Boolean(state.certificate)}
-              className="mt-3 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
-              onClick={() =>
-                void run("Locked certificate created", async () => {
-                  await simulateReleaseGraduation();
-                })
-              }
-            >
-              {state.certificate ? "Certificate already created" : "Simulate graduation"}
-            </button>
             {state.certificate ? (
-              <div className="mt-3 text-sm text-slate-700">
-                <p>
-                  {state.certificate.officialName} · {state.certificate.certificateId}
-                </p>
-                <p>
-                  Status:{" "}
-                  <strong>{state.certificate.downloadStatus}</strong>
-                  {state.certificate.blurred ? " (sample watermark)" : " (clear download)"}
-                </p>
-                <button
-                  type="button"
-                  disabled={busy}
-                  className="mt-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 disabled:opacity-50"
-                  onClick={() =>
-                    void run("PDF opened", async () => {
-                      const { blob } = await fetchReleaseCertificatePdf();
-                      const url = URL.createObjectURL(blob);
-                      window.open(url, "_blank", "noopener,noreferrer");
-                    })
-                  }
-                >
-                  Open certificate PDF
-                </button>
-              </div>
-            ) : null}
+              <button
+                type="button"
+                disabled={busy}
+                className="mt-3 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+                onClick={() =>
+                  void run("PDF opened", async () => {
+                    const { blob } = await fetchReleaseCertificatePdf();
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank", "noopener,noreferrer");
+                  })
+                }
+              >
+                Open certificate PDF
+              </button>
+            ) : (
+              <p className="mt-2 text-sm text-slate-500">
+                Pass Level 10 (or simulate in testers mode) first.
+              </p>
+            )}
           </section>
 
           <section className="rounded-xl border border-slate-200 bg-white p-4">
-            <h2 className="font-semibold text-slate-900">3. Fake bKash payment</h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Send to <strong>{state.bkashNumber || "(set bKash number in admin pricing)"}</strong>. Use any
-              unused TrxID for QA.
-            </p>
-            <div className="mt-3 space-y-2">
+            <h2 className="font-semibold text-slate-900">Submit payment (self-check)</h2>
+            <div className="mt-3 flex flex-wrap gap-2">
               {state.plans.map((item) => (
-                <label
+                <button
                   key={item.code}
-                  className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-3 ${
-                    plan === item.code ? "border-slate-900 bg-slate-50" : "border-slate-200"
-                  }`}
+                  type="button"
+                  onClick={() => setPlan(item.code)}
+                  className={
+                    plan === item.code
+                      ? "rounded-lg bg-slate-900 px-3 py-1.5 text-sm text-white"
+                      : "rounded-lg border border-slate-200 px-3 py-1.5 text-sm"
+                  }
                 >
-                  <input
-                    type="radio"
-                    name="plan"
-                    checked={plan === item.code}
-                    onChange={() => setPlan(item.code)}
-                    className="mt-1"
-                  />
-                  <span>
-                    <span className="block font-medium text-slate-900">{item.title}</span>
-                    <span className="block text-sm text-slate-600">
-                      ৳{item.priceBdt}
-                      {item.listPriceBdt ? (
-                        <>
-                          {" "}
-                          <span className="text-slate-400 line-through">৳{item.listPriceBdt}</span>
-                        </>
-                      ) : null}
-                      {item.highlighted ? " · highlighted founding offer" : null}
-                    </span>
-                  </span>
-                </label>
+                  {item.title} · ৳{item.priceBdt}
+                </button>
               ))}
             </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <label className="text-sm text-slate-700">
-                Your bKash number
-                <input
-                  value={senderNumber}
-                  onChange={(e) => setSenderNumber(e.target.value)}
-                  placeholder="01XXXXXXXXX"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
-                />
-              </label>
-              <label className="text-sm text-slate-700">
-                Transaction ID
-                <input
-                  value={transactionId}
-                  onChange={(e) => setTransactionId(e.target.value)}
-                  placeholder="FAKETRX123"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
-                />
-              </label>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              <input
+                value={senderNumber}
+                onChange={(e) => setSenderNumber(e.target.value)}
+                placeholder="01XXXXXXXXX"
+                className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+              />
+              <input
+                value={transactionId}
+                onChange={(e) => setTransactionId(e.target.value)}
+                placeholder="TrxID"
+                className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+              />
             </div>
             <button
               type="button"
-              disabled={busy || !state.certificate || Boolean(state.pendingPayment)}
-              className="mt-4 rounded-lg bg-emerald-700 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+              disabled={busy || !state.certificate}
+              className="mt-3 rounded-lg bg-emerald-700 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
               onClick={() =>
-                void run("Payment submitted. Approve it on admin.", async () => {
+                void run("Payment submitted", async () => {
                   await submitReleasePayment({
                     plan,
                     senderNumber,
@@ -248,83 +253,44 @@ export function ReleaseQaClient() {
                 })
               }
             >
-              Submit ৳{amountDue} payment
+              Submit ৳{amountDue}
             </button>
             {state.pendingPayment ? (
-              <p className="mt-3 text-sm text-amber-800">
-                Pending review: {state.pendingPayment.transactionId} · ৳{state.pendingPayment.paidAmount}. Approve
-                on the admin subscription requests page.
+              <p className="mt-2 text-sm text-amber-800">
+                Pending · {state.pendingPayment.transactionId}
               </p>
             ) : null}
           </section>
 
           <section className="rounded-xl border border-slate-200 bg-white p-4">
-            <h2 className="font-semibold text-slate-900">0. Create friend login IDs (admin)</h2>
-            <p className="mt-2 text-sm text-slate-600">
-              No Gmail needed. Friends open <strong>/login</strong>, paste Login ID and Password (same
-              text), then go to <strong>/player/release-qa</strong> or <strong>/player/level/level-10</strong>.
-            </p>
+            <h2 className="font-semibold text-slate-900">Friend accounts (no Gmail)</h2>
             <button
               type="button"
               disabled={busy}
               className="mt-3 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
               onClick={() =>
-                void run("5 friend accounts ready. Copy and send them.", async () => {
+                void run("Accounts ready", async () => {
                   const result = await createReleaseTesters(5);
                   setTesterAccounts(result.accounts);
                 })
               }
             >
-              Generate 5 friend accounts
+              Generate / refresh 5 friend accounts
             </button>
             {testerAccounts ? (
-              <div className="mt-4 space-y-2">
-                <button
-                  type="button"
-                  className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800"
-                  onClick={() => {
-                    const text = testerAccounts
-                      .map(
-                        (a, i) =>
-                          `Friend ${i + 1}\nLogin ID: ${a.loginId}\nPassword: ${a.password}\nOpen: https://www.gamlish.com/login`,
-                      )
-                      .join("\n\n");
-                    void navigator.clipboard.writeText(text);
-                    setMessage("Copied all 5 logins. Paste into WhatsApp.");
-                  }}
-                >
-                  Copy all for WhatsApp
-                </button>
-                <ul className="space-y-2 text-sm text-slate-800">
-                  {testerAccounts.map((account) => (
-                    <li
-                      key={account.loginId}
-                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs"
-                    >
-                      <div>{account.displayName}</div>
-                      <div>ID: {account.loginId}</div>
-                      <div>Pass: {account.password}</div>
-                      <div className="text-slate-500">
-                        {account.created ? "new" : "reset existing"}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="mt-3 space-y-1 text-sm text-slate-700">
+                {testerAccounts.map((account) => (
+                  <li key={account.loginId}>
+                    {account.loginId} · password same as login ID
+                  </li>
+                ))}
+              </ul>
             ) : null}
           </section>
 
-          <section className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-700">
-            <h2 className="font-semibold text-slate-900">Habib checklist</h2>
-            <ol className="mt-2 list-decimal space-y-1 pl-5">
-              <li>Generate 5 friend accounts and send logins</li>
-              <li>Simulate graduation</li>
-              <li>Submit fake bKash</li>
-              <li>Approve on admin</li>
-              <li>Reload this page · certificate should say unlocked</li>
-              <li>Check Resend / inbox for Advanced refund-promise email</li>
-            </ol>
-          </section>
+          <Link href="/player/graduation" className="inline-block text-sm underline">
+            Open student graduation page
+          </Link>
         </div>
       )}
     </main>

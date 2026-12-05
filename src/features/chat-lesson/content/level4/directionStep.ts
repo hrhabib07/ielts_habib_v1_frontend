@@ -20,8 +20,8 @@ export const DIRECTION_STEP: ChatLessonStep = {
       title: { en: "To and from", bn: "To আর from" },
       messages: [
         {
-          en: "Mina: “Where are you going?” Rafi: “From home to school!”",
-          bn: "মিনা: “কোথায় যাচ্ছ?” Rafi: “বাসা থেকে স্কুলে!”",
+          en: "Aisha: “Where are you going?” Abdullah: “From home to school!”",
+          bn: "আয়শা: “কোথায় যাচ্ছ?” Abdullah: “বাসা থেকে স্কুলে!”",
         },
         {
           en: "**To** points to the place you are going. **From** points to the place you start.",
@@ -29,8 +29,8 @@ export const DIRECTION_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi walks from home to school.\nThe bus goes from Dhaka to Sylhet.\nMina gets a gift from her uncle.",
-          bn: "রাফি বাসা থেকে স্কুলে হাঁটে।\nবাসটি ঢাকা থেকে সিলেটে যায়।\nমিনা তার চাচার কাছ থেকে একটি উপহার পায়।",
+          en: "Abdullah walks from home to school.\nThe bus goes from Dhaka to Sylhet.\nMina gets a gift from her uncle.",
+          bn: "আবদুল্লাহ বাসা থেকে স্কুলে হাঁটে।\nবাসটি ঢাকা থেকে সিলেটে যায়।\nআয়শা তার চাচার কাছ থেকে একটি উপহার পায়।",
           glosses: [
             { text: "from", bn: "থেকে", focus: true },
             { text: "to", bn: "-এ / পর্যন্ত", focus: true },
@@ -58,7 +58,7 @@ export const DIRECTION_STEP: ChatLessonStep = {
         },
         {
           id: "q-tf-2",
-          prompt: { en: "Mina walks ___ the bazar every evening.", bn: "মিনা প্রতি সন্ধ্যায় বাজারে হেঁটে যায়: Mina walks ___ the bazar every evening।" },
+          prompt: { en: "Aisha walks ___ the bazar every evening.", bn: "আয়শা প্রতি সন্ধ্যায় বাজারে হেঁটে যায়: Aisha walks ___ the bazar every evening।" },
           options: options(["from"], ["to"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -73,13 +73,13 @@ export const DIRECTION_STEP: ChatLessonStep = {
       title: { en: "Into (a light taste)", bn: "Into (একটু স্বাদ)" },
       messages: [
         {
-          en: "Rafi is outside. He walks **into** the room. Now he is **in** the room.",
-          bn: "Rafi বাইরে ছিল। সে ঘরের **ভেতরে ঢোকে** (**into**)। এখন সে ঘরের **ভেতরে আছে** (**in**)।",
+          en: "Abdullah is outside. He walks **into** the room. Now he is **in** the room.",
+          bn: "Abdullah বাইরে ছিল। সে ঘরের **ভেতরে ঢোকে** (**into**)। এখন সে ঘরের **ভেতরে আছে** (**in**)।",
         },
         {
           variant: "example",
-          en: "Rafi walks into the room.\nMina is in the room.\nThe cat jumps into the box.",
-          bn: "রাফি ঘরে ঢোকে।\nমিনা ঘরে আছে।\nবিড়ালটি বাক্সে লাফিয়ে ঢোকে।",
+          en: "Abdullah walks into the room.\nMina is in the room.\nThe cat jumps into the box.",
+          bn: "আবদুল্লাহ ঘরে ঢোকে।\nআয়শা ঘরে আছে।\nবিড়ালটি বাক্সে লাফিয়ে ঢোকে।",
           glosses: [
             { text: "into", bn: "ভেতরে ঢুকে", focus: true },
             { text: "in", bn: "ভেতরে (আছে)", focus: true },
@@ -107,7 +107,7 @@ export const DIRECTION_STEP: ChatLessonStep = {
         },
         {
           id: "q-into-2",
-          prompt: { en: "Mina is already sitting ___ the room.", bn: "মিনা আগে থেকেই ঘরে বসে আছে: Mina is already sitting ___ the room।" },
+          prompt: { en: "Aisha is already sitting ___ the room.", bn: "আয়শা আগে থেকেই ঘরে বসে আছে: Aisha is already sitting ___ the room।" },
           options: options(["in"], ["into"], ["to"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -122,8 +122,8 @@ export const DIRECTION_STEP: ChatLessonStep = {
       title: { en: "Go to", bn: "Go to" },
       messages: [
         {
-          en: "Rafi texts: “I go school every day.” Mina: “Go **to** school! 😄”",
-          bn: "Rafi লিখল: “I go school every day।” মিনা: “Go **to** school! 😄”",
+          en: "Abdullah texts: “I go school every day.” Aisha: “Go **to** school! 😄”",
+          bn: "Abdullah লিখল: “I go school every day।” আয়শা: “Go **to** school! 😄”",
         },
         {
           en: "Bangla hides **to** inside স্কুলে. English must say it: **go to**, **come to**, **walk to**.",
@@ -174,7 +174,7 @@ export const DIRECTION_STEP: ChatLessonStep = {
         },
         {
           id: "q-gt-2",
-          prompt: { en: "After class, Rafi goes ___ home.", bn: "ক্লাসের পর রাফি বাসায় যায়: After class, Rafi goes ___ home।" },
+          prompt: { en: "After class, Abdullah goes ___ home.", bn: "ক্লাসের পর আবদুল্লাহ বাসায় যায়: After class, Abdullah goes ___ home।" },
           options: options(["to"], ["in"], ["(nothing)", "(কিছু না)"]),
           englishOptions: true,
           correctOptionId: "c",
@@ -190,14 +190,14 @@ export const DIRECTION_STEP: ChatLessonStep = {
       messages: [
         {
           en: "Last mix before the game. **From** = start. **To** = destination. **Go to** needs its small word, except **go home**.",
-          bn: "গেমের আগে শেষ মিশ্রণ। **From** = শুরু। **To** = গন্তব্য। **Go to**-তে ছোট শব্দ লাগেই, শুধু **go home** ছাড়া।",
+          bn: "গেইমের আগে শেষ মিশ্রণ। **From** = শুরু। **To** = গন্তব্য। **Go to**-তে ছোট শব্দ লাগেই, শুধু **go home** ছাড়া।",
         },
         LETS_TEST,
       ],
       questions: [
         {
           id: "q-dr-1",
-          prompt: { en: "Rafi sends a letter ___ his uncle in Khulna.", bn: "রাফি খুলনায় চাচার কাছে চিঠি পাঠায়: Rafi sends a letter ___ his uncle।" },
+          prompt: { en: "Abdullah sends a letter ___ his uncle in Khulna.", bn: "আবদুল্লাহ খুলনায় চাচার কাছে চিঠি পাঠায়: Abdullah sends a letter ___ his uncle।" },
           options: options(["from"], ["to"], ["into"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -207,7 +207,7 @@ export const DIRECTION_STEP: ChatLessonStep = {
         },
         {
           id: "q-dr-2",
-          prompt: { en: "Mina gets a gift ___ her father.", bn: "মিনা তার বাবার কাছ থেকে একটি উপহার পায়: Mina gets a gift ___ her father।" },
+          prompt: { en: "Aisha gets a gift ___ her father.", bn: "আয়শা তার বাবার কাছ থেকে একটি উপহার পায়: Aisha gets a gift ___ her father।" },
           options: options(["to"], ["from"], ["at"]),
           englishOptions: true,
           correctOptionId: "b",

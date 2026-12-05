@@ -20,8 +20,8 @@ export const VS_PAST_STEP: ChatLessonStep = {
       title: { en: "Finished time: Past Simple", bn: "শেষ হওয়া সময়: Past Simple" },
       messages: [
         {
-          en: "Rafi says: “I finished my homework yesterday.” Yesterday is a **finished time**. The time is closed, so English uses **Past Simple**.",
-          bn: "রাফি বলল: “I finished my homework yesterday।” Yesterday একটি **শেষ হওয়া সময়**। সময় বন্ধ, তাই ইংরেজিতে **Past Simple**।",
+          en: "Abdullah says: “I finished my homework yesterday.” Yesterday is a **finished time**. The time is closed, so English uses **Past Simple**.",
+          bn: "আবদুল্লাহ বলল: “I finished my homework yesterday।” Yesterday একটি **শেষ হওয়া সময়**। সময় বন্ধ, তাই ইংরেজিতে **Past Simple**।",
         },
         {
           en: "Finished time words: **yesterday, last week, last year, two days ago, in 2019, when I was a child**. With these, never use have or has.",
@@ -30,7 +30,7 @@ export const VS_PAST_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I finished it yesterday.\nWe visited Cox's Bazar last year.\nMina saw that film two days ago.",
-          bn: "আমি এটি গতকাল শেষ করেছি।\nআমরা গত বছর কক্সবাজার গিয়েছিলাম।\nমিনা দুই দিন আগে সিনেমাটি দেখেছে।",
+          bn: "আমি এটি গতকাল শেষ করেছি।\nআমরা গত বছর কক্সবাজার গিয়েছিলাম।\nআয়শা দুই দিন আগে সিনেমাটি দেখেছে।",
           glosses: [
             { text: "finished", bn: "শেষ করেছি", focus: true },
             { text: "visited", bn: "গিয়েছিলাম", focus: true },
@@ -66,7 +66,7 @@ export const VS_PAST_STEP: ChatLessonStep = {
         },
         {
           id: "q-vsf-2",
-          prompt: { en: "Rafi ___ his homework yesterday.", bn: "রাফি গতকাল হোমওয়ার্ক শেষ করেছে: Rafi ___ his homework yesterday." },
+          prompt: { en: "Abdullah ___ his homework yesterday.", bn: "আবদুল্লাহ গতকাল হোমওয়ার্ক শেষ করেছে: Abdullah ___ his homework yesterday." },
           options: options(["has finished"], ["finished"], ["have finished"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -75,8 +75,8 @@ export const VS_PAST_STEP: ChatLessonStep = {
             bn: "Yesterday একটি শেষ হওয়া সময়।",
           },
           explanation: {
-            en: "A finished time takes Past Simple: Rafi finished.",
-            bn: "শেষ হওয়া সময়ে Past Simple: Rafi finished।",
+            en: "A finished time takes Past Simple: Abdullah finished.",
+            bn: "শেষ হওয়া সময়ে Past Simple: Abdullah finished।",
           },
           praise: PRAISE.great,
         },
@@ -113,7 +113,7 @@ export const VS_PAST_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "Have you ever been to Sylhet?\nMina has already eaten lunch.\nI have lived in Dhaka since 2019.",
-          bn: "তুমি কি কখনো সিলেটে গিয়েছ?\nমিনা ইতিমধ্যে দুপুরের খাবার খেয়েছে।\nআমি ২০১৯ সাল থেকে ঢাকায় আছি।",
+          bn: "তুমি কি কখনো সিলেটে গিয়েছ?\nআয়শা ইতিমধ্যে দুপুরের খাবার খেয়েছে।\nআমি ২০১৯ সাল থেকে ঢাকায় আছি।",
           glosses: [
             { text: "ever", bn: "কখনো", focus: true },
             { text: "already", bn: "ইতিমধ্যে", focus: true },
@@ -168,7 +168,7 @@ export const VS_PAST_STEP: ChatLessonStep = {
         },
         {
           id: "q-vsl-3",
-          prompt: { en: "We have known Mina ___ ten years.", bn: "আমরা দশ বছর ধরে মিনাকে চিনি: We have known Mina ___ ten years." },
+          prompt: { en: "We have known Aisha ___ ten years.", bn: "আমরা দশ বছর ধরে আয়েশাকে চিনি: We have known Aisha ___ ten years." },
           options: options(["since"], ["for"], ["ago"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -206,7 +206,7 @@ export const VS_PAST_STEP: ChatLessonStep = {
               ["I have finished yesterday.", "I finished yesterday.", { en: "Yesterday closes the time", bn: "Yesterday সময় বন্ধ করে" }],
               ["I live here since 2019.", "I have lived here since 2019.", { en: "Since needs Perfect", bn: "Since-এ Perfect লাগে" }],
               ["I have went.", "I have gone.", { en: "After have use V3", bn: "have-এর পরে V3" }],
-              ["She finished already.", "She has finished already.", { en: "Do not drop has", bn: "has বাদ দেবেন না" }],
+              ["She finished already.", "She has finished already.", { en: "Better in IELTS: keep has", bn: "IELTS-এ ভালো: has রাখুন" }],
               ["He have completed.", "He has completed.", { en: "He takes has", bn: "He-এর সঙ্গে has" }],
             ],
             [0],
@@ -293,7 +293,7 @@ export const VS_PAST_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I went to Sylhet last week.\nI have been to Sylhet twice.\nMina ate lunch at one.\nMina has already eaten lunch.",
-          bn: "আমি গত সপ্তাহে সিলেটে গিয়েছিলাম।\nআমি দুবার সিলেটে গিয়েছি।\nমিনা একটায় দুপুরের খাবার খেয়েছিল।\nমিনা ইতিমধ্যে দুপুরের খাবার খেয়েছে।",
+          bn: "আমি গত সপ্তাহে সিলেটে গিয়েছিলাম।\nআমি দুবার সিলেটে গিয়েছি।\nআয়শা একটায় দুপুরের খাবার খেয়েছিল।\nআয়শা ইতিমধ্যে দুপুরের খাবার খেয়েছে।",
           glosses: [
             { text: "went", bn: "গিয়েছিলাম (শেষ সময়)", focus: true },
             { text: "have been", bn: "গিয়েছি (জীবনে)", focus: true },
@@ -310,17 +310,17 @@ export const VS_PAST_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-vsr-1",
-          prompt: { en: "Mina ___ lunch already.", bn: "মিনা ইতিমধ্যে দুপুরের খাবার খেয়েছে: Mina ___ lunch already." },
+          prompt: { en: "Aisha ___ lunch already.", bn: "আয়শা ইতিমধ্যে দুপুরের খাবার খেয়েছে: Aisha ___ lunch already." },
           options: options(["has eaten"], ["ate yesterday"], ["have eaten"]),
           englishOptions: true,
           correctOptionId: "a",
           hint: {
-            en: "Already keeps the time open. Match the helper to Mina.",
-            bn: "Already সময় খোলা রাখে। মিনার সঙ্গে সাহায্যকারী শব্দ মেলান।",
+            en: "Already keeps the time open. Match the helper to Aisha.",
+            bn: "Already সময় খোলা রাখে। আয়েশার সঙ্গে সাহায্যকারী শব্দ মেলান।",
           },
           explanation: {
-            en: "Already needs Present Perfect, and Mina takes has: has eaten.",
-            bn: "Already-তে Present Perfect, আর Mina-র সঙ্গে has: has eaten।",
+            en: "Already needs Present Perfect, and Aisha takes has: has eaten.",
+            bn: "Already-তে Present Perfect, আর Aisha-র সঙ্গে has: has eaten।",
           },
           praise: PRAISE.great,
         },
@@ -344,9 +344,9 @@ export const VS_PAST_STEP: ChatLessonStep = {
           id: "q-vsr-3",
           prompt: { en: "Which sentence is correct?", bn: "কোন বাক্যটি সঠিক?" },
           options: options(
-            ["Rafi has been to Cox's Bazar in 2019."],
-            ["Rafi went to Cox's Bazar in 2019."],
-            ["Rafi has went to Cox's Bazar in 2019."],
+            ["Abdullah has been to Cox's Bazar in 2019."],
+            ["Abdullah went to Cox's Bazar in 2019."],
+            ["Abdullah has went to Cox's Bazar in 2019."],
           ),
           englishOptions: true,
           correctOptionId: "b",
@@ -355,8 +355,8 @@ export const VS_PAST_STEP: ChatLessonStep = {
             bn: "In 2019 শেষ হওয়া সময়।",
           },
           explanation: {
-            en: "A finished time takes Past Simple: Rafi went.",
-            bn: "শেষ হওয়া সময়ে Past Simple: Rafi went।",
+            en: "A finished time takes Past Simple: Abdullah went.",
+            bn: "শেষ হওয়া সময়ে Past Simple: Abdullah went।",
           },
           praise: PRAISE.wellDone,
         },

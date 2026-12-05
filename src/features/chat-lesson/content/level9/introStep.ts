@@ -35,7 +35,7 @@ export const LEVEL9_INTRO_STEP: ChatLessonStep = {
         },
         {
           en: "Today you learn four ideas: the **Five Anchors** (how to read the time), **Story Mix** (Speaking Part 2), **Essay Mix** (Writing Task 2) and **Pressure Traps** (Bangla slips to avoid). Short chats, quick games.",
-          bn: "আজ চারটি ধারণা শিখবেন: **Five Anchors** (সময় পড়ার উপায়), **Story Mix** (Speaking Part 2), **Essay Mix** (Writing Task 2) আর **Pressure Traps** (বাংলা থেকে আসা ভুল এড়ানো)। ছোট চ্যাট, ছোট গেম।",
+          bn: "আজ চারটি ধারণা শিখবেন: **Five Anchors** (সময় পড়ার উপায়), **Story Mix** (Speaking Part 2), **Essay Mix** (Writing Task 2) আর **Pressure Traps** (বাংলা থেকে আসা ভুল এড়ানো)। ছোট চ্যাট, ছোট গেইম।",
         },
         {
           variant: "remember",

@@ -45,7 +45,7 @@ const PICK_ROWS: readonly PickRow<StoryKind>[] = [
   { id: "will-go", before: "Next year, I", answer: "will", wrong: ["did", "have"], after: "go again with my friends.", kind: "future", bn: "পরের বছর আমি বন্ধুদের সঙ্গে আবার যাব।" },
   { id: "was-playing", before: "My brother", answer: "was playing", wrong: ["is playing", "has played"], after: "football when it started to rain.", kind: "background", bn: "বৃষ্টি শুরু হলে আমার ভাই ফুটবল খেলছিল।" },
   { id: "had-been-waiting", before: "We", answer: "had been waiting", wrong: ["have been waiting", "were waited"], after: "for two hours before the bus finally came.", kind: "earlier", bn: "বাস শেষ পর্যন্ত আসার আগে আমরা দুই ঘণ্টা ধরে অপেক্ষা করছিলাম।" },
-  { id: "then-gave", before: "Then Mina", answer: "gave", wrong: ["gives", "has given"], after: "me a cold drink.", kind: "event", bn: "তারপর মিনা আমাকে একটি ঠান্ডা পানীয় দিল।" },
+  { id: "then-gave", before: "Then Aisha", answer: "gave", wrong: ["gives", "has given"], after: "me a cold drink.", kind: "event", bn: "তারপর আয়শা আমাকে একটি ঠান্ডা পানীয় দিল।" },
   { id: "took-photo", before: "Yesterday I", answer: "took", wrong: ["take", "have taken"], after: "a photo of the sunrise.", kind: "event", bn: "গতকাল আমি সূর্যোদয়ের একটি ছবি তুলেছিলাম।" },
   { id: "sun-had-set", before: "The sun", answer: "had set", wrong: ["has set", "was setting"], after: "before we reached the hotel.", kind: "earlier", bn: "আমরা হোটেলে পৌঁছানোর আগেই সূর্য ডুবে গিয়েছিল।" },
   { id: "have-never-forgotten", before: "I", answer: "have never forgotten", wrong: ["never forgot", "had never forgotten"], after: "that trip so far.", kind: "link", bn: "এ পর্যন্ত আমি ওই ভ্রমণ কখনো ভুলিনি।" },
@@ -71,15 +71,15 @@ const STORY_TRAP: DoctorItem[] = [
     "I lived here since 2019.",
     "I am living here since 2019.",
   ], { en: "Since links the past to now: have lived.", bn: "Since অতীতকে এখনের সঙ্গে জোড়ে: have lived।" }),
-  fix("called-happy", "গত সপ্তাহে রাফি আমাকে ফোন করল, আর আমি খুশি হলাম।", "Last week Rafi called me and I am happy.", [
-    "Last week Rafi called me and I was happy.",
-    "Last week Rafi called me and I have been happy.",
-    "Last week Rafi called me and I will be happy.",
+  fix("called-happy", "গত সপ্তাহে আবদুল্লাহ আমাকে ফোন করল, আর আমি খুশি হলাম।", "Last week Abdullah called me and I am happy.", [
+    "Last week Abdullah called me and I was happy.",
+    "Last week Abdullah called me and I have been happy.",
+    "Last week Abdullah called me and I will be happy.",
   ], { en: "Keep the story in the past: I was happy.", bn: "গল্প অতীতে রাখুন: I was happy।" }),
-  fix("finished-before", "মিনা আসার আগে আমি রান্না শেষ করেছিলাম।", "I have finished cooking before Mina came.", [
-    "I had finished cooking before Mina came.",
-    "I finish cooking before Mina came.",
-    "I had finish cooking before Mina came.",
+  fix("finished-before", "আয়শা আসার আগে আমি রান্না শেষ করেছিলাম।", "I have finished cooking before Aisha came.", [
+    "I had finished cooking before Aisha came.",
+    "I finish cooking before Aisha came.",
+    "I had finish cooking before Aisha came.",
   ], { en: "The earlier past action takes had + V3: had finished.", bn: "আগের অতীত কাজে had + V3: had finished।" }),
   fix("since-trip", "ওই ভ্রমণের পর থেকে আমি প্রতি বছর সমুদ্রে গিয়েছি।", "Since that trip, I went to the beach every year.", [
     "Since that trip, I have gone to the beach every year.",
@@ -96,10 +96,10 @@ const STORY_TRAP: DoctorItem[] = [
     "Then it starts to rain and we ran into a shop.",
     "Then it started to rain and we running into a shop.",
   ], { en: "Both story events are past: started, ran.", bn: "দুটি গল্পের ঘটনাই অতীত: started, ran।" }),
-  fix("opened-enters", "রাফি দরজা খুলল, তারপর ঘরে ঢুকল।", "Rafi opened the door and then he enters the room.", [
-    "Rafi opened the door and then he entered the room.",
-    "Rafi opened the door and then he has entered the room.",
-    "Rafi opened the door and then he will enter the room.",
+  fix("opened-enters", "আবদুল্লাহ দরজা খুলল, তারপর ঘরে ঢুকল।", "Abdullah opened the door and then he enters the room.", [
+    "Abdullah opened the door and then he entered the room.",
+    "Abdullah opened the door and then he has entered the room.",
+    "Abdullah opened the door and then he will enter the room.",
   ], { en: "Opened is past, so keep the thread: entered.", bn: "Opened অতীত, তাই সুতো ধরে রাখুন: entered।" }),
   fix("think-was", "আমি এখন মনে করি এটি চমৎকার ছিল।", "Now I thought it was wonderful.", [
     "Now I think it was wonderful.",
@@ -152,13 +152,13 @@ const STORY_TALK: TalkItem[] = [
     [slip(MIX_HINTS.futurePlan, "i went", "we went", "i have", "we have", "i go", "we go")],
   ),
   mixTalk(
-    "rafi-raining",
-    { en: "What was Rafi doing when it rained? Type He / Rafi + was.", bn: "বৃষ্টি হলে রাফি কী করছিল? He / Rafi + was লিখুন।" },
+    "Abdullah-raining",
+    { en: "What was Abdullah doing when it rained? Type He / Abdullah + was.", bn: "বৃষ্টি হলে আবদুল্লাহ কী করছিল? He / Abdullah + was লিখুন।" },
     "playing cricket.",
-    ["He was", "Rafi was"],
+    ["He was", "Abdullah was"],
     [
-      slip(MIX_HINTS.agreeBe, "he were", "rafi were"),
-      slip(MIX_HINTS.background, "he is", "rafi is", "he has been", "rafi has been"),
+      slip(MIX_HINTS.agreeBe, "he were", "Abdullah were"),
+      slip(MIX_HINTS.background, "he is", "Abdullah is", "he has been", "Abdullah has been"),
     ],
   ),
 ];
@@ -194,8 +194,8 @@ export const STORY_MIX_PLAYGROUND: Playground = {
       kind: "sentence-doctor",
       title: { en: "Story Slip Doctor", bn: "Story Slip ডাক্তার" },
       goal: {
-        en: "Stories slip into the present. Bangla habits also hide: I live since 2019, I have finished before Mina came. Cure each one.",
-        bn: "গল্প present-এ পিছলে যায়। বাংলার অভ্যাসও লুকিয়ে থাকে: I live since 2019, I have finished before Mina came। প্রতিটি সারান।",
+        en: "Stories slip into the present. Bangla habits also hide: I live since 2019, I have finished before Aisha came. Cure each one.",
+        bn: "গল্প present-এ পিছলে যায়। বাংলার অভ্যাসও লুকিয়ে থাকে: I live since 2019, I have finished before Aisha came। প্রতিটি সারান।",
       },
       instruction: { en: "What's wrong? Pick the fixed sentence.", bn: "কী ভুল? তারপর ঠিক বাক্যটি বেছে নিন।" },
       rule: {
@@ -203,7 +203,7 @@ export const STORY_MIX_PLAYGROUND: Playground = {
           en: "Keep a past story past. Earlier past: had + V3. Since reaching now: have, has + V3. Later: will.",
           bn: "অতীতের গল্প অতীত রাখুন। আগের অতীত: had + V3। Since দিয়ে এখন পর্যন্ত: have, has + V3। পরে: will।",
         },
-        example: "Rafi opened the door and then he entered the room.",
+        example: "Abdullah opened the door and then he entered the room.",
         mark: "entered",
       },
       pick: 8,

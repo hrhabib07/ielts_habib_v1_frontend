@@ -152,8 +152,9 @@ function seedFrom(text: string): number {
 }
 
 /**
- * Picks up to `questionsPerAttempt` questions: one from each section first (when possible),
- * then fills from the leftover pool. Seeded by attempt index so retries feel different.
+ * Picks up to `questionsPerAttempt` questions, balanced across topics (or source levels
+ * when questions carry `sourceLevel`, e.g. Level 10 / placement). Seeded by attempt index
+ * so retries stay fresh.
  */
 export function pickAttemptQuestions(test: FinalTest, attemptIndex: number): FinalTestQuestion[] {
   const n = attemptQuestionCount(test);
@@ -163,25 +164,68 @@ export function pickAttemptQuestions(test: FinalTest, attemptIndex: number): Fin
   const picked: FinalTestQuestion[] = [];
   const leftover: FinalTestQuestion[] = [];
 
-  for (const section of test.sections) {
-    const pool = shuffled(
-      test.questions.filter((q) => q.section === section.key),
+  if (test.drawProfile === "tense-graduation") {
+    const tensePool = shuffled(
+      test.questions.filter((q) => (q.sourceLevel ?? 0) >= 5),
       rand,
     );
-    const first = pool[0];
-    if (first) picked.push(first);
-    leftover.push(...pool.slice(1));
+    const basicsPool = shuffled(
+      test.questions.filter((q) => (q.sourceLevel ?? 0) > 0 && (q.sourceLevel ?? 0) < 5),
+      rand,
+    );
+    const tenseN = Math.min(tensePool.length, Math.round(n * 0.7));
+    const basicsN = Math.min(basicsPool.length, n - tenseN);
+    picked.push(...tensePool.slice(0, tenseN), ...basicsPool.slice(0, basicsN));
+    leftover.push(...tensePool.slice(tenseN), ...basicsPool.slice(basicsN));
+    for (const question of shuffled(leftover, rand)) {
+      if (picked.length >= n) break;
+      if (picked.some((item) => item.id === question.id)) continue;
+      picked.push(question);
+    }
+    return shuffled(picked.slice(0, n), rand);
+  }
+
+  const hasSourceLevels = test.questions.some((q) => typeof q.sourceLevel === "number");
+  if (hasSourceLevels) {
+    const byLevel = new Map<number, FinalTestQuestion[]>();
+    for (const question of test.questions) {
+      const level = question.sourceLevel ?? 0;
+      const list = byLevel.get(level) ?? [];
+      list.push(question);
+      byLevel.set(level, list);
+    }
+    const levels = shuffled([...byLevel.keys()], rand);
+    for (const level of levels) {
+      const pool = shuffled(byLevel.get(level) ?? [], rand);
+      const first = pool[0];
+      if (first) picked.push(first);
+      leftover.push(...pool.slice(1));
+    }
+  } else {
+    const sectionKeys = shuffled(
+      test.sections.map((section) => section.key),
+      rand,
+    );
+    for (const key of sectionKeys) {
+      const pool = shuffled(
+        test.questions.filter((q) => q.section === key),
+        rand,
+      );
+      const first = pool[0];
+      if (first) picked.push(first);
+      leftover.push(...pool.slice(1));
+    }
   }
 
   for (const question of shuffled(leftover, rand)) {
     if (picked.length >= n) break;
+    if (picked.some((item) => item.id === question.id)) continue;
     picked.push(question);
   }
 
   const chosen = new Set(picked.slice(0, n).map((q) => q.id));
-  return test.sections.flatMap((section) =>
-    test.questions.filter((q) => q.section === section.key && chosen.has(q.id)),
-  );
+  const ordered = test.questions.filter((q) => chosen.has(q.id));
+  return shuffled(ordered, rand);
 }
 
 /**

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, BookOpen, X } from "lucide-react";
 import { ArrangeBoard } from "@/src/features/chat-lesson/components/ArrangeBoard";
 import {
@@ -255,6 +255,31 @@ function TypeAnswer({
   );
 }
 
+function shuffleOptionsStable<T extends { id: string }>(items: readonly T[], seedKey: string): T[] {
+  const out = [...items];
+  let seed = 2166136261;
+  for (let i = 0; i < seedKey.length; i += 1) {
+    seed ^= seedKey.charCodeAt(i);
+    seed = Math.imul(seed, 16777619);
+  }
+  let t = seed >>> 0;
+  const rand = () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rand() * (i + 1));
+    const a = out[i];
+    const b = out[j];
+    if (a === undefined || b === undefined) continue;
+    out[i] = b;
+    out[j] = a;
+  }
+  return out;
+}
+
 function ChoiceOptions({
   question,
   draft,
@@ -263,16 +288,22 @@ function ChoiceOptions({
   partTitle,
   onSelect,
 }: Pick<Props, "question" | "draft" | "selectedOptionId" | "lang" | "partTitle" | "onSelect">) {
+  const displayOptions = useMemo(
+    () => shuffleOptionsStable(question.options, `${question.id}:attempt:${draft.attempt}`),
+    [question.id, question.options, draft.attempt],
+  );
+
   return (
     <div
       role="radiogroup"
       aria-label="Answer options"
       className="mt-4 space-y-2.5"
     >
-      {question.options.map((option, index) => {
+      {displayOptions.map((option, index) => {
         const eliminated = draft.eliminated.includes(option.id);
         const selected = selectedOptionId === option.id;
         const lines = optionLines(option, question, lang);
+        const displayLabel = String.fromCharCode(65 + index);
         return (
           <Flaggable
             key={option.id}
@@ -307,7 +338,7 @@ function ChoiceOptions({
                 {eliminated ? (
                   <X className="size-4" aria-hidden />
                 ) : (
-                  option.label
+                  displayLabel
                 )}
               </span>
               <span className="min-w-0">

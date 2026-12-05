@@ -23,7 +23,7 @@ export const LEVEL8_INTRO_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I have been waiting for two hours.\nRafi has been playing cricket since morning.\nWe had been studying before the power went off.",
-          bn: "আমি দুই ঘণ্টা ধরে অপেক্ষা করছি।\nরাফি সকাল থেকে ক্রিকেট খেলছে।\nবিদ্যুৎ যাওয়ার আগে আমরা পড়ছিলাম।",
+          bn: "আমি দুই ঘণ্টা ধরে অপেক্ষা করছি।\nআবদুল্লাহ সকাল থেকে ক্রিকেট খেলছে।\nবিদ্যুৎ যাওয়ার আগে আমরা পড়ছিলাম।",
           glosses: [
             { text: "have been waiting", bn: "অপেক্ষা করছি (এখন পর্যন্ত)", focus: true },
             { text: "has been playing", bn: "খেলছে (সকাল থেকে)", focus: true },
@@ -34,12 +34,12 @@ export const LEVEL8_INTRO_STEP: ChatLessonStep = {
         },
         {
           en: "Today you learn four ideas: **Present Perfect Continuous** (how long up to now), **since and for** (point or length), **Past Perfect Continuous** (how long before a past moment), and the big trap: **duration vs Perfect Simple**. Short chats, quick games.",
-          bn: "আজ চারটি ধারণা শিখবেন: **Present Perfect Continuous** (এখন পর্যন্ত কতক্ষণ), **since আর for** (শুরুর সময় বা দৈর্ঘ্য), **Past Perfect Continuous** (অতীতের একটি মুহূর্ত পর্যন্ত কতক্ষণ), আর বড় ফাঁদ: **duration vs Perfect Simple**। ছোট চ্যাট, ছোট গেম।",
+          bn: "আজ চারটি ধারণা শিখবেন: **Present Perfect Continuous** (এখন পর্যন্ত কতক্ষণ), **since আর for** (শুরুর সময় বা দৈর্ঘ্য), **Past Perfect Continuous** (অতীতের একটি মুহূর্ত পর্যন্ত কতক্ষণ), আর বড় ফাঁদ: **duration vs Perfect Simple**। ছোট চ্যাট, ছোট গেইম।",
         },
         {
           variant: "remember",
-          en: "Level 8 goal: have, has, had + been + V-ing. Perfect Continuous shows how long. Never say I am waiting for two hours.",
-          bn: "Level 8-এর লক্ষ্য: have, has, had + been + V-ing। Perfect Continuous দেখায় কতক্ষণ ধরে। I am waiting for two hours কখনো নয়।",
+          en: "Level 8 goal: have, has, had + been + V-ing. Perfect Continuous shows how long. Better: I have been waiting for two hours.",
+          bn: "Level 8-এর লক্ষ্য: have, has, had + been + V-ing। Perfect Continuous দেখায় কতক্ষণ ধরে। ভালো রূপ: I have been waiting for two hours।",
         },
         LETS_TEST,
       ],
@@ -76,9 +76,9 @@ export const LEVEL8_INTRO_STEP: ChatLessonStep = {
           id: "q-l8-form",
           prompt: { en: "Which sentence shows duration with Perfect Continuous?", bn: "কোন বাক্যে Perfect Continuous দিয়ে কতক্ষণ ধরে বোঝানো হয়েছে?" },
           options: options(
-            ["Rafi plays cricket every Friday."],
-            ["Rafi has been playing cricket since morning."],
-            ["Rafi played cricket yesterday."],
+            ["Abdullah plays cricket every Friday."],
+            ["Abdullah has been playing cricket since morning."],
+            ["Abdullah played cricket yesterday."],
           ),
           englishOptions: true,
           correctOptionId: "b",

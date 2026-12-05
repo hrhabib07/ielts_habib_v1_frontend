@@ -15,11 +15,25 @@ import { cn } from "@/lib/utils";
 import { DoubleDurationUrgency } from "@/src/components/pricing/DoubleDurationUrgency";
 import { MonthlyOfferLive } from "@/src/components/pricing/MonthlyOfferStory";
 import { PlayALittleCtaContent } from "@/src/components/shared/PlayALittleCtaContent";
-import { FREE_PLAY_HREF } from "@/src/lib/platform-config";
+import { FREE_PLAY_HREF, RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 export function GuestLandingHero() {
   const reduceMotion = useReducedMotion();
-  const { copy } = useGuestLandingLocale();
+  const { copy, locale } = useGuestLandingLocale();
+  const releaseLive = RELEASE_V2_UI_ENABLED;
+  const primaryHref = releaseLive
+    ? `/register?next=${encodeURIComponent("/placement")}`
+    : FREE_PLAY_HREF;
+  const primaryLabel = releaseLive
+    ? locale === "bn"
+      ? "ফ্রি শুরু · নিজের লেভেল খুঁজে নাও"
+      : "Start free · find your level"
+    : copy.ctaPrimary;
+  const primarySub = releaseLive
+    ? locale === "bn"
+      ? "Levels 1-10 ফ্রি। সার্টিফিকেট Level 10-এর পর।"
+      : "Levels 1-10 free. Certificate after Level 10."
+    : copy.ctaPrimarySub;
 
   return (
     <section className="relative isolate overflow-hidden px-4 pb-10 pt-5 sm:px-6 sm:pb-14 sm:pt-8">
@@ -87,30 +101,53 @@ export function GuestLandingHero() {
               )}
               asChild
             >
-              <Link href={FREE_PLAY_HREF} className="group">
-                <PlayALittleCtaContent label={copy.ctaPrimary} size="md" badge={false} />
+              <Link href={primaryHref} className="group">
+                {releaseLive ? (
+                  primaryLabel
+                ) : (
+                  <PlayALittleCtaContent label={copy.ctaPrimary} size="md" badge={false} />
+                )}
               </Link>
             </Button>
-            <p className="text-sm text-foreground/75">
-              {copy.ctaPrimarySub}
-            </p>
+            <p className="text-sm text-foreground/75">{primarySub}</p>
 
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-12 w-full max-w-sm rounded-2xl border-2 border-amber-500/50 bg-amber-400/10 text-base font-bold text-amber-950 hover:bg-amber-400/20 dark:border-amber-400/45 dark:text-amber-100 lg:w-auto lg:min-w-[15rem]"
-              asChild
-            >
-              <Link href="/pricing">{copy.ctaPreOrder}</Link>
-            </Button>
-            <p className="text-xs font-medium text-foreground/65">
-              {copy.ctaPreOrderSub}
-            </p>
-
-            <div className="w-full max-w-sm space-y-2 lg:max-w-md">
-              <MonthlyOfferLive size="sm" className="mt-1" />
-              <DoubleDurationUrgency variant="compact" showBuy={false} />
-            </div>
+            {releaseLive ? (
+              <>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-12 w-full max-w-sm rounded-2xl border-2 border-sky-500/40 bg-sky-50 text-base font-bold text-sky-950 hover:bg-sky-100 lg:w-auto lg:min-w-[15rem]"
+                  asChild
+                >
+                  <Link href="/placement">
+                    {locale === "bn" ? "আগে placement খেলো" : "Try placement first"}
+                  </Link>
+                </Button>
+                <p className="text-xs font-medium text-foreground/65">
+                  {locale === "bn"
+                    ? "অ্যাকাউন্ট ছাড়াও পথ দেখা যায় · সেভ করতে Google লাগে।"
+                    : "No account needed to see your path · Google to save it."}
+                </p>
+              </>
+            ) : (
+              <>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-12 w-full max-w-sm rounded-2xl border-2 border-amber-500/50 bg-amber-400/10 text-base font-bold text-amber-950 hover:bg-amber-400/20 dark:border-amber-400/45 dark:text-amber-100 lg:w-auto lg:min-w-[15rem]"
+                  asChild
+                >
+                  <Link href="/pricing">{copy.ctaPreOrder}</Link>
+                </Button>
+                <p className="text-xs font-medium text-foreground/65">
+                  {copy.ctaPreOrderSub}
+                </p>
+                <div className="w-full max-w-sm space-y-2 lg:max-w-md">
+                  <MonthlyOfferLive size="sm" className="mt-1" />
+                  <DoubleDurationUrgency variant="compact" showBuy={false} />
+                </div>
+              </>
+            )}
           </motion.div>
         </div>
 

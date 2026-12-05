@@ -36,23 +36,23 @@ function nearFar(
 }
 
 const DEMO_PICK: NameSwapItem[] = [
-  nearFar("mango-hand", "Rafi holds a mango in his hand.", "this", "mango is sweet.", "রাফি হাতে একটি আম ধরে আছে। এই আমটি মিষ্টি।", {
+  nearFar("mango-hand", "Abdullah holds a mango in his hand.", "this", "mango is sweet.", "আবদুল্লাহ হাতে একটি আম ধরে আছে। এই আমটি মিষ্টি।", {
     en: "One thing, near him: this mango.",
     bn: "একটি জিনিস, তার কাছে: this mango।",
   }),
-  nearFar("bus-road", "Mina points at a bus across the road.", "that", "bus is late.", "মিনা রাস্তার ওপারের একটি বাস দেখাচ্ছে। ওই বাসটি দেরি করছে।", {
+  nearFar("bus-road", "Aisha points at a bus across the road.", "that", "bus is late.", "আয়শা রাস্তার ওপারের একটি বাস দেখাচ্ছে। ওই বাসটি দেরি করছে।", {
     en: "One thing, far away: that bus.",
     bn: "একটি জিনিস, দূরে: that bus।",
   }),
-  nearFar("mangoes-two", "Rafi holds two mangoes.", "these", "mangoes are sweet.", "রাফি দুটি আম ধরে আছে। এই আমগুলো মিষ্টি।", {
+  nearFar("mangoes-two", "Abdullah holds two mangoes.", "these", "mangoes are sweet.", "আবদুল্লাহ দুটি আম ধরে আছে। এই আমগুলো মিষ্টি।", {
     en: "More than one, near him: these mangoes.",
     bn: "একাধিক, তার কাছে: these mangoes।",
   }),
-  nearFar("rickshaws-far", "Mina sees two rickshaws far away.", "those", "rickshaws are red.", "মিনা দূরে দুটি রিকশা দেখছে। ওই রিকশাগুলো লাল।", {
+  nearFar("rickshaws-far", "Aisha sees two rickshaws far away.", "those", "rickshaws are red.", "আয়শা দূরে দুটি রিকশা দেখছে। ওই রিকশাগুলো লাল।", {
     en: "More than one, far away: those rickshaws.",
     bn: "একাধিক, দূরে: those rickshaws।",
   }),
-  nearFar("book-desk", "Mina touches the book on her desk.", "this", "book is new.", "মিনা তার ডেস্কের বইটি ছুঁয়ে আছে। এই বইটি নতুন।", {
+  nearFar("book-desk", "Aisha touches the book on her desk.", "this", "book is new.", "আয়শা তার ডেস্কের বইটি ছুঁয়ে আছে। এই বইটি নতুন।", {
     en: "One thing she can touch: this book.",
     bn: "একটি জিনিস যা সে ছুঁতে পারে: this book।",
   }),
@@ -60,27 +60,27 @@ const DEMO_PICK: NameSwapItem[] = [
     en: "One boy, far away: that boy.",
     bn: "একটি ছেলে, দূরে: that boy।",
   }),
-  nearFar("shoes-new", "Rafi shows his new shoes.", "these", "shoes are comfortable.", "রাফি তার নতুন জুতো দেখাচ্ছে। এই জুতোগুলো আরামদায়ক।", {
+  nearFar("shoes-new", "Abdullah shows his new shoes.", "these", "shoes are comfortable.", "আবদুল্লাহ তার নতুন জুতো দেখাচ্ছে। এই জুতোগুলো আরামদায়ক।", {
     en: "More than one, right here: these shoes.",
     bn: "একাধিক, এখানেই: these shoes।",
   }),
-  nearFar("stars-sky", "Mina points at the stars in the sky.", "those", "stars are bright.", "মিনা আকাশের তারাগুলো দেখাচ্ছে। ওই তারাগুলো উজ্জ্বল।", {
+  nearFar("stars-sky", "Aisha points at the stars in the sky.", "those", "stars are bright.", "আয়শা আকাশের তারাগুলো দেখাচ্ছে। ওই তারাগুলো উজ্জ্বল।", {
     en: "More than one, far away: those stars.",
     bn: "একাধিক, দূরে: those stars।",
   }),
-  nearFar("tea-cup", "Sadia holds a cup of tea.", "this", "tea is hot.", "সাদিয়া এক কাপ চা ধরে আছে। এই চা গরম।", {
+  nearFar("tea-cup", "Maryam holds a cup of tea.", "this", "tea is hot.", "মারিয়াম এক কাপ চা ধরে আছে। এই চা গরম।", {
     en: "One thing, in her hand: this tea.",
     bn: "একটি জিনিস, তার হাতে: this tea।",
   }),
-  nearFar("house-hill", "Rafi points at a house on the hill.", "that", "house is my uncle's.", "রাফি পাহাড়ের একটি বাড়ি দেখাচ্ছে। ওই বাড়িটি আমার চাচার।", {
+  nearFar("house-hill", "Abdullah points at a house on the hill.", "that", "house is my uncle's.", "আবদুল্লাহ পাহাড়ের একটি বাড়ি দেখাচ্ছে। ওই বাড়িটি আমার চাচার।", {
     en: "One house, far away: that house.",
     bn: "একটি বাড়ি, দূরে: that house।",
   }),
-  nearFar("pens-three", "Mina holds three pens.", "these", "pens are mine.", "মিনা তিনটি কলম ধরে আছে। এই কলমগুলো আমার।", {
+  nearFar("pens-three", "Aisha holds three pens.", "these", "pens are mine.", "আয়শা তিনটি কলম ধরে আছে। এই কলমগুলো আমার।", {
     en: "Three things, in her hand: these pens.",
     bn: "তিনটি জিনিস, তার হাতে: these pens।",
   }),
-  nearFar("boys-field", "Karim waves at the boys on the far field.", "those", "boys play cricket.", "করিম দূরের মাঠের ছেলেদের হাত নাড়াচ্ছে। ওই ছেলেরা ক্রিকেট খেলে।", {
+  nearFar("boys-field", "Yusuf waves at the boys on the far field.", "those", "boys play cricket.", "ইউসুফ দূরের মাঠের ছেলেদের হাত নাড়াচ্ছে। ওই ছেলেরা ক্রিকেট খেলে।", {
     en: "More than one, far away: those boys.",
     bn: "একাধিক, দূরে: those boys।",
   }),
@@ -118,7 +118,7 @@ const DEMO_NUMBER: NameSwapItem[] = [
     en: "Pens is more than one, and here means near: these pens.",
     bn: "Pens একাধিক, আর here মানে কাছে: these pens।",
   }),
-  countItem("boy-there", "boy over there is Rafi.", "that", "ওই যে ছেলেটি, সে রাফি।", {
+  countItem("boy-there", "boy over there is Abdullah.", "that", "ওই যে ছেলেটি, সে আবদুল্লাহ।", {
     en: "Boy is one, and over there means far: that boy.",
     bn: "Boy একটি, আর over there মানে দূরে: that boy।",
   }),

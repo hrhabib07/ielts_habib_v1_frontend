@@ -85,14 +85,14 @@ const SPOTLIGHT: SpotlightItem[] = [
     why: { en: "It tells what birds do.", bn: "এটি বলে পাখিরা কী করে।" },
   },
   {
-    id: "rafi-drinks-water",
-    words: ["Rafi", "drinks", "water."],
+    id: "Abdullah-drinks-water",
+    words: ["Abdullah", "drinks", "water."],
     verb: 1,
-    bn: "রাফি পানি পান করে।",
+    bn: "আবদুল্লাহ পানি পান করে।",
     why: { en: "Here “water” is a thing. The action is “drinks”.", bn: "এখানে “water” একটি জিনিস। কাজটি হলো “drinks”।" },
-    traps: [{ index: 2, hint: { en: "Here “water” is a thing. What does Rafi do with it?", bn: "এখানে “water” একটি জিনিস। রাফি এটা দিয়ে কী করে?" } }],
+    traps: [{ index: 2, hint: { en: "Here “water” is a thing. What does Abdullah do with it?", bn: "এখানে “water” একটি জিনিস। আবদুল্লাহ এটা দিয়ে কী করে?" } }],
     glosses: [
-      { text: "Rafi", bn: "রাফি" },
+      { text: "Abdullah", bn: "আবদুল্লাহ" },
       { text: "drinks", bn: "পান করে" },
       { text: "water", bn: "পানি" },
     ],
@@ -138,7 +138,7 @@ const BRIDGE: BridgeItem[] = [
     answer: "are",
     why: { en: "More than one → are.", bn: "একাধিক → are।" },
   },
-  { id: "rafi-sick", bangla: "রাফি অসুস্থ।", before: "Rafi", after: "sick.", answer: "is", why: { en: "One person → is.", bn: "একজন → is।" } },
+  { id: "Abdullah-sick", bangla: "আবদুল্লাহ অসুস্থ।", before: "Abdullah", after: "sick.", answer: "is", why: { en: "One person → is.", bn: "একজন → is।" } },
   {
     id: "children-school",
     bangla: "বাচ্চারা স্কুলে।",
@@ -297,7 +297,7 @@ export const VERB_PLAYGROUND: Playground = {
       instruction: { en: "Tap the Verb.", bn: "Verb-এ ট্যাপ করুন।" },
       rule: {
         text: { en: "The Verb is the action word: eat, play, read.", bn: "কাজ বোঝায় যে শব্দ, সেটিই Verb: eat, play, read।" },
-        example: "Rafi plays cricket.",
+        example: "Abdullah plays cricket.",
         mark: "plays",
       },
       pick: 6,

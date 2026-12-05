@@ -59,9 +59,9 @@ function swap(
 }
 
 const REPLACE_IT: NameSwapItem[] = [
-  swap("rafi-friend", "Rafi", "is my friend.", "He", ["She", "It", "They"], "রাফি আমার বন্ধু।", {
-    en: "Rafi is one boy: He.",
-    bn: "রাফি একজন ছেলে: He।",
+  swap("Abdullah-friend", "Abdullah", "is my friend.", "He", ["She", "It", "They"], "আবদুল্লাহ আমার বন্ধু।", {
+    en: "Abdullah is one boy: He.",
+    bn: "আবদুল্লাহ একজন ছেলে: He।",
   }),
   swap("mother-cooks", "My mother", "cooks rice.", "She", ["He", "It", "They"], "আমার মা ভাত রান্না করেন।", {
     en: "A mother is a woman: She.",
@@ -71,7 +71,7 @@ const REPLACE_IT: NameSwapItem[] = [
     en: "One thing: It.",
     bn: "একটি জিনিস: It।",
   }),
-  swap("rafi-mina", "Rafi and Mina", "are classmates.", "They", ["He", "She", "We"], "রাফি আর মিনা সহপাঠী।", {
+  swap("Abdullah-Aisha", "Abdullah and Aisha", "are classmates.", "They", ["He", "She", "We"], "আবদুল্লাহ আর আয়শা সহপাঠী।", {
     en: "Two people, and you are not one of them: They.",
     bn: "দুজন মানুষ, আর আপনি তাদের একজন নন: They।",
   }),
@@ -83,9 +83,9 @@ const REPLACE_IT: NameSwapItem[] = [
     en: "More than one brother: They.",
     bn: "একাধিক ভাই: They।",
   }),
-  swap("mina-reads", "Mina", "reads a book.", "She", ["He", "It", "They"], "মিনা একটি বই পড়ে।", {
-    en: "Mina is a girl: She.",
-    bn: "মিনা একটি মেয়ে: She।",
+  swap("Aisha-reads", "Aisha", "reads a book.", "She", ["He", "It", "They"], "আয়শা একটি বই পড়ে।", {
+    en: "Aisha is a girl: She.",
+    bn: "আয়শা একটি মেয়ে: She।",
   }),
   swap("father-dhaka", "My father", "works in Dhaka.", "He", ["She", "It", "They"], "আমার বাবা ঢাকায় কাজ করেন।", {
     en: "A father is a man: He.",
@@ -103,15 +103,15 @@ const REPLACE_IT: NameSwapItem[] = [
     en: "One thing: It.",
     bn: "একটি জিনিস: It।",
   }),
-  swap("karim-head", "Mr. Karim", "is our head teacher.", "He", ["She", "It", "They"], "করিম স্যার আমাদের প্রধান শিক্ষক।", {
-    en: "Mr. Karim is a man: He.",
-    bn: "করিম স্যার একজন পুরুষ: He।",
+  swap("karim-head", "Mr. Yusuf", "is our head teacher.", "He", ["She", "It", "They"], "ইউসুফ স্যার আমাদের প্রধান শিক্ষক।", {
+    en: "Mr. Yusuf is a man: He.",
+    bn: "ইউসুফ স্যার একজন পুরুষ: He।",
   }),
   swap("rickshaw-waits", "The rickshaw", "waits outside.", "It", ["He", "She", "They"], "রিকশাটি বাইরে অপেক্ষা করছে।", {
     en: "One thing: It.",
     bn: "একটি জিনিস: It।",
   }),
-  swap("mina-and-i", "Mina and I", "study together.", "We", ["They", "She", "You"], "মিনা আর আমি একসঙ্গে পড়ি।", {
+  swap("Aisha-and-i", "Aisha and I", "study together.", "We", ["They", "She", "You"], "আয়শা আর আমি একসঙ্গে পড়ি।", {
     en: "“I” is inside the group: We.",
     bn: "দলের ভেতরে “I” আছে: We।",
   }),
@@ -124,20 +124,20 @@ const BOY_GIRL_WHY = (name: string, answer: "He" | "She"): Bilingual =>
 
 /** Mostly he/she (Bangla সে), plus it/they already taught in the chart note. */
 const NAME_TO_PRONOUN: NameSwapItem[] = [
-  swap("mina-bus", "Mina", "goes to school by bus.", "She", ["He", "It", "They"], "মিনা বাসে স্কুলে যায়।", BOY_GIRL_WHY("Mina", "She")),
-  swap("rafi-cricket", "Rafi", "plays cricket every evening.", "He", ["She", "It", "They"], "রাফি প্রতি সন্ধ্যায় ক্রিকেট খেলে।", BOY_GIRL_WHY("Rafi", "He")),
-  swap("sadia-class", "Sadia", "is in Class 7.", "She", ["He", "It", "They"], "সাদিয়া সপ্তম শ্রেণিতে পড়ে।", BOY_GIRL_WHY("Sadia", "She")),
+  swap("Aisha-bus", "Aisha", "goes to school by bus.", "She", ["He", "It", "They"], "আয়শা বাসে স্কুলে যায়।", BOY_GIRL_WHY("Aisha", "She")),
+  swap("Abdullah-cricket", "Abdullah", "plays cricket every evening.", "He", ["She", "It", "They"], "আবদুল্লাহ প্রতি সন্ধ্যায় ক্রিকেট খেলে।", BOY_GIRL_WHY("Abdullah", "He")),
+  swap("sadia-class", "Maryam", "is in Class 7.", "She", ["He", "It", "They"], "মারিয়াম সপ্তম শ্রেণিতে পড়ে।", BOY_GIRL_WHY("Maryam", "She")),
   swap("tanvir-tea", "Tanvir", "likes tea.", "He", ["She", "It", "They"], "তানভির চা পছন্দ করে।", BOY_GIRL_WHY("Tanvir", "He")),
-  swap("nadia-mother", "Nadia", "helps her mother.", "She", ["He", "It", "They"], "নাদিয়া তার মাকে সাহায্য করে।", BOY_GIRL_WHY("Nadia", "She")),
+  swap("nadia-mother", "Fatima", "helps her mother.", "She", ["He", "It", "They"], "ফাতিমা তার মাকে সাহায্য করে।", BOY_GIRL_WHY("Fatima", "She")),
   swap("fahim-cousin", "Fahim", "is my cousin.", "He", ["She", "It", "They"], "ফাহিম আমার কাজিন।", BOY_GIRL_WHY("Fahim", "He")),
   swap("ayesha-doctor", "Ayesha", "is a doctor.", "She", ["He", "It", "They"], "আয়েশা একজন ডাক্তার।", BOY_GIRL_WHY("Ayesha", "She")),
-  swap("karim-cng", "Karim", "drives a CNG.", "He", ["She", "It", "They"], "করিম সিএনজি চালায়।", BOY_GIRL_WHY("Karim", "He")),
+  swap("karim-cng", "Yusuf", "drives a CNG.", "He", ["She", "It", "They"], "ইউসুফ সিএনজি চালায়।", BOY_GIRL_WHY("Yusuf", "He")),
   swap("sister-english", "My sister", "teaches English.", "She", ["He", "It", "They"], "আমার বোন ইংরেজি পড়ায়।", BOY_GIRL_WHY("My sister", "She")),
   swap("phone-desk", "The phone", "is on my desk.", "It", ["He", "She", "They"], "ফোনটি আমার ডেস্কে।", {
     en: "One thing → It.",
     bn: "একটি জিনিস → It।",
   }),
-  swap("rafi-mina-walk", "Rafi and Mina", "walk to school.", "They", ["He", "She", "We"], "রাফি আর মিনা হেঁটে স্কুলে যায়।", {
+  swap("Abdullah-Aisha-walk", "Abdullah and Aisha", "walk to school.", "They", ["He", "She", "We"], "আবদুল্লাহ আর আয়শা হেঁটে স্কুলে যায়।", {
     en: "Two people, not including you: They.",
     bn: "দুজন মানুষ, আপনি নেই: They।",
   }),
@@ -170,8 +170,8 @@ const PRONOUN_TALK: TalkItem[] = [
     cards: ["He"],
   },
   {
-    id: "rafi-and-mina",
-    question: { en: "Think of Rafi and Mina. One word for both of them?", bn: "রাফি আর মিনার কথা ভাবুন। দুজনের জন্য এক শব্দ কী?" },
+    id: "Abdullah-and-Aisha",
+    question: { en: "Think of Abdullah and Aisha. One word for both of them?", bn: "আবদুল্লাহ আর আয়েশার কথা ভাবুন। দুজনের জন্য এক শব্দ কী?" },
     frame: { verb: IS_ARE, after: "in my class." },
     accepts: "person",
     allowSelf: false,
@@ -252,7 +252,7 @@ export const PRONOUNS_PLAYGROUND: Playground = {
           en: "he/she = one person. it = one thing. they = more than one. we = I + others.",
           bn: "he/she = একজন মানুষ। it = একটি জিনিস। they = একাধিক। we = আমি + অন্যরা।",
         },
-        example: "Rafi is my friend. → He is my friend.",
+        example: "Abdullah is my friend. → He is my friend.",
         mark: "He",
       },
       pick: 4,
@@ -272,7 +272,7 @@ export const PRONOUNS_PLAYGROUND: Playground = {
           en: "Boy → He. Girl → She. Thing → It. Many people → They.",
           bn: "ছেলে → He। মেয়ে → She। জিনিস → It। অনেক মানুষ → They।",
         },
-        example: "Mina is my friend. → She is my friend.",
+        example: "Aisha is my friend. → She is my friend.",
         mark: "She",
       },
       pick: 4,

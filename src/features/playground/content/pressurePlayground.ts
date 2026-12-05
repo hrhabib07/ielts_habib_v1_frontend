@@ -34,14 +34,14 @@ const pick = pickBuilder<PressureKind>(GUIDES);
 
 const PICK_ROWS: readonly PickRow<PressureKind>[] = [
   { id: "went-bazar", before: "I", answer: "went", wrong: ["have gone", "go"], after: "to the bazar yesterday.", kind: "finished", bn: "আমি গতকাল বাজারে গিয়েছিলাম।" },
-  { id: "mina-been", before: "Mina", answer: "has been", wrong: ["is", "was"], after: "here since morning.", kind: "linked", bn: "মিনা সকাল থেকে এখানে আছে।" },
+  { id: "Aisha-been", before: "Aisha", answer: "has been", wrong: ["is", "was"], after: "here since morning.", kind: "linked", bn: "আয়শা সকাল থেকে এখানে আছে।" },
   { id: "if-rains", before: "If it", answer: "rains", wrong: ["will rain", "would rain"], after: "tomorrow, we will cancel the match.", kind: "if", bn: "আগামীকাল বৃষ্টি হলে আমরা ম্যাচ বাতিল করব।" },
-  { id: "turned-on", before: "Rafi opened the door and then he", answer: "turned on", wrong: ["turns on", "has turned on"], after: "the light.", kind: "story", bn: "রাফি দরজা খুলল, তারপর বাতি জ্বালাল।" },
-  { id: "said-was", before: "Rafi said he", answer: "was", wrong: ["will be", "has been"], after: "tired, so he went home.", kind: "reported", bn: "রাফি বলল সে ক্লান্ত, তাই সে বাসায় গেল।" },
-  { id: "known-ten", before: "I", answer: "have known", wrong: ["know", "knew"], after: "Rafi for ten years.", kind: "linked", bn: "আমি দশ বছর ধরে রাফিকে চিনি।" },
+  { id: "turned-on", before: "Abdullah opened the door and then he", answer: "turned on", wrong: ["turns on", "has turned on"], after: "the light.", kind: "story", bn: "আবদুল্লাহ দরজা খুলল, তারপর বাতি জ্বালাল।" },
+  { id: "said-was", before: "Abdullah said he", answer: "was", wrong: ["will be", "has been"], after: "tired, so he went home.", kind: "reported", bn: "আবদুল্লাহ বলল সে ক্লান্ত, তাই সে বাসায় গেল।" },
+  { id: "known-ten", before: "I", answer: "have known", wrong: ["know", "knew"], after: "Abdullah for ten years.", kind: "linked", bn: "আমি দশ বছর ধরে আবদুল্লাহকে চিনি।" },
   { id: "took-exam", before: "We", answer: "took", wrong: ["have taken", "take"], after: "the exam last Sunday.", kind: "finished", bn: "আমরা গত রবিবার পরীক্ষা দিয়েছিলাম।" },
   { id: "when-reach", before: "I will call you when I", answer: "reach", wrong: ["will reach", "am reaching"], after: "home.", kind: "if", bn: "বাসায় পৌঁছালে আমি তোমাকে ফোন করব।" },
-  { id: "lived-2018", before: "Mina", answer: "lived", wrong: ["has lived", "lives"], after: "in Chattogram in 2018, and then she moved to Dhaka.", kind: "finished", bn: "মিনা ২০১৮ সালে চট্টগ্রামে থাকত, তারপর ঢাকায় চলে গেল।" },
+  { id: "lived-2018", before: "Aisha", answer: "lived", wrong: ["has lived", "lives"], after: "in Chattogram in 2018, and then she moved to Dhaka.", kind: "finished", bn: "আয়শা ২০১৮ সালে চট্টগ্রামে থাকত, তারপর ঢাকায় চলে গেল।" },
   { id: "practising-two-months", before: "I", answer: "have been practising", wrong: ["am practising", "practised"], after: "IELTS Speaking for two months.", kind: "linked", bn: "আমি দুই মাস ধরে IELTS Speaking অনুশীলন করছি।" },
   { id: "rained-heavily", before: "Last night it", answer: "rained", wrong: ["rains", "has rained"], after: "heavily, so we stayed home.", kind: "story", bn: "গত রাতে ভারি বৃষ্টি হয়েছিল, তাই আমরা বাসায় ছিলাম।" },
   { id: "if-study", before: "If you", answer: "study", wrong: ["will study", "studied"], after: "hard, you will pass.", kind: "if", bn: "কঠিন পরিশ্রম করে পড়লে তুমি পাস করবে।" },
@@ -62,20 +62,20 @@ const PRESS_TRAP: DoctorItem[] = [
     "I finish my work yesterday.",
     "I had finish my work yesterday.",
   ], { en: "Yesterday closes the time. Do not use have: I finished.", bn: "Yesterday সময় বন্ধ করে। have নয়: I finished।" }),
-  fix("then-enters", "রাফি দরজা খুলল, তারপর ঘরে ঢুকল।", "Rafi opened the door and then he enters the room.", [
-    "Rafi opened the door and then he entered the room.",
-    "Rafi opened the door and then he has entered the room.",
-    "Rafi opened the door and then he will enter the room.",
+  fix("then-enters", "আবদুল্লাহ দরজা খুলল, তারপর ঘরে ঢুকল।", "Abdullah opened the door and then he enters the room.", [
+    "Abdullah opened the door and then he entered the room.",
+    "Abdullah opened the door and then he has entered the room.",
+    "Abdullah opened the door and then he will enter the room.",
   ], { en: "Story slip: opened is past, so entered.", bn: "Story slip: opened অতীত, তাই entered।" }),
   fix("if-will-rain", "বৃষ্টি হলে ম্যাচ বন্ধ হবে।", "If it will rain, the match will stop.", [
     "If it rains, the match will stop.",
     "If it rained, the match will stop.",
     "If it will rain, the match stops.",
   ], { en: "After if, use the present: If it rains.", bn: "if-এর পরে present: If it rains।" }),
-  fix("said-is-tired", "রাফি বলল সে ক্লান্ত, তাই আমরা বাসায় গেলাম।", "Rafi said that he is tired, so we went home.", [
-    "Rafi said that he was tired, so we went home.",
-    "Rafi said that he has been tired, so we went home.",
-    "Rafi said that he will be tired, so we went home.",
+  fix("said-is-tired", "আবদুল্লাহ বলল সে ক্লান্ত, তাই আমরা বাসায় গেলাম।", "Abdullah said that he is tired, so we went home.", [
+    "Abdullah said that he was tired, so we went home.",
+    "Abdullah said that he has been tired, so we went home.",
+    "Abdullah said that he will be tired, so we went home.",
   ], { en: "The story is past: he was tired.", bn: "গল্প অতীত: he was tired।" }),
   fix("live-two-years", "আমি দুই বছর ধরে এখানে থাকি।", "I live here for two years.", [
     "I have lived here for two years.",
@@ -97,10 +97,10 @@ const PRESS_TRAP: DoctorItem[] = [
     "When I reached, I will call you.",
     "When I will reach, I call you.",
   ], { en: "After when, use the present: When I reach.", bn: "when-এর পরে present: When I reach।" }),
-  fix("last-week-taken", "গত সপ্তাহে মিনা পরীক্ষা দিয়েছে।", "Mina has taken the exam last week.", [
-    "Mina took the exam last week.",
-    "Mina takes the exam last week.",
-    "Mina has been taking the exam last week.",
+  fix("last-week-taken", "গত সপ্তাহে আয়শা পরীক্ষা দিয়েছে।", "Aisha has taken the exam last week.", [
+    "Aisha took the exam last week.",
+    "Aisha takes the exam last week.",
+    "Aisha has been taking the exam last week.",
   ], { en: "Last week is closed: Past Simple, took.", bn: "Last week বন্ধ সময়: Past Simple, took।" }),
 ];
 
@@ -131,10 +131,10 @@ const PRESS_TALK: TalkItem[] = [
   ),
   mixTalk(
     "turned-on-light",
-    { en: "Rafi opened the door. Then what did he do? Type He / Rafi + turned on.", bn: "রাফি দরজা খুলল। তারপর সে কী করল? He / Rafi + turned on লিখুন।" },
+    { en: "Abdullah opened the door. Then what did he do? Type He / Abdullah + turned on.", bn: "আবদুল্লাহ দরজা খুলল। তারপর সে কী করল? He / Abdullah + turned on লিখুন।" },
     "the light.",
-    ["He turned on", "Rafi turned on"],
-    [slip(MIX_HINTS.storyPast, "he turns on", "rafi turns on", "he has turned on", "rafi has turned on", "he will turn on", "rafi will turn on")],
+    ["He turned on", "Abdullah turned on"],
+    [slip(MIX_HINTS.storyPast, "he turns on", "Abdullah turns on", "he has turned on", "Abdullah has turned on", "he will turn on", "Abdullah will turn on")],
   ),
   mixTalk(
     "lived-dhaka",
@@ -144,11 +144,11 @@ const PRESS_TALK: TalkItem[] = [
     [slip(MIX_HINTS.linkToNow, "i live", "we live", "i lived", "we lived", "i am living", "we are living")],
   ),
   mixTalk(
-    "rafi-said",
-    { en: "Why did Rafi go home early? Type He / Rafi said he + was.", bn: "রাফি তাড়াতাড়ি বাসায় গেল কেন? He / Rafi said he + was লিখুন।" },
+    "Abdullah-said",
+    { en: "Why did Abdullah go home early? Type He / Abdullah said he + was.", bn: "আবদুল্লাহ তাড়াতাড়ি বাসায় গেল কেন? He / Abdullah said he + was লিখুন।" },
     "tired.",
-    ["He said he was", "Rafi said he was"],
-    [slip(MIX_HINTS.storyPast, "he said he is", "rafi said he is", "he said he has been", "rafi said he has been")],
+    ["He said he was", "Abdullah said he was"],
+    [slip(MIX_HINTS.storyPast, "he said he is", "Abdullah said he is", "he said he has been", "Abdullah said he has been")],
   ),
   mixTalk(
     "mock-test",
@@ -229,7 +229,7 @@ export const PRESSURE_PLAYGROUND: Playground = {
   learned: [
     { en: "Finished time takes Past Simple: Yesterday I went. Never I have finished yesterday.", bn: "শেষ সময়ে Past Simple: Yesterday I went। I have finished yesterday কখনো নয়।" },
     { en: "Since, for, yet and so far take have, has: I have known him for ten years.", bn: "Since, for, yet আর so far-এ have, has: I have known him for ten years।" },
-    { en: "Keep a past story past: Rafi opened the door and then he entered. Say he was tired.", bn: "অতীতের গল্প অতীত রাখুন: Rafi opened the door and then he entered। বলুন he was tired।" },
+    { en: "Keep a past story past: Abdullah opened the door and then he entered. Say he was tired.", bn: "অতীতের গল্প অতীত রাখুন: Abdullah opened the door and then he entered। বলুন he was tired।" },
     { en: "After if or when for the future, use the present: If it rains, we will stay home.", bn: "ভবিষ্যতের if বা when-এর পরে present: If it rains, we will stay home।" },
   ],
   realLifeTip: {

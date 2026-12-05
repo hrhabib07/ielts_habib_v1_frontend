@@ -52,15 +52,15 @@ function spot(
 }
 
 const PRESENT_PERF_SPOT: SpotlightItem[] = [
-  spot("rafi-finished", ["Rafi", "has", "finished", "his", "homework."], 2, 1, [0], [], "রাফি তার হোমওয়ার্ক শেষ করেছে।", [{ text: "finished", bn: "শেষ করেছে" }, { text: "homework", bn: "হোমওয়ার্ক" }]),
+  spot("Abdullah-finished", ["Abdullah", "has", "finished", "his", "homework."], 2, 1, [0], [], "আবদুল্লাহ তার হোমওয়ার্ক শেষ করেছে।", [{ text: "finished", bn: "শেষ করেছে" }, { text: "homework", bn: "হোমওয়ার্ক" }]),
   spot("we-eaten", ["We", "have", "eaten", "lunch", "already."], 2, 1, [0], [4], "আমরা ইতিমধ্যে দুপুরের খাবার খেয়েছি।", [{ text: "eaten", bn: "খেয়েছি" }, { text: "already", bn: "ইতিমধ্যে" }]),
-  spot("mina-seen", ["Mina", "has", "never", "seen", "snow."], 3, 1, [0], [2], "মিনা কখনো তুষার দেখেনি।", [{ text: "seen", bn: "দেখেছে" }, { text: "never", bn: "কখনো না" }, { text: "snow", bn: "তুষার" }]),
+  spot("Aisha-seen", ["Aisha", "has", "never", "seen", "snow."], 3, 1, [0], [2], "আয়শা কখনো তুষার দেখেনি।", [{ text: "seen", bn: "দেখেছে" }, { text: "never", bn: "কখনো না" }, { text: "snow", bn: "তুষার" }]),
   spot("i-written", ["I", "have", "written", "three", "letters", "today."], 2, 1, [0], [5], "আমি আজ তিনটি চিঠি লিখেছি।", [{ text: "written", bn: "লিখেছি" }, { text: "today", bn: "আজ" }]),
   spot("they-reached", ["They", "have", "just", "reached", "Sylhet."], 3, 1, [0], [2], "তারা এইমাত্র সিলেটে পৌঁছেছে।", [{ text: "reached", bn: "পৌঁছেছে" }, { text: "just", bn: "এইমাত্র" }]),
   spot("she-taken", ["She", "has", "taken", "the", "bus", "to", "Dhaka."], 2, 1, [0], [], "সে বাসে করে ঢাকায় গেছে।", [{ text: "taken", bn: "নিয়েছে" }, { text: "bus", bn: "বাস" }]),
   spot("boys-played", ["The", "boys", "have", "played", "cricket", "since", "morning."], 3, 2, [0, 1], [5, 6], "ছেলেরা সকাল থেকে ক্রিকেট খেলছে।", [{ text: "played", bn: "খেলেছে" }, { text: "since", bn: "থেকে" }, { text: "morning", bn: "সকাল" }]),
   spot("i-done", ["I", "have", "not", "done", "my", "homework", "yet."], 3, 1, [0], [2, 6], "আমি এখনো আমার হোমওয়ার্ক করিনি।", [{ text: "done", bn: "করেছি" }, { text: "yet", bn: "এখনো" }]),
-  spot("rafi-been", ["Rafi", "has", "been", "to", "Cox's", "Bazar", "twice."], 2, 1, [0], [6], "রাফি দুবার কক্সবাজারে গিয়েছে।", [{ text: "been", bn: "গিয়েছে" }, { text: "twice", bn: "দুবার" }]),
+  spot("Abdullah-been", ["Abdullah", "has", "been", "to", "Cox's", "Bazar", "twice."], 2, 1, [0], [6], "আবদুল্লাহ দুবার কক্সবাজারে গিয়েছে।", [{ text: "been", bn: "গিয়েছে" }, { text: "twice", bn: "দুবার" }]),
   spot("we-lived", ["We", "have", "lived", "in", "Dhaka", "since", "2019."], 2, 1, [0], [5, 6], "আমরা ২০১৯ সাল থেকে ঢাকায় আছি।", [{ text: "lived", bn: "বাস করছি" }, { text: "since", bn: "থেকে" }]),
   spot("father-begun", ["My", "father", "has", "begun", "a", "new", "job."], 3, 2, [0, 1], [], "আমার বাবা একটি নতুন চাকরি শুরু করেছেন।", [{ text: "begun", bn: "শুরু করেছেন" }, { text: "job", bn: "চাকরি" }]),
   spot("you-seen", ["Have", "you", "ever", "seen", "the", "sea?"], 3, 0, [1], [2], "তুমি কি কখনো সমুদ্র দেখেছ?", [{ text: "seen", bn: "দেখেছ" }, { text: "ever", bn: "কখনো" }, { text: "sea", bn: "সমুদ্র" }]),
@@ -70,8 +70,8 @@ type PickKind = "have" | "form" | "clue";
 
 const PICK_TRAP: Readonly<Record<PickKind, Bilingual>> = {
   have: {
-    en: "Match the helper to the Subject: I, you, we, they have. He, she, it, Rafi has.",
-    bn: "Subject-এর সঙ্গে সাহায্যকারী শব্দ মেলান: I, you, we, they have। He, she, it, Rafi has।",
+    en: "Match the helper to the Subject: I, you, we, they have. He, she, it, Abdullah has.",
+    bn: "Subject-এর সঙ্গে সাহায্যকারী শব্দ মেলান: I, you, we, they have। He, she, it, Abdullah has।",
   },
   form: {
     en: "After have or has the Verb is the past participle (V3): seen, written, taken, not saw or write.",
@@ -105,23 +105,23 @@ function pick({ id, before, answer, wrong, after, kind, bn }: PickRow): NameSwap
 
 const PICK_ROWS: readonly PickRow[] = [
   { id: "i-have", before: "I", answer: "have", wrong: ["has", "is"], after: "finished my homework.", kind: "have", bn: "আমি আমার হোমওয়ার্ক শেষ করেছি।" },
-  { id: "rafi-has", before: "Rafi", answer: "has", wrong: ["have", "are"], after: "never seen snow.", kind: "have", bn: "রাফি কখনো তুষার দেখেনি।" },
+  { id: "Abdullah-has", before: "Abdullah", answer: "has", wrong: ["have", "are"], after: "never seen snow.", kind: "have", bn: "আবদুল্লাহ কখনো তুষার দেখেনি।" },
   { id: "we-have", before: "We", answer: "have", wrong: ["has", "is"], after: "already eaten lunch.", kind: "have", bn: "আমরা ইতিমধ্যে দুপুরের খাবার খেয়েছি।" },
-  { id: "friends-have", before: "Rafi and Mina", answer: "have", wrong: ["has", "is"], after: "just arrived in Sylhet.", kind: "have", bn: "রাফি আর মিনা এইমাত্র সিলেটে পৌঁছেছে।" },
+  { id: "friends-have", before: "Abdullah and Aisha", answer: "have", wrong: ["has", "is"], after: "just arrived in Sylhet.", kind: "have", bn: "আবদুল্লাহ আর আয়শা এইমাত্র সিলেটে পৌঁছেছে।" },
   { id: "mother-has", before: "My mother", answer: "has", wrong: ["have", "are"], after: "cooked rice for us.", kind: "have", bn: "আমার মা আমাদের জন্য ভাত রান্না করেছেন।" },
   { id: "students-have", before: "The students", answer: "have", wrong: ["has", "is"], after: "not finished the exam yet.", kind: "have", bn: "ছাত্রছাত্রীরা এখনো পরীক্ষা শেষ করেনি।" },
   { id: "it-has", before: "It", answer: "has", wrong: ["have", "are"], after: "rained a lot this week.", kind: "have", bn: "এই সপ্তাহে অনেক বৃষ্টি হয়েছে।" },
-  { id: "mina-seen", before: "Mina has", answer: "seen", wrong: ["saw", "see"], after: "that film.", kind: "form", bn: "মিনা সিনেমাটি দেখেছে।" },
+  { id: "Aisha-seen", before: "Aisha has", answer: "seen", wrong: ["saw", "see"], after: "that film.", kind: "form", bn: "আয়শা সিনেমাটি দেখেছে।" },
   { id: "i-written", before: "I have", answer: "written", wrong: ["wrote", "write"], after: "three letters today.", kind: "form", bn: "আমি আজ তিনটি চিঠি লিখেছি।" },
-  { id: "rafi-taken", before: "Rafi has", answer: "taken", wrong: ["took", "take"], after: "the bus to school today.", kind: "form", bn: "রাফি আজ বাসে করে স্কুলে গেছে।" },
+  { id: "Abdullah-taken", before: "Abdullah has", answer: "taken", wrong: ["took", "take"], after: "the bus to school today.", kind: "form", bn: "আবদুল্লাহ আজ বাসে করে স্কুলে গেছে।" },
   { id: "we-eaten", before: "We have", answer: "eaten", wrong: ["ate", "eat"], after: "biryani in Dhaka many times.", kind: "form", bn: "আমরা ঢাকায় অনেকবার বিরিয়ানি খেয়েছি।" },
   { id: "they-begun", before: "They have", answer: "begun", wrong: ["began", "begin"], after: "the new lesson.", kind: "form", bn: "তারা নতুন পাঠ শুরু করেছে।" },
   { id: "i-done", before: "I have", answer: "done", wrong: ["did", "do"], after: "my homework already.", kind: "form", bn: "আমি ইতিমধ্যে আমার হোমওয়ার্ক করে ফেলেছি।" },
   { id: "she-gone", before: "She has", answer: "gone", wrong: ["went", "go"], after: "to the bazar.", kind: "form", bn: "সে বাজারে গেছে।" },
   { id: "he-been", before: "He has", answer: "been", wrong: ["was", "be"], after: "to Cox's Bazar twice.", kind: "form", bn: "সে দুবার কক্সবাজারে গিয়েছে।" },
   { id: "since-2019", before: "I have lived here", answer: "since", wrong: ["for", "ago"], after: "2019.", kind: "clue", bn: "আমি ২০১৯ সাল থেকে এখানে আছি।" },
-  { id: "for-years", before: "We have known Rafi", answer: "for", wrong: ["since", "ago"], after: "five years.", kind: "clue", bn: "আমরা পাঁচ বছর ধরে রাফিকে চিনি।" },
-  { id: "never-sylhet", before: "Mina has", answer: "never", wrong: ["yesterday", "ago"], after: "been to Sylhet.", kind: "clue", bn: "মিনা কখনো সিলেটে যায়নি।" },
+  { id: "for-years", before: "We have known Abdullah", answer: "for", wrong: ["since", "ago"], after: "five years.", kind: "clue", bn: "আমরা পাঁচ বছর ধরে আবদুল্লাহকে চিনি।" },
+  { id: "never-sylhet", before: "Aisha has", answer: "never", wrong: ["yesterday", "ago"], after: "been to Sylhet.", kind: "clue", bn: "আয়শা কখনো সিলেটে যায়নি।" },
 ];
 
 const PRESENT_PERF_PICK: NameSwapItem[] = PICK_ROWS.map(pick);
@@ -131,28 +131,28 @@ const PRESENT_PERF_TALK: TalkItem[] = [
     "lunch",
     { en: "Have you eaten lunch? Type I / We + have.", bn: "আপনি কি দুপুরের খাবার খেয়েছেন? I / We + have লিখুন।" },
     "eaten lunch already.",
-    [["I", "have"], ["We", "have"], ["Rafi", "has"], ["They", "have"]],
+    [["I", "have"], ["We", "have"], ["Abdullah", "has"], ["They", "have"]],
     presentPerfSlips,
   ),
   helperTalk(
     "homework",
-    { en: "Has Mina finished the homework? Type She / Mina + has.", bn: "মিনা কি হোমওয়ার্ক শেষ করেছে? She / Mina + has লিখুন।" },
+    { en: "Has Aisha finished the homework? Type She / Aisha + has.", bn: "আয়শা কি হোমওয়ার্ক শেষ করেছে? She / Aisha + has লিখুন।" },
     "finished the homework.",
-    [["She", "has"], ["Mina", "has"], ["I", "have"], ["We", "have"]],
+    [["She", "has"], ["Aisha", "has"], ["I", "have"], ["We", "have"]],
     presentPerfSlips,
   ),
   helperTalk(
     "tea-gardens",
     { en: "Have you seen the tea gardens in Sylhet? Type I / We + have.", bn: "আপনি কি সিলেটের চা বাগান দেখেছেন? I / We + have লিখুন।" },
     "seen the tea gardens in Sylhet.",
-    [["I", "have"], ["We", "have"], ["Mina", "has"], ["They", "have"]],
+    [["I", "have"], ["We", "have"], ["Aisha", "has"], ["They", "have"]],
     presentPerfSlips,
   ),
   helperTalk(
     "film",
-    { en: "Has Rafi seen the new film? Type He / Rafi + has.", bn: "রাফি কি নতুন সিনেমাটি দেখেছে? He / Rafi + has লিখুন।" },
+    { en: "Has Abdullah seen the new film? Type He / Abdullah + has.", bn: "আবদুল্লাহ কি নতুন সিনেমাটি দেখেছে? He / Abdullah + has লিখুন।" },
     "seen the new film.",
-    [["He", "has"], ["Rafi", "has"], ["I", "have"], ["We", "have"]],
+    [["He", "has"], ["Abdullah", "has"], ["I", "have"], ["We", "have"]],
     presentPerfSlips,
   ),
   helperTalk(
@@ -166,21 +166,21 @@ const PRESENT_PERF_TALK: TalkItem[] = [
     "letters",
     { en: "What have you written today? Type I / We + have.", bn: "আজ আপনি কী লিখেছেন? I / We + have লিখুন।" },
     "written three letters today.",
-    [["I", "have"], ["We", "have"], ["Rafi", "has"], ["They", "have"]],
+    [["I", "have"], ["We", "have"], ["Abdullah", "has"], ["They", "have"]],
     presentPerfSlips,
   ),
   helperTalk(
     "cricket-bat",
     { en: "Has your brother taken his cricket bat? Type He / My brother + has.", bn: "আপনার ভাই কি তার ক্রিকেট ব্যাট নিয়েছে? He / My brother + has লিখুন।" },
     "taken his cricket bat.",
-    [["He", "has"], ["My brother", "has"], ["Rafi", "has"], ["She", "has"]],
+    [["He", "has"], ["My brother", "has"], ["Abdullah", "has"], ["She", "has"]],
     presentPerfSlips,
   ),
   helperTalk(
     "exams",
     { en: "Have the exams begun? Type They / The exams + have.", bn: "পরীক্ষা কি শুরু হয়েছে? They / The exams + have লিখুন।" },
     "begun already.",
-    [["They", "have"], ["The exams", "have"], ["We", "have"], ["Rafi and Mina", "have"]],
+    [["They", "have"], ["The exams", "have"], ["We", "have"], ["Abdullah and Aisha", "have"]],
     presentPerfSlips,
   ),
 ];
@@ -205,7 +205,7 @@ export const PRESENT_PERF_PLAYGROUND: Playground = {
           en: "Present Perfect = have, has + V3. The V3 word is the action done.",
           bn: "Present Perfect = have, has + V3। V3 শব্দটি করা কাজ।",
         },
-        example: "Rafi has finished his homework.",
+        example: "Abdullah has finished his homework.",
         mark: "finished",
       },
       pick: 8,

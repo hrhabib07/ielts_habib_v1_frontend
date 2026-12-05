@@ -10,8 +10,8 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
   intro: {
     title: { en: "Why the little -s?", bn: "ছোট -s কেন?" },
     text: {
-      en: "I, you, we, they keep the plain Verb. But for one person or one thing (he, she, it, Rafi, the bus) the Verb adds -s or -es. It is the most common small mistake in English. Fix it here, then play.",
-      bn: "I, you, we, they-এর Verb সাধারণ থাকে। কিন্তু একজন বা একটি জিনিসের (he, she, it, Rafi, the bus) Verb-এ -s বা -es যোগ হয়। এটি ইংরেজির সবচেয়ে সাধারণ ছোট ভুল। এখানে ঠিক করুন, তারপর খেলুন।",
+      en: "I, you, we, they keep the plain Verb. But for one person or one thing (he, she, it, Abdullah, the bus) the Verb adds -s or -es. It is the most common small mistake in English. Fix it here, then play.",
+      bn: "I, you, we, they-এর Verb সাধারণ থাকে। কিন্তু একজন বা একটি জিনিসের (he, she, it, Abdullah, the bus) Verb-এ -s বা -es যোগ হয়। এটি ইংরেজির সবচেয়ে সাধারণ ছোট ভুল। এখানে ঠিক করুন, তারপর খেলুন।",
     },
   },
   chunks: [
@@ -20,8 +20,8 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
       title: { en: "Why does the Verb get -s?", bn: "Verb-এ -s কেন যোগ হয়?" },
       messages: [
         {
-          en: "Mina reads Rafi's message: “My brother play cricket.” Mina: “Play or plays? 🤔”",
-          bn: "মিনা রাফির মেসেজ পড়ল: “My brother play cricket।” মিনা: “Play নাকি plays? 🤔”",
+          en: "Aisha reads Abdullah's message: “My brother play cricket.” Aisha: “Play or plays? 🤔”",
+          bn: "আয়শা আবদুল্লাহর মেসেজ পড়ল: “My brother play cricket।” আয়শা: “Play নাকি plays? 🤔”",
         },
         {
           en: "In Present Simple, **one** person or thing (he, she, it, a single name) makes the Verb take **-s**.",
@@ -30,17 +30,17 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I play cricket.\nRafi plays cricket.\nThey play cricket.\nMina plays cricket.",
-          bn: "আমি ক্রিকেট খেলি।\nরাফি ক্রিকেট খেলে।\nতারা ক্রিকেট খেলে।\nমিনা ক্রিকেট খেলে।",
+          bn: "আমি ক্রিকেট খেলি।\nআবদুল্লাহ ক্রিকেট খেলে।\nতারা ক্রিকেট খেলে।\nআয়শা ক্রিকেট খেলে।",
           glosses: [
             { text: "play", bn: "খেলি / খেলে", focus: true },
             { text: "plays", bn: "খেলে (একজন)", focus: true },
-            { text: "Rafi", bn: "রাফি" },
-            { text: "Mina", bn: "মিনা" },
+            { text: "Abdullah", bn: "আবদুল্লাহ" },
+            { text: "Aisha", bn: "আয়শা" },
           ],
         },
         {
-          en: "Rafi and Mina are **one** person each, so **plays**. They is **many**, so **play**.",
-          bn: "রাফি আর মিনা প্রত্যেকে **একজন**, তাই **plays**। They **অনেকজন**, তাই **play**।",
+          en: "Abdullah and Aisha are **one** person each, so **plays**. They is **many**, so **play**.",
+          bn: "আবদুল্লাহ আর আয়শা প্রত্যেকে **একজন**, তাই **plays**। They **অনেকজন**, তাই **play**।",
         },
         {
           variant: "remember",
@@ -52,24 +52,24 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-ws-1",
-          prompt: { en: "Rafi ___ cricket every Friday.", bn: "রাফি প্রতি শুক্রবার ক্রিকেট খেলে: Rafi ___ cricket." },
+          prompt: { en: "Abdullah ___ cricket every Friday.", bn: "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে: Abdullah ___ cricket." },
           options: options(["play"], ["plays"], ["played"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: {
-            en: "Rafi is one person. It is a habit.",
-            bn: "রাফি একজন। এটি অভ্যাস।",
+            en: "Abdullah is one person. It is a habit.",
+            bn: "আবদুল্লাহ একজন। এটি অভ্যাস।",
           },
           explanation: {
-            en: "One person in Present Simple takes -s: Rafi plays.",
-            bn: "Present Simple-এ একজনের সঙ্গে -s: Rafi plays।",
+            en: "One person in Present Simple takes -s: Abdullah plays.",
+            bn: "Present Simple-এ একজনের সঙ্গে -s: Abdullah plays।",
           },
           praise: PRAISE.correct,
         },
         {
           id: "q-ws-2",
           prompt: { en: "Which Subject needs a Verb with -s?", bn: "কোন Subject-এর Verb-এ -s লাগে?" },
-          options: options(["They"], ["Mina"], ["We"]),
+          options: options(["They"], ["Aisha"], ["We"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: {
@@ -77,8 +77,8 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
             bn: "ঠিক একজন বোঝায় এমন Subject খুঁজুন।",
           },
           explanation: {
-            en: "Mina is one person: Mina plays. They and we are many: they play, we play.",
-            bn: "Mina একজন: Mina plays। They আর we অনেকজন: they play, we play।",
+            en: "Aisha is one person: Aisha plays. They and we are many: they play, we play.",
+            bn: "Aisha একজন: Aisha plays। They আর we অনেকজন: they play, we play।",
           },
           praise: PRAISE.right,
         },
@@ -124,7 +124,7 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-sp-1",
-          prompt: { en: "Mina ___ TV in the evening.", bn: "মিনা সন্ধ্যায় টিভি দেখে: Mina ___ TV." },
+          prompt: { en: "Aisha ___ TV in the evening.", bn: "আয়শা সন্ধ্যায় টিভি দেখে: Aisha ___ TV." },
           options: options(["watchs"], ["watches"], ["watchies"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -140,7 +140,7 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
         },
         {
           id: "q-sp-2",
-          prompt: { en: "Rafi ___ English every night.", bn: "রাফি প্রতি রাতে ইংরেজি পড়ে: Rafi ___ English." },
+          prompt: { en: "Abdullah ___ English every night.", bn: "আবদুল্লাহ প্রতি রাতে ইংরেজি পড়ে: Abdullah ___ English." },
           options: options(["studys"], ["studyes"], ["studies"]),
           englishOptions: true,
           correctOptionId: "c",
@@ -167,7 +167,7 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "He plays cricket.\nShe goes to school.\nMina watches TV.\nMy father has a rickshaw.",
-          bn: "সে ক্রিকেট খেলে।\nসে স্কুলে যায়।\nমিনা টিভি দেখে।\nআমার বাবার একটি রিকশা আছে।",
+          bn: "সে ক্রিকেট খেলে।\nসে স্কুলে যায়।\nআয়শা টিভি দেখে।\nআমার বাবার একটি রিকশা আছে।",
           glosses: [
             { text: "plays", bn: "খেলে", focus: true },
             { text: "goes", bn: "যায়", focus: true },
@@ -205,17 +205,17 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
         },
         {
           id: "q-bn-2",
-          prompt: { en: "Pick the English for: মিনা প্রতিদিন স্কুলে যায়।", bn: "ইংরেজি বেছে নিন: মিনা প্রতিদিন স্কুলে যায়।" },
-          options: options(["Mina go to school every day."], ["Mina goes to school every day."], ["Mina went to school every day."]),
+          prompt: { en: "Pick the English for: আয়শা প্রতিদিন স্কুলে যায়।", bn: "ইংরেজি বেছে নিন: আয়শা প্রতিদিন স্কুলে যায়।" },
+          options: options(["Aisha go to school every day."], ["Aisha goes to school every day."], ["Aisha went to school every day."]),
           englishOptions: true,
           correctOptionId: "b",
           hint: {
-            en: "Bangla যায় hides the -es. Mina is one person.",
-            bn: "বাংলা যায়-এ -es লুকিয়ে আছে। মিনা একজন।",
+            en: "Bangla যায় hides the -es. Aisha is one person.",
+            bn: "বাংলা যায়-এ -es লুকিয়ে আছে। আয়শা একজন।",
           },
           explanation: {
-            en: "A habit with one person takes -es here: Mina goes.",
-            bn: "একজনের অভ্যাসে এখানে -es: Mina goes।",
+            en: "A habit with one person takes -es here: Aisha goes.",
+            bn: "একজনের অভ্যাসে এখানে -es: Aisha goes।",
           },
           praise: PRAISE.great,
         },
@@ -227,7 +227,7 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
       messages: [
         {
           en: "Quick check before the game: **one** person gets **-s / -es**. Many get the plain Verb.",
-          bn: "গেমের আগে ছোট পরীক্ষা: **একজনের** Verb-এ **-s / -es**। অনেকের জন্য সাধারণ Verb।",
+          bn: "গেইমের আগে ছোট পরীক্ষা: **একজনের** Verb-এ **-s / -es**। অনেকের জন্য সাধারণ Verb।",
         },
         {
           variant: "example",
@@ -272,7 +272,7 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
         {
           id: "q-hsr-3",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
-          options: options(["Rafi plays cricket."], ["We play cricket."], ["They plays cricket."]),
+          options: options(["Abdullah plays cricket."], ["We play cricket."], ["They plays cricket."]),
           englishOptions: true,
           correctOptionId: "c",
           hint: {

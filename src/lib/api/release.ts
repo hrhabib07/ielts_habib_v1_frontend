@@ -4,6 +4,7 @@ import type { ApiResponse } from "./types";
 const BASE = "/release";
 
 export type ReleasePlanCode = "cert_plus_advanced" | "cert_only";
+export type ReleaseLevelNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 export type ReleaseCertificate = {
   certificateId: string;
@@ -21,19 +22,54 @@ export type ReleaseCertificate = {
   blurred: boolean;
 };
 
+export type ReleasePlacementLevelScore = {
+  level: ReleaseLevelNumber;
+  title: string;
+  score: number;
+  max: number;
+  status: "strong" | "weak";
+};
+
+export type ReleasePathState = {
+  placement: {
+    byLevel: ReleasePlacementLevelScore[];
+    strongLevels: ReleaseLevelNumber[];
+    weakLevels: ReleaseLevelNumber[];
+    pathLevels: ReleaseLevelNumber[];
+    pathCount: number;
+    skippedCount: number;
+    summaryEn: string;
+    summaryBn: string;
+    completedAt: string;
+  } | null;
+  skippedLevels: ReleaseLevelNumber[];
+  pathLevels: ReleaseLevelNumber[];
+  pathCount: number;
+  testOuts: Array<{
+    level: ReleaseLevelNumber;
+    score: number;
+    max: number;
+    passed: boolean;
+    at: string;
+  }>;
+  lastActiveAt: string | null;
+};
+
 export type ReleaseState = {
   mode: "off" | "testers" | "on";
   enabled: true;
   testerEmail: string | null;
   finisher: {
-    startedAt: string;
-    deadlineAt: string;
+    started: boolean;
+    startedAt: string | null;
+    deadlineAt: string | null;
     extensionUsed: boolean;
     earlyPriceOpen: boolean;
     foundingPriceBdt: number;
     msRemaining: number;
     canExtend: boolean;
   };
+  path: ReleasePathState;
   pricing: {
     foundingEarlyBdt: number;
     foundingLateBdt: number;
@@ -55,6 +91,7 @@ export type ReleaseState = {
   learnerName: string | null;
   certificate: ReleaseCertificate | null;
   advancedFoundingPreorder: boolean;
+  paymentReviewHours: number;
   pendingPayment: {
     id: string;
     paidAmount: number;
@@ -62,6 +99,7 @@ export type ReleaseState = {
     transactionId: string;
     senderNumber: string;
     createdAt: string | null;
+    reviewWithinHours: number;
   } | null;
 };
 
@@ -70,8 +108,45 @@ export async function getReleaseState(): Promise<ReleaseState> {
   return res.data.data;
 }
 
+export async function startReleaseFinisherClock(): Promise<ReleaseState> {
+  const res = await apiClient.post<ApiResponse<ReleaseState>>(`${BASE}/me/start-clock`);
+  return res.data.data;
+}
+
+export async function saveReleasePlacement(input: {
+  byLevel: ReleasePlacementLevelScore[];
+  strongLevels: ReleaseLevelNumber[];
+  weakLevels: ReleaseLevelNumber[];
+  pathLevels: ReleaseLevelNumber[];
+  pathCount: number;
+  skippedCount: number;
+  summaryEn: string;
+  summaryBn: string;
+}): Promise<ReleaseState> {
+  const res = await apiClient.post<ApiResponse<ReleaseState>>(`${BASE}/me/placement`, input);
+  return res.data.data;
+}
+
+export async function saveReleaseTestOut(input: {
+  level: ReleaseLevelNumber;
+  score: number;
+  max: number;
+  passed: boolean;
+}): Promise<ReleaseState> {
+  const res = await apiClient.post<ApiResponse<ReleaseState>>(`${BASE}/me/test-out`, input);
+  return res.data.data;
+}
+
 export async function simulateReleaseGraduation(): Promise<ReleaseCertificate> {
   const res = await apiClient.post<ApiResponse<ReleaseCertificate>>(`${BASE}/me/simulate-graduation`);
+  return res.data.data;
+}
+
+export async function graduateReleaseLevel10(input?: {
+  scorePercent?: number;
+  officialName?: string;
+}): Promise<ReleaseCertificate> {
+  const res = await apiClient.post<ApiResponse<ReleaseCertificate>>(`${BASE}/me/graduate`, input ?? {});
   return res.data.data;
 }
 

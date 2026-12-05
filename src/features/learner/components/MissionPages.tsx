@@ -25,6 +25,7 @@ import { NotesLibrary } from "@/src/features/notes/components/NotesLibrary";
 import { LabPlaygroundPlayer } from "@/src/features/playground/components/LabPlaygroundPlayer";
 import { PLAYGROUNDS } from "@/src/features/playground/content";
 import { logConversionFunnelEvent } from "@/src/lib/api/conversionFunnel";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 const PHOTO_PROMPT_DELAY_MS = 2800;
 const ADDRESS_PROMPT_DELAY_MS = 1600;
@@ -75,7 +76,9 @@ function MapScreen({ ctx }: { ctx: MissionShellContext }) {
   const learnerData = ctx.state.learner;
   const { hasPaidAccess } = ctx.state;
   const pending = ctx.state.payment.latest?.status === "PENDING";
-  const canOffer = Boolean(learnerData) && !hasPaidAccess && !pending && !offerClosed;
+  const hideLegacyOffer = Boolean(ctx.state.hideLegacyUnlockOffer || ctx.state.releaseFreeGame);
+  const canOffer =
+    Boolean(learnerData) && !hasPaidAccess && !pending && !offerClosed && !hideLegacyOffer;
   const wantsReminder = canOffer && Boolean(celebrateStepId && REMINDER_GAME_IDS.has(celebrateStepId));
   const wantsWelcome = canOffer && !welcomeSeen && !wantsReminder;
   /** Other prompts wait until the offer has been shown and closed. */
@@ -153,6 +156,7 @@ function MapScreen({ ctx }: { ctx: MissionShellContext }) {
         contentSource="built-in"
         backHref="/player"
         notesHref={NOTES_HREF}
+        testOutHref={RELEASE_V2_UI_ENABLED ? "/player/level/level-1/test-out" : undefined}
       />
       <LearnerProfileHost />
       {addressOpen ? (

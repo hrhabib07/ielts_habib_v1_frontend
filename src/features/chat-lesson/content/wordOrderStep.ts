@@ -639,14 +639,14 @@ export const WORD_ORDER_STEP: ChatLessonStep = {
     },
     {
       id: "word-order-complete",
-      title: { en: "Mission Complete!", bn: "মিশন সম্পন্ন!" },
+      title: { en: "Level Complete!", bn: "লেভেল সম্পন্ন!" },
       messages: [
         {
           en: "You cracked the sentence code, {name}! You know how English order differs from Bangla, and you can use **4 sentence formulas** to build correct sentences.",
           bn: "{name}, আপনি বাক্যের কোড ভেঙে ফেলেছেন! আপনি জানেন ইংরেজির ক্রম বাংলা থেকে কীভাবে আলাদা, আর 4টি ফর্মুলা দিয়ে সঠিক বাক্য তৈরি করতে পারেন।",
         },
         {
-          en: "Next up: the **Word Order Playground**, then the **Mission 1 Final Test**.",
+          en: "Next up: the **Word Order Playground**, then the **Level 1 Final Test**.",
           bn: "এরপর: Word Order প্লেগ্রাউন্ড, তারপর মিশন 1 ফাইনাল টেস্ট।",
         },
       ],

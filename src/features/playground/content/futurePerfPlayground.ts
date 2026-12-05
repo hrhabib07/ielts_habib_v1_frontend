@@ -43,21 +43,21 @@ function pick({ id, before, answer, wrong, after, kind, bn }: PickRow): NameSwap
 
 const PICK_ROWS: readonly PickRow[] = [
   { id: "i-finish-by-nine", before: "By nine tonight, I", answer: "will have finished", wrong: ["will has finished", "had finished"], after: "my work.", kind: "will", bn: "আজ রাত নয়টার মধ্যে আমি আমার কাজ শেষ করে ফেলব।" },
-  { id: "rafi-read-by-friday", before: "By Friday, Rafi", answer: "will have read", wrong: ["will has read", "has read"], after: "the whole book.", kind: "will", bn: "শুক্রবারের মধ্যে রাফি পুরো বইটি পড়ে ফেলবে।" },
+  { id: "Abdullah-read-by-friday", before: "By Friday, Abdullah", answer: "will have read", wrong: ["will has read", "has read"], after: "the whole book.", kind: "will", bn: "শুক্রবারের মধ্যে আবদুল্লাহ পুরো বইটি পড়ে ফেলবে।" },
   { id: "we-school-by-june", before: "By next June, we", answer: "will have finished", wrong: ["will has finished", "finished"], after: "school.", kind: "will", bn: "আগামী জুনের মধ্যে আমরা স্কুল শেষ করে ফেলব।" },
-  { id: "mina-saved-2030", before: "By 2030, Mina", answer: "will have saved", wrong: ["will has saved", "saved"], after: "enough money.", kind: "will", bn: "২০৩০ সালের মধ্যে মিনা যথেষ্ট টাকা জমিয়ে ফেলবে।" },
+  { id: "Aisha-saved-2030", before: "By 2030, Aisha", answer: "will have saved", wrong: ["will has saved", "saved"], after: "enough money.", kind: "will", bn: "২০৩০ সালের মধ্যে আয়শা যথেষ্ট টাকা জমিয়ে ফেলবে।" },
   { id: "i-cooked-by-time", before: "By the time you come home, I", answer: "will have cooked", wrong: ["will has cooked", "had cooked"], after: "dinner.", kind: "will", bn: "তুমি বাসায় আসার আগেই আমি রাতের খাবার রান্না করে ফেলব।" },
   { id: "they-lived-december", before: "By December, they", answer: "will have lived", wrong: ["will has lived", "have lived"], after: "here for ten years.", kind: "will", bn: "ডিসেম্বরের মধ্যে তারা দশ বছর এখানে থাকা শেষ করবে।" },
   { id: "i-written", before: "By tonight, I will have", answer: "written", wrong: ["wrote", "write"], after: "all my letters.", kind: "form", bn: "আজ রাতের মধ্যে আমি আমার সব চিঠি লিখে ফেলব।" },
   { id: "we-eaten", before: "By noon, we will have", answer: "eaten", wrong: ["ate", "eat"], after: "the biryani.", kind: "form", bn: "দুপুরের মধ্যে আমরা বিরিয়ানি খেয়ে ফেলব।" },
-  { id: "rafi-gone", before: "By Friday, Rafi will have", answer: "gone", wrong: ["went", "go"], after: "to Sylhet.", kind: "form", bn: "শুক্রবারের মধ্যে রাফি সিলেটে চলে যাবে।" },
+  { id: "Abdullah-gone", before: "By Friday, Abdullah will have", answer: "gone", wrong: ["went", "go"], after: "to Sylhet.", kind: "form", bn: "শুক্রবারের মধ্যে আবদুল্লাহ সিলেটে চলে যাবে।" },
   { id: "i-taken", before: "By 2030, I will have", answer: "taken", wrong: ["took", "take"], after: "the IELTS test.", kind: "form", bn: "২০৩০ সালের মধ্যে আমি IELTS পরীক্ষা দিয়ে ফেলব।" },
   { id: "they-begun", before: "By ten, they will have", answer: "begun", wrong: ["began", "begin"], after: "the exam.", kind: "form", bn: "দশটার মধ্যে তারা পরীক্ষা শুরু করে ফেলবে।" },
   { id: "i-done", before: "By next week, I will have", answer: "done", wrong: ["did", "do"], after: "all my homework.", kind: "form", bn: "আগামী সপ্তাহের মধ্যে আমি সব হোমওয়ার্ক করে ফেলব।" },
   { id: "we-been", before: "By Eid, we will have", answer: "been", wrong: ["was", "be"], after: "here for a year.", kind: "form", bn: "ঈদের মধ্যে আমাদের এখানে এক বছর হয়ে যাবে।" },
-  { id: "by-noon", before: "Rafi will have reached Sylhet", answer: "by", wrong: ["until", "since"], after: "noon.", kind: "by", bn: "দুপুরের মধ্যে রাফি সিলেটে পৌঁছে যাবে।" },
+  { id: "by-noon", before: "Abdullah will have reached Sylhet", answer: "by", wrong: ["until", "since"], after: "noon.", kind: "by", bn: "দুপুরের মধ্যে আবদুল্লাহ সিলেটে পৌঁছে যাবে।" },
   { id: "by-nine", before: "I will have finished my work", answer: "by", wrong: ["until", "since"], after: "nine.", kind: "by", bn: "নয়টার মধ্যে আমি কাজ শেষ করে ফেলব।" },
-  { id: "time-clause-arrives", before: "By the time Mina", answer: "arrives", wrong: ["will arrive", "will have arrived"], after: "home, we will have eaten.", kind: "by", bn: "মিনা পৌঁছানোর আগেই আমরা খেয়ে ফেলব।" },
+  { id: "time-clause-arrives", before: "By the time Aisha", answer: "arrives", wrong: ["will arrive", "will have arrived"], after: "home, we will have eaten.", kind: "by", bn: "আয়শা পৌঁছানোর আগেই আমরা খেয়ে ফেলব।" },
   { id: "time-clause-start", before: "By the time the class", answer: "starts", wrong: ["will start", "will have started"], after: "at nine, I will have reached school.", kind: "by", bn: "ক্লাস শুরুর আগেই আমি স্কুলে পৌঁছে যাব।" },
 ];
 
@@ -69,20 +69,20 @@ const FUTURE_PERF_FIX: DoctorItem[] = [
     "I will has finished by nine.",
     "I had finished by nine.",
   ], { en: "A deadline needs all three parts: will have + V3.", bn: "সময়সীমায় তিনটি অংশই লাগে: will have + V3।" }, "verb"),
-  fix("rafi-will-has", "জুনের মধ্যে রাফি স্কুল শেষ করে ফেলবে।", "Rafi will has finished school by June.", [
-    "Rafi will have finished school by June.",
-    "Rafi will had finished school by June.",
-    "Rafi has finished school by June.",
+  fix("Abdullah-will-has", "জুনের মধ্যে আবদুল্লাহ স্কুল শেষ করে ফেলবে।", "Abdullah will has finished school by June.", [
+    "Abdullah will have finished school by June.",
+    "Abdullah will had finished school by June.",
+    "Abdullah has finished school by June.",
   ], { en: "will goes with have for every Subject, never has.", bn: "will সব Subject-এর সঙ্গে have নেয়, has কখনো নয়।" }),
   fix("friday-finish", "শুক্রবারের মধ্যে আমরা বইটি শেষ করে ফেলব।", "By Friday, we will have finish the book.", [
     "By Friday, we will have finished the book.",
     "By Friday, we will has finished the book.",
     "By Friday, we will finished the book.",
   ], { en: "After will have use V3: finished.", bn: "will have-এর পরে V3: finished।" }),
-  fix("mina-wrote", "২০৩০ সালের মধ্যে মিনা একটি বই লিখে ফেলবে।", "By 2030, Mina will have wrote a book.", [
-    "By 2030, Mina will have written a book.",
-    "By 2030, Mina will have write a book.",
-    "By 2030, Mina will has written a book.",
+  fix("Aisha-wrote", "২০৩০ সালের মধ্যে আয়শা একটি বই লিখে ফেলবে।", "By 2030, Aisha will have wrote a book.", [
+    "By 2030, Aisha will have written a book.",
+    "By 2030, Aisha will have write a book.",
+    "By 2030, Aisha will has written a book.",
   ], { en: "After will have use V3: written, not wrote.", bn: "will have-এর পরে V3: written, wrote নয়।" }),
   fix("time-will-arrive", "তুমি আসার আগেই আমি রান্না করে ফেলব।", "By the time you will arrive, I will have cooked dinner.", [
     "By the time you arrive, I will have cooked dinner.",
@@ -104,10 +104,10 @@ const FUTURE_PERF_FIX: DoctorItem[] = [
     "By next year, I will have took the IELTS test.",
     "By next year, I will having taken the IELTS test.",
   ], { en: "After will have use V3: taken.", bn: "will have-এর পরে V3: taken।" }),
-  fix("rafi-ate", "আমরা আসার আগেই রাফি খেয়ে ফেলবে।", "Rafi will have ate before we arrive.", [
-    "Rafi will have eaten before we arrive.",
-    "Rafi will have eat before we arrive.",
-    "Rafi will has eaten before we arrive.",
+  fix("Abdullah-ate", "আমরা আসার আগেই আবদুল্লাহ খেয়ে ফেলবে।", "Abdullah will have ate before we arrive.", [
+    "Abdullah will have eaten before we arrive.",
+    "Abdullah will have eat before we arrive.",
+    "Abdullah will has eaten before we arrive.",
   ], { en: "After will have use V3: eaten.", bn: "will have-এর পরে V3: eaten।" }),
   fix("tonight-do", "আজ রাতের মধ্যে আমি হোমওয়ার্ক করে ফেলব।", "By ten tonight, I will have do my homework.", [
     "By ten tonight, I will have done my homework.",
@@ -131,21 +131,21 @@ const FUTURE_PERF_TALK: TalkItem[] = [
     "friday",
     { en: "What will you have done by Friday? Type I / We + will have.", bn: "শুক্রবারের মধ্যে আপনি কী করে ফেলবেন? I / We + will have লিখুন।" },
     "finished the project by Friday.",
-    [["I", "will have"], ["We", "will have"], ["Rafi", "will have"], ["They", "will have"]],
+    [["I", "will have"], ["We", "will have"], ["Abdullah", "will have"], ["They", "will have"]],
     futurePerfSlips,
   ),
   helperTalk(
     "school",
-    { en: "Will Mina finish school by next year? Type She / Mina + will have.", bn: "মিনা কি আগামী বছরের মধ্যে স্কুল শেষ করবে? She / Mina + will have লিখুন।" },
+    { en: "Will Aisha finish school by next year? Type She / Aisha + will have.", bn: "আয়শা কি আগামী বছরের মধ্যে স্কুল শেষ করবে? She / Aisha + will have লিখুন।" },
     "finished school by next June.",
-    [["She", "will have"], ["Mina", "will have"], ["I", "will have"], ["We", "will have"]],
+    [["She", "will have"], ["Aisha", "will have"], ["I", "will have"], ["We", "will have"]],
     futurePerfSlips,
   ),
   helperTalk(
     "ielts",
-    { en: "What will Rafi have done by 2030? Type He / Rafi + will have.", bn: "২০৩০ সালের মধ্যে রাফি কী করে ফেলবে? He / Rafi + will have লিখুন।" },
+    { en: "What will Abdullah have done by 2030? Type He / Abdullah + will have.", bn: "২০৩০ সালের মধ্যে আবদুল্লাহ কী করে ফেলবে? He / Abdullah + will have লিখুন।" },
     "taken the IELTS test by 2030.",
-    [["He", "will have"], ["Rafi", "will have"], ["I", "will have"], ["We", "will have"]],
+    [["He", "will have"], ["Abdullah", "will have"], ["I", "will have"], ["We", "will have"]],
     futurePerfSlips,
   ),
   helperTalk(
@@ -159,7 +159,7 @@ const FUTURE_PERF_TALK: TalkItem[] = [
     "english",
     { en: "What will you have learned by next year? Type I / We + will have.", bn: "আগামী বছরের মধ্যে আপনি কী শিখে ফেলবেন? I / We + will have লিখুন।" },
     "learned a lot of English by next year.",
-    [["I", "will have"], ["We", "will have"], ["Mina", "will have"], ["They", "will have"]],
+    [["I", "will have"], ["We", "will have"], ["Aisha", "will have"], ["They", "will have"]],
     futurePerfSlips,
   ),
   helperTalk(
@@ -180,7 +180,7 @@ const FUTURE_PERF_TALK: TalkItem[] = [
     "eid",
     { en: "What will you have saved by Eid? Type I / We + will have.", bn: "ঈদের মধ্যে আপনি কত জমিয়ে ফেলবেন? I / We + will have লিখুন।" },
     "saved some money by Eid.",
-    [["I", "will have"], ["We", "will have"], ["Rafi", "will have"], ["They", "will have"]],
+    [["I", "will have"], ["We", "will have"], ["Abdullah", "will have"], ["They", "will have"]],
     futurePerfSlips,
   ),
 ];

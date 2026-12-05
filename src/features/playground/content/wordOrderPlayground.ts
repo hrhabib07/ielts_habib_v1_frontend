@@ -4,7 +4,7 @@ const FLIP: FlipItem[] = [
   { id: "eat-rice", bangla: "আমরা ভাত খাই।", subject: "We", object: "rice", verb: "eat" },
   { id: "write-letter", bangla: "আমি চিঠি লিখি।", subject: "I", object: "a letter", verb: "write" },
   { id: "play-cricket", bangla: "তারা ক্রিকেট খেলে।", subject: "They", object: "cricket", verb: "play" },
-  { id: "read-books", bangla: "রাফি বই পড়ে।", subject: "Rafi", object: "books", verb: "reads" },
+  { id: "read-books", bangla: "আবদুল্লাহ বই পড়ে।", subject: "Abdullah", object: "books", verb: "reads" },
   { id: "make-tea", bangla: "মা চা বানান।", subject: "My mother", object: "tea", verb: "makes" },
   { id: "help-teacher", bangla: "আমরা আমাদের শিক্ষককে সাহায্য করি।", subject: "We", object: "our teacher", verb: "help" },
   { id: "ride-bicycle", bangla: "আমার ভাই সাইকেল চালায়।", subject: "My brother", object: "a bicycle", verb: "rides" },

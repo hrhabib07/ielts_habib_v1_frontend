@@ -28,6 +28,8 @@ import {
   choiceBn,
   choiceEn,
 } from "@/src/features/final-test/lib/scoring";
+import { SessionSummaryCard } from "@/src/features/habit/components/SessionSummaryCard";
+import { recordPlayMistake } from "@/src/features/habit/lib/recordFromPlay";
 import type { FinalTest, FinalTestAttempt, FinalTestQuestion, FinalTestResult } from "@/src/features/final-test/types";
 import { playCelebrateSfx, playThinkAgainEvalSfx } from "@/src/lib/player-eval-sfx";
 import { cn } from "@/lib/utils";
@@ -104,6 +106,26 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
     }
     if (saved.score / saved.max >= test.passMark) void playCelebrateSfx();
     else void playThinkAgainEvalSfx();
+
+    const attemptIds = new Set(saved.order ?? Object.keys(saved.answers));
+    const levelMatch = /level-(\d+)/i.exec(test.id);
+    for (const question of test.questions) {
+      if (!attemptIds.has(question.id)) continue;
+      if (isAnswerCorrect(question, saved.answers[question.id] ?? "")) continue;
+      const why = question.why;
+      recordPlayMistake({
+        level: levelMatch ? Number(levelMatch[1]) : question.sourceLevel ?? 1,
+        topic: question.section || test.id,
+        promptEn: typeof question.prompt === "string" ? question.prompt : question.prompt.en,
+        promptBn: typeof question.prompt === "string" ? "" : question.prompt.bn,
+        wrongAnswer: saved.answers[question.id] ?? "",
+        correctAnswer: question.answer,
+        whyEn: typeof why === "string" ? why : why?.en ?? "",
+        whyBn: typeof why === "string" ? "" : why?.bn ?? "",
+        itemKey: `${test.id}:${question.id}`,
+      });
+    }
+
     setScreen({ name: "result", official, result: saved });
   };
 
@@ -399,6 +421,7 @@ function ResultView({
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-5 px-4 pb-12 pt-6">
+      <SessionSummaryCard />
       <motion.section
         className={cn(
           "rounded-3xl border-b-[6px] p-5 text-center text-white shadow-lg",
@@ -468,6 +491,9 @@ function ResultView({
       ) : null}
       {test.id === "level-8-final-test" && softUnlocked ? (
         <NextLevelSoon learner={learner} lang={lang} nextLevel={9} />
+      ) : null}
+      {test.id === "level-9-final-test" && softUnlocked ? (
+        <NextLevelSoon learner={learner} lang={lang} nextLevel={10} />
       ) : null}
 
       <section className="rounded-3xl bg-white p-4 ring-1 ring-slate-200 sm:p-5">

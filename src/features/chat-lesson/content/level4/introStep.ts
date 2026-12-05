@@ -22,8 +22,8 @@ export const LEVEL4_INTRO_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi lives in Dhaka.\nHe goes to school on Friday.\nMina waits at the bus stop.",
-          bn: "Rafi lives in Dhaka.\nHe goes to school on Friday.\nMina waits at the bus stop.",
+          en: "Abdullah lives in Dhaka.\nHe goes to school on Friday.\nMina waits at the bus stop.",
+          bn: "Abdullah lives in Dhaka.\nHe goes to school on Friday.\nMina waits at the bus stop.",
           glosses: [
             { text: "in", bn: "-এ / -য় (ভেতরে)", focus: true },
             { text: "to", bn: "-এ / -র দিকে", focus: true },
@@ -33,7 +33,7 @@ export const LEVEL4_INTRO_STEP: ChatLessonStep = {
         },
         {
           en: "Today you will stop guessing **in Friday** or **on Friday**. Short chats, quick games: **in / on / at**, then **to / from**, then **by / with / for**.",
-          bn: "আজ থেকে **in Friday** নাকি **on Friday** আন্দাজ করা বন্ধ। ছোট চ্যাট, ছোট গেম: **in / on / at**, তারপর **to / from**, তারপর **by / with / for**।",
+          bn: "আজ থেকে **in Friday** নাকি **on Friday** আন্দাজ করা বন্ধ। ছোট চ্যাট, ছোট গেইম: **in / on / at**, তারপর **to / from**, তারপর **by / with / for**।",
         },
         {
           variant: "remember",

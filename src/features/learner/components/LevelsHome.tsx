@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Lock, PartyPopper, Sparkles } from "lucide-react";
@@ -14,6 +14,10 @@ import { LearnerProvider, type LearnerActions } from "@/src/features/learner/Lea
 import { learnerProgressOf } from "@/src/features/learner/lib/learnerProgress";
 import { resizePhoto } from "@/src/features/learner/lib/resizePhoto";
 import { NextLevelSoon } from "@/src/features/learner/components/NextLevelSoon";
+import { FinisherCountdown } from "@/src/features/release/components/FinisherCountdown";
+import { HabitHomePanel } from "@/src/features/habit/components/HabitHomePanel";
+import { PushRemindBanner } from "@/src/features/release/components/PushRemindBanner";
+
 import { HOME_UI } from "@/src/features/learner/lib/copy";
 import { toLearner } from "@/src/features/learner/lib/fromApi";
 import {
@@ -57,6 +61,7 @@ import {
   LEVEL_7_BASE,
   LEVEL_8_BASE,
   LEVEL_9_BASE,
+  LEVEL_10_BASE,
   level2Href,
   level3Href,
   level4Href,
@@ -74,6 +79,14 @@ import {
   type ChatMissionLearner,
   type ChatMissionState,
 } from "@/src/lib/api/chatMission";
+import {
+  getReleaseState,
+  saveReleasePlacement,
+  startReleaseFinisherClock,
+  type ReleaseState,
+} from "@/src/lib/api/release";
+import type { PlacementPathResult } from "@/src/features/placement/lib/placementResult";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 import { cn } from "@/lib/utils";
 
 type EnabledState = Extract<ChatMissionState, { enabled: true }>;
@@ -87,6 +100,7 @@ type HomeLevel = {
   topics: readonly LevelTopic[];
   finalId: string;
   open: boolean;
+  skipped: boolean;
   progress: { done: number; next: LevelTopic | null };
 };
 
@@ -123,32 +137,32 @@ function topicProgress(topics: readonly LevelTopic[], state: EnabledState, final
   return { done, next };
 }
 
-function homeLevels(state: EnabledState): HomeLevel[] {
+function homeLevels(state: EnabledState, skippedLevels: ReadonlySet<number> = new Set()): HomeLevel[] {
   const level1 = topicProgress(LEVEL_ONE_TOPICS, state, FINAL_TEST_STEP_ID);
-  const level1Complete = level1.next === null;
-  const level2Open = level1Complete && !isBeforeLevel2();
+  const level1Cleared = level1.next === null || skippedLevels.has(1);
+  const level2Open = (level1Cleared && !isBeforeLevel2()) || skippedLevels.has(2);
   const level2 = topicProgress(LEVEL_TWO_TOPICS, state, LEVEL_TWO_FINAL_TEST_ID);
-  const level2Complete = level2Open && level2.next === null;
+  const level2Cleared = (level2Open && level2.next === null) || skippedLevels.has(2);
   const level3 = topicProgress(LEVEL_THREE_TOPICS, state, LEVEL_THREE_FINAL_TEST_ID);
-  const level3Open = level2Complete;
-  const level3Complete = level3Open && level3.next === null;
+  const level3Open = level2Cleared || skippedLevels.has(3);
+  const level3Cleared = (level3Open && level3.next === null) || skippedLevels.has(3);
   const level4 = topicProgress(LEVEL_FOUR_TOPICS, state, LEVEL_FOUR_FINAL_TEST_ID);
-  const level4Open = level3Complete;
-  const level4Complete = level4Open && level4.next === null;
+  const level4Open = level3Cleared || skippedLevels.has(4);
+  const level4Cleared = (level4Open && level4.next === null) || skippedLevels.has(4);
   const level5 = topicProgress(LEVEL_FIVE_TOPICS, state, LEVEL_FIVE_FINAL_TEST_ID);
-  const level5Open = level4Complete;
-  const level5Complete = level5Open && level5.next === null;
+  const level5Open = level4Cleared || skippedLevels.has(5);
+  const level5Cleared = (level5Open && level5.next === null) || skippedLevels.has(5);
   const level6 = topicProgress(LEVEL_SIX_TOPICS, state, LEVEL_SIX_FINAL_TEST_ID);
-  const level6Open = level5Complete;
-  const level6Complete = level6Open && level6.next === null;
+  const level6Open = level5Cleared || skippedLevels.has(6);
+  const level6Cleared = (level6Open && level6.next === null) || skippedLevels.has(6);
   const level7 = topicProgress(LEVEL_SEVEN_TOPICS, state, LEVEL_SEVEN_FINAL_TEST_ID);
-  const level7Open = level6Complete;
-  const level7Complete = level7Open && level7.next === null;
+  const level7Open = level6Cleared || skippedLevels.has(7);
+  const level7Cleared = (level7Open && level7.next === null) || skippedLevels.has(7);
   const level8 = topicProgress(LEVEL_EIGHT_TOPICS, state, LEVEL_EIGHT_FINAL_TEST_ID);
-  const level8Open = level7Complete;
-  const level8Complete = level8Open && level8.next === null;
+  const level8Open = level7Cleared || skippedLevels.has(8);
+  const level8Cleared = (level8Open && level8.next === null) || skippedLevels.has(8);
   const level9 = topicProgress(LEVEL_NINE_TOPICS, state, LEVEL_NINE_FINAL_TEST_ID);
-  const level9Open = level8Complete;
+  const level9Open = level8Cleared || skippedLevels.has(9);
 
   return [
     {
@@ -160,6 +174,7 @@ function homeLevels(state: EnabledState): HomeLevel[] {
       topics: LEVEL_ONE_TOPICS,
       finalId: FINAL_TEST_STEP_ID,
       open: true,
+      skipped: skippedLevels.has(1),
       progress: level1,
     },
     {
@@ -171,6 +186,7 @@ function homeLevels(state: EnabledState): HomeLevel[] {
       topics: LEVEL_TWO_TOPICS,
       finalId: LEVEL_TWO_FINAL_TEST_ID,
       open: level2Open,
+      skipped: skippedLevels.has(2),
       progress: level2,
     },
     {
@@ -182,6 +198,7 @@ function homeLevels(state: EnabledState): HomeLevel[] {
       topics: LEVEL_THREE_TOPICS,
       finalId: LEVEL_THREE_FINAL_TEST_ID,
       open: level3Open,
+      skipped: skippedLevels.has(3),
       progress: level3,
     },
     {
@@ -193,6 +210,7 @@ function homeLevels(state: EnabledState): HomeLevel[] {
       topics: LEVEL_FOUR_TOPICS,
       finalId: LEVEL_FOUR_FINAL_TEST_ID,
       open: level4Open,
+      skipped: skippedLevels.has(4),
       progress: level4,
     },
     {
@@ -204,6 +222,7 @@ function homeLevels(state: EnabledState): HomeLevel[] {
       topics: LEVEL_FIVE_TOPICS,
       finalId: LEVEL_FIVE_FINAL_TEST_ID,
       open: level5Open,
+      skipped: skippedLevels.has(5),
       progress: level5,
     },
     {
@@ -215,6 +234,7 @@ function homeLevels(state: EnabledState): HomeLevel[] {
       topics: LEVEL_SIX_TOPICS,
       finalId: LEVEL_SIX_FINAL_TEST_ID,
       open: level6Open,
+      skipped: skippedLevels.has(6),
       progress: level6,
     },
     {
@@ -226,6 +246,7 @@ function homeLevels(state: EnabledState): HomeLevel[] {
       topics: LEVEL_SEVEN_TOPICS,
       finalId: LEVEL_SEVEN_FINAL_TEST_ID,
       open: level7Open,
+      skipped: skippedLevels.has(7),
       progress: level7,
     },
     {
@@ -237,6 +258,7 @@ function homeLevels(state: EnabledState): HomeLevel[] {
       topics: LEVEL_EIGHT_TOPICS,
       finalId: LEVEL_EIGHT_FINAL_TEST_ID,
       open: level8Open,
+      skipped: skippedLevels.has(8),
       progress: level8,
     },
     {
@@ -248,6 +270,7 @@ function homeLevels(state: EnabledState): HomeLevel[] {
       topics: LEVEL_NINE_TOPICS,
       finalId: LEVEL_NINE_FINAL_TEST_ID,
       open: level9Open,
+      skipped: skippedLevels.has(9),
       progress: level9,
     },
   ];
@@ -298,19 +321,88 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
   const lang = useLessonLanguage();
   const face = LANG_FACE[lang];
   const reduceMotion = useReducedMotion();
-  const levels = homeLevels(state);
+  const releaseOn = RELEASE_V2_UI_ENABLED && Boolean(state.releaseFreeGame);
+  const [release, setRelease] = useState<ReleaseState | null>(null);
+
+  useEffect(() => {
+    if (!releaseOn) return;
+    let cancelled = false;
+    void getReleaseState()
+      .then(async (next) => {
+        if (cancelled) return;
+        let current = next;
+        if (!current.path.placement) {
+          try {
+            const raw = window.localStorage.getItem("gamlish.placement.result");
+            const parsed = raw ? (JSON.parse(raw) as { path?: PlacementPathResult }) : null;
+            if (parsed?.path) {
+              current = await saveReleasePlacement({
+                byLevel: parsed.path.byLevel,
+                strongLevels: parsed.path.strongLevels,
+                weakLevels: parsed.path.weakLevels,
+                pathLevels: parsed.path.pathLevels,
+                pathCount: parsed.path.pathCount,
+                skippedCount: parsed.path.skippedCount,
+                summaryEn: parsed.path.summaryEn,
+                summaryBn: parsed.path.summaryBn,
+              });
+              window.localStorage.removeItem("gamlish.placement.result");
+            }
+          } catch {
+            /* ignore */
+          }
+        }
+        if (!current.finisher.started) {
+          current = await startReleaseFinisherClock();
+        }
+        if (!cancelled) setRelease(current);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [releaseOn]);
+
+  const skipped = useMemo(
+    () => new Set<number>(release?.path.skippedLevels ?? []),
+    [release?.path.skippedLevels],
+  );
+  const levels = homeLevels(state, skipped);
   const openLevels = levels.filter((level) => level.open);
-  const active = openLevels[openLevels.length - 1] ?? levels[0]!;
+  const pathFocus =
+    releaseOn && release?.path.pathLevels.length
+      ? openLevels.filter((level) => release.path.pathLevels.includes(level.number as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9))
+      : openLevels;
+  const active =
+    (pathFocus.length > 0
+      ? pathFocus.find((level) => !level.skipped && level.progress.next !== null) ?? pathFocus[pathFocus.length - 1]
+      : null) ??
+    openLevels[openLevels.length - 1] ??
+    levels[0]!;
   const earlier = openLevels.filter((level) => level.number < active.number);
   const { done, next } = active.progress;
   const total = active.topics.length;
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-  const complete = next === null;
+  const complete = next === null || active.skipped;
   const started = done > 0;
   const greeting = learner ? personalizeText(HOME_UI.greetKnown, learner) : HOME_UI.greetNew;
   const cta = complete ? HOME_UI.review : started ? HOME_UI.continue : HOME_UI.start;
   const ctaHref = complete ? active.base : next ? active.hrefFor(topicContinueId(next, state)) : active.base;
   const level2Open = levels.some((level) => level.number === 2 && level.open);
+  const level9Cleared =
+    (levels.find((level) => level.number === 9)?.progress.next === null &&
+      levels.some((level) => level.number === 9 && level.open)) ||
+    skipped.has(9);
+  const allPathCleared =
+    releaseOn && release && release.path.pathLevels.length > 0
+      ? release.path.pathLevels.every(
+          (n) =>
+            skipped.has(n) ||
+            (levels.find((level) => level.number === n)?.progress.next === null &&
+              levels.some((level) => level.number === n && level.open)),
+        )
+      : level9Cleared;
+  const showLevel10 = releaseOn && allPathCleared;
   const enter = (delay: number) =>
     reduceMotion
       ? {}
@@ -326,10 +418,78 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
               {pick(greeting, lang)}
             </h1>
             <p className={cn(face, "mt-0.5 text-sm font-semibold leading-snug text-slate-500")}>
-              {pick(HOME_UI.sub, lang)}
+              {release?.path.placement
+                ? lang === "bn"
+                  ? release.path.placement.summaryBn
+                  : release.path.placement.summaryEn
+                : pick(HOME_UI.sub, lang)}
             </p>
           </div>
         </motion.header>
+
+        {release?.finisher.started ? (
+          <motion.div className="mt-4" {...enter(0.03)}>
+            <FinisherCountdown
+              finisher={release.finisher}
+              foundingPriceBdt={release.pricing.foundingNowBdt}
+              lang={lang}
+              onExtended={setRelease}
+            />
+          </motion.div>
+        ) : null}
+
+        <PushRemindBanner enabled={releaseOn && Boolean(release?.finisher.started)} />
+
+        <HabitHomePanel enabled={releaseOn} />
+
+        {releaseOn && !release?.path.placement ? (
+          <motion.div className="mt-4" {...enter(0.04)}>
+            <Link
+              href="/placement"
+              className={cn(
+                face,
+                "flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-950",
+              )}
+            >
+              <span>{lang === "bn" ? "প্লেসমেন্ট দিয়ে পথ ছোট করো" : "Take placement to shorten your path"}</span>
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </motion.div>
+        ) : null}
+
+        {releaseOn && release?.path.placement ? (
+          <motion.div
+            className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3"
+            {...enter(0.045)}
+          >
+            <p className={cn(face, "text-sm font-black text-sky-950")}>
+              {pick(HOME_UI.pathFocusTitle, lang)}
+            </p>
+            <p className={cn(face, "mt-1 text-xs font-semibold text-sky-900/80")}>
+              {pick(HOME_UI.pathFocusHint, lang)}
+            </p>
+            <p className={cn(face, "mt-2 text-xs font-bold text-sky-800")}>
+              {lang === "bn"
+                ? `পাথ: লেভেল ${release.path.pathLevels.join(", ")} · Level 10`
+                : `Path: Levels ${release.path.pathLevels.join(", ")} · then Level 10`}
+            </p>
+          </motion.div>
+        ) : null}
+
+        {release?.certificate ? (
+          <motion.div className="mt-4" {...enter(0.05)}>
+            <Link
+              href="/player/graduation"
+              className={cn(
+                face,
+                "flex items-center justify-between rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-950",
+              )}
+            >
+              <span>{lang === "bn" ? "সার্টিফিকেট / checkout" : "Certificate / checkout"}</span>
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </motion.div>
+        ) : null}
 
         <motion.section
           className="relative mt-6 overflow-hidden rounded-[1.75rem] border-b-[6px] border-sky-800 bg-sky-600 p-5 text-white shadow-[0_18px_40px_-18px_rgba(2,132,199,0.55)]"
@@ -344,7 +504,7 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
             >
               {pick(active.tag, lang)}
             </span>
-            {!state.hasPaidAccess ? (
+            {!state.hasPaidAccess || state.releaseFreeGame ? (
               <span
                 className={cn(
                   face,
@@ -372,7 +532,9 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
                   "text-[11px] font-black uppercase tracking-[0.14em] text-sky-700",
                 )}
               >
-                {pick(HOME_UI.nextLabel, lang)}
+                {releaseOn && release?.path.placement
+                  ? pick(HOME_UI.pathNextLabel, lang)
+                  : pick(HOME_UI.nextLabel, lang)}
               </p>
               <p className={cn(face, "mt-1 text-xl font-black leading-snug")}>
                 {next ? pick(next.title, lang) : pick(active.title, lang)}
@@ -398,6 +560,23 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
             {pick(cta, lang)}
             <ArrowRight className="size-5" aria-hidden />
           </Link>
+          {releaseOn && !active.skipped && active.progress.next !== null ? (
+            <Link
+              href={
+                active.number === 1
+                  ? "/player/level/level-1/test-out"
+                  : `/player/level/level-${active.number}/test-out`
+              }
+              className={cn(
+                face,
+                "relative mt-3 block text-center text-sm font-bold text-sky-100 underline",
+              )}
+            >
+              {lang === "bn"
+                ? `Level ${active.number} test-out · জানলে স্কিপ`
+                : `Already know Level ${active.number}? Test out`}
+            </Link>
+          ) : null}
         </motion.section>
 
         {earlier.length > 0 ? (
@@ -437,7 +616,11 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-2">
                           <span className="text-sm font-black text-slate-900">{pick(level.tag, lang)}</span>
-                          {levelDone ? (
+                          {level.skipped ? (
+                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-800">
+                              {lang === "bn" ? "স্কিপ" : "Skipped"}
+                            </span>
+                          ) : levelDone ? (
                             <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-800">
                               {pick(HOME_UI.doneChip, lang)}
                             </span>
@@ -459,7 +642,28 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
           </motion.section>
         ) : null}
 
-        {state.finalTest.official && !level2Open ? (
+        {showLevel10 ? (
+          <motion.div className="mt-6" {...enter(0.1)}>
+            <Link
+              href={LEVEL_10_BASE}
+              className={cn(
+                face,
+                "flex items-center gap-3 rounded-[1.75rem] border-b-4 border-amber-700 bg-amber-500 px-4 py-4 text-amber-950 shadow-lg",
+              )}
+            >
+              <PartyPopper className="size-6 shrink-0" aria-hidden />
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-black uppercase tracking-wider">Level 10</span>
+                <span className="mt-0.5 block text-base font-black">
+                  {lang === "bn" ? "Tense Graduation · Final Boss" : "Tense Graduation · Final Boss"}
+                </span>
+              </span>
+              <ArrowRight className="size-5 shrink-0" aria-hidden />
+            </Link>
+          </motion.div>
+        ) : null}
+
+        {state.finalTest.official && !level2Open && !releaseOn ? (
           <motion.div className="mt-6" {...enter(0.1)}>
             <NextLevelSoon learner={learner} lang={lang} />
           </motion.div>
@@ -473,8 +677,20 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
           {...enter(0.12)}
         >
           <Lock className="size-3.5 shrink-0" aria-hidden />
-          {pick(HOME_UI.upcomingHint, lang)}
+          {releaseOn
+            ? lang === "bn"
+              ? "লেভেল 1-10 ফ্রি · সার্টিফিকেট Level 10-এর পর"
+              : "Levels 1-10 free · certificate after Level 10"
+            : pick(HOME_UI.upcomingHint, lang)}
         </motion.p>
+
+        {releaseOn ? (
+          <p className="mt-3 text-center text-xs font-semibold text-slate-400">
+            <Link href="/download" className="underline">
+              {lang === "bn" ? "হোমে অ্যাপ যোগ করো" : "Add Gamlish to Home Screen"}
+            </Link>
+          </p>
+        ) : null}
       </div>
     </div>
   );

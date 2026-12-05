@@ -37,7 +37,7 @@ function spot(
 }
 
 const PLACE_SPOT: SpotlightItem[] = [
-  spot("rafi-dhaka", ["Rafi", "lives", "in", "Dhaka."], 2, [3], "রাফি ঢাকায় থাকে।", {
+  spot("Abdullah-dhaka", ["Abdullah", "lives", "in", "Dhaka."], 2, [3], "আবদুল্লাহ ঢাকায় থাকে।", {
     en: "In sits before the place Dhaka.",
     bn: "In বসেছে জায়গা Dhaka-র আগে।",
   }),
@@ -45,11 +45,11 @@ const PLACE_SPOT: SpotlightItem[] = [
     en: "On sits before the place the table.",
     bn: "On বসেছে জায়গা the table-এর আগে।",
   }),
-  spot("mina-stop", ["Mina", "waits", "at", "the", "bus", "stop."], 2, [5], "মিনা বাস স্টপে অপেক্ষা করে।", {
+  spot("Aisha-stop", ["Aisha", "waits", "at", "the", "bus", "stop."], 2, [5], "আয়শা বাস স্টপে অপেক্ষা করে।", {
     en: "At sits before the place the bus stop.",
     bn: "At বসেছে জায়গা the bus stop-এর আগে।",
   }),
-  spot("karim-roof", ["Karim", "sits", "on", "the", "roof."], 2, [4], "করিম ছাদে বসে আছে।", {
+  spot("karim-roof", ["Yusuf", "sits", "on", "the", "roof."], 2, [4], "ইউসুফ ছাদে বসে আছে।", {
     en: "On sits before the place the roof.",
     bn: "On বসেছে জায়গা the roof-এর আগে।",
   }),
@@ -61,7 +61,7 @@ const PLACE_SPOT: SpotlightItem[] = [
     en: "At sits before the place a bank.",
     bn: "At বসেছে জায়গা a bank-এর আগে।",
   }),
-  spot("pen-bag", ["Mina", "has", "a", "pen", "in", "her", "bag."], 4, [3, 6], "মিনার ব্যাগে একটি কলম আছে।", {
+  spot("pen-bag", ["Aisha", "has", "a", "pen", "in", "her", "bag."], 4, [3, 6], "আয়েশার ব্যাগে একটি কলম আছে।", {
     en: "In sits before the place her bag.",
     bn: "In বসেছে জায়গা her bag-এর আগে।",
   }),
@@ -69,7 +69,7 @@ const PLACE_SPOT: SpotlightItem[] = [
     en: "On sits before the place the road.",
     bn: "On বসেছে জায়গা the road-এর আগে।",
   }),
-  spot("mina-room", ["Mina", "sleeps", "in", "her", "room."], 2, [4], "মিনা তার ঘরে ঘুমায়।", {
+  spot("Aisha-room", ["Aisha", "sleeps", "in", "her", "room."], 2, [4], "আয়শা তার ঘরে ঘুমায়।", {
     en: "In sits before the place her room.",
     bn: "In বসেছে জায়গা her room-এর আগে।",
   }),
@@ -77,7 +77,7 @@ const PLACE_SPOT: SpotlightItem[] = [
     en: "On sits before the place my bed.",
     bn: "On বসেছে জায়গা my bed-এর আগে।",
   }),
-  spot("rafi-station", ["Rafi", "waits", "at", "the", "station."], 2, [4], "রাফি স্টেশনে অপেক্ষা করে।", {
+  spot("Abdullah-station", ["Abdullah", "waits", "at", "the", "station."], 2, [4], "আবদুল্লাহ স্টেশনে অপেক্ষা করে।", {
     en: "At sits before the place the station.",
     bn: "At বসেছে জায়গা the station-এর আগে।",
   }),
@@ -121,7 +121,7 @@ function placePick(id: string, before: string, answer: PlacePrep, after: string,
 }
 
 const PLACE_PICK: NameSwapItem[] = [
-  placePick("dhaka", "Rafi lives", "in", "Dhaka.", "রাফি ঢাকায় থাকে।", {
+  placePick("dhaka", "Abdullah lives", "in", "Dhaka.", "আবদুল্লাহ ঢাকায় থাকে।", {
     en: "A city is an area: in Dhaka.",
     bn: "শহর একটি এলাকা: in Dhaka।",
   }),
@@ -129,11 +129,11 @@ const PLACE_PICK: NameSwapItem[] = [
     en: "A table top is a surface: on the table.",
     bn: "টেবিলের ওপরটা একটি তল: on the table।",
   }),
-  placePick("stop", "Mina waits", "at", "the bus stop.", "মিনা বাস স্টপে অপেক্ষা করে।", {
+  placePick("stop", "Aisha waits", "at", "the bus stop.", "আয়শা বাস স্টপে অপেক্ষা করে।", {
     en: "A bus stop is one exact spot: at the bus stop.",
     bn: "বাস স্টপ একটি নির্দিষ্ট বিন্দু: at the bus stop।",
   }),
-  placePick("roof", "Karim flies a kite", "on", "the roof.", "করিম ছাদে ঘুড়ি ওড়ায়।", {
+  placePick("roof", "Yusuf flies a kite", "on", "the roof.", "ইউসুফ ছাদে ঘুড়ি ওড়ায়।", {
     en: "A roof is a surface: on the roof.",
     bn: "ছাদ একটি তল: on the roof।",
   }),
@@ -153,23 +153,23 @@ const PLACE_PICK: NameSwapItem[] = [
     en: "A village is an area: in a small village.",
     bn: "গ্রাম একটি এলাকা: in a small village।",
   }),
-  placePick("wall", "Mina's picture is", "on", "the wall.", "মিনার ছবিটি দেয়ালে আছে।", {
+  placePick("wall", "Aisha's picture is", "on", "the wall.", "আয়েশার ছবিটি দেয়ালে আছে।", {
     en: "A wall is a surface: on the wall.",
     bn: "দেয়াল একটি তল: on the wall।",
   }),
-  placePick("station", "Rafi is", "at", "the station.", "রাফি স্টেশনে আছে।", {
+  placePick("station", "Abdullah is", "at", "the station.", "আবদুল্লাহ স্টেশনে আছে।", {
     en: "A station is one exact spot: at the station.",
     bn: "স্টেশন একটি নির্দিষ্ট বিন্দু: at the station।",
   }),
-  placePick("room", "Rafi sleeps", "in", "his room.", "রাফি তার ঘরে ঘুমায়।", {
+  placePick("room", "Abdullah sleeps", "in", "his room.", "আবদুল্লাহ তার ঘরে ঘুমায়।", {
     en: "A room is a closed space: in his room.",
     bn: "ঘর একটি বন্ধ জায়গা: in his room।",
   }),
-  placePick("gate", "Mina is waiting", "at", "the school gate.", "মিনা স্কুলের গেটে অপেক্ষা করছে।", {
+  placePick("gate", "Aisha is waiting", "at", "the school gate.", "আয়শা স্কুলের গেটে অপেক্ষা করছে।", {
     en: "A gate is one exact spot: at the school gate.",
     bn: "গেট একটি নির্দিষ্ট বিন্দু: at the school gate।",
   }),
-  placePick("chair", "Rafi's bag is", "on", "the chair.", "রাফির ব্যাগ চেয়ারের ওপর আছে।", {
+  placePick("chair", "Abdullah's bag is", "on", "the chair.", "আবদুল্লাহর ব্যাগ চেয়ারের ওপর আছে।", {
     en: "A chair seat is a surface: on the chair.",
     bn: "চেয়ারের আসন একটি তল: on the chair।",
   }),
@@ -246,8 +246,8 @@ const PLACE_TALK: TalkItem[] = [
   ),
   talk(
     "fly-kite",
-    { en: "Where does Rafi fly his kite? Type on + the place.", bn: "রাফি কোথায় ঘুড়ি ওড়ায়? on + জায়গাটি লিখুন।" },
-    "Rafi flies his kite.",
+    { en: "Where does Abdullah fly his kite? Type on + the place.", bn: "আবদুল্লাহ কোথায় ঘুড়ি ওড়ায়? on + জায়গাটি লিখুন।" },
+    "Abdullah flies his kite.",
     ["On the roof", "On the field", "On the beach", "On the rooftop"],
     [
       { text: "in the roof", hint: SURFACE_ON },
@@ -268,8 +268,8 @@ const PLACE_TALK: TalkItem[] = [
   ),
   talk(
     "study-english",
-    { en: "Where does Mina study English? Type in + the place.", bn: "মিনা কোথায় ইংরেজি পড়ে? in + জায়গাটি লিখুন।" },
-    "Mina studies English.",
+    { en: "Where does Aisha study English? Type in + the place.", bn: "আয়শা কোথায় ইংরেজি পড়ে? in + জায়গাটি লিখুন।" },
+    "Aisha studies English.",
     ["In her room", "In the library", "In the classroom", "In the park"],
     [
       { text: "on her room", hint: WRONG_PLACE },
@@ -279,8 +279,8 @@ const PLACE_TALK: TalkItem[] = [
   ),
   talk(
     "sell-fish",
-    { en: "Where does Karim sell fish? Type in or at + the place.", bn: "করিম কোথায় মাছ বিক্রি করে? in বা at + জায়গাটি লিখুন।" },
-    "Karim sells fish.",
+    { en: "Where does Yusuf sell fish? Type in or at + the place.", bn: "ইউসুফ কোথায় মাছ বিক্রি করে? in বা at + জায়গাটি লিখুন।" },
+    "Yusuf sells fish.",
     ["In the bazar", "At the market", "At the bazar", "In Mirpur"],
     [
       { text: "on the bazar", hint: WRONG_PLACE },
@@ -310,7 +310,7 @@ export const PLACE_PLAYGROUND: Playground = {
           en: "A preposition sits before the place Noun: in, on or at.",
           bn: "Preposition জায়গার Noun-এর আগে বসে: in, on বা at।",
         },
-        example: "Rafi lives in Dhaka.",
+        example: "Abdullah lives in Dhaka.",
         mark: "in",
       },
       pick: 6,
@@ -327,7 +327,7 @@ export const PLACE_PLAYGROUND: Playground = {
       instruction: { en: "Pick in, on or at.", bn: "in, on নাকি at বেছে নিন।" },
       rule: {
         text: { en: "in = inside · on = surface · at = exact spot.", bn: "in = ভেতরে · on = তল · at = নির্দিষ্ট বিন্দু।" },
-        example: "Mina waits at the bus stop.",
+        example: "Aisha waits at the bus stop.",
         mark: "at",
       },
       pick: 6,
@@ -361,8 +361,8 @@ export const PLACE_PLAYGROUND: Playground = {
     { en: "Fixed chunks: at home, in bed.", bn: "স্থির প্রয়োগ: at home, in bed।" },
   ],
   realLifeTip: {
-    en: "{name}, name three places around you today. Say: I am in my room. My phone is on the bed. Rafi is at the door.",
-    bn: "{name}, আজ আশেপাশের তিনটি জায়গার নাম বলুন: I am in my room. My phone is on the bed. Rafi is at the door।",
+    en: "{name}, name three places around you today. Say: I am in my room. My phone is on the bed. Abdullah is at the door.",
+    bn: "{name}, আজ আশেপাশের তিনটি জায়গার নাম বলুন: I am in my room. My phone is on the bed. Abdullah is at the door।",
   },
   passMark: 0.8,
   collection: {

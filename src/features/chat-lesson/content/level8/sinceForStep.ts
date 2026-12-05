@@ -20,8 +20,8 @@ export const SINCE_FOR_STEP: ChatLessonStep = {
       title: { en: "since = starting point", bn: "since = শুরুর সময়" },
       messages: [
         {
-          en: "Mina says: “I have been learning English since 2022.” **2022** is the **starting point**. Since names the moment the action began.",
-          bn: "মিনা বলল: “I have been learning English since 2022।” **২০২২** হলো **শুরুর সময়**। Since সেই মুহূর্তটির নাম বলে যখন কাজ শুরু হয়েছিল।",
+          en: "Aisha says: “I have been learning English since 2022.” **2022** is the **starting point**. Since names the moment the action began.",
+          bn: "আয়শা বলল: “I have been learning English since 2022।” **২০২২** হলো **শুরুর সময়**। Since সেই মুহূর্তটির নাম বলে যখন কাজ শুরু হয়েছিল।",
         },
         {
           en: "Starting points: **since 2022, since morning, since Monday, since nine o'clock, since Eid, since I was a child**.",
@@ -29,8 +29,8 @@ export const SINCE_FOR_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi has been playing since morning.\nWe have been waiting since nine o'clock.\nMina has lived in Dhaka since 2019.",
-          bn: "রাফি সকাল থেকে খেলছে।\nআমরা নয়টা থেকে অপেক্ষা করছি।\nমিনা ২০১৯ সাল থেকে ঢাকায় আছে।",
+          en: "Abdullah has been playing since morning.\nWe have been waiting since nine o'clock.\nMina has lived in Dhaka since 2019.",
+          bn: "আবদুল্লাহ সকাল থেকে খেলছে।\nআমরা নয়টা থেকে অপেক্ষা করছি।\nআয়শা ২০১৯ সাল থেকে ঢাকায় আছে।",
           glosses: [
             { text: "since morning", bn: "সকাল থেকে", focus: true },
             { text: "since nine o'clock", bn: "নয়টা থেকে", focus: true },
@@ -65,7 +65,7 @@ export const SINCE_FOR_STEP: ChatLessonStep = {
         },
         {
           id: "q-sfs-2",
-          prompt: { en: "Rafi has been waiting ___ morning.", bn: "রাফি সকাল থেকে অপেক্ষা করছে: Rafi has been waiting ___ morning." },
+          prompt: { en: "Abdullah has been waiting ___ morning.", bn: "আবদুল্লাহ সকাল থেকে অপেক্ষা করছে: Abdullah has been waiting ___ morning." },
           options: options(["since"], ["for"], ["ago"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -102,8 +102,8 @@ export const SINCE_FOR_STEP: ChatLessonStep = {
       title: { en: "for = length of time", bn: "for = সময়ের দৈর্ঘ্য" },
       messages: [
         {
-          en: "Rafi says: “I have been waiting for two hours.” **Two hours** is a **length**. For measures how long the action has lasted.",
-          bn: "রাফি বলল: “I have been waiting for two hours।” **দুই ঘণ্টা** একটি **দৈর্ঘ্য**। For মাপে কাজটি কতক্ষণ চলেছে।",
+          en: "Abdullah says: “I have been waiting for two hours.” **Two hours** is a **length**. For measures how long the action has lasted.",
+          bn: "আবদুল্লাহ বলল: “I have been waiting for two hours।” **দুই ঘণ্টা** একটি **দৈর্ঘ্য**। For মাপে কাজটি কতক্ষণ চলেছে।",
         },
         {
           en: "Lengths: **for two hours, for three years, for a week, for ten minutes, for a long time**.",
@@ -111,8 +111,8 @@ export const SINCE_FOR_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Mina has been cooking for an hour.\nWe have been studying for three years.\nRafi has been sleeping for ten hours.",
-          bn: "মিনা এক ঘণ্টা ধরে রান্না করছে।\nআমরা তিন বছর ধরে পড়ছি।\nরাফি দশ ঘণ্টা ধরে ঘুমাচ্ছে।",
+          en: "Aisha has been cooking for an hour.\nWe have been studying for three years.\nRafi has been sleeping for ten hours.",
+          bn: "আয়শা এক ঘণ্টা ধরে রান্না করছে।\nআমরা তিন বছর ধরে পড়ছি।\nআবদুল্লাহ দশ ঘণ্টা ধরে ঘুমাচ্ছে।",
           glosses: [
             { text: "for an hour", bn: "এক ঘণ্টা ধরে", focus: true },
             { text: "for three years", bn: "তিন বছর ধরে", focus: true },
@@ -178,7 +178,7 @@ export const SINCE_FOR_STEP: ChatLessonStep = {
         },
         {
           id: "q-sff-3",
-          prompt: { en: "Mina has been cooking ___ an hour.", bn: "মিনা এক ঘণ্টা ধরে রান্না করছে: Mina has been cooking ___ an hour." },
+          prompt: { en: "Aisha has been cooking ___ an hour.", bn: "আয়শা এক ঘণ্টা ধরে রান্না করছে: Aisha has been cooking ___ an hour." },
           options: options(["since"], ["for"], ["from"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -309,7 +309,7 @@ export const SINCE_FOR_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I have been learning English since 2022.\nI have been learning English for three years.\nRafi has been working here for a week.",
-          bn: "আমি ২০২২ সাল থেকে ইংরেজি শিখছি।\nআমি তিন বছর ধরে ইংরেজি শিখছি।\nরাফি এক সপ্তাহ ধরে এখানে কাজ করছে।",
+          bn: "আমি ২০২২ সাল থেকে ইংরেজি শিখছি।\nআমি তিন বছর ধরে ইংরেজি শিখছি।\nআবদুল্লাহ এক সপ্তাহ ধরে এখানে কাজ করছে।",
           glosses: [
             { text: "since 2022", bn: "২০২২ সাল থেকে", focus: true },
             { text: "for three years", bn: "তিন বছর ধরে", focus: true },
@@ -358,7 +358,7 @@ export const SINCE_FOR_STEP: ChatLessonStep = {
         },
         {
           id: "q-sfr-3",
-          prompt: { en: "Rafi has been playing ___ three hours.", bn: "রাফি তিন ঘণ্টা ধরে খেলছে: Rafi has been playing ___ three hours." },
+          prompt: { en: "Abdullah has been playing ___ three hours.", bn: "আবদুল্লাহ তিন ঘণ্টা ধরে খেলছে: Abdullah has been playing ___ three hours." },
           options: options(["for"], ["since"], ["at"]),
           englishOptions: true,
           correctOptionId: "a",

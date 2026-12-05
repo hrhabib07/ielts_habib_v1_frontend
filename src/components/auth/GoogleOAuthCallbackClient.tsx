@@ -12,6 +12,7 @@ import { GOOGLE_CALLBACK_COPY } from "@/src/lib/auth-recovery-copy";
 import { formatAuthQueryError } from "@/src/lib/auth-oauth-errors";
 import { useUiLocale } from "@/src/contexts/UiLocaleContext";
 import { cn } from "@/lib/utils";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 function sanitizeInternalPath(raw: string | null): string | null {
   if (!raw) return null;
@@ -26,12 +27,17 @@ function resolveDestination(
   token: string,
   continuePath: string | null,
   returnTo: string | null,
+  isNewUser: boolean,
 ): string {
   const claims = decodeJwtUser(token);
   const role = claims?.role;
   if (role === "ADMIN") return "/dashboard/admin";
   if (role === "INSTRUCTOR") return "/dashboard/instructor";
-  return continuePath || returnTo || "/player";
+  if (continuePath) return continuePath;
+  if (returnTo) return returnTo;
+  // New learners: placement first so their path is short and clear.
+  if (isNewUser && RELEASE_V2_UI_ENABLED) return "/placement";
+  return "/player";
 }
 
 /**
@@ -77,8 +83,8 @@ export function GoogleOAuthCallbackClient() {
 
       const continuePath = sanitizeInternalPath(searchParams.get("continuePath"));
       const returnTo = sanitizeInternalPath(searchParams.get("returnTo"));
-      const destination = resolveDestination(token, continuePath, returnTo);
       const isNewUser = searchParams.get("isNewUser") === "1";
+      const destination = resolveDestination(token, continuePath, returnTo, isNewUser);
       const regEventId = searchParams.get("regEventId")?.trim() || undefined;
 
       setAccessToken(token);

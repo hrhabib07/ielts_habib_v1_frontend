@@ -27,9 +27,9 @@ const AGREE_PICK: BridgeItem[] = [
   bridge("boy-ready", "ছেলেটি প্রস্তুত।", "The boy", "ready.", "is", IS_ONE),
   bridge("girls-ready", "মেয়েরা প্রস্তুত।", "The girls", "ready.", "are", ARE_MANY, COUNT_IT),
   bridge(
-    "rafi-karim",
-    "রাফি আর করিম ভাই।",
-    "Rafi and Karim",
+    "Abdullah-karim",
+    "আবদুল্লাহ আর ইউসুফ ভাই।",
+    "Abdullah and Yusuf",
     "brothers.",
     "are",
     { en: "Two names joined with and → are.", bn: "and দিয়ে জোড়া দুটি নাম → are।" },
@@ -190,7 +190,7 @@ const AGREE_BUILD: TalkItem[] = [
     accepts: "person",
     allowSelf: false,
     selfHint: NOT_I,
-    cards: ["My brother", "My friends", "Rafi and Mina", "She"],
+    cards: ["My brother", "My friends", "Abdullah and Aisha", "She"],
   },
   {
     id: "who-at-home",
@@ -217,7 +217,7 @@ const AGREE_BUILD: TalkItem[] = [
     accepts: "person",
     allowSelf: false,
     selfHint: NOT_I,
-    cards: ["Rafi", "Mina and Sadia", "Tanvir and Rafi", "My best friend"],
+    cards: ["Abdullah", "Aisha and Maryam", "Tanvir and Abdullah", "My best friend"],
   },
   {
     id: "who-tired",
@@ -226,7 +226,7 @@ const AGREE_BUILD: TalkItem[] = [
     accepts: "person",
     allowSelf: false,
     selfHint: NOT_I,
-    cards: ["My little brother", "My cousins", "Sadia", "They"],
+    cards: ["My little brother", "My cousins", "Maryam", "They"],
   },
   {
     id: "who-stadium",
@@ -235,7 +235,7 @@ const AGREE_BUILD: TalkItem[] = [
     accepts: "person",
     allowSelf: false,
     selfHint: NOT_I,
-    cards: ["My uncle", "Rafi and Fahim", "The fans", "He"],
+    cards: ["My uncle", "Abdullah and Fahim", "The fans", "He"],
   },
   {
     id: "on-my-table",
@@ -253,7 +253,7 @@ const AGREE_BUILD: TalkItem[] = [
     accepts: "person",
     allowSelf: false,
     selfHint: NOT_I,
-    cards: ["The tea seller", "My neighbours", "Mina and her mother", "She"],
+    cards: ["The tea seller", "My neighbours", "Aisha and her mother", "She"],
   },
 ];
 
@@ -274,7 +274,7 @@ export const AGREEMENT_PLAYGROUND: Playground = {
       instruction: { en: "Pick am, is or are.", bn: "am, is নাকি are বেছে নিন।" },
       rule: {
         text: { en: "One takes is. More than one takes are. I takes am. You always takes are.", bn: "একটির সঙ্গে is। একাধিকের সঙ্গে are। I-এর সঙ্গে am। You-এর সঙ্গে সবসময় are।" },
-        example: "Rafi and Karim are brothers.",
+        example: "Abdullah and Yusuf are brothers.",
         mark: "are",
       },
       pick: 5,
@@ -317,7 +317,7 @@ export const AGREEMENT_PLAYGROUND: Playground = {
   ],
   learned: [
     { en: "The Subject and the be Verb must match: one is, many are.", bn: "Subject আর be Verb মিলতে হবে: একটি is, অনেক are।" },
-    { en: "A and B means more than one: Rafi and Karim are.", bn: "A and B মানে একাধিক: Rafi and Karim are।" },
+    { en: "A and B means more than one: Abdullah and Yusuf are.", bn: "A and B মানে একাধিক: Abdullah and Yusuf are।" },
     { en: "Find the real Subject: the boys in my class are, not is.", bn: "আসল Subject খুঁজুন: the boys in my class are, is নয়।" },
     { en: "Men, women, children and people are Plural: use are.", bn: "Men, women, children আর people হলো Plural: are ব্যবহার করুন।" },
   ],

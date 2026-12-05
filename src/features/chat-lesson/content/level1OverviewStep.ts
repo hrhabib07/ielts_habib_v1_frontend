@@ -56,8 +56,8 @@ export const LEVEL1_OVERVIEW_STEP: ChatLessonStep = {
       title: { en: "Your Level 1 map", bn: "আপনার লেভেল 1-এর ম্যাপ" },
       messages: [
         {
-          en: "{name}, Mission 1 teaches how English sentences work. Topics:",
-          bn: "{name}, মিশন 1-এ শিখবেন ইংরেজি বাক্য কীভাবে তৈরি হয়। টপিকগুলো:",
+          en: "{name}, Level 1 teaches how English sentences work. Topics:",
+          bn: "{name}, লেভেল 1-এ শিখবেন ইংরেজি বাক্য কীভাবে তৈরি হয়। টপিকগুলো:",
           items: [
             {
               term: "Subject",
@@ -80,8 +80,8 @@ export const LEVEL1_OVERVIEW_STEP: ChatLessonStep = {
           ],
         },
         {
-          en: "On each topic: **short note → matching game → next note**. Finish with the **Mission 1 Final Test**.",
-          bn: "প্রতিটি টপিকে: **ছোট নোট → মিলিয়ে গেম → পরের নোট**। শেষে **মিশন 1 ফাইনাল টেস্ট**।",
+          en: "On each topic: **short note → matching game → next note**. Finish with the **Level 1 Final Test**.",
+          bn: "প্রতিটি টপিকে: **ছোট নোট → মিলিয়ে গেইম → পরের নোট**। শেষে **লেভেল 1 ফাইনাল টেস্ট**।",
         },
         {
           en: "When you finish Start Here, tap **Subject** on the map. That is your clear next step.",
@@ -100,7 +100,7 @@ export const LEVEL1_OVERVIEW_STEP: ChatLessonStep = {
             {
               id: "b",
               label: "B",
-              text: { en: "Mission 1 Final Test", bn: "মিশন 1 ফাইনাল টেস্ট" },
+              text: { en: "Level 1 Final Test", bn: "লেভেল 1 ফাইনাল টেস্ট" },
             },
             { id: "c", label: "C", text: { en: "Level 21", bn: "লেভেল 21" } },
           ],

@@ -156,7 +156,7 @@ export type NumberKey = "singular" | "plural";
 export type GroupChatItem = {
   id: string;
   sender: string;
-  /** Who the message is sent to, e.g. "Mina" or "Class 7 group". */
+  /** Who the message is sent to, e.g. "Aisha" or "Class 7 group". */
   to: string;
   words: readonly string[];
   focus: number;

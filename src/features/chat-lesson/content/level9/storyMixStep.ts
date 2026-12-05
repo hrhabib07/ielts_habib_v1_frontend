@@ -131,9 +131,9 @@ export const STORY_MIX_STEP: ChatLessonStep = {
           id: "q-pt-1",
           prompt: bi("Which story line keeps the past thread?", "কোন লাইনটি অতীতের সুতো ধরে রেখেছে?"),
           choices: [
-            ["Then Mina gave me a cold drink."],
-            ["Then Mina gives me a cold drink."],
-            ["Then Mina has given me a cold drink."],
+            ["Then Aisha gave me a cold drink."],
+            ["Then Aisha gives me a cold drink."],
+            ["Then Aisha has given me a cold drink."],
           ],
           english: true,
           answer: "a",
@@ -244,8 +244,8 @@ export const STORY_MIX_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi was playing cricket when it started to rain.\nWe ran into a shop and waited.\nWe had played for an hour before that.\nSince then I have loved rainy days.",
-          bn: "রাফি যখন ক্রিকেট খেলছিল তখন বৃষ্টি শুরু হলো।\nআমরা একটি দোকানে ঢুকে অপেক্ষা করলাম।\nতার আগে আমরা এক ঘণ্টা খেলেছিলাম।\nতারপর থেকে আমি বৃষ্টির দিন ভালোবাসি।",
+          en: "Abdullah was playing cricket when it started to rain.\nWe ran into a shop and waited.\nWe had played for an hour before that.\nSince then I have loved rainy days.",
+          bn: "আবদুল্লাহ যখন ক্রিকেট খেলছিল তখন বৃষ্টি শুরু হলো।\nআমরা একটি দোকানে ঢুকে অপেক্ষা করলাম।\nতার আগে আমরা এক ঘণ্টা খেলেছিলাম।\nতারপর থেকে আমি বৃষ্টির দিন ভালোবাসি।",
           glosses: [
             { text: "was playing", bn: "খেলছিল (পটভূমি)", focus: true },
             { text: "started", bn: "শুরু হলো (ঘটনা)", focus: true },
@@ -258,7 +258,7 @@ export const STORY_MIX_STEP: ChatLessonStep = {
       questions: [
         mcq({
           id: "q-sr-1",
-          prompt: bi("Rafi ___ cricket when it started to rain.", "বৃষ্টি শুরু হলে রাফি ক্রিকেট খেলছিল: Rafi ___ cricket when it started to rain. (play)"),
+          prompt: bi("Abdullah ___ cricket when it started to rain.", "বৃষ্টি শুরু হলে আবদুল্লাহ ক্রিকেট খেলছিল: Abdullah ___ cricket when it started to rain. (play)"),
           choices: [["was playing"], ["plays"], ["has played"]],
           english: true,
           answer: "a",

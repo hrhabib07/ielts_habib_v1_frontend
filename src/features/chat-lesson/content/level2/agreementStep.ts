@@ -62,7 +62,7 @@ export const AGREEMENT_STEP: ChatLessonStep = {
         },
         {
           id: "q-agree-3",
-          prompt: { en: "Why do we say “Rafi is” but “we are”?", bn: "কেন আমরা “Rafi is” বলি কিন্তু “we are”?" },
+          prompt: { en: "Why do we say “Abdullah is” but “we are”?", bn: "কেন আমরা “Abdullah is” বলি কিন্তু “we are”?" },
           options: options(
             ["The Verb matches the Subject.", "Verb Subject-এর সঙ্গে মেলে।"],
             ["It is only a spelling rule.", "এটি শুধু বানানের নিয়ম।"],
@@ -173,8 +173,8 @@ export const AGREEMENT_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "You are my teacher.\nRafi and Karim are brothers.\nThe boys in my class are happy.",
-          bn: "You are my teacher.\nRafi and Karim are brothers.\nThe boys in my class are happy.",
+          en: "You are my teacher.\nRafi and Yusuf are brothers.\nThe boys in my class are happy.",
+          bn: "You are my teacher.\nRafi and Yusuf are brothers.\nThe boys in my class are happy.",
         },
         {
           variant: "remember",
@@ -196,12 +196,12 @@ export const AGREEMENT_STEP: ChatLessonStep = {
         },
         {
           id: "q-tricky-2",
-          prompt: { en: "Fill in the blank: Mina and Sadia ___ classmates.", bn: "শূন্যস্থান পূরণ করুন: Mina and Sadia ___ classmates." },
+          prompt: { en: "Fill in the blank: Aisha and Maryam ___ classmates.", bn: "শূন্যস্থান পূরণ করুন: Aisha and Maryam ___ classmates." },
           options: options(["is"], ["are"], ["am"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: { en: "And joins two people.", bn: "And দুজনকে জোড়া দেয়।" },
-          explanation: { en: "Mina and Sadia are classmates. Two people → are.", bn: "Mina and Sadia are classmates। দুজন → are।" },
+          explanation: { en: "Aisha and Maryam are classmates. Two people → are.", bn: "Aisha and Maryam are classmates। দুজন → are।" },
           praise: PRAISE.exactly,
         },
         {
@@ -337,21 +337,21 @@ export const AGREEMENT_STEP: ChatLessonStep = {
           kind: "arrange",
           title: { en: "Two Names", bn: "দুটি নাম" },
           prompt: { en: "Tap the pieces in the right order.", bn: "টুকরোগুলো সঠিক ক্রমে ট্যাপ করুন।" },
-          sourceBn: "রাফি আর মিনা বাসায় আছে।",
+          sourceBn: "আবদুল্লাহ আর আয়শা বাসায় আছে।",
           vocabulary: vocab(
-            ["Rafi and Mina", "রাফি আর মিনা"],
+            ["Abdullah and Aisha", "আবদুল্লাহ আর আয়শা"],
             ["at home", "বাসায়"],
             ["are", "আছে"],
           ),
           options: options(
             ["at home", "বাসায়"],
-            ["Rafi and Mina", "রাফি আর মিনা"],
+            ["Abdullah and Aisha", "আবদুল্লাহ আর আয়শা"],
             ["are", "আছে"],
           ),
           correctOptionId: "b c a",
           praise: PRAISE.great,
           hint: { en: "Two names with and need the be for many.", bn: "and দিয়ে জোড়া দুটি নামের জন্য অনেকের be লাগে।" },
-          explanation: { en: "Rafi and Mina are at home. Two people → are.", bn: "Rafi and Mina are at home। দুজন → are।" },
+          explanation: { en: "Abdullah and Aisha are at home. Two people → are.", bn: "Abdullah and Aisha are at home। দুজন → are।" },
         },
         {
           id: "q-build-3",

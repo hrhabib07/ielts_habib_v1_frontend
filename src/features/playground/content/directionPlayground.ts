@@ -30,7 +30,7 @@ function pick(id: string, before: string, answer: Direction, after: string, bn: 
 }
 
 const DIR_PICK: NameSwapItem[] = [
-  pick("walk-school", "Rafi walks", "to", "school every day.", "রাফি প্রতিদিন স্কুলে হাঁটে।", {
+  pick("walk-school", "Abdullah walks", "to", "school every day.", "আবদুল্লাহ প্রতিদিন স্কুলে হাঁটে।", {
     en: "School is where he is heading: to school.",
     bn: "স্কুল তার গন্তব্য: to school।",
   }),
@@ -38,7 +38,7 @@ const DIR_PICK: NameSwapItem[] = [
     en: "Sylhet is where the bus started: from Sylhet.",
     bn: "সিলেট থেকে বাসটি শুরু করেছে: from Sylhet।",
   }),
-  pick("home-school", "Rafi goes from home", "to", "school.", "রাফি বাসা থেকে স্কুলে যায়।", {
+  pick("home-school", "Abdullah goes from home", "to", "school.", "আবদুল্লাহ বাসা থেকে স্কুলে যায়।", {
     en: "School is the end of the trip: to school.",
     bn: "স্কুল যাত্রার শেষ: to school।",
   }),
@@ -46,31 +46,31 @@ const DIR_PICK: NameSwapItem[] = [
     en: "Mirpur is the start: from Mirpur.",
     bn: "মিরপুর শুরু: from Mirpur।",
   }),
-  pick("gift-father", "Mina gets a gift", "from", "her father.", "মিনা তার বাবার কাছ থেকে একটি উপহার পায়।", {
+  pick("gift-father", "Aisha gets a gift", "from", "her father.", "আয়শা তার বাবার কাছ থেকে একটি উপহার পায়।", {
     en: "Her father is the giver, the start of the gift: from her father.",
     bn: "বাবা যে দিয়েছেন, উপহারের শুরু: from her father।",
   }),
-  pick("letter-uncle", "Rafi sends a letter", "to", "his uncle.", "রাফি তার চাচাকে চিঠি পাঠায়।", {
+  pick("letter-uncle", "Abdullah sends a letter", "to", "his uncle.", "আবদুল্লাহ তার চাচাকে চিঠি পাঠায়।", {
     en: "His uncle receives it: to his uncle.",
     bn: "চাচা এটি পায়: to his uncle।",
   }),
-  pick("flight", "Mina flies from Dhaka", "to", "Cox's Bazar.", "মিনা ঢাকা থেকে কক্সবাজারে যায়।", {
+  pick("flight", "Aisha flies from Dhaka", "to", "Cox's Bazar.", "আয়শা ঢাকা থেকে কক্সবাজারে যায়।", {
     en: "Cox's Bazar is where she lands: to Cox's Bazar.",
     bn: "কক্সবাজারে সে পৌঁছায়: to Cox's Bazar।",
   }),
-  pick("khulna", "Mina's cousin comes", "from", "Khulna.", "মিনার কাজিন খুলনা থেকে আসে।", {
+  pick("khulna", "Aisha's cousin comes", "from", "Khulna.", "আয়েশার কাজিন খুলনা থেকে আসে।", {
     en: "Khulna is where he starts: comes from Khulna.",
     bn: "খুলনা থেকে সে শুরু করে: comes from Khulna।",
   }),
-  pick("bazar-run", "Rafi runs", "to", "the bus stop.", "রাফি বাস স্টপের দিকে দৌড়ায়।", {
+  pick("bazar-run", "Abdullah runs", "to", "the bus stop.", "আবদুল্লাহ বাস স্টপের দিকে দৌড়ায়।", {
     en: "The bus stop is where he is heading: to the bus stop.",
     bn: "বাস স্টপ তার গন্তব্য: to the bus stop।",
   }),
-  pick("mango-farm", "Karim carries mangoes", "from", "the farm to the bazar.", "করিম খামার থেকে বাজারে আম বয়ে নিয়ে যায়।", {
+  pick("mango-farm", "Yusuf carries mangoes", "from", "the farm to the bazar.", "ইউসুফ খামার থেকে বাজারে আম বয়ে নিয়ে যায়।", {
     en: "The farm is the start: from the farm.",
     bn: "খামার শুরু: from the farm।",
   }),
-  pick("message", "Mina writes a message", "to", "her teacher.", "মিনা তার শিক্ষককে একটি বার্তা লেখে।", {
+  pick("message", "Aisha writes a message", "to", "her teacher.", "আয়শা তার শিক্ষককে একটি বার্তা লেখে।", {
     en: "Her teacher receives it: to her teacher.",
     bn: "শিক্ষক এটি পান: to her teacher।",
   }),
@@ -110,20 +110,20 @@ const DIR_TRAP_DOCTOR: DoctorItem[] = [
     "I go in school every day.",
     "I goes to school every day.",
   ], MISSING_TO),
-  doctor("come-dhaka", "মিনার কাজিন ঢাকায় আসে।", "Mina's cousin comes Dhaka.", "form", [
-    "Mina's cousin comes to Dhaka.",
-    "Mina's cousin come to Dhaka.",
-    "Mina's cousin comes from Dhaka.",
+  doctor("come-dhaka", "আয়েশার কাজিন ঢাকায় আসে।", "Aisha's cousin comes Dhaka.", "form", [
+    "Aisha's cousin comes to Dhaka.",
+    "Aisha's cousin come to Dhaka.",
+    "Aisha's cousin comes from Dhaka.",
   ], MISSING_TO),
-  doctor("go-home", "রাফি ক্লাসের পর বাসায় যায়।", "Rafi goes to home after class.", "extra", [
-    "Rafi goes home after class.",
-    "Rafi goes in home after class.",
-    "Rafi go home after class.",
+  doctor("go-home", "আবদুল্লাহ ক্লাসের পর বাসায় যায়।", "Abdullah goes to home after class.", "extra", [
+    "Abdullah goes home after class.",
+    "Abdullah goes in home after class.",
+    "Abdullah go home after class.",
   ], EXTRA_TO),
-  doctor("walk-bazar", "মিনা বাজারে হেঁটে যায়।", "Mina walks bazar.", "form", [
-    "Mina walks to the bazar.",
-    "Mina walk to the bazar.",
-    "Mina walks from the bazar.",
+  doctor("walk-bazar", "আয়শা বাজারে হেঁটে যায়।", "Aisha walks bazar.", "form", [
+    "Aisha walks to the bazar.",
+    "Aisha walk to the bazar.",
+    "Aisha walks from the bazar.",
   ], MISSING_TO),
   doctor("come-home", "বাবা সন্ধ্যায় বাসায় আসেন।", "Father comes to home in the evening.", "extra", [
     "Father comes home in the evening.",
@@ -135,15 +135,15 @@ const DIR_TRAP_DOCTOR: DoctorItem[] = [
     "We goes to the mosque on Friday.",
     "We go in the mosque on Friday.",
   ], MISSING_TO),
-  doctor("go-park", "রাফি বিকেলে পার্কে যায়।", "Rafi goes park in the afternoon.", "form", [
-    "Rafi goes to the park in the afternoon.",
-    "Rafi go to the park in the afternoon.",
-    "Rafi goes from the park in the afternoon.",
+  doctor("go-park", "আবদুল্লাহ বিকেলে পার্কে যায়।", "Abdullah goes park in the afternoon.", "form", [
+    "Abdullah goes to the park in the afternoon.",
+    "Abdullah go to the park in the afternoon.",
+    "Abdullah goes from the park in the afternoon.",
   ], MISSING_TO),
-  doctor("reach-home", "মিনা সাতটায় বাসায় পৌঁছায়।", "Mina arrives to home at seven.", "extra", [
-    "Mina gets home at seven.",
-    "Mina arrives in home at seven.",
-    "Mina get home at seven.",
+  doctor("reach-home", "আয়শা সাতটায় বাসায় পৌঁছায়।", "Aisha arrives to home at seven.", "extra", [
+    "Aisha gets home at seven.",
+    "Aisha arrives in home at seven.",
+    "Aisha get home at seven.",
   ], EXTRA_TO),
   doctor("fly-sylhet", "তারা সিলেটে উড়ে যায়।", "They fly Sylhet.", "form", [
     "They fly to Sylhet.",
@@ -189,9 +189,9 @@ const DIR_TALK: TalkItem[] = [
     ],
   ),
   talk(
-    "rafi-school",
-    { en: "How does Rafi get to school? Type from + a place + to + a place.", bn: "রাফি কীভাবে স্কুলে পৌঁছায়? from + একটি জায়গা + to + আরেকটি জায়গা লিখুন।" },
-    "Rafi walks every morning.",
+    "Abdullah-school",
+    { en: "How does Abdullah get to school? Type from + a place + to + a place.", bn: "আবদুল্লাহ কীভাবে স্কুলে পৌঁছায়? from + একটি জায়গা + to + আরেকটি জায়গা লিখুন।" },
+    "Abdullah walks every morning.",
     ["From home to school", "From the bus stop to school", "From the bazar to school", "From his house to the school"],
     [
       { text: "home to school", hint: START_FIRST },
@@ -199,9 +199,9 @@ const DIR_TALK: TalkItem[] = [
     ],
   ),
   talk(
-    "mina-walk",
-    { en: "Where does Mina walk? Type from + a place + to + a place.", bn: "মিনা কোথায় হাঁটে? from + একটি জায়গা + to + আরেকটি জায়গা লিখুন।" },
-    "Mina walks every evening.",
+    "Aisha-walk",
+    { en: "Where does Aisha walk? Type from + a place + to + a place.", bn: "আয়শা কোথায় হাঁটে? from + একটি জায়গা + to + আরেকটি জায়গা লিখুন।" },
+    "Aisha walks every evening.",
     ["From home to the park", "From school to home", "From the park to the lake", "From her house to the bazar"],
     [
       { text: "home to the park", hint: START_FIRST },
@@ -220,8 +220,8 @@ const DIR_TALK: TalkItem[] = [
   ),
   talk(
     "mango-carry",
-    { en: "Where does Karim carry mangoes? Type from + a place + to + a place.", bn: "করিম আম কোথা থেকে কোথায় নিয়ে যায়? from + একটি জায়গা + to + আরেকটি জায়গা লিখুন।" },
-    "Karim carries mangoes.",
+    { en: "Where does Yusuf carry mangoes? Type from + a place + to + a place.", bn: "ইউসুফ আম কোথা থেকে কোথায় নিয়ে যায়? from + একটি জায়গা + to + আরেকটি জায়গা লিখুন।" },
+    "Yusuf carries mangoes.",
     ["From the farm to the bazar", "From the garden to the shop", "From the village to the city", "From Rajshahi to Dhaka"],
     [
       { text: "the farm to the bazar", hint: START_FIRST },
@@ -230,8 +230,8 @@ const DIR_TALK: TalkItem[] = [
   ),
   talk(
     "eid-trip",
-    { en: "How does Mina's family travel for Eid? Type from + a place + to + a place.", bn: "ঈদে মিনার পরিবার কোথা থেকে কোথায় যায়? from + একটি জায়গা + to + আরেকটি জায়গা লিখুন।" },
-    "Mina's family travels for Eid.",
+    { en: "How does Aisha's family travel for Eid? Type from + a place + to + a place.", bn: "ঈদে আয়েশার পরিবার কোথা থেকে কোথায় যায়? from + একটি জায়গা + to + আরেকটি জায়গা লিখুন।" },
+    "Aisha's family travels for Eid.",
     ["From the city to the village", "From Dhaka to Barishal", "From Dhaka to Comilla", "From Dhaka to her village"],
     [
       { text: "the city to the village", hint: START_FIRST },
@@ -297,7 +297,7 @@ export const DIRECTION_PLAYGROUND: Playground = {
           en: "Type the whole route. The rest of the sentence is ready.",
           bn: "পুরো পথটি লিখুন। বাক্যের বাকিটা তৈরি আছে।",
         },
-        example: "From home to school Rafi walks every morning.",
+        example: "From home to school Abdullah walks every morning.",
         mark: "From home to school",
       },
       pick: 4,

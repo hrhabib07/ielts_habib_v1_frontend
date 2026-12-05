@@ -49,7 +49,7 @@ export const REASON_HINTS: Record<string, Bilingual> = {
 };
 
 const ACTION_WORDS = new Set(
-  "cook cooks cooking eat eats eating play plays playing help helps helping study studies studying read reads reading go goes going run runs running sleep sleeps sleeping make makes making wake wakes waking call calls calling buy buys buying sit sits sitting drink drinks drinking sing sings singing write writes writing walk walks walking work works working clean cleans cleaning teach teaches teaching come comes coming"
+  "cook cooks cooking eat eats eating play plays playing help helps helping study studies studying read reads reading go goes going run runs running sleep sleeps sleeping make makes making wake wakes waking call calls calling buy buys buying sit sits sitting drink drinks drinking write writes writing walk walks walking work works working clean cleans cleaning teach teaches teaching come comes coming"
     .split(" "),
 );
 

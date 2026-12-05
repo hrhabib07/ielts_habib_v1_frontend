@@ -9,8 +9,35 @@ import { setLessonLanguage, useLessonLanguage } from "@/src/features/chat-lesson
 import { LANG_FACE, pick } from "@/src/features/chat-lesson/lib/uiCopy";
 import NotesSheet from "@/src/features/notes/components/NotesSheet";
 import { NOTES_UI } from "@/src/features/notes/copy";
-import { NOTE_TOPICS } from "@/src/features/notes/lib/notes";
+import { NOTE_TOPICS, noteSteps } from "@/src/features/notes/lib/notes";
 import { cn } from "@/lib/utils";
+
+function downloadUnlockedNotes(
+  lang: "en" | "bn",
+  isLocked: (stepId: string) => boolean,
+): void {
+  const lines: string[] = ["Gamlish Notes", ""];
+  for (const topic of NOTE_TOPICS) {
+    if (isLocked(topic.stepId)) continue;
+    lines.push(`# ${pick(topic.title, lang)}`);
+    for (const step of noteSteps(topic.stepId)) {
+      for (const chunk of step.chunks) {
+        lines.push(`## ${pick(chunk.title, lang)}`);
+        for (const message of chunk.messages) {
+          lines.push(message[lang]);
+        }
+        lines.push("");
+      }
+    }
+  }
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "gamlish-notes.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 /** Every topic's notes in map order. Paid topics stay locked until the learner has access. */
 export function NotesLibrary({
@@ -46,6 +73,16 @@ export function NotesLibrary({
             {pick(NOTES_UI.libraryTitle, lang)}
           </h1>
           <p className={cn(face, "mt-1 text-sm font-semibold text-accent-foreground/90")}>{pick(NOTES_UI.librarySub, lang)}</p>
+          <button
+            type="button"
+            onClick={() => downloadUnlockedNotes(lang, isLocked)}
+            className={cn(
+              face,
+              "mt-3 rounded-xl bg-white/20 px-3 py-1.5 text-xs font-bold text-white ring-1 ring-white/40",
+            )}
+          >
+            {lang === "bn" ? "নোট ডাউনলোড (.txt)" : "Download notes (.txt)"}
+          </button>
         </header>
 
         <ol className="mt-5 space-y-3">

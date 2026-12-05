@@ -193,16 +193,16 @@ export const BE_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-trap-1",
-          prompt: { en: "Fix: “Mina student.”", bn: "ঠিক করুন: “Mina student.”" },
+          prompt: { en: "Fix: “Aisha student.”", bn: "ঠিক করুন: “Aisha student.”" },
           options: options(
-            ["Mina is a student.", "Mina is a student."],
-            ["Mina are a student.", "Mina are a student."],
-            ["Mina am a student.", "Mina am a student."],
+            ["Aisha is a student.", "Aisha is a student."],
+            ["Aisha are a student.", "Aisha are a student."],
+            ["Aisha am a student.", "Aisha am a student."],
           ),
           englishOptions: true,
           correctOptionId: "a",
           hint: { en: "One person → is.", bn: "একজন → is।" },
-          explanation: { en: "Mina is a student.", bn: "Mina is a student।" },
+          explanation: { en: "Aisha is a student.", bn: "Aisha is a student।" },
           praise: PRAISE.great,
         },
         {

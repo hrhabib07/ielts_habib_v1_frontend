@@ -48,5 +48,5 @@ export function table(columns: Bilingual[], rows: LessonTableCell[][], wrongColu
 /** Intro line before in-note MCQs. Not the playground game. */
 export const LETS_TEST: Bilingual = {
   en: "Quick quiz · not the game yet. This checks the note only.",
-  bn: "ছোট কুইজ · এখনো গেম নয়। শুধু এই নোট যাচাই।",
+  bn: "ছোট কুইজ · এখনো গেইম নয়। শুধু এই নোট যাচাই।",
 };

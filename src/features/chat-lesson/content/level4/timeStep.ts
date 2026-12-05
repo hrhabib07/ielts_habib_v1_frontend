@@ -20,8 +20,8 @@ export const TIME_STEP: ChatLessonStep = {
       title: { en: "Time map", bn: "সময়ের মানচিত্র" },
       messages: [
         {
-          en: "Rafi: “When is the match?” Mina: “On Friday, at 4 o'clock, in December!” Three small words, three sizes of time.",
-          bn: "Rafi: “ম্যাচ কখন?” মিনা: “On Friday, at 4 o'clock, in December!” তিনটি ছোট শব্দ, সময়ের তিনটি মাপ।",
+          en: "Abdullah: “When is the match?” Aisha: “On Friday, at 4 o'clock, in December!” Three small words, three sizes of time.",
+          bn: "Abdullah: “ম্যাচ কখন?” আয়শা: “On Friday, at 4 o'clock, in December!” তিনটি ছোট শব্দ, সময়ের তিনটি মাপ।",
         },
         {
           variant: "example",
@@ -60,7 +60,7 @@ export const TIME_STEP: ChatLessonStep = {
         },
         {
           id: "q-tm-2",
-          prompt: { en: "Mina's class starts ___ 9 o'clock.", bn: "মিনার ক্লাস ৯টায় শুরু হয়: Mina's class starts ___ 9 o'clock।" },
+          prompt: { en: "Aisha's class starts ___ 9 o'clock.", bn: "আয়েশার ক্লাস ৯টায় শুরু হয়: Aisha's class starts ___ 9 o'clock।" },
           options: options(["at"], ["in"], ["on"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -75,8 +75,8 @@ export const TIME_STEP: ChatLessonStep = {
       title: { en: "Bangla time trap", bn: "বাংলা সময়ের ফাঁদ" },
       messages: [
         {
-          en: "Rafi texts: “See you in Friday!” Mina: “On Friday! 😄”",
-          bn: "Rafi লিখল: “See you in Friday!” মিনা: “On Friday! 😄”",
+          en: "Abdullah texts: “See you in Friday!” Aisha: “On Friday! 😄”",
+          bn: "Abdullah লিখল: “See you in Friday!” আয়শা: “On Friday! 😄”",
         },
         {
           en: "Bangla uses **-এ** for every time: শুক্রবারে, জুনে, ৬টায়. So learners pick one English word for all. But English has three.",
@@ -144,8 +144,8 @@ export const TIME_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi studies in the morning.\nMina plays cricket in the evening.\nThe stars shine at night.",
-          bn: "রাফি সকালে পড়ে।\nমিনা সন্ধ্যায় ক্রিকেট খেলে।\nরাতে তারা জ্বলে।",
+          en: "Abdullah studies in the morning.\nMina plays cricket in the evening.\nThe stars shine at night.",
+          bn: "আবদুল্লাহ সকালে পড়ে।\nআয়শা সন্ধ্যায় ক্রিকেট খেলে।\nরাতে তারা জ্বলে।",
           glosses: [
             { text: "morning", bn: "সকাল" },
             { text: "evening", bn: "সন্ধ্যা" },
@@ -167,7 +167,7 @@ export const TIME_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-pod-1",
-          prompt: { en: "Rafi goes for a walk ___ the evening.", bn: "রাফি সন্ধ্যায় হাঁটতে যায়: Rafi goes for a walk ___ the evening।" },
+          prompt: { en: "Abdullah goes for a walk ___ the evening.", bn: "আবদুল্লাহ সন্ধ্যায় হাঁটতে যায়: Abdullah goes for a walk ___ the evening।" },
           options: options(["on"], ["at"], ["in"]),
           englishOptions: true,
           correctOptionId: "c",
@@ -193,7 +193,7 @@ export const TIME_STEP: ChatLessonStep = {
       messages: [
         {
           en: "Last mix before the game. Ask one question: **long time, one day, or exact moment?**",
-          bn: "গেমের আগে শেষ মিশ্রণ। একটি প্রশ্ন করুন: **লম্বা সময়, একটি দিন, নাকি নির্দিষ্ট মুহূর্ত?**",
+          bn: "গেইমের আগে শেষ মিশ্রণ। একটি প্রশ্ন করুন: **লম্বা সময়, একটি দিন, নাকি নির্দিষ্ট মুহূর্ত?**",
         },
         {
           variant: "remember",
@@ -205,7 +205,7 @@ export const TIME_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-tr-1",
-          prompt: { en: "Mina was born ___ 2008.", bn: "মিনা ২০০৮ সালে জন্মেছে: Mina was born ___ 2008।" },
+          prompt: { en: "Aisha was born ___ 2008.", bn: "আয়শা ২০০৮ সালে জন্মেছে: Aisha was born ___ 2008।" },
           options: options(["in"], ["on"], ["at"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -227,7 +227,7 @@ export const TIME_STEP: ChatLessonStep = {
           id: "q-tr-3",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
-            ["Rafi wakes up at 6 o'clock."],
+            ["Abdullah wakes up at 6 o'clock."],
             ["Eid is in Friday this year."],
             ["It is cold in winter."],
           ),

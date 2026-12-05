@@ -20,8 +20,8 @@ export const PAST_CONT_STEP: ChatLessonStep = {
       title: { en: "What is Past Continuous?", bn: "Past Continuous কী?" },
       messages: [
         {
-          en: "Rafi asks Mina: “What were you doing at eight last night?” Mina: “I was watching TV.”",
-          bn: "রাফি মিনাকে জিজ্ঞেস করল: “গত রাত আটটায় কী করছিলে?” Mina: “I was watching TV।”",
+          en: "Abdullah asks Aisha: “What were you doing at eight last night?” Aisha: “I was watching TV.”",
+          bn: "আবদুল্লাহ আয়েশাকে জিজ্ঞেস করল: “গত রাত আটটায় কী করছিলে?” Aisha: “I was watching TV।”",
         },
         {
           en: "**Past Continuous** shows an action **in progress** at a **past moment**: at eight last night, at four o'clock, when you called.",
@@ -30,7 +30,7 @@ export const PAST_CONT_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I was watching TV at eight last night.\nRafi was playing cricket at four.\nIt was raining in Dhaka.",
-          bn: "গত রাত আটটায় আমি টিভি দেখছিলাম।\nচারটায় রাফি ক্রিকেট খেলছিল।\nঢাকায় বৃষ্টি হচ্ছিল।",
+          bn: "গত রাত আটটায় আমি টিভি দেখছিলাম।\nচারটায় আবদুল্লাহ ক্রিকেট খেলছিল।\nঢাকায় বৃষ্টি হচ্ছিল।",
           glosses: [
             { text: "was watching", bn: "দেখছিলাম", focus: true },
             { text: "was playing", bn: "খেলছিল", focus: true },
@@ -39,8 +39,8 @@ export const PAST_CONT_STEP: ChatLessonStep = {
           ],
         },
         {
-          en: "Compare: **Rafi played cricket yesterday** is a finished fact. **Rafi was playing cricket at four** is a picture of what was going on at four.",
-          bn: "তুলনা: **Rafi played cricket yesterday** শেষ হওয়া তথ্য। **Rafi was playing cricket at four** চারটায় কী চলছিল তার ছবি।",
+          en: "Compare: **Abdullah played cricket yesterday** is a finished fact. **Abdullah was playing cricket at four** is a picture of what was going on at four.",
+          bn: "তুলনা: **Abdullah played cricket yesterday** শেষ হওয়া তথ্য। **Abdullah was playing cricket at four** চারটায় কী চলছিল তার ছবি।",
         },
         {
           variant: "remember",
@@ -54,9 +54,9 @@ export const PAST_CONT_STEP: ChatLessonStep = {
           id: "q-pcw2-1",
           prompt: { en: "Which sentence is Past Continuous?", bn: "কোন বাক্যটি Past Continuous?" },
           options: options(
-            ["Rafi played cricket yesterday."],
-            ["Rafi was playing cricket at four."],
-            ["Rafi plays cricket every Friday."],
+            ["Abdullah played cricket yesterday."],
+            ["Abdullah was playing cricket at four."],
+            ["Abdullah plays cricket every Friday."],
           ),
           englishOptions: true,
           correctOptionId: "b",
@@ -107,7 +107,7 @@ export const PAST_CONT_STEP: ChatLessonStep = {
               { en: "Example", bn: "উদাহরণ" },
             ],
             [
-              [{ en: "I, he, she, it, Mina", bn: "I, he, she, it, Mina" }, "was", "Mina was cooking."],
+              [{ en: "I, he, she, it, Aisha", bn: "I, he, she, it, Aisha" }, "was", "Aisha was cooking."],
               [{ en: "you, we, they, the boys", bn: "you, we, they, the boys" }, "were", "They were cooking."],
             ],
           ),
@@ -142,17 +142,17 @@ export const PAST_CONT_STEP: ChatLessonStep = {
         },
         {
           id: "q-pcwr-2",
-          prompt: { en: "Mina ___ cooking rice at noon.", bn: "দুপুরে মিনা ভাত রান্না করছিল: Mina ___ cooking rice at noon." },
+          prompt: { en: "Aisha ___ cooking rice at noon.", bn: "দুপুরে আয়শা ভাত রান্না করছিল: Aisha ___ cooking rice at noon." },
           options: options(["was"], ["were"], ["is"]),
           englishOptions: true,
           correctOptionId: "a",
           hint: {
-            en: "Mina is one person. Noon is past here.",
-            bn: "মিনা একজন। এখানে দুপুর অতীত।",
+            en: "Aisha is one person. Noon is past here.",
+            bn: "আয়শা একজন। এখানে দুপুর অতীত।",
           },
           explanation: {
-            en: "One person takes was: Mina was cooking.",
-            bn: "একজনের সঙ্গে was: Mina was cooking।",
+            en: "One person takes was: Aisha was cooking.",
+            bn: "একজনের সঙ্গে was: Aisha was cooking।",
           },
           praise: PRAISE.correct,
         },
@@ -188,8 +188,8 @@ export const PAST_CONT_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "I was walking when I saw Rafi.\nMina was cooking when the lights went out.\nWhile we were playing, it started to rain.",
-          bn: "আমি হাঁটছিলাম যখন রাফিকে দেখলাম।\nমিনা যখন রান্না করছিল তখন বিদ্যুৎ চলে গেল।\nআমরা যখন খেলছিলাম তখন বৃষ্টি শুরু হলো।",
+          en: "I was walking when I saw Abdullah.\nMina was cooking when the lights went out.\nWhile we were playing, it started to rain.",
+          bn: "আমি হাঁটছিলাম যখন আবদুল্লাহকে দেখলাম।\nআয়শা যখন রান্না করছিল তখন বিদ্যুৎ চলে গেল।\nআমরা যখন খেলছিলাম তখন বৃষ্টি শুরু হলো।",
           glosses: [
             { text: "was walking", bn: "হাঁটছিলাম (লম্বা কাজ)", focus: true },
             { text: "saw", bn: "দেখলাম (ছোট কাজ)", focus: true },
@@ -212,13 +212,13 @@ export const PAST_CONT_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-pcww-1",
-          prompt: { en: "I was walking when I ___ Rafi.", bn: "আমি হাঁটছিলাম যখন রাফিকে দেখলাম: I was walking when I ___ Rafi." },
+          prompt: { en: "I was walking when I ___ Abdullah.", bn: "আমি হাঁটছিলাম যখন আবদুল্লাহকে দেখলাম: I was walking when I ___ Abdullah." },
           options: options(["see"], ["saw"], ["was seeing"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: {
-            en: "Seeing Rafi was a short action that interrupted the walk.",
-            bn: "রাফিকে দেখা ছিল ছোট কাজ, যা হাঁটায় বাধা দিল।",
+            en: "Seeing Abdullah was a short action that interrupted the walk.",
+            bn: "আবদুল্লাহকে দেখা ছিল ছোট কাজ, যা হাঁটায় বাধা দিল।",
           },
           explanation: {
             en: "The short interrupt uses Past Simple: saw.",
@@ -228,7 +228,7 @@ export const PAST_CONT_STEP: ChatLessonStep = {
         },
         {
           id: "q-pcww-2",
-          prompt: { en: "While Mina ___ TV, the phone rang.", bn: "মিনা যখন টিভি দেখছিল তখন ফোন বাজল: While Mina ___ TV, the phone rang." },
+          prompt: { en: "While Aisha ___ TV, the phone rang.", bn: "আয়শা যখন টিভি দেখছিল তখন ফোন বাজল: While Aisha ___ TV, the phone rang." },
           options: options(["was watching"], ["watch"], ["is watching"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -246,9 +246,9 @@ export const PAST_CONT_STEP: ChatLessonStep = {
           id: "q-pcww-3",
           prompt: { en: "Which sentence is correct?", bn: "কোন বাক্যটি সঠিক?" },
           options: options(
-            ["Rafi was reading when the power went out."],
-            ["Rafi read when the power was going out."],
-            ["Rafi was reading when the power go out."],
+            ["Abdullah was reading when the power went out."],
+            ["Abdullah read when the power was going out."],
+            ["Abdullah was reading when the power go out."],
           ),
           englishOptions: true,
           correctOptionId: "a",
@@ -313,7 +313,7 @@ export const PAST_CONT_STEP: ChatLessonStep = {
           id: "q-pcrv-2",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
-            ["I was sleeping when Rafi called."],
+            ["I was sleeping when Abdullah called."],
             ["It raining when we left home."],
             ["We were watching TV."],
           ),

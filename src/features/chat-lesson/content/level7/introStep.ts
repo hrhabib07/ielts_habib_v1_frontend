@@ -22,8 +22,8 @@ export const LEVEL7_INTRO_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "I have finished my homework.\nI had finished before Rafi came.\nI will have finished by nine.",
-          bn: "আমি আমার হোমওয়ার্ক শেষ করেছি।\nরাফি আসার আগেই আমি শেষ করেছিলাম।\nনয়টার মধ্যে আমি শেষ করে ফেলব।",
+          en: "I have finished my homework.\nI had finished before Abdullah came.\nI will have finished by nine.",
+          bn: "আমি আমার হোমওয়ার্ক শেষ করেছি।\nআবদুল্লাহ আসার আগেই আমি শেষ করেছিলাম।\nনয়টার মধ্যে আমি শেষ করে ফেলব।",
           glosses: [
             { text: "have finished", bn: "শেষ করেছি (এখন পর্যন্ত)", focus: true },
             { text: "had finished", bn: "শেষ করেছিলাম (আগের অতীত)", focus: true },
@@ -33,7 +33,7 @@ export const LEVEL7_INTRO_STEP: ChatLessonStep = {
         },
         {
           en: "Today you learn four ideas: **Present Perfect** (life so far), **Past Perfect** (before another past), **Future Perfect** (done by a future point), and the big trap: **Perfect vs Past Simple**. Short chats, quick games.",
-          bn: "আজ চারটি ধারণা শিখবেন: **Present Perfect** (এখন পর্যন্ত জীবন), **Past Perfect** (আরেকটি অতীতের আগে), **Future Perfect** (ভবিষ্যতের একটি সময়ের মধ্যে শেষ), আর বড় ফাঁদ: **Perfect vs Past Simple**। ছোট চ্যাট, ছোট গেম।",
+          bn: "আজ চারটি ধারণা শিখবেন: **Present Perfect** (এখন পর্যন্ত জীবন), **Past Perfect** (আরেকটি অতীতের আগে), **Future Perfect** (ভবিষ্যতের একটি সময়ের মধ্যে শেষ), আর বড় ফাঁদ: **Perfect vs Past Simple**। ছোট চ্যাট, ছোট গেইম।",
         },
         {
           variant: "remember",
@@ -75,9 +75,9 @@ export const LEVEL7_INTRO_STEP: ChatLessonStep = {
           id: "q-l7-form",
           prompt: { en: "Which sentence uses a Perfect tense?", bn: "কোন বাক্যে Perfect tense আছে?" },
           options: options(
-            ["Rafi is playing cricket now."],
-            ["Rafi has played cricket many times."],
-            ["Rafi plays cricket every Friday."],
+            ["Abdullah is playing cricket now."],
+            ["Abdullah has played cricket many times."],
+            ["Abdullah plays cricket every Friday."],
           ),
           englishOptions: true,
           correctOptionId: "b",

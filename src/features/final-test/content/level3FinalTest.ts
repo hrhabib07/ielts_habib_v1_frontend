@@ -22,7 +22,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     section: "a-an",
     kind: "choice",
     prompt: { en: "Which word is a Noun?", bn: "কোন শব্দটি Noun?" },
-    sentence: "Mina has an umbrella.",
+    sentence: "Aisha has an umbrella.",
     options: ["has", "an", "umbrella", "quickly"],
     answer: "umbrella",
     why: {
@@ -34,7 +34,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     id: "an2",
     section: "a-an",
     kind: "choice",
-    prompt: FILL_BLANK("Mina eats ___ apple every day."),
+    prompt: FILL_BLANK("Aisha eats ___ apple every day."),
     options: ["a", "an", "the", "(nothing)"],
     answer: "an",
     why: { en: "Apple starts with a vowel sound: an apple.", bn: "Apple শুরু হয় vowel sound দিয়ে: an apple।" },
@@ -43,7 +43,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     id: "an3",
     section: "a-an",
     kind: "choice",
-    prompt: FILL_BLANK("Sadia studies at ___ university in Dhaka."),
+    prompt: FILL_BLANK("Maryam studies at ___ university in Dhaka."),
     options: ["a", "an", "(nothing)"],
     answer: "a",
     why: {
@@ -77,9 +77,9 @@ const QUESTIONS: FinalTestQuestion[] = [
     section: "a-an",
     kind: "type",
     prompt: { en: "Type a or an.", bn: "a বা an লিখুন।" },
-    sentence: "Rafi has ___ old bike.",
+    sentence: "Abdullah has ___ old bike.",
     answer: "an",
-    why: { en: "The next word is old, a vowel sound: an old bike.", bn: "পরের শব্দ old, vowel sound: an old bike।" },
+    accepted: ["an"],why: { en: "The next word is old, a vowel sound: an old bike.", bn: "পরের শব্দ old, vowel sound: an old bike।" },
   },
   {
     id: "an7",
@@ -97,7 +97,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     id: "th1",
     section: "the",
     kind: "choice",
-    prompt: FILL_BLANK("Rafi has a bike. ___ bike is red."),
+    prompt: FILL_BLANK("Abdullah has a bike. ___ bike is red."),
     options: ["A", "An", "The", "(nothing)"],
     answer: "The",
     why: { en: "The bike was mentioned already: the bike.", bn: "বাইকের কথা আগেই বলা হয়েছে: the bike।" },
@@ -115,7 +115,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     id: "th3",
     section: "the",
     kind: "choice",
-    prompt: FILL_BLANK("Mina loves ___ cricket."),
+    prompt: FILL_BLANK("Aisha loves ___ cricket."),
     options: ["a", "the", "(nothing)"],
     answer: "(nothing)",
     why: { en: "A game in general takes no article: loves cricket.", bn: "সাধারণ অর্থে খেলার নামে article নেই: loves cricket।" },
@@ -158,7 +158,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: { en: "Type the missing word.", bn: "বাদ পড়া শব্দটি লিখুন।" },
     sentence: "Please pass ___ salt. (You both see it.)",
     answer: "the",
-    why: { en: "An exact, visible thing: the salt.", bn: "নির্দিষ্ট, চোখের সামনের জিনিস: the salt।" },
+    accepted: ["the"],why: { en: "An exact, visible thing: the salt.", bn: "নির্দিষ্ট, চোখের সামনের জিনিস: the salt।" },
   },
 
   // This · That · These · Those (6)
@@ -166,16 +166,16 @@ const QUESTIONS: FinalTestQuestion[] = [
     id: "dm1",
     section: "demonstratives",
     kind: "choice",
-    prompt: FILL_BLANK("Rafi holds a mango. ___ mango is sweet."),
+    prompt: FILL_BLANK("Abdullah holds a mango in his hand. ___ mango is sweet."),
     options: ["This", "That", "These", "Those"],
     answer: "This",
-    why: { en: "One thing, near him: this mango.", bn: "একটি জিনিস, তার কাছে: this mango।" },
+    why: { en: "One thing he can touch: this mango.", bn: "একটি জিনিস, তিনি ছুঁতে পারেন: this mango।" },
   },
   {
     id: "dm2",
     section: "demonstratives",
     kind: "choice",
-    prompt: FILL_BLANK("Mina points at two far rickshaws. ___ rickshaws are red."),
+    prompt: FILL_BLANK("Aisha points at two far rickshaws. ___ rickshaws are red."),
     options: ["This", "That", "These", "Those"],
     answer: "Those",
     why: { en: "More than one, and far away: those rickshaws.", bn: "একাধিক, আর দূরে: those rickshaws।" },
@@ -216,7 +216,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE_IT,
     sourceBn: "ওই বাসটি দেরি করছে।",
     answer: "That bus is late.",
-    why: { en: "ওই is far and the bus is one: that bus.", bn: "ওই দূরে আর বাসটি একটি: that bus।" },
+    accepted: ["That bus is late.", "That bus is late"],why: { en: "ওই is far and the bus is one: that bus.", bn: "ওই দূরে আর বাসটি একটি: that bus।" },
   },
 
   // My · His · Their (7), including 1 Level 2 pronoun recycle (ps1)
@@ -224,7 +224,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     id: "ps1",
     section: "possessives",
     kind: "choice",
-    prompt: { en: "Which Pronoun replaces “Mina and Rafi”?", bn: "“Mina and Rafi”-এর বদলে কোন Pronoun বসে?" },
+    prompt: { en: "Which Pronoun replaces “Aisha and Abdullah”?", bn: "“Aisha and Abdullah”-এর বদলে কোন Pronoun বসে?" },
     options: ["He", "She", "They", "We"],
     answer: "They",
     why: { en: "Two people, not including you: They.", bn: "দুজন মানুষ, আপনি নেই: They।" },
@@ -233,16 +233,16 @@ const QUESTIONS: FinalTestQuestion[] = [
     id: "ps2",
     section: "possessives",
     kind: "choice",
-    prompt: FILL_BLANK("Rafi loves ___ mother."),
+    prompt: FILL_BLANK("Abdullah loves ___ mother."),
     options: ["her", "his", "their", "my"],
     answer: "his",
-    why: { en: "Rafi is one boy: his mother.", bn: "রাফি একটি ছেলে: his mother।" },
+    why: { en: "Abdullah is one boy: his mother.", bn: "আবদুল্লাহ একটি ছেলে: his mother।" },
   },
   {
     id: "ps3",
     section: "possessives",
     kind: "choice",
-    prompt: FILL_BLANK("Mina and Rafi love ___ teacher."),
+    prompt: FILL_BLANK("Aisha and Abdullah love ___ teacher."),
     options: ["their", "them", "they", "his"],
     answer: "their",
     why: { en: "They becomes their before a Noun.", bn: "Noun-এর আগে they হয় their।" },
@@ -281,7 +281,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: { en: "Type the owner word.", bn: "মালিকানার শব্দটি লিখুন।" },
     sentence: "I wash ___ hands before lunch.",
     answer: "my",
-    why: { en: "The owner is me, so my hands.", bn: "মালিক আমি, তাই my hands।" },
+    accepted: ["my"],why: { en: "The owner is me, so my hands.", bn: "মালিক আমি, তাই my hands।" },
   },
 
   // Determiner Kit (5)
@@ -332,7 +332,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE_IT,
     sourceBn: "সে একজন প্রকৌশলী।",
     answer: "She is an engineer.",
-    why: { en: "She + is + an + engineer. Engineer takes an.", bn: "She + is + an + engineer। Engineer-এর সঙ্গে an।" },
+    accepted: ["She is an engineer.", "She is an engineer"],why: { en: "She + is + an + engineer. Engineer takes an.", bn: "She + is + an + engineer। Engineer-এর সঙ্গে an।" },
   },
 
   // Bangla traps (5), including 1 missing a / an and 1 me book recycle (bt1, bt2)
@@ -383,7 +383,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: FIX_AND_TYPE,
     sentence: "Sun rises in east.",
     answer: "The sun rises in the east.",
-    why: { en: "One of a kind takes the: the sun, the east.", bn: "একমাত্র জিনিসে the: the sun, the east।" },
+    accepted: ["The sun rises in the east.", "The sun rises in the east"],why: { en: "One of a kind takes the: the sun, the east.", bn: "একমাত্র জিনিসে the: the sun, the east।" },
   },
 
   // Build (3)
@@ -392,9 +392,9 @@ const QUESTIONS: FinalTestQuestion[] = [
     section: "build",
     kind: "arrange",
     prompt: ARRANGE_IT,
-    sourceBn: "মিনা একটি আপেল খায়।",
-    options: ["an apple", "Mina", "eats"],
-    answer: "Mina eats an apple",
+    sourceBn: "আয়শা একটি আপেল খায়।",
+    options: ["an apple", "Aisha", "eats"],
+    answer: "Aisha eats an apple",
     why: { en: "Subject + Verb + a / an + Noun. Apple takes an.", bn: "Subject + Verb + a / an + Noun। Apple-এর সঙ্গে an।" },
   },
   {
@@ -414,7 +414,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE_IT,
     sourceBn: "চাঁদ আজ রাতে উজ্জ্বল।",
     answer: "The moon is bright tonight.",
-    accepted: ["The moon is bright today."],
+    accepted: ["The moon is bright tonight.", "The moon is bright tonight", "Tonight the moon is bright.", "Tonight, the moon is bright."],
     why: { en: "One of a kind takes the: the moon.", bn: "একমাত্র জিনিসে the: the moon।" },
   },
 ];
@@ -422,8 +422,11 @@ const QUESTIONS: FinalTestQuestion[] = [
 export const LEVEL_3_FINAL_TEST: FinalTest = {
   id: "level-3-final-test",
   title: { en: "Level 3 Final Test", bn: "লেভেল 3 ফাইনাল টেস্ট" },
-  minutes: 30,
+  minutes: 15,
   passMark: 0.7,
+  /** Draws 10 from the full bank, balanced across topics. Retries stay fresh. */
+  questionsPerAttempt: 10,
+  maxOfficialAttempts: 3,
   sections: [
     { key: "a-an", title: { en: "A · An", bn: "A · An" }, practiceId: "level-3-playground-a-an" },
     { key: "the", title: { en: "The", bn: "The" }, practiceId: "level-3-playground-the" },

@@ -46,7 +46,7 @@ function spot(
 }
 
 const PRESENT_CONT_SPOT: SpotlightItem[] = [
-  spot("rafi-playing", ["Rafi", "is", "playing", "cricket", "now."], 2, 1, [0], [4], "রাফি এখন ক্রিকেট খেলছে।", {
+  spot("Abdullah-playing", ["Abdullah", "is", "playing", "cricket", "now."], 2, 1, [0], [4], "আবদুল্লাহ এখন ক্রিকেট খেলছে।", {
     en: "Playing is the action in progress. Is only helps.",
     bn: "Playing হলো চলমান কাজ। Is শুধু সাহায্য করে।",
   }, [{ text: "playing", bn: "খেলছে" }, { text: "now", bn: "এখন" }]),
@@ -58,7 +58,7 @@ const PRESENT_CONT_SPOT: SpotlightItem[] = [
     en: "Studying is the action in progress. Am only helps.",
     bn: "Studying হলো চলমান কাজ। Am শুধু সাহায্য করে।",
   }, [{ text: "studying", bn: "পড়ছি" }, { text: "moment", bn: "মুহূর্ত" }]),
-  spot("mina-cooking", ["Mina", "is", "cooking", "rice", "right", "now."], 2, 1, [0], [4, 5], "মিনা এখন ভাত রান্না করছে।", {
+  spot("Aisha-cooking", ["Aisha", "is", "cooking", "rice", "right", "now."], 2, 1, [0], [4, 5], "আয়শা এখন ভাত রান্না করছে।", {
     en: "Cooking is the action in progress. Is only helps.",
     bn: "Cooking হলো চলমান কাজ। Is শুধু সাহায্য করে।",
   }, [{ text: "cooking", bn: "রান্না করছে" }, { text: "rice", bn: "ভাত" }, { text: "right", bn: "ঠিক" }]),
@@ -70,7 +70,7 @@ const PRESENT_CONT_SPOT: SpotlightItem[] = [
     en: "Moving is the action in progress. Is only helps.",
     bn: "Moving হলো চলমান কাজ। Is শুধু সাহায্য করে।",
   }, [{ text: "moving", bn: "চলছে" }, { text: "slowly", bn: "ধীরে" }]),
-  spot("friends-drinking", ["Rafi", "and", "Mina", "are", "drinking", "tea."], 4, 3, [0, 1, 2], [], "রাফি আর মিনা চা খাচ্ছে।", {
+  spot("friends-drinking", ["Abdullah", "and", "Aisha", "are", "drinking", "tea."], 4, 3, [0, 1, 2], [], "আবদুল্লাহ আর আয়শা চা খাচ্ছে।", {
     en: "Drinking is the action in progress. Are only helps.",
     bn: "Drinking হলো চলমান কাজ। Are শুধু সাহায্য করে।",
   }, [{ text: "drinking", bn: "খাচ্ছে" }, { text: "tea", bn: "চা" }]),
@@ -132,19 +132,19 @@ function pick({ id, before, answer, wrong, after, kind, bn }: PickRow): NameSwap
 }
 
 const PICK_ROWS: readonly PickRow[] = [
-  { id: "rafi-is", before: "Rafi", answer: "is", wrong: ["am", "are"], after: "playing cricket now.", kind: "be", bn: "রাফি এখন ক্রিকেট খেলছে।" },
+  { id: "Abdullah-is", before: "Abdullah", answer: "is", wrong: ["am", "are"], after: "playing cricket now.", kind: "be", bn: "আবদুল্লাহ এখন ক্রিকেট খেলছে।" },
   { id: "we-are", before: "We", answer: "are", wrong: ["am", "is"], after: "waiting for the bus now.", kind: "be", bn: "আমরা এখন বাসের জন্য অপেক্ষা করছি।" },
   { id: "i-am", before: "I", answer: "am", wrong: ["is", "are"], after: "studying English at the moment.", kind: "be", bn: "আমি এই মুহূর্তে ইংরেজি পড়ছি।" },
   { id: "they-are", before: "They", answer: "are", wrong: ["is", "am"], after: "walking to school today.", kind: "be", bn: "তারা আজ হেঁটে স্কুলে যাচ্ছে।" },
-  { id: "mina-is", before: "Mina", answer: "is", wrong: ["are", "am"], after: "cooking rice right now.", kind: "be", bn: "মিনা এখন ভাত রান্না করছে।" },
-  { id: "friends-are", before: "Rafi and Mina", answer: "are", wrong: ["is", "am"], after: "drinking tea now.", kind: "be", bn: "রাফি আর মিনা এখন চা খাচ্ছে।" },
+  { id: "Aisha-is", before: "Aisha", answer: "is", wrong: ["are", "am"], after: "cooking rice right now.", kind: "be", bn: "আয়শা এখন ভাত রান্না করছে।" },
+  { id: "friends-are", before: "Abdullah and Aisha", answer: "are", wrong: ["is", "am"], after: "drinking tea now.", kind: "be", bn: "আবদুল্লাহ আর আয়শা এখন চা খাচ্ছে।" },
   { id: "people-are", before: "The people", answer: "are", wrong: ["is", "am"], after: "waiting for the bus.", kind: "be", bn: "লোকজন বাসের জন্য অপেক্ষা করছে।" },
-  { id: "mina-cooking", before: "Mina is", answer: "cooking", wrong: ["cook", "cooks"], after: "rice right now.", kind: "form", bn: "মিনা এখন ভাত রান্না করছে।" },
+  { id: "Aisha-cooking", before: "Aisha is", answer: "cooking", wrong: ["cook", "cooks"], after: "rice right now.", kind: "form", bn: "আয়শা এখন ভাত রান্না করছে।" },
   { id: "we-watching", before: "We are", answer: "watching", wrong: ["watch", "watched"], after: "TV at the moment.", kind: "form", bn: "আমরা এই মুহূর্তে টিভি দেখছি।" },
-  { id: "rafi-reading", before: "Rafi is", answer: "reading", wrong: ["read", "reads"], after: "a book now.", kind: "form", bn: "রাফি এখন একটি বই পড়ছে।" },
+  { id: "Abdullah-reading", before: "Abdullah is", answer: "reading", wrong: ["read", "reads"], after: "a book now.", kind: "form", bn: "আবদুল্লাহ এখন একটি বই পড়ছে।" },
   { id: "boys-running", before: "The boys are", answer: "running", wrong: ["runing", "runs"], after: "in the field now.", kind: "spell", bn: "ছেলেরা এখন মাঠে দৌড়াচ্ছে।" },
   { id: "i-writing", before: "I am", answer: "writing", wrong: ["writeing", "writes"], after: "a letter at the moment.", kind: "spell", bn: "আমি এই মুহূর্তে একটি চিঠি লিখছি।" },
-  { id: "mina-studying", before: "Mina is", answer: "studying", wrong: ["studing", "studys"], after: "English right now.", kind: "spell", bn: "মিনা এখন ইংরেজি পড়ছে।" },
+  { id: "Aisha-studying", before: "Aisha is", answer: "studying", wrong: ["studing", "studys"], after: "English right now.", kind: "spell", bn: "আয়শা এখন ইংরেজি পড়ছে।" },
   { id: "he-making", before: "He is", answer: "making", wrong: ["makeing", "makes"], after: "tea now.", kind: "spell", bn: "সে এখন চা বানাচ্ছে।" },
   { id: "they-sitting", before: "They are", answer: "sitting", wrong: ["siting", "sits"], after: "in the rickshaw.", kind: "spell", bn: "তারা রিকশায় বসে আছে।" },
 ];
@@ -154,23 +154,23 @@ const PRESENT_CONT_PICK: NameSwapItem[] = PICK_ROWS.map(pick);
 const PRESENT_CONT_TALK: TalkItem[] = [
   helperTalk(
     "park",
-    { en: "What are Rafi and Mina doing in the park? Type They + are.", bn: "রাফি আর মিনা পার্কে কী করছে? They + are লিখুন।" },
+    { en: "What are Abdullah and Aisha doing in the park? Type They + are.", bn: "আবদুল্লাহ আর আয়শা পার্কে কী করছে? They + are লিখুন।" },
     "playing cricket in the park.",
-    [["They", "are"], ["We", "are"], ["Rafi and Mina", "are"], ["You", "are"]],
+    [["They", "are"], ["We", "are"], ["Abdullah and Aisha", "are"], ["You", "are"]],
     presentSlips,
   ),
   helperTalk(
     "bus-stop",
     { en: "What are you doing at the bus stop? Type I / We + am, are.", bn: "বাস স্টপে আপনি কী করছেন? I / We + am, are লিখুন।" },
     "waiting for the bus.",
-    [["I", "am"], ["We", "are"], ["Rafi", "is"], ["They", "are"]],
+    [["I", "am"], ["We", "are"], ["Abdullah", "is"], ["They", "are"]],
     presentSlips,
   ),
   helperTalk(
     "english",
-    { en: "What is Mina doing at the moment? Type She / Mina + is.", bn: "মিনা এই মুহূর্তে কী করছে? She / Mina + is লিখুন।" },
+    { en: "What is Aisha doing at the moment? Type She / Aisha + is.", bn: "আয়শা এই মুহূর্তে কী করছে? She / Aisha + is লিখুন।" },
     "studying English.",
-    [["She", "is"], ["Mina", "is"], ["I", "am"], ["We", "are"]],
+    [["She", "is"], ["Aisha", "is"], ["I", "am"], ["We", "are"]],
     presentSlips,
   ),
   helperTalk(
@@ -198,7 +198,7 @@ const PRESENT_CONT_TALK: TalkItem[] = [
     "tv",
     { en: "What are you and your brother doing this evening? Type We + are.", bn: "আজ সন্ধ্যায় আপনি আর আপনার ভাই কী করছেন? We + are লিখুন।" },
     "watching TV this evening.",
-    [["We", "are"], ["I", "am"], ["They", "are"], ["Mina", "is"]],
+    [["We", "are"], ["I", "am"], ["They", "are"], ["Aisha", "is"]],
     presentSlips,
   ),
   helperTalk(
@@ -230,7 +230,7 @@ export const PRESENT_CONT_PLAYGROUND: Playground = {
           en: "Present Continuous = am, is, are + Verb-ing. The -ing word is the action in progress.",
           bn: "Present Continuous = am, is, are + Verb-ing। -ing শব্দটি চলমান কাজ।",
         },
-        example: "Rafi is playing cricket now.",
+        example: "Abdullah is playing cricket now.",
         mark: "playing",
       },
       pick: 8,

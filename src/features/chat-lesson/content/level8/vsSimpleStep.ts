@@ -10,8 +10,8 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
   intro: {
     title: { en: "Why duration vs Perfect?", bn: "Duration vs Perfect কেন?" },
     text: {
-      en: "Bangla uses the present for duration: আমি দুই ঘণ্টা ধরে অপেক্ষা করছি. English cannot say I am waiting for two hours. It also must choose between have been + V-ing (how long) and have + V3 (result, count, state). This is the biggest trap in Level 8. Learn the rule, then play the Duration vs Perfect Playground.",
-      bn: "বাংলায় কতক্ষণ বোঝাতে present ব্যবহার হয়: আমি দুই ঘণ্টা ধরে অপেক্ষা করছি। ইংরেজিতে I am waiting for two hours বলা যায় না। আবার have been + V-ing (কতক্ষণ) আর have + V3 (ফলাফল, সংখ্যা, অবস্থা) থেকে বেছে নিতে হয়। এটি Level 8-এর সবচেয়ে বড় ফাঁদ। নিয়মটি শিখুন, তারপর Duration vs Perfect Playground খেলুন।",
+      en: "Bangla uses the present for duration: আমি দুই ঘণ্টা ধরে অপেক্ষা করছি. Better English: I have been waiting for two hours. Also choose between have been + V-ing (how long) and have + V3 (result, count, state). This is the biggest trap in Level 8. Learn the rule, then play the Duration vs Perfect Playground.",
+      bn: "বাংলায় কতক্ষণ বোঝাতে present ব্যবহার হয়: আমি দুই ঘণ্টা ধরে অপেক্ষা করছি। ভালো ইংরেজি: I have been waiting for two hours। আবার have been + V-ing (কতক্ষণ) আর have + V3 (ফলাফল, সংখ্যা, অবস্থা) থেকে বেছে নিতে হয়। এটি Level 8-এর সবচেয়ে বড় ফাঁদ। নিয়মটি শিখুন, তারপর Duration vs Perfect Playground খেলুন।",
     },
   },
   chunks: [
@@ -20,8 +20,8 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
       title: { en: "Duration or result?", bn: "কতক্ষণ না ফলাফল?" },
       messages: [
         {
-          en: "Rafi says: “I have been writing emails all morning.” That is about the **activity** and **how long**. Then: “I have written five emails.” That is about the **result** and **how many**.",
-          bn: "রাফি বলল: “I have been writing emails all morning।” এটি **কাজ** আর **কতক্ষণ** নিয়ে। তারপর: “I have written five emails।” এটি **ফলাফল** আর **কতগুলো** নিয়ে।",
+          en: "Abdullah says: “I have been writing emails all morning.” That is about the **activity** and **how long**. Then: “I have written five emails.” That is about the **result** and **how many**.",
+          bn: "আবদুল্লাহ বলল: “I have been writing emails all morning।” এটি **কাজ** আর **কতক্ষণ** নিয়ে। তারপর: “I have written five emails।” এটি **ফলাফল** আর **কতগুলো** নিয়ে।",
         },
         {
           variant: "example",
@@ -42,7 +42,7 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I have been cleaning the kitchen. (the activity)\nI have cleaned the kitchen. (it is clean now)\nMina has read three chapters. (a count)",
-          bn: "আমি রান্নাঘর পরিষ্কার করছি। (কাজটি)\nআমি রান্নাঘর পরিষ্কার করে ফেলেছি। (এখন পরিষ্কার)\nমিনা তিনটি অধ্যায় পড়েছে। (সংখ্যা)",
+          bn: "আমি রান্নাঘর পরিষ্কার করছি। (কাজটি)\nআমি রান্নাঘর পরিষ্কার করে ফেলেছি। (এখন পরিষ্কার)\nআয়শা তিনটি অধ্যায় পড়েছে। (সংখ্যা)",
           glosses: [
             { text: "have been cleaning", bn: "পরিষ্কার করছি (কাজ)", focus: true },
             { text: "have cleaned", bn: "পরিষ্কার করে ফেলেছি (ফলাফল)", focus: true },
@@ -62,9 +62,9 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
           id: "q-vsd-1",
           prompt: { en: "Which sentence gives a count?", bn: "কোন বাক্যে সংখ্যা বলা হয়েছে?" },
           options: options(
-            ["Mina has written three letters."],
-            ["Mina has been writing letters."],
-            ["Mina is writing letters."],
+            ["Aisha has written three letters."],
+            ["Aisha has been writing letters."],
+            ["Aisha is writing letters."],
           ),
           englishOptions: true,
           correctOptionId: "a",
@@ -80,7 +80,7 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
         },
         {
           id: "q-vsd-2",
-          prompt: { en: "How long has Rafi ___ cricket?", bn: "রাফি কতক্ষণ ধরে ক্রিকেট খেলছে: How long has Rafi ___ cricket?" },
+          prompt: { en: "How long has Abdullah ___ cricket?", bn: "আবদুল্লাহ কতক্ষণ ধরে ক্রিকেট খেলছে: How long has Abdullah ___ cricket?" },
           options: options(["been playing"], ["played"], ["playing"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -89,8 +89,8 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
             bn: "How long এখন পর্যন্ত কাজটি নিয়ে জানতে চায়।",
           },
           explanation: {
-            en: "How long takes has been playing: How long has Rafi been playing cricket?",
-            bn: "How long-এ has been playing: How long has Rafi been playing cricket?",
+            en: "How long takes has been playing: How long has Abdullah been playing cricket?",
+            bn: "How long-এ has been playing: How long has Abdullah been playing cricket?",
           },
           praise: PRAISE.correct,
         },
@@ -125,8 +125,8 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
           bn: "Level 6-এর **stative Verb** মনে আছে? **know, like, love, want, need, believe, own, understand**। এরা অবস্থা দেখায়, কাজ নয়। এদের সঙ্গে -ing হয় না, তাই **been + V-ing**-ও হয় না।",
         },
         {
-          en: "Use **have + V3** with them. **I have known Rafi for ten years.** Never **I have been knowing Rafi**.",
-          bn: "এদের সঙ্গে **have + V3** ব্যবহার করুন। **I have known Rafi for ten years.** কখনো **I have been knowing Rafi** নয়।",
+          en: "Use **have + V3** with them. **I have known Abdullah for ten years.** Never **I have been knowing Abdullah**.",
+          bn: "এদের সঙ্গে **have + V3** ব্যবহার করুন। **I have known Abdullah for ten years.** কখনো **I have been knowing Abdullah** নয়।",
         },
         {
           variant: "example",
@@ -138,7 +138,7 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
               { en: "Right", bn: "সঠিক" },
             ],
             [
-              ["I have been knowing Rafi.", "I have known Rafi."],
+              ["I have been knowing Abdullah.", "I have known Abdullah."],
               ["I have been liking tea.", "I have liked tea for years."],
               ["He has been owning a shop.", "He has owned a shop for ten years."],
               ["She has been wanting a phone.", "She has wanted a phone for months."],
@@ -160,7 +160,7 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-vss-1",
-          prompt: { en: "I have ___ Rafi for ten years.", bn: "আমি দশ বছর ধরে রাফিকে চিনি: I have ___ Rafi for ten years. (know)" },
+          prompt: { en: "I have ___ Abdullah for ten years.", bn: "আমি দশ বছর ধরে আবদুল্লাহকে চিনি: I have ___ Abdullah for ten years. (know)" },
           options: options(["known"], ["been knowing"], ["knowing"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -169,8 +169,8 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
             bn: "Know একটি অবস্থার Verb। been নয়, -ing নয়।",
           },
           explanation: {
-            en: "A state Verb takes have + V3: I have known Rafi.",
-            bn: "অবস্থার Verb-এ have + V3: I have known Rafi।",
+            en: "A state Verb takes have + V3: I have known Abdullah.",
+            bn: "অবস্থার Verb-এ have + V3: I have known Abdullah।",
           },
           praise: PRAISE.great,
         },
@@ -217,8 +217,8 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
       title: { en: "Bangla duration traps", bn: "বাংলা সময়ের ফাঁদ" },
       messages: [
         {
-          en: "Bangla uses the present for something that began in the past: **আমি দুই ঘণ্টা ধরে অপেক্ষা করছি**. Translated word by word you get **I am waiting for two hours**. This is wrong. English needs **have been waiting**.",
-          bn: "বাংলায় অতীতে শুরু হওয়া কাজের জন্য present ব্যবহার হয়: **আমি দুই ঘণ্টা ধরে অপেক্ষা করছি**। শব্দে শব্দে অনুবাদ করলে হয় **I am waiting for two hours**। এটি ভুল। ইংরেজিতে **have been waiting** লাগে।",
+          en: "Bangla uses the present for something that began in the past: **আমি দুই ঘণ্টা ধরে অপেক্ষা করছি**. Word by word you get **I am waiting for two hours**. Better: **I have been waiting for two hours**.",
+          bn: "বাংলায় অতীতে শুরু হওয়া কাজের জন্য present ব্যবহার হয়: **আমি দুই ঘণ্টা ধরে অপেক্ষা করছি**। শব্দে শব্দে অনুবাদ করলে হয় **I am waiting for two hours**। ভালো রূপ: **I have been waiting for two hours**।",
         },
         {
           variant: "example",
@@ -322,8 +322,8 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi has been waiting for an hour.\nMina has cooked three dishes.\nWe have known Mina since 2019.",
-          bn: "রাফি এক ঘণ্টা ধরে অপেক্ষা করছে।\nমিনা তিনটি পদ রান্না করেছে।\nআমরা ২০১৯ সাল থেকে মিনাকে চিনি।",
+          en: "Abdullah has been waiting for an hour.\nMina has cooked three dishes.\nWe have known Aisha since 2019.",
+          bn: "আবদুল্লাহ এক ঘণ্টা ধরে অপেক্ষা করছে।\nআয়শা তিনটি পদ রান্না করেছে।\nআমরা ২০১৯ সাল থেকে আয়েশাকে চিনি।",
           glosses: [
             { text: "has been waiting", bn: "অপেক্ষা করছে (কতক্ষণ)", focus: true },
             { text: "has cooked", bn: "রান্না করেছে (সংখ্যা)", focus: true },
@@ -371,7 +371,7 @@ export const VS_SIMPLE_STEP: ChatLessonStep = {
         },
         {
           id: "q-vsr-3",
-          prompt: { en: "Rafi ___ for the bus for an hour.", bn: "রাফি এক ঘণ্টা ধরে বাসের জন্য অপেক্ষা করছে: Rafi ___ for the bus for an hour." },
+          prompt: { en: "Abdullah ___ for the bus for an hour.", bn: "আবদুল্লাহ এক ঘণ্টা ধরে বাসের জন্য অপেক্ষা করছে: Abdullah ___ for the bus for an hour." },
           options: options(["has been waiting"], ["is waiting"], ["waits"]),
           englishOptions: true,
           correctOptionId: "a",

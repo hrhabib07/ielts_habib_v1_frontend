@@ -8,14 +8,14 @@ import type {
 
 const PASS_BALL: PassBallItem[] = [
   {
-    id: "rafi-kicks",
-    words: ["Rafi", "kicks", "the ball."],
+    id: "Abdullah-kicks",
+    words: ["Abdullah", "kicks", "the ball."],
     subject: 0,
     verb: 1,
     object: 2,
     ask: "what",
-    bn: "রাফি বলে লাথি মারে।",
-    why: { en: "What does Rafi kick? The ball, a thing.", bn: "রাফি কী-তে লাথি মারে? বল, একটি জিনিস।" },
+    bn: "আবদুল্লাহ বলে লাথি মারে।",
+    why: { en: "What does Abdullah kick? The ball, a thing.", bn: "আবদুল্লাহ কী-তে লাথি মারে? বল, একটি জিনিস।" },
   },
   {
     id: "help-neighbours",
@@ -38,14 +38,14 @@ const PASS_BALL: PassBallItem[] = [
     why: { en: "What does she draw? Flowers, things.", bn: "সে কী আঁকে? ফুল, জিনিস।" },
   },
   {
-    id: "teacher-calls-rafi",
-    words: ["The teacher", "calls", "Rafi."],
+    id: "teacher-calls-Abdullah",
+    words: ["The teacher", "calls", "Abdullah."],
     subject: 0,
     verb: 1,
     object: 2,
     ask: "whom",
-    bn: "শিক্ষক রাফিকে ডাকেন।",
-    why: { en: "Whom does the teacher call? Rafi, a person.", bn: "শিক্ষক কাকে ডাকেন? রাফিকে, একজন মানুষ।" },
+    bn: "শিক্ষক আবদুল্লাহকে ডাকেন।",
+    why: { en: "Whom does the teacher call? Abdullah, a person.", bn: "শিক্ষক কাকে ডাকেন? আবদুল্লাহকে, একজন মানুষ।" },
   },
   {
     id: "eat-fruit",
@@ -141,13 +141,13 @@ const OBJECT_PLACE: ObjectPlaceItem[] = [
   { id: "study-in-classroom", words: ["They", "study", "in the classroom."], focus: 2, answer: "place", bn: "তারা শ্রেণিকক্ষে পড়াশোনা করে।", why: TELLS_WHERE },
   {
     id: "visit-market",
-    words: ["Rafi", "visits", "the market."],
+    words: ["Abdullah", "visits", "the market."],
     focus: 2,
     answer: "object",
-    bn: "রাফি বাজারে যায়।",
+    bn: "আবদুল্লাহ বাজারে যায়।",
     why: { en: "Visit what? The market. No in or at, so it is the Object.", bn: "কী দেখতে যায়? বাজার। in বা at নেই, তাই এটি Object।" },
   },
-  { id: "work-at-market", words: ["Rafi", "works", "at the market."], focus: 2, answer: "place", bn: "রাফি বাজারে কাজ করে।", why: TELLS_WHERE },
+  { id: "work-at-market", words: ["Abdullah", "works", "at the market."], focus: 2, answer: "place", bn: "আবদুল্লাহ বাজারে কাজ করে।", why: TELLS_WHERE },
   { id: "wash-plates", words: ["My mother", "washes", "the plates."], focus: 2, answer: "object", bn: "আমার মা থালাগুলো ধোন।", why: RECEIVES },
   { id: "plates-on-table", words: ["The plates", "are", "on the table."], focus: 2, answer: "place", bn: "থালাগুলো টেবিলের ওপর।", why: TELLS_WHERE },
   { id: "leave-house", words: ["We", "leave", "the house", "at eight."], focus: 2, answer: "object", bn: "আমরা আটটায় বাসা থেকে বের হই।", why: RECEIVES },
@@ -160,8 +160,8 @@ const OBJECT_FORM = { en: "After the Verb, use the Object form.", bn: "Verb-এ�
 const SUBJECT_FORM = { en: "Before the Verb, use the Subject form.", bn: "Verb-এর আগে Subject রূপ বসে।" };
 
 const MIRROR: MirrorItem[] = [
-  { id: "helps-me", bangla: "রাফি আমাকে সাহায্য করে।", before: "Rafi helps", after: ".", options: ["I", "me", "my"], answer: "me", side: AFTER, why: OBJECT_FORM },
-  { id: "know-him", bangla: "আমি তাকে চিনি। (রাফিকে)", before: "I know", after: ".", options: ["he", "him", "his"], answer: "him", side: AFTER, why: OBJECT_FORM },
+  { id: "helps-me", bangla: "আবদুল্লাহ আমাকে সাহায্য করে।", before: "Abdullah helps", after: ".", options: ["I", "me", "my"], answer: "me", side: AFTER, why: OBJECT_FORM },
+  { id: "know-him", bangla: "আমি তাকে চিনি। (আবদুল্লাহকে)", before: "I know", after: ".", options: ["he", "him", "his"], answer: "him", side: AFTER, why: OBJECT_FORM },
   { id: "call-her", bangla: "আমরা তাকে ফোন করি। (খালাকে)", before: "We call", after: ".", options: ["she", "her", "hers"], answer: "her", side: AFTER, why: OBJECT_FORM },
   {
     id: "teaches-us",
@@ -271,7 +271,7 @@ const COMPLETE: CompleteItem[] = [
     bn: "আমি আমার ছাতা নিয়ে আসি।",
     why: NEEDS_WHAT,
   },
-  { id: "rafi-sits", start: "Rafi sits", complete: true, bn: "রাফি বসে।", why: COMPLETE_ALONE },
+  { id: "Abdullah-sits", start: "Abdullah sits", complete: true, bn: "আবদুল্লাহ বসে।", why: COMPLETE_ALONE },
   {
     id: "we-like",
     start: "We like",
@@ -311,7 +311,7 @@ export const OBJECT_PLAYGROUND: Playground = {
       instruction: { en: "What or whom? Then tap the Object.", bn: "কী, নাকি কাকে? তারপর Object-এ ট্যাপ করুন।" },
       rule: {
         text: { en: "Find the Verb. Then ask what? or whom? The answer is the Object.", bn: "আগে Verb খুঁজুন। তারপর প্রশ্ন করুন: কী? বা কাকে? উত্তরটিই Object।" },
-        example: "Mina reads a book.",
+        example: "Aisha reads a book.",
         mark: "a book",
       },
       pick: 5,

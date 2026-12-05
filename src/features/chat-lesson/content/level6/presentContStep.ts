@@ -10,8 +10,8 @@ export const PRESENT_CONT_STEP: ChatLessonStep = {
   intro: {
     title: { en: "Why Present Continuous?", bn: "Present Continuous কেন?" },
     text: {
-      en: "Some talk is about right now: I am studying, Mina is cooking, we are waiting for the bus. Present Simple gives habits. Present Continuous gives the live picture. Learn am, is, are + -ing, then play the Present Continuous Playground.",
-      bn: "কিছু কথা ঠিক এখনকার: আমি পড়ছি, মিনা রান্না করছে, আমরা বাসের জন্য অপেক্ষা করছি। Present Simple দেয় অভ্যাস। Present Continuous দেয় এখনকার ছবি। am, is, are + -ing শিখুন, তারপর Present Continuous Playground খেলুন।",
+      en: "Some talk is about right now: I am studying, Aisha is cooking, we are waiting for the bus. Present Simple gives habits. Present Continuous gives the live picture. Learn am, is, are + -ing, then play the Present Continuous Playground.",
+      bn: "কিছু কথা ঠিক এখনকার: আমি পড়ছি, আয়শা রান্না করছে, আমরা বাসের জন্য অপেক্ষা করছি। Present Simple দেয় অভ্যাস। Present Continuous দেয় এখনকার ছবি। am, is, are + -ing শিখুন, তারপর Present Continuous Playground খেলুন।",
     },
   },
   chunks: [
@@ -20,8 +20,8 @@ export const PRESENT_CONT_STEP: ChatLessonStep = {
       title: { en: "What is Present Continuous?", bn: "Present Continuous কী?" },
       messages: [
         {
-          en: "Mina calls Rafi: “What are you doing?” Rafi: “I am studying English.” It is happening **right now**.",
-          bn: "মিনা রাফিকে ফোন করল: “কী করছ?” Rafi: “I am studying English।” কাজটি **ঠিক এখন** চলছে।",
+          en: "Aisha calls Abdullah: “What are you doing?” Abdullah: “I am studying English.” It is happening **right now**.",
+          bn: "আয়শা আবদুল্লাহকে ফোন করল: “কী করছ?” Abdullah: “I am studying English।” কাজটি **ঠিক এখন** চলছে।",
         },
         {
           en: "**Present Continuous** talks about an action **in progress**: now, right now, at the moment, today, these days.",
@@ -30,7 +30,7 @@ export const PRESENT_CONT_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I am studying English now.\nMina is cooking rice.\nWe are waiting for the bus.",
-          bn: "আমি এখন ইংরেজি পড়ছি।\nমিনা ভাত রান্না করছে।\nআমরা বাসের জন্য অপেক্ষা করছি।",
+          bn: "আমি এখন ইংরেজি পড়ছি।\nআয়শা ভাত রান্না করছে।\nআমরা বাসের জন্য অপেক্ষা করছি।",
           glosses: [
             { text: "am studying", bn: "পড়ছি", focus: true },
             { text: "is cooking", bn: "রান্না করছে", focus: true },
@@ -105,8 +105,8 @@ export const PRESENT_CONT_STEP: ChatLessonStep = {
             ],
             [
               ["I", "am", "I am playing."],
-              [{ en: "he, she, it, Rafi", bn: "he, she, it, Rafi" }, "is", "Rafi is playing."],
-              [{ en: "you, we, they, Rafi and Mina", bn: "you, we, they, Rafi and Mina" }, "are", "We are playing."],
+              [{ en: "he, she, it, Abdullah", bn: "he, she, it, Abdullah" }, "is", "Abdullah is playing."],
+              [{ en: "you, we, they, Abdullah and Aisha", bn: "you, we, they, Abdullah and Aisha" }, "are", "We are playing."],
             ],
           ),
         },
@@ -160,17 +160,17 @@ export const PRESENT_CONT_STEP: ChatLessonStep = {
         },
         {
           id: "q-pcb-3",
-          prompt: { en: "Mina ___ cooking rice right now.", bn: "মিনা এখন ভাত রান্না করছে: Mina ___ cooking rice right now." },
+          prompt: { en: "Aisha ___ cooking rice right now.", bn: "আয়শা এখন ভাত রান্না করছে: Aisha ___ cooking rice right now." },
           options: options(["are"], ["is"], ["am"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: {
-            en: "Mina is one person.",
-            bn: "মিনা একজন।",
+            en: "Aisha is one person.",
+            bn: "আয়শা একজন।",
           },
           explanation: {
-            en: "One person takes is: Mina is cooking.",
-            bn: "একজনের সঙ্গে is: Mina is cooking।",
+            en: "One person takes is: Aisha is cooking.",
+            bn: "একজনের সঙ্গে is: Aisha is cooking।",
           },
           praise: PRAISE.exactly,
         },
@@ -213,7 +213,7 @@ export const PRESENT_CONT_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-pcs-1",
-          prompt: { en: "Rafi is ___ tea.", bn: "রাফি চা বানাচ্ছে: Rafi is ___ tea. (make)" },
+          prompt: { en: "Abdullah is ___ tea.", bn: "আবদুল্লাহ চা বানাচ্ছে: Abdullah is ___ tea. (make)" },
           options: options(["makeing"], ["making"], ["makking"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -245,7 +245,7 @@ export const PRESENT_CONT_STEP: ChatLessonStep = {
         },
         {
           id: "q-pcs-3",
-          prompt: { en: "Mina is ___ English.", bn: "মিনা ইংরেজি পড়ছে: Mina is ___ English. (study)" },
+          prompt: { en: "Aisha is ___ English.", bn: "আয়শা ইংরেজি পড়ছে: Aisha is ___ English. (study)" },
           options: options(["studing"], ["studying"], ["studiing"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -310,7 +310,7 @@ export const PRESENT_CONT_STEP: ChatLessonStep = {
           id: "q-pcr-2",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
-            ["Rafi is playing cricket now."],
+            ["Abdullah is playing cricket now."],
             ["People is waiting for the bus."],
             ["We are eating rice."],
           ),

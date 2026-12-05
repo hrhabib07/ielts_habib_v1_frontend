@@ -63,20 +63,20 @@ const SPOT_GUIDES: Readonly<Record<Anchor, LabelGuide>> = {
 const spot = labelBuilder(ANCHORS, SPOT_GUIDES);
 
 const ANC_SPOT: NameSwapItem[] = [
-  spot("rafi-friday", ["Rafi", "plays", "cricket", "every", "Friday."], 1, "Now", "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।"),
-  spot("mina-month", ["Mina", "is studying", "for", "IELTS", "this", "month."], 1, "Around now", "মিনা এই মাসে IELTS-এর জন্য পড়ছে।"),
+  spot("Abdullah-friday", ["Abdullah", "plays", "cricket", "every", "Friday."], 1, "Now", "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।"),
+  spot("Aisha-month", ["Aisha", "is studying", "for", "IELTS", "this", "month."], 1, "Around now", "আয়শা এই মাসে IELTS-এর জন্য পড়ছে।"),
   spot("lived-since", ["I", "have lived", "in", "Chattogram", "since", "2019."], 1, "Before now", "আমি ২০১৯ সাল থেকে চট্টগ্রামে থাকি।"),
   spot("visited-last", ["We", "visited", "Cox's", "Bazar", "last", "year."], 1, "Finished past", "আমরা গত বছর কক্সবাজার গিয়েছিলাম।"),
   spot("test-next", ["I", "will take", "the", "test", "next", "month."], 1, "Future", "আমি পরের মাসে পরীক্ষা দেব।"),
   spot("sun-east", ["The", "sun", "rises", "in", "the", "east."], 2, "Now", "সূর্য পূর্ব দিকে ওঠে।"),
   spot("look-raining", ["Look!", "It", "is raining", "in", "Dhaka."], 2, "Around now", "দেখো! ঢাকায় বৃষ্টি হচ্ছে।"),
-  spot("mina-waiting", ["Mina", "has been waiting", "for", "an", "hour."], 1, "Before now", "মিনা এক ঘণ্টা ধরে অপেক্ষা করছে।"),
+  spot("Aisha-waiting", ["Aisha", "has been waiting", "for", "an", "hour."], 1, "Before now", "আয়শা এক ঘণ্টা ধরে অপেক্ষা করছে।"),
   spot("watched-yesterday", ["They", "watched", "the", "match", "yesterday."], 1, "Finished past", "তারা গতকাল ম্যাচ দেখেছিল।"),
   spot("going-tomorrow", ["We", "are going to", "play", "cricket", "tomorrow."], 1, "Future", "আমরা আগামীকাল ক্রিকেট খেলব।"),
   spot("father-bank", ["My", "father", "works", "in", "a", "bank."], 2, "Now", "আমার বাবা ব্যাংকে কাজ করেন।"),
-  spot("rafi-homework", ["Rafi", "is doing", "his", "homework", "right", "now."], 1, "Around now", "রাফি এখন তার হোমওয়ার্ক করছে।"),
+  spot("Abdullah-homework", ["Abdullah", "is doing", "his", "homework", "right", "now."], 1, "Around now", "আবদুল্লাহ এখন তার হোমওয়ার্ক করছে।"),
   spot("read-so-far", ["I", "have read", "three", "chapters", "so", "far."], 1, "Before now", "এ পর্যন্ত আমি তিনটি অধ্যায় পড়েছি।"),
-  spot("rafi-met", ["Rafi", "met", "his", "friend", "two", "days", "ago."], 1, "Finished past", "রাফি দুই দিন আগে তার বন্ধুর সঙ্গে দেখা করেছিল।"),
+  spot("Abdullah-met", ["Abdullah", "met", "his", "friend", "two", "days", "ago."], 1, "Finished past", "আবদুল্লাহ দুই দিন আগে তার বন্ধুর সঙ্গে দেখা করেছিল।"),
   spot("she-call", ["She", "will call", "you", "tonight."], 1, "Future", "সে আজ রাতে তোমাকে ফোন করবে।"),
   spot("learning-two-years", ["We", "have been learning", "English", "for", "two", "years."], 1, "Before now", "আমরা দুই বছর ধরে ইংরেজি শিখছি।"),
 ];
@@ -96,10 +96,10 @@ const PICK_GUIDES: Readonly<Record<Anchor, PickGuide>> = {
 const pick = pickBuilder<Anchor>(PICK_GUIDES);
 
 const PICK_ROWS: readonly PickRow<Anchor>[] = [
-  { id: "rafi-plays", before: "Rafi", answer: "plays", wrong: ["is playing", "played"], after: "cricket every Friday.", kind: "Now", bn: "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।" },
-  { id: "mina-preparing", before: "Mina", answer: "is preparing", wrong: ["prepares", "prepared"], after: "for IELTS at the moment.", kind: "Around now", bn: "মিনা এখন IELTS-এর জন্য প্রস্তুতি নিচ্ছে।" },
+  { id: "Abdullah-plays", before: "Abdullah", answer: "plays", wrong: ["is playing", "played"], after: "cricket every Friday.", kind: "Now", bn: "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।" },
+  { id: "Aisha-preparing", before: "Aisha", answer: "is preparing", wrong: ["prepares", "prepared"], after: "for IELTS at the moment.", kind: "Around now", bn: "আয়শা এখন IELTS-এর জন্য প্রস্তুতি নিচ্ছে।" },
   { id: "we-lived", before: "We", answer: "have lived", wrong: ["live", "are living"], after: "in Dhaka since 2019.", kind: "Before now", bn: "আমরা ২০১৯ সাল থেকে ঢাকায় থাকি।" },
-  { id: "mina-went", before: "Mina", answer: "went", wrong: ["has gone", "goes"], after: "to Cox's Bazar last year.", kind: "Finished past", bn: "মিনা গত বছর কক্সবাজার গিয়েছিল।" },
+  { id: "Aisha-went", before: "Aisha", answer: "went", wrong: ["has gone", "goes"], after: "to Cox's Bazar last year.", kind: "Finished past", bn: "আয়শা গত বছর কক্সবাজার গিয়েছিল।" },
   { id: "i-take", before: "I", answer: "will take", wrong: ["took", "have taken"], after: "the test next month.", kind: "Future", bn: "আমি পরের মাসে পরীক্ষা দেব।" },
   { id: "she-waiting", before: "She", answer: "has been waiting", wrong: ["is waiting", "waited"], after: "for an hour.", kind: "Before now", bn: "সে এক ঘণ্টা ধরে অপেক্ষা করছে।" },
   { id: "they-watched", before: "They", answer: "watched", wrong: ["have watched", "watch"], after: "the match yesterday.", kind: "Finished past", bn: "তারা গতকাল ম্যাচ দেখেছিল।" },
@@ -107,9 +107,9 @@ const PICK_ROWS: readonly PickRow<Anchor>[] = [
   { id: "sun-rises", before: "The sun", answer: "rises", wrong: ["is rising", "rose"], after: "in the east.", kind: "Now", bn: "সূর্য পূর্ব দিকে ওঠে।" },
   { id: "we-going", before: "We", answer: "are going to play", wrong: ["played", "have played"], after: "cricket tomorrow.", kind: "Future", bn: "আমরা আগামীকাল ক্রিকেট খেলব।" },
   { id: "i-read", before: "I", answer: "have read", wrong: ["am reading", "read"], after: "three chapters so far.", kind: "Before now", bn: "এ পর্যন্ত আমি তিনটি অধ্যায় পড়েছি।" },
-  { id: "rafi-met", before: "Rafi", answer: "met", wrong: ["has met", "meets"], after: "his friend two days ago.", kind: "Finished past", bn: "রাফি দুই দিন আগে তার বন্ধুর সঙ্গে দেখা করেছিল।" },
+  { id: "Abdullah-met", before: "Abdullah", answer: "met", wrong: ["has met", "meets"], after: "his friend two days ago.", kind: "Finished past", bn: "আবদুল্লাহ দুই দিন আগে তার বন্ধুর সঙ্গে দেখা করেছিল।" },
   { id: "father-works", before: "My father usually", answer: "works", wrong: ["worked", "has worked"], after: "in a bank.", kind: "Now", bn: "আমার বাবা সাধারণত ব্যাংকে কাজ করেন।" },
-  { id: "rafi-doing", before: "Rafi", answer: "is doing", wrong: ["does", "did"], after: "his homework right now.", kind: "Around now", bn: "রাফি এখন তার হোমওয়ার্ক করছে।" },
+  { id: "Abdullah-doing", before: "Abdullah", answer: "is doing", wrong: ["does", "did"], after: "his homework right now.", kind: "Around now", bn: "আবদুল্লাহ এখন তার হোমওয়ার্ক করছে।" },
   { id: "we-learning", before: "We", answer: "have been learning", wrong: ["are learning", "learned"], after: "English for two years.", kind: "Before now", bn: "আমরা দুই বছর ধরে ইংরেজি শিখছি।" },
   { id: "she-call", before: "She", answer: "will call", wrong: ["called", "has called"], after: "you tonight.", kind: "Future", bn: "সে আজ রাতে তোমাকে ফোন করবে।" },
 ];
@@ -156,13 +156,13 @@ const ANC_TALK: TalkItem[] = [
     ],
   ),
   mixTalk(
-    "rafi-today",
-    { en: "What has Rafi done today? Type He / Rafi + has.", bn: "রাফি আজ কী করেছে? He / Rafi + has লিখুন।" },
+    "Abdullah-today",
+    { en: "What has Abdullah done today? Type He / Abdullah + has.", bn: "আবদুল্লাহ আজ কী করেছে? He / Abdullah + has লিখুন।" },
     "finished his homework.",
-    ["He has", "Rafi has"],
+    ["He has", "Abdullah has"],
     [
-      slip(MIX_HINTS.agreeHave, "he have", "rafi have"),
-      slip(MIX_HINTS.linkToNow, "he is", "rafi is", "he was", "rafi was"),
+      slip(MIX_HINTS.agreeHave, "he have", "Abdullah have"),
+      slip(MIX_HINTS.linkToNow, "he is", "Abdullah is", "he was", "Abdullah was"),
     ],
   ),
   mixTalk(
@@ -176,11 +176,11 @@ const ANC_TALK: TalkItem[] = [
     ],
   ),
   mixTalk(
-    "mina-waiting",
-    { en: "How long has Mina been waiting? Type She / Mina + has been.", bn: "মিনা কতক্ষণ ধরে অপেক্ষা করছে? She / Mina + has been লিখুন।" },
+    "Aisha-waiting",
+    { en: "How long has Aisha been waiting? Type She / Aisha + has been.", bn: "আয়শা কতক্ষণ ধরে অপেক্ষা করছে? She / Aisha + has been লিখুন।" },
     "waiting since nine.",
-    ["She has been", "Mina has been"],
-    [slip(MIX_HINTS.linkToNow, "she is", "mina is", "she was", "mina was", "she waited", "mina waited")],
+    ["She has been", "Aisha has been"],
+    [slip(MIX_HINTS.linkToNow, "she is", "Aisha is", "she was", "Aisha was", "she waited", "Aisha waited")],
   ),
 ];
 
@@ -224,7 +224,7 @@ export const ANCHORS_PLAYGROUND: Playground = {
           en: "Now: plays. Around now: is playing. Before now: has played, has been playing. Finished past: played. Future: will play.",
           bn: "Now: plays। Around now: is playing। Before now: has played, has been playing। Finished past: played। Future: will play।",
         },
-        example: "Mina has been waiting for an hour.",
+        example: "Aisha has been waiting for an hour.",
         mark: "has been waiting",
       },
       pick: 8,

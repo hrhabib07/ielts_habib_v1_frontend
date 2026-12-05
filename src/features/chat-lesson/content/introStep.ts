@@ -21,7 +21,7 @@ export const INTRO_STEP: ChatLessonStep = {
         },
         {
           en: "**Gamlish** means Game + English. You play small games and learn English as you go. No boring memorizing.",
-          bn: "**Gamlish** মানে Game + English। ছোট ছোট গেম খেলবেন, আর খেলতে খেলতেই ইংরেজি শিখবেন। বোরিং মুখস্থ নেই।",
+          bn: "**Gamlish** মানে Game + English। ছোট ছোট গেইম খেলবেন, আর খেলতে খেলতেই ইংরেজি শিখবেন। বোরিং মুখস্থ নেই।",
         },
         {
           en: "Every great English journey starts with one answer. Give it a try, then start exploring **Subject** on the map!",
@@ -46,7 +46,7 @@ export const INTRO_STEP: ChatLessonStep = {
               label: "B",
               text: {
                 en: "A game where you learn English by playing",
-                bn: "একটা গেম, যেখানে খেলতে খেলতে ইংরেজি শিখবেন",
+                bn: "একটা গেইম, যেখানে খেলতে খেলতে ইংরেজি শিখবেন",
               },
             },
             {

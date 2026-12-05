@@ -20,8 +20,8 @@ export const A_AN_STEP: ChatLessonStep = {
       title: { en: "What is an article?", bn: "Article কী?" },
       messages: [
         {
-          en: "Rafi texts Mina: “I have bike.” Mina replies: “A bike? Which bike? 😄”",
-          bn: "Rafi মিনাকে লিখল: “I have bike।” মিনা উত্তর দিল: “A bike? কোন বাইক? 😄”",
+          en: "Abdullah texts Aisha: “I have bike.” Aisha replies: “A bike? Which bike? 😄”",
+          bn: "Abdullah আয়েশাকে লিখল: “I have bike।” আয়শা উত্তর দিল: “A bike? কোন বাইক? 😄”",
         },
         {
           en: "English wants a tiny word before most Nouns. These tiny words are called **articles**: **a**, **an**, **the**.",
@@ -29,8 +29,8 @@ export const A_AN_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi has a bike.\nMina eats an apple.",
-          bn: "রাফির একটি বাইক আছে।\nমিনা একটি আপেল খায়।",
+          en: "Abdullah has a bike.\nMina eats an apple.",
+          bn: "আবদুল্লাহর একটি বাইক আছে।\nআয়শা একটি আপেল খায়।",
           glosses: [
             { text: "a", bn: "একটি", focus: true },
             { text: "bike", bn: "বাইক" },
@@ -53,8 +53,8 @@ export const A_AN_STEP: ChatLessonStep = {
         {
           id: "q-art-1",
           prompt: { en: "Which word is an article?", bn: "কোন শব্দটি article?" },
-          sentence: "Mina has a new phone.",
-          options: options(["Mina"], ["a"], ["phone"]),
+          sentence: "Aisha has a new phone.",
+          options: options(["Aisha"], ["a"], ["phone"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: { en: "Find the tiny helper that stands before the describing word and the Noun.", bn: "বর্ণনার শব্দ আর Noun-এর আগে বসা ছোট সাহায্যকারী শব্দটি খুঁজুন।" },
@@ -87,8 +87,8 @@ export const A_AN_STEP: ChatLessonStep = {
       title: { en: "A or An?", bn: "A নাকি An?" },
       messages: [
         {
-          en: "Mina: “Is it a apple or an apple?” Rafi: “Say it out loud. Your mouth decides!”",
-          bn: "মিনা: “a apple নাকি an apple?” Rafi: “জোরে বলে দেখো। তোমার মুখই ঠিক করে দেবে!”",
+          en: "Aisha: “Is it a apple or an apple?” Abdullah: “Say it out loud. Your mouth decides!”",
+          bn: "আয়শা: “a apple নাকি an apple?” Abdullah: “জোরে বলে দেখো। তোমার মুখই ঠিক করে দেবে!”",
         },
         {
           en: "The rule is about **sound**, not spelling. **Vowel sound** (a, e, i, o, u sounds) → **an**. **Consonant sound** → **a**.",
@@ -125,7 +125,7 @@ export const A_AN_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-aan-1",
-          prompt: { en: "Rafi eats ___ orange every morning.", bn: "Rafi প্রতিদিন সকালে ___ orange খায়।" },
+          prompt: { en: "Abdullah eats ___ orange every morning.", bn: "Abdullah প্রতিদিন সকালে ___ orange খায়।" },
           options: options(["a"], ["an"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -135,7 +135,7 @@ export const A_AN_STEP: ChatLessonStep = {
         },
         {
           id: "q-aan-2",
-          prompt: { en: "Mina studies at ___ university in Dhaka.", bn: "মিনা ঢাকার ___ university-তে পড়ে।" },
+          prompt: { en: "Aisha studies at ___ university in Dhaka.", bn: "আয়শা ঢাকার ___ university-তে পড়ে।" },
           options: options(["a"], ["an"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -199,7 +199,7 @@ export const A_AN_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-job-1",
-          prompt: { en: "Rafi's father is ___ engineer.", bn: "রাফির বাবা একজন ___ engineer।" },
+          prompt: { en: "Abdullah's father is ___ engineer.", bn: "আবদুল্লাহর বাবা একজন ___ engineer।" },
           options: options(["a"], ["an"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -209,7 +209,7 @@ export const A_AN_STEP: ChatLessonStep = {
         },
         {
           id: "q-job-2",
-          prompt: { en: "Rafi texts: “I am student.” Fix it.", bn: "Rafi লিখেছে: “I am student।” ঠিক করুন।" },
+          prompt: { en: "Abdullah texts: “I am student.” Fix it.", bn: "Abdullah লিখেছে: “I am student।” ঠিক করুন।" },
           options: options(["I am a student."], ["I am an student."], ["I a student am."]),
           englishOptions: true,
           correctOptionId: "a",
@@ -274,11 +274,11 @@ export const A_AN_STEP: ChatLessonStep = {
         },
         {
           id: "q-zero-2",
-          prompt: { en: "Mina says: I like ___ mangoes.", bn: "মিনা বলে: I like ___ mangoes।" },
+          prompt: { en: "Aisha says: I like ___ mangoes.", bn: "আয়শা বলে: I like ___ mangoes।" },
           options: options(["a"], ["an"], ["(nothing)"]),
           englishOptions: true,
           correctOptionId: "c",
-          hint: { en: "Mangoes is a Plural Noun, and Mina means mangoes in general.", bn: "Mangoes একটি Plural Noun, আর মিনা সাধারণভাবে আম বোঝাচ্ছে।" },
+          hint: { en: "Mangoes is a Plural Noun, and Aisha means mangoes in general.", bn: "Mangoes একটি Plural Noun, আর আয়শা সাধারণভাবে আম বোঝাচ্ছে।" },
           explanation: { en: "No article before a general Plural: I like mangoes.", bn: "সাধারণ Plural-এর আগে article নেই: I like mangoes।" },
           praise: PRAISE.right,
         },
@@ -300,7 +300,7 @@ export const A_AN_STEP: ChatLessonStep = {
       messages: [
         {
           en: "Last mix before the game. One Bangla trap: **একটি / একজন** often needs **a / an**, but **don't** add it before plurals.",
-          bn: "গেমের আগে শেষ মিশ্রণ। একটি বাংলা ফাঁদ: **একটি / একজন**-এর জন্য প্রায়ই **a / an** লাগে, কিন্তু Plural-এর আগে **বসাবেন না**।",
+          bn: "গেইমের আগে শেষ মিশ্রণ। একটি বাংলা ফাঁদ: **একটি / একজন**-এর জন্য প্রায়ই **a / an** লাগে, কিন্তু Plural-এর আগে **বসাবেন না**।",
         },
         LETS_TEST,
       ],
@@ -328,7 +328,7 @@ export const A_AN_STEP: ChatLessonStep = {
         {
           id: "q-aan-rev-3",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
-          options: options(["Rafi eats an orange."], ["Mina has a umbrella."], ["They are students."]),
+          options: options(["Abdullah eats an orange."], ["Aisha has a umbrella."], ["They are students."]),
           englishOptions: true,
           correctOptionId: "b",
           hint: { en: "Say each Noun phrase out loud. Which one sounds wrong?", bn: "প্রতিটি Noun phrase জোরে বলুন। কোনটি ভুল শোনায়?" },

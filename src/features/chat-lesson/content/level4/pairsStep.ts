@@ -20,8 +20,8 @@ export const PAIRS_STEP: ChatLessonStep = {
       title: { en: "By + travel", bn: "By + যাতায়াত" },
       messages: [
         {
-          en: "Mina: “How do you go to school?” Rafi: “By rickshaw!”",
-          bn: "মিনা: “তুমি কীভাবে স্কুলে যাও?” Rafi: “By rickshaw!”",
+          en: "Aisha: “How do you go to school?” Abdullah: “By rickshaw!”",
+          bn: "আয়শা: “তুমি কীভাবে স্কুলে যাও?” Abdullah: “By rickshaw!”",
         },
         {
           en: "For a way of travel, use **by + vehicle**. Bangla says রিকশায়, বাসে, ট্রেনে. English says **by**.",
@@ -29,8 +29,8 @@ export const PAIRS_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi goes to school by rickshaw.\nMina comes by bus.\nWe go to Sylhet by train.\nKarim goes to the bazar on foot.",
-          bn: "রাফি রিকশায় স্কুলে যায়।\nমিনা বাসে আসে।\nআমরা ট্রেনে সিলেট যাই।\nকরিম হেঁটে বাজারে যায়।",
+          en: "Abdullah goes to school by rickshaw.\nMina comes by bus.\nWe go to Sylhet by train.\nKarim goes to the bazar on foot.",
+          bn: "আবদুল্লাহ রিকশায় স্কুলে যায়।\nআয়শা বাসে আসে।\nআমরা ট্রেনে সিলেট যাই।\nইউসুফ হেঁটে বাজারে যায়।",
           glosses: [
             { text: "by", bn: "-এ করে (যানবাহনে)", focus: true },
             { text: "on foot", bn: "হেঁটে", focus: true },
@@ -52,7 +52,7 @@ export const PAIRS_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-bt-1",
-          prompt: { en: "Mina goes to school ___ rickshaw.", bn: "মিনা রিকশায় স্কুলে যায়: Mina goes to school ___ rickshaw।" },
+          prompt: { en: "Aisha goes to school ___ rickshaw.", bn: "আয়শা রিকশায় স্কুলে যায়: Aisha goes to school ___ rickshaw।" },
           options: options(["with"], ["by"], ["for"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -77,13 +77,13 @@ export const PAIRS_STEP: ChatLessonStep = {
       title: { en: "With and for", bn: "With আর for" },
       messages: [
         {
-          en: "Rafi writes **with** a pen. Rafi studies **for** the exam. Two small words, two jobs.",
-          bn: "Rafi কলম **দিয়ে** (**with**) লেখে। Rafi পরীক্ষার **জন্য** (**for**) পড়ে। দুটি ছোট শব্দ, দুটি কাজ।",
+          en: "Abdullah writes **with** a pen. Abdullah studies **for** the exam. Two small words, two jobs.",
+          bn: "Abdullah কলম **দিয়ে** (**with**) লেখে। Abdullah পরীক্ষার **জন্য** (**for**) পড়ে। দুটি ছোট শব্দ, দুটি কাজ।",
         },
         {
           variant: "example",
-          en: "Rafi writes with a pen.\nMina plays cricket with her friends.\nThis gift is for my mother.\nMina studies for the exam.",
-          bn: "রাফি কলম দিয়ে লেখে।\nমিনা বন্ধুদের সঙ্গে ক্রিকেট খেলে।\nএই উপহার আমার মায়ের জন্য।\nমিনা পরীক্ষার জন্য পড়ে।",
+          en: "Abdullah writes with a pen.\nMina plays cricket with her friends.\nThis gift is for my mother.\nMina studies for the exam.",
+          bn: "আবদুল্লাহ কলম দিয়ে লেখে।\nআয়শা বন্ধুদের সঙ্গে ক্রিকেট খেলে।\nএই উপহার আমার মায়ের জন্য।\nআয়শা পরীক্ষার জন্য পড়ে।",
           glosses: [
             { text: "with", bn: "দিয়ে / সঙ্গে", focus: true },
             { text: "for", bn: "জন্য", focus: true },
@@ -105,17 +105,17 @@ export const PAIRS_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-wf-1",
-          prompt: { en: "Rafi cuts the mango ___ a knife.", bn: "রাফি ছুরি দিয়ে আম কাটে: Rafi cuts the mango ___ a knife।" },
+          prompt: { en: "Abdullah cuts the mango ___ a knife.", bn: "আবদুল্লাহ ছুরি দিয়ে আম কাটে: Abdullah cuts the mango ___ a knife।" },
           options: options(["for"], ["by"], ["with"]),
           englishOptions: true,
           correctOptionId: "c",
-          hint: { en: "The knife is the tool Rafi uses.", bn: "ছুরি হলো সেই হাতিয়ার, যা রাফি ব্যবহার করে।" },
+          hint: { en: "The knife is the tool Abdullah uses.", bn: "ছুরি হলো সেই হাতিয়ার, যা আবদুল্লাহ ব্যবহার করে।" },
           explanation: { en: "A tool you use takes with: with a knife.", bn: "ব্যবহার করা হাতিয়ারের সঙ্গে with: with a knife।" },
           praise: PRAISE.right,
         },
         {
           id: "q-wf-2",
-          prompt: { en: "Mina bought a book ___ her sister.", bn: "মিনা তার বোনের জন্য একটি বই কিনল: Mina bought a book ___ her sister।" },
+          prompt: { en: "Aisha bought a book ___ her sister.", bn: "আয়শা তার বোনের জন্য একটি বই কিনল: Aisha bought a book ___ her sister।" },
           options: options(["for"], ["with"], ["by"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -143,8 +143,8 @@ export const PAIRS_STEP: ChatLessonStep = {
               { en: "Example", bn: "উদাহরণ" },
             ],
             [
-              ["good at", "Mina is good at English."],
-              ["interested in", "Rafi is interested in cricket."],
+              ["good at", "Aisha is good at English."],
+              ["interested in", "Abdullah is interested in cricket."],
               ["depend on", "Children depend on their parents."],
               ["afraid of", "She is afraid of dogs."],
               ["wait for", "We wait for the bus."],
@@ -161,7 +161,7 @@ export const PAIRS_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-fp-1",
-          prompt: { en: "Mina is good ___ English.", bn: "মিনা ইংরেজিতে ভালো: Mina is good ___ English।" },
+          prompt: { en: "Aisha is good ___ English.", bn: "আয়শা ইংরেজিতে ভালো: Aisha is good ___ English।" },
           options: options(["in"], ["at"], ["on"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -187,7 +187,7 @@ export const PAIRS_STEP: ChatLessonStep = {
       messages: [
         {
           en: "Last mix before the game. **By** = vehicle. **With** = tool or company. **For** = person or purpose. Then the fixed pairs.",
-          bn: "গেমের আগে শেষ মিশ্রণ। **By** = যানবাহন। **With** = হাতিয়ার বা সঙ্গী। **For** = ব্যক্তি বা উদ্দেশ্য। তারপর স্থির জোড়া।",
+          bn: "গেইমের আগে শেষ মিশ্রণ। **By** = যানবাহন। **With** = হাতিয়ার বা সঙ্গী। **For** = ব্যক্তি বা উদ্দেশ্য। তারপর স্থির জোড়া।",
         },
         LETS_TEST,
       ],
@@ -204,7 +204,7 @@ export const PAIRS_STEP: ChatLessonStep = {
         },
         {
           id: "q-pr-2",
-          prompt: { en: "Rafi is interested ___ cricket.", bn: "রাফি ক্রিকেটে আগ্রহী: Rafi is interested ___ cricket।" },
+          prompt: { en: "Abdullah is interested ___ cricket.", bn: "আবদুল্লাহ ক্রিকেটে আগ্রহী: Abdullah is interested ___ cricket।" },
           options: options(["on"], ["at"], ["in"]),
           englishOptions: true,
           correctOptionId: "c",
@@ -216,8 +216,8 @@ export const PAIRS_STEP: ChatLessonStep = {
           id: "q-pr-3",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
-            ["Mina plays with her friends."],
-            ["Rafi goes to school by a rickshaw."],
+            ["Aisha plays with her friends."],
+            ["Abdullah goes to school by a rickshaw."],
             ["This gift is for my mother."],
           ),
           englishOptions: true,

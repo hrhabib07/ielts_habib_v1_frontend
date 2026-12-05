@@ -38,11 +38,11 @@ function spot(
 
 const NOUN_SPOT: SpotlightItem[] = [
   spot(
-    "rafi-happy",
-    ["Rafi", "is", "happy."],
+    "Abdullah-happy",
+    ["Abdullah", "is", "happy."],
     0,
-    "রাফি খুশি।",
-    { en: "Rafi is a Noun. It names a person.", bn: "Rafi একটি Noun। এটি একজন মানুষের নাম।" },
+    "আবদুল্লাহ খুশি।",
+    { en: "Abdullah is a Noun. It names a person.", bn: "Abdullah একটি Noun। এটি একজন মানুষের নাম।" },
     { 1: IS_A_VERB, 2: ONLY_DESCRIBES },
   ),
   spot(
@@ -135,11 +135,11 @@ const NOUN_SPOT: SpotlightItem[] = [
     { 0: DOES_NOT_NAME, 2: IS_A_VERB, 3: ONLY_DESCRIBES },
   ),
   spot(
-    "mina-tall",
-    ["Mina", "is", "tall."],
+    "Aisha-tall",
+    ["Aisha", "is", "tall."],
     0,
-    "মিনা লম্বা।",
-    { en: "Mina is a Noun. It names a person.", bn: "Mina একটি Noun। এটি একজন মানুষের নাম।" },
+    "আয়শা লম্বা।",
+    { en: "Aisha is a Noun. It names a person.", bn: "Aisha একটি Noun। এটি একজন মানুষের নাম।" },
     { 1: IS_A_VERB, 2: ONLY_DESCRIBES },
   ),
   spot(
@@ -222,7 +222,7 @@ function sort(
 }
 
 const NOUN_SORT: NameSwapItem[] = [
-  sort("rafi", ["Rafi", "is", "happy."], 0, "Person", "রাফি খুশি।"),
+  sort("Abdullah", ["Abdullah", "is", "happy."], 0, "Person", "আবদুল্লাহ খুশি।"),
   sort("dhaka", ["I", "live", "in", "Dhaka."], 3, "Place", "আমি ঢাকায় থাকি।"),
   sort("rickshaw", ["The", "rickshaw", "is", "red."], 1, "Thing", "রিকশাটি লাল।"),
   sort("teacher", ["My", "teacher", "is", "kind."], 1, "Person", "আমার শিক্ষক দয়ালু।"),
@@ -230,10 +230,10 @@ const NOUN_SORT: NameSwapItem[] = [
   sort("tea", ["Tea", "is", "hot."], 0, "Thing", "চা গরম।"),
   sort("doctor", ["The", "doctor", "is", "here."], 1, "Person", "ডাক্তার এখানে আছেন।"),
   sort("school", ["My", "school", "is", "near."], 1, "Place", "আমার স্কুল কাছেই।"),
-  sort("phone", ["Mina", "has", "a", "phone."], 3, "Thing", "মিনার একটি ফোন আছে।"),
+  sort("phone", ["Aisha", "has", "a", "phone."], 3, "Thing", "আয়েশার একটি ফোন আছে।"),
   sort("bazar", ["The", "bazar", "is", "busy."], 1, "Place", "বাজারটি ব্যস্ত।"),
   sort("mother", ["My", "mother", "cooks", "rice."], 1, "Person", "আমার মা ভাত রান্না করেন।"),
-  sort("bat", ["Rafi", "has", "a", "bat."], 3, "Thing", "রাফির একটি ব্যাট আছে।"),
+  sort("bat", ["Abdullah", "has", "a", "bat."], 3, "Thing", "আবদুল্লাহর একটি ব্যাট আছে।"),
   sort("library", ["The", "library", "is", "quiet."], 1, "Place", "লাইব্রেরিটি শান্ত।"),
   sort("nurse", ["The", "nurse", "is", "kind."], 1, "Person", "নার্স দয়ালু।"),
 ];
@@ -244,12 +244,12 @@ const NOUN_FIX: NameSwapItem[] = [
     id: "fix-happy",
     words: ["___", "is", "happy."],
     focus: 0,
-    options: ["Rafi", "is", "happily"],
-    answer: "Rafi",
+    options: ["Abdullah", "is", "happily"],
+    answer: "Abdullah",
     bn: "কে খুশি? Noun যোগ করুন।",
     why: {
-      en: "Rafi is the Noun. Now the sentence has a clear who.",
-      bn: "Rafi হলো Noun। এখন বাক্যে স্পষ্ট কে আছে।",
+      en: "Abdullah is the Noun. Now the sentence has a clear who.",
+      bn: "Abdullah হলো Noun। এখন বাক্যে স্পষ্ট কে আছে।",
     },
     trap: {
       en: "Pick the naming word: a person, place or thing.",
@@ -260,12 +260,12 @@ const NOUN_FIX: NameSwapItem[] = [
     id: "fix-cricket",
     words: ["___", "plays", "cricket."],
     focus: 0,
-    options: ["Mina", "plays", "quietly"],
-    answer: "Mina",
+    options: ["Aisha", "plays", "quietly"],
+    answer: "Aisha",
     bn: "কে খেলে? Noun যোগ করুন।",
     why: {
-      en: "Mina is the Noun. Now we know who plays.",
-      bn: "Mina হলো Noun। এখন বোঝা যায় কে খেলে।",
+      en: "Aisha is the Noun. Now we know who plays.",
+      bn: "Aisha হলো Noun। এখন বোঝা যায় কে খেলে।",
     },
     trap: {
       en: "Add a Person Noun to show who does the action.",
@@ -337,7 +337,7 @@ const NOUN_TALK: TalkItem[] = [
     accepts: "person",
     allowSelf: false,
     selfHint: NOT_A_NOUN_SELF,
-    cards: ["My mother", "My teacher", "Rafi", "My neighbour"],
+    cards: ["My mother", "My teacher", "Abdullah", "My neighbour"],
   },
   {
     id: "place-in-dhaka",
@@ -400,7 +400,7 @@ const NOUN_TALK: TalkItem[] = [
     accepts: "person",
     allowSelf: false,
     selfHint: NOT_A_NOUN_SELF,
-    cards: ["The bazar man", "My neighbour", "The vegetable seller", "Rafi's uncle"],
+    cards: ["The bazar man", "My neighbour", "The vegetable seller", "Abdullah's uncle"],
   },
 ];
 
@@ -421,8 +421,8 @@ export const NOUNS_PLAYGROUND: Playground = {
       instruction: { en: "Tap the Noun.", bn: "Noun-এ ট্যাপ করুন।" },
       rule: {
         text: { en: "Noun = name of a person, place or thing.", bn: "Noun = মানুষ, জায়গা বা জিনিসের নাম।" },
-        example: "Rafi is happy.",
-        mark: "Rafi",
+        example: "Abdullah is happy.",
+        mark: "Abdullah",
       },
       pick: 5,
       items: NOUN_SPOT,
@@ -441,11 +441,11 @@ export const NOUNS_PLAYGROUND: Playground = {
       },
       rule: {
         text: {
-          en: "Person: Rafi, teacher. Place: Dhaka, park. Thing: tea, phone, cricket.",
-          bn: "Person: Rafi, teacher। Place: Dhaka, park। Thing: tea, phone, cricket।",
+          en: "Person: Abdullah, teacher. Place: Dhaka, park. Thing: tea, phone, cricket.",
+          bn: "Person: Abdullah, teacher। Place: Dhaka, park। Thing: tea, phone, cricket।",
         },
-        example: "Rafi lives in Dhaka.",
-        mark: "Rafi",
+        example: "Abdullah lives in Dhaka.",
+        mark: "Abdullah",
       },
       pick: 5,
       items: NOUN_SORT,
@@ -467,8 +467,8 @@ export const NOUNS_PLAYGROUND: Playground = {
           en: "Without a Noun, meaning feels broken. Add a naming word.",
           bn: "Noun ছাড়া অর্থ অসম্পূর্ণ মনে হয়। একটি নামের শব্দ যোগ করুন।",
         },
-        example: "Rafi is happy.",
-        mark: "Rafi",
+        example: "Abdullah is happy.",
+        mark: "Abdullah",
       },
       pick: 4,
       items: NOUN_FIX,
@@ -499,7 +499,7 @@ export const NOUNS_PLAYGROUND: Playground = {
   ],
   learned: [
     { en: "A Noun names a person, a place or a thing.", bn: "Noun মানুষ, জায়গা বা জিনিসের নাম বলে।" },
-    { en: "Rafi is a Person. Dhaka is a Place. Tea is a Thing.", bn: "Rafi হলো Person। Dhaka হলো Place। Tea হলো Thing।" },
+    { en: "Abdullah is a Person. Dhaka is a Place. Tea is a Thing.", bn: "Abdullah হলো Person। Dhaka হলো Place। Tea হলো Thing।" },
     {
       en: "A sentence needs a Noun so we know the who or what.",
       bn: "বাক্যে Noun লাগে, যাতে আমরা কে বা কী জানতে পারি।",

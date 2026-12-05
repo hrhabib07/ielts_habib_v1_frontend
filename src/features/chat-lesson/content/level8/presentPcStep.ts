@@ -10,8 +10,8 @@ export const PRESENT_PC_STEP: ChatLessonStep = {
   intro: {
     title: { en: "Why Present Perfect Continuous?", bn: "Present Perfect Continuous কেন?" },
     text: {
-      en: "Some talk asks how long: I have been waiting for two hours, Rafi has been playing since morning. Present Continuous says now. Present Perfect Continuous says how long up to now. Learn have, has + been + V-ing, then play the Present Perfect Cont. Playground.",
-      bn: "কিছু কথায় জানতে চাওয়া হয় কতক্ষণ ধরে: আমি দুই ঘণ্টা ধরে অপেক্ষা করছি, রাফি সকাল থেকে খেলছে। Present Continuous শুধু এখনকার কথা বলে। Present Perfect Continuous বলে এখন পর্যন্ত কতক্ষণ। have, has + been + V-ing শিখুন, তারপর Present Perfect Cont. Playground খেলুন।",
+      en: "Some talk asks how long: I have been waiting for two hours, Abdullah has been playing since morning. Present Continuous says now. Present Perfect Continuous says how long up to now. Learn have, has + been + V-ing, then play the Present Perfect Cont. Playground.",
+      bn: "কিছু কথায় জানতে চাওয়া হয় কতক্ষণ ধরে: আমি দুই ঘণ্টা ধরে অপেক্ষা করছি, আবদুল্লাহ সকাল থেকে খেলছে। Present Continuous শুধু এখনকার কথা বলে। Present Perfect Continuous বলে এখন পর্যন্ত কতক্ষণ। have, has + been + V-ing শিখুন, তারপর Present Perfect Cont. Playground খেলুন।",
     },
   },
   chunks: [
@@ -20,8 +20,8 @@ export const PRESENT_PC_STEP: ChatLessonStep = {
       title: { en: "What is Present Perfect Continuous?", bn: "Present Perfect Continuous কী?" },
       messages: [
         {
-          en: "Rafi comes home with muddy shoes. Mina asks: “Where have you been?” Rafi: “I have been playing cricket since morning.” The playing started **before now** and connects to **now**.",
-          bn: "রাফি কাদামাখা জুতা নিয়ে বাসায় এল। মিনা জিজ্ঞেস করল: “কোথায় ছিলে?” রাফি: “I have been playing cricket since morning।” খেলা **এখনের আগে** শুরু হয়েছে আর **এখনের** সঙ্গে যুক্ত।",
+          en: "Abdullah comes home with muddy shoes. Aisha asks: “Where have you been?” Abdullah: “I have been playing cricket since morning.” The playing started **before now** and connects to **now**.",
+          bn: "আবদুল্লাহ কাদামাখা জুতা নিয়ে বাসায় এল। আয়শা জিজ্ঞেস করল: “কোথায় ছিলে?” আবদুল্লাহ: “I have been playing cricket since morning।” খেলা **এখনের আগে** শুরু হয়েছে আর **এখনের** সঙ্গে যুক্ত।",
         },
         {
           en: "**Present Perfect Continuous** shows an action that started in the past and is **still going**, or has **just stopped**. It stresses **how long**.",
@@ -30,7 +30,7 @@ export const PRESENT_PC_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I have been waiting for two hours.\nRafi has been playing cricket since morning.\nMina has been cooking all afternoon.",
-          bn: "আমি দুই ঘণ্টা ধরে অপেক্ষা করছি।\nরাফি সকাল থেকে ক্রিকেট খেলছে।\nমিনা সারা বিকেল ধরে রান্না করছে।",
+          bn: "আমি দুই ঘণ্টা ধরে অপেক্ষা করছি।\nআবদুল্লাহ সকাল থেকে ক্রিকেট খেলছে।\nআয়শা সারা বিকেল ধরে রান্না করছে।",
           glosses: [
             { text: "have been waiting", bn: "অপেক্ষা করছি", focus: true },
             { text: "has been playing", bn: "খেলছে", focus: true },
@@ -56,9 +56,9 @@ export const PRESENT_PC_STEP: ChatLessonStep = {
           id: "q-ppcw-1",
           prompt: { en: "Which sentence is Present Perfect Continuous?", bn: "কোন বাক্যটি Present Perfect Continuous?" },
           options: options(
-            ["Rafi is playing cricket."],
-            ["Rafi has been playing cricket."],
-            ["Rafi has played cricket."],
+            ["Abdullah is playing cricket."],
+            ["Abdullah has been playing cricket."],
+            ["Abdullah has played cricket."],
           ),
           englishOptions: true,
           correctOptionId: "b",
@@ -112,8 +112,8 @@ export const PRESENT_PC_STEP: ChatLessonStep = {
               { en: "Example", bn: "উদাহরণ" },
             ],
             [
-              [{ en: "I, you, we, they, Rafi and Mina", bn: "I, you, we, they, Rafi and Mina" }, "have been", "We have been waiting."],
-              [{ en: "he, she, it, Rafi", bn: "he, she, it, Rafi" }, "has been", "Rafi has been waiting."],
+              [{ en: "I, you, we, they, Abdullah and Aisha", bn: "I, you, we, they, Abdullah and Aisha" }, "have been", "We have been waiting."],
+              [{ en: "he, she, it, Abdullah", bn: "he, she, it, Abdullah" }, "has been", "Abdullah has been waiting."],
             ],
           ),
         },
@@ -135,17 +135,17 @@ export const PRESENT_PC_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-ppch-1",
-          prompt: { en: "Mina ___ cooking since morning.", bn: "মিনা সকাল থেকে রান্না করছে: Mina ___ cooking since morning." },
+          prompt: { en: "Aisha ___ cooking since morning.", bn: "আয়শা সকাল থেকে রান্না করছে: Aisha ___ cooking since morning." },
           options: options(["has been"], ["have been"], ["has"]),
           englishOptions: true,
           correctOptionId: "a",
           hint: {
-            en: "Mina is one person. Do not forget been.",
-            bn: "মিনা একজন। been ভুলবেন না।",
+            en: "Aisha is one person. Do not forget been.",
+            bn: "আয়শা একজন। been ভুলবেন না।",
           },
           explanation: {
-            en: "One person takes has, then been, then -ing: Mina has been cooking.",
-            bn: "একজনের সঙ্গে has, তারপর been, তারপর -ing: Mina has been cooking।",
+            en: "One person takes has, then been, then -ing: Aisha has been cooking.",
+            bn: "একজনের সঙ্গে has, তারপর been, তারপর -ing: Aisha has been cooking।",
           },
           praise: PRAISE.great,
         },
@@ -192,8 +192,8 @@ export const PRESENT_PC_STEP: ChatLessonStep = {
       title: { en: "Still going or just stopped", bn: "এখনো চলছে বা এইমাত্র থেমেছে" },
       messages: [
         {
-          en: "Two uses. **Still going**: “I have been waiting for two hours.” I am still waiting. **Just stopped**: “Rafi’s hands are dirty. He has been working in the garden.” The work stopped, but you can see the result now.",
-          bn: "দুটি ব্যবহার। **এখনো চলছে**: “I have been waiting for two hours।” আমি এখনো অপেক্ষা করছি। **এইমাত্র থেমেছে**: “রাফির হাত নোংরা। He has been working in the garden।” কাজ থেমেছে, কিন্তু ফলাফল এখনো দেখা যাচ্ছে।",
+          en: "Two uses. **Still going**: “I have been waiting for two hours.” I am still waiting. **Just stopped**: “Abdullah’s hands are dirty. He has been working in the garden.” The work stopped, but you can see the result now.",
+          bn: "দুটি ব্যবহার। **এখনো চলছে**: “I have been waiting for two hours।” আমি এখনো অপেক্ষা করছি। **এইমাত্র থেমেছে**: “আবদুল্লাহর হাত নোংরা। He has been working in the garden।” কাজ থেমেছে, কিন্তু ফলাফল এখনো দেখা যাচ্ছে।",
         },
         {
           en: "Clue words: **how long, for, since, all day, all morning, lately, recently**.",
@@ -202,7 +202,7 @@ export const PRESENT_PC_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "How long have you been waiting?\nMina has been studying all morning.\nIt has been raining lately.",
-          bn: "তুমি কতক্ষণ ধরে অপেক্ষা করছ?\nমিনা সারা সকাল পড়ছে।\nইদানীং বৃষ্টি হচ্ছে।",
+          bn: "তুমি কতক্ষণ ধরে অপেক্ষা করছ?\nআয়শা সারা সকাল পড়ছে।\nইদানীং বৃষ্টি হচ্ছে।",
           glosses: [
             { text: "how long", bn: "কতক্ষণ ধরে", focus: true },
             { text: "all morning", bn: "সারা সকাল", focus: true },
@@ -236,7 +236,7 @@ export const PRESENT_PC_STEP: ChatLessonStep = {
         },
         {
           id: "q-ppcs-2",
-          prompt: { en: "Rafi's shirt is wet. He ___ in the rain.", bn: "রাফির শার্ট ভেজা। সে বৃষ্টিতে খেলছিল (এইমাত্র থেমেছে): He ___ in the rain." },
+          prompt: { en: "Abdullah's shirt is wet. He ___ in the rain.", bn: "আবদুল্লাহর শার্ট ভেজা। সে বৃষ্টিতে খেলছিল (এইমাত্র থেমেছে): He ___ in the rain." },
           options: options(["has been playing"], ["played"], ["is play"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -318,7 +318,7 @@ export const PRESENT_PC_STEP: ChatLessonStep = {
           id: "q-ppcr-2",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
-            ["Rafi has been waiting."],
+            ["Abdullah has been waiting."],
             ["She have been working."],
             ["We have been playing."],
           ),

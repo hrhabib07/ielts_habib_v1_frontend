@@ -13,24 +13,24 @@ const YOUR_TRAP = (thing: string, thingBn: string) => ({
 
 const GROUP_CHAT: GroupChatItem[] = [
   {
-    id: "rafi-bus-stop",
-    sender: "Rafi",
-    to: "Mina",
+    id: "Abdullah-bus-stop",
+    sender: "Abdullah",
+    to: "Aisha",
     words: ["I", "am at the bus stop."],
     focus: 0,
     answer: "first",
     bn: "আমি বাস স্টপে আছি।",
-    why: { en: "Rafi is writing about himself. I = the speaker.", bn: "রাফি নিজের কথা লিখছে। I = যে বলছে।" },
+    why: { en: "Abdullah is writing about himself. I = the speaker.", bn: "আবদুল্লাহ নিজের কথা লিখছে। I = যে বলছে।" },
   },
   {
-    id: "mina-late",
-    sender: "Mina",
-    to: "Rafi",
+    id: "Aisha-late",
+    sender: "Aisha",
+    to: "Abdullah",
     words: ["You", "are late again!"],
     focus: 0,
     answer: "second",
     bn: "তুমি আবার দেরি করেছ!",
-    why: { en: "Mina is writing to Rafi. You = the listener.", bn: "মিনা রাফিকে লিখছে। You = যাকে বলা হচ্ছে।" },
+    why: { en: "Aisha is writing to Abdullah. You = the listener.", bn: "আয়শা আবদুল্লাহকে লিখছে। You = যাকে বলা হচ্ছে।" },
   },
   {
     id: "mom-father-bazar",
@@ -65,8 +65,8 @@ const GROUP_CHAT: GroupChatItem[] = [
   },
   {
     id: "sadia-phone",
-    sender: "Sadia",
-    to: "Nadia",
+    sender: "Maryam",
+    to: "Fatima",
     words: ["My phone", "is almost dead."],
     focus: 0,
     answer: "third",
@@ -78,8 +78,8 @@ const GROUP_CHAT: GroupChatItem[] = [
     },
   },
   {
-    id: "rafi-brother-home",
-    sender: "Rafi",
+    id: "Abdullah-brother-home",
+    sender: "Abdullah",
     to: "Fahim",
     words: ["My brother and I", "are at home."],
     focus: 0,
@@ -89,13 +89,13 @@ const GROUP_CHAT: GroupChatItem[] = [
   },
   {
     id: "nadia-sister-kind",
-    sender: "Nadia",
-    to: "Sadia",
+    sender: "Fatima",
+    to: "Maryam",
     words: ["Your sister", "is very kind."],
     focus: 0,
     answer: "third",
     bn: "তোমার বোন খুব দয়ালু।",
-    why: { en: "Nadia is talking about Sadia's sister.", bn: "নাদিয়া সাদিয়ার বোনকে নিয়ে বলছে।" },
+    why: { en: "Fatima is talking about Maryam's sister.", bn: "ফাতিমা মারিয়ামর বোনকে নিয়ে বলছে।" },
     trap: YOUR_TRAP("sister", "বোন"),
   },
   {
@@ -111,11 +111,11 @@ const GROUP_CHAT: GroupChatItem[] = [
   {
     id: "ayesha-group",
     sender: "Ayesha",
-    to: "Sadia",
-    words: ["You and Nadia", "are in my group."],
+    to: "Maryam",
+    words: ["You and Fatima", "are in my group."],
     focus: 0,
     answer: "second",
-    bn: "তুমি আর নাদিয়া আমার গ্রুপে আছ।",
+    bn: "তুমি আর ফাতিমা আমার গ্রুপে আছ।",
     why: { en: "“You” is inside and “I” is not, so Second Person.", bn: "ভেতরে “You” আছে, “I” নেই, তাই Second Person।" },
   },
   {
@@ -131,12 +131,12 @@ const GROUP_CHAT: GroupChatItem[] = [
   {
     id: "grandmother-helper",
     sender: "Grandmother",
-    to: "Rafi",
+    to: "Abdullah",
     words: ["You", "are my best helper."],
     focus: 0,
     answer: "second",
     bn: "তুমি আমার সবচেয়ে ভালো সাহায্যকারী।",
-    why: { en: "Grandmother is writing to Rafi. You = the listener.", bn: "দাদি রাফিকে লিখছেন। You = যাকে বলা হচ্ছে।" },
+    why: { en: "Grandmother is writing to Abdullah. You = the listener.", bn: "দাদি আবদুল্লাহকে লিখছেন। You = যাকে বলা হচ্ছে।" },
   },
 ];
 
@@ -147,12 +147,12 @@ const SWAP_OPTIONS = (answer: string, ...others: string[]) =>
 const NAME_SWAP: NameSwapItem[] = [
   {
     id: "rahim-cousin",
-    words: ["Rahim", "is my cousin."],
+    words: ["Ibrahim", "is my cousin."],
     focus: 0,
     options: SWAP_OPTIONS("He", "She", "It", "They"),
     answer: "He",
-    bn: "রহিম আমার কাজিন।",
-    why: { en: "Rahim is a boy, so He.", bn: "রহিম একজন ছেলে, তাই He।" },
+    bn: "ইব্রাহিম আমার কাজিন।",
+    why: { en: "Ibrahim is a boy, so He.", bn: "ইব্রাহিম একজন ছেলে, তাই He।" },
   },
   {
     id: "aunt-nurse",
@@ -174,12 +174,12 @@ const NAME_SWAP: NameSwapItem[] = [
     why: { en: "A bus is one thing, so It.", bn: "বাস একটি বস্তু, তাই It।" },
   },
   {
-    id: "mina-sadia",
-    words: ["Mina and Sadia", "are classmates."],
+    id: "Aisha-sadia",
+    words: ["Aisha and Maryam", "are classmates."],
     focus: 0,
     options: SWAP_OPTIONS("They", "She", "We", "You"),
     answer: "They",
-    bn: "মিনা ও সাদিয়া সহপাঠী।",
+    bn: "আয়শা ও মারিয়াম সহপাঠী।",
     why: { en: "Two people being talked about: They.", bn: "দুজন, যাদের নিয়ে কথা হচ্ছে: They।" },
   },
   {
@@ -310,12 +310,12 @@ const RESPECT: RespectItem[] = [
   {
     id: "head-teacher",
     emoji: "👨‍🏫",
-    speaker: { en: "About Mr. Karim", bn: "করিম স্যারের কথা বলছেন" },
+    speaker: { en: "About Mr. Yusuf", bn: "ইউসুফ স্যারের কথা বলছেন" },
     bangla: "তিনি আমাদের প্রধান শিক্ষক।",
     options: ["You", "He", "She", "They"],
     answer: "He",
     en: "He is our head teacher.",
-    why: { en: "তিনি is respect, but Mr. Karim is a man: He.", bn: "তিনি সম্মানসূচক, কিন্তু করিম স্যার পুরুষ: He।" },
+    why: { en: "তিনি is respect, but Mr. Yusuf is a man: He.", bn: "তিনি সম্মানসূচক, কিন্তু ইউসুফ স্যার পুরুষ: He।" },
     trap: {
       pick: "You",
       hint: { en: "You are not talking to him. You are talking about him.", bn: "আপনি তাঁকে বলছেন না, তাঁকে নিয়ে বলছেন।" },
@@ -399,27 +399,27 @@ const RESPECT: RespectItem[] = [
 
 const TEAM_UP: TeamUpItem[] = [
   {
-    id: "rafi-and-i",
-    members: ["Rafi", "I"],
+    id: "Abdullah-and-i",
+    members: ["Abdullah", "I"],
     person: "first",
     pronoun: "We",
-    bn: "রাফি এবং আমি",
+    bn: "আবদুল্লাহ এবং আমি",
     why: { en: "I is inside: First Person, We.", bn: "I আছে: First Person, We।" },
   },
   {
-    id: "you-and-rafi",
-    members: ["You", "Rafi"],
+    id: "you-and-Abdullah",
+    members: ["You", "Abdullah"],
     person: "second",
     pronoun: "You",
-    bn: "তুমি এবং রাফি",
+    bn: "তুমি এবং আবদুল্লাহ",
     why: { en: "You is inside, no I: Second Person, You.", bn: "You আছে, I নেই: Second Person, You।" },
   },
   {
-    id: "rafi-and-mina",
-    members: ["Rafi", "Mina"],
+    id: "Abdullah-and-Aisha",
+    members: ["Abdullah", "Aisha"],
     person: "third",
     pronoun: "They",
-    bn: "রাফি এবং মিনা",
+    bn: "আবদুল্লাহ এবং আয়শা",
     why: { en: "No I, no You: Third Person, They.", bn: "I নেই, You নেই: Third Person, They।" },
   },
   {
@@ -456,10 +456,10 @@ const TEAM_UP: TeamUpItem[] = [
   },
   {
     id: "sadia-nadia-i",
-    members: ["Sadia", "Nadia", "I"],
+    members: ["Maryam", "Fatima", "I"],
     person: "first",
     pronoun: "We",
-    bn: "সাদিয়া, নাদিয়া এবং আমি",
+    bn: "মারিয়াম, ফাতিমা এবং আমি",
     why: { en: "I is inside: First Person, We.", bn: "I আছে: First Person, We।" },
   },
   {
@@ -479,11 +479,11 @@ const TEAM_UP: TeamUpItem[] = [
     why: { en: "Two animals being talked about: Third Person, They.", bn: "দুটি প্রাণী, যাদের নিয়ে কথা হচ্ছে: Third Person, They।" },
   },
   {
-    id: "you-rafi-i",
-    members: ["You", "Rafi", "I"],
+    id: "you-Abdullah-i",
+    members: ["You", "Abdullah", "I"],
     person: "first",
     pronoun: "We",
-    bn: "তুমি, রাফি এবং আমি",
+    bn: "তুমি, আবদুল্লাহ এবং আমি",
     why: { en: "I is checked first: First Person, We.", bn: "আগে I দেখি: First Person, We।" },
   },
 ];
@@ -505,7 +505,7 @@ export const PERSON_PLAYGROUND: Playground = {
       instruction: { en: "Which Person is the coloured part?", bn: "রঙিন অংশটি কোন Person?" },
       rule: {
         text: { en: "The speaker is First Person. The listener is Second. Everyone else is Third.", bn: "যে বলছে সে First Person, যাকে বলছে সে Second, বাকি সবাই Third।" },
-        example: "I tell you about Mina.",
+        example: "I tell you about Aisha.",
         mark: "I",
       },
       pick: 5,
@@ -522,7 +522,7 @@ export const PERSON_PLAYGROUND: Playground = {
       instruction: { en: "Pick one word for the coloured part.", bn: "রঙিন অংশের জন্য একটি শব্দ বেছে নিন।" },
       rule: {
         text: { en: "A boy is He. A girl is She. A thing is It. Many are They.", bn: "ছেলে হলে He, মেয়ে হলে She, জিনিস হলে It, অনেক হলে They।" },
-        example: "Rafi is tall. He is tall.",
+        example: "Abdullah is tall. He is tall.",
         mark: "He",
       },
       pick: 6,
@@ -555,7 +555,7 @@ export const PERSON_PLAYGROUND: Playground = {
       },
       instruction: { en: "Pick the Person, then one word.", bn: "আগে Person, তারপর এক শব্দ বেছে নিন।" },
       rule: {
-        text: { en: "Rafi and I are We. You and Rafi are You. Rafi and Mina are They.", bn: "Rafi and I মানে We। You and Rafi মানে You। Rafi and Mina মানে They।" },
+        text: { en: "Abdullah and I are We. You and Abdullah are You. Abdullah and Aisha are They.", bn: "Abdullah and I মানে We। You and Abdullah মানে You। Abdullah and Aisha মানে They।" },
         example: "My friend and I play. We play.",
         mark: "We",
       },

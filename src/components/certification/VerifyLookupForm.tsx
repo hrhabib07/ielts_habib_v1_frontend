@@ -39,7 +39,7 @@ export function VerifyLookupForm({
         <input
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="GML-CERT-FE-2026-XXXXXX"
+          placeholder="GML-CERT-BE-2026-XXXXXX"
           autoComplete="off"
           spellCheck={false}
           className="mt-2 w-full rounded-xl border border-border bg-background px-3 py-2.5 font-mono text-sm outline-none ring-sky-500/30 focus:ring-2"

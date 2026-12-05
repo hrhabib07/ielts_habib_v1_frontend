@@ -22,8 +22,8 @@ export const LEVEL5_INTRO_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi plays cricket every Friday.\nRafi played cricket yesterday.",
-          bn: "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।\nরাফি গতকাল ক্রিকেট খেলেছিল।",
+          en: "Abdullah plays cricket every Friday.\nRafi played cricket yesterday.",
+          bn: "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।\nআবদুল্লাহ গতকাল ক্রিকেট খেলেছিল।",
           glosses: [
             { text: "plays", bn: "খেলে (অভ্যাস)", focus: true },
             { text: "played", bn: "খেলেছিল (শেষ হয়ে গেছে)", focus: true },
@@ -33,7 +33,7 @@ export const LEVEL5_INTRO_STEP: ChatLessonStep = {
         },
         {
           en: "Today you learn two simple ideas: **habits and facts** (Present Simple) and **finished actions** (Past Simple). Short chats, quick games: Present, then **he / she + s**, then **do / does**, then Past.",
-          bn: "আজ দুটি সহজ ধারণা শিখবেন: **অভ্যাস আর সত্য** (Present Simple) এবং **শেষ হয়ে যাওয়া কাজ** (Past Simple)। ছোট চ্যাট, ছোট গেম: Present, তারপর **he / she + s**, তারপর **do / does**, তারপর Past।",
+          bn: "আজ দুটি সহজ ধারণা শিখবেন: **অভ্যাস আর সত্য** (Present Simple) এবং **শেষ হয়ে যাওয়া কাজ** (Past Simple)। ছোট চ্যাট, ছোট গেইম: Present, তারপর **he / she + s**, তারপর **do / does**, তারপর Past।",
         },
         {
           variant: "remember",

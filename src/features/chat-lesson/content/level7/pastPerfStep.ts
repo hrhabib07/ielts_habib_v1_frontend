@@ -20,8 +20,8 @@ export const PAST_PERF_STEP: ChatLessonStep = {
       title: { en: "What is Past Perfect?", bn: "Past Perfect কী?" },
       messages: [
         {
-          en: "Rafi runs to the station. “The train had left!” The train left first. Then Rafi arrived. Two past actions, one **earlier**.",
-          bn: "রাফি স্টেশনে দৌড়ে গেল। “ট্রেন ছেড়ে গিয়েছিল!” ট্রেন আগে ছেড়েছে। তারপর রাফি পৌঁছাল। অতীতের দুটি কাজ, একটি **আগের**।",
+          en: "Abdullah runs to the station. “The train had left!” The train left first. Then Abdullah arrived. Two past actions, one **earlier**.",
+          bn: "আবদুল্লাহ স্টেশনে দৌড়ে গেল। “ট্রেন ছেড়ে গিয়েছিল!” ট্রেন আগে ছেড়েছে। তারপর আবদুল্লাহ পৌঁছাল। অতীতের দুটি কাজ, একটি **আগের**।",
         },
         {
           en: "**Past Perfect** shows the action that happened **earlier** in the past. The later action stays in Past Simple.",
@@ -29,8 +29,8 @@ export const PAST_PERF_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "The train had left when we arrived.\nMina had cooked rice before the guests came.\nI had finished before Rafi called.",
-          bn: "আমরা পৌঁছানোর সময় ট্রেন ছেড়ে গিয়েছিল।\nঅতিথিরা আসার আগেই মিনা ভাত রান্না করেছিল।\nরাফি ফোন করার আগেই আমি শেষ করেছিলাম।",
+          en: "The train had left when we arrived.\nMina had cooked rice before the guests came.\nI had finished before Abdullah called.",
+          bn: "আমরা পৌঁছানোর সময় ট্রেন ছেড়ে গিয়েছিল।\nঅতিথিরা আসার আগেই আয়শা ভাত রান্না করেছিল।\nআবদুল্লাহ ফোন করার আগেই আমি শেষ করেছিলাম।",
           glosses: [
             { text: "had left", bn: "ছেড়ে গিয়েছিল (আগে)", focus: true },
             { text: "arrived", bn: "পৌঁছালাম (পরে)", focus: true },
@@ -71,9 +71,9 @@ export const PAST_PERF_STEP: ChatLessonStep = {
           id: "q-pastpw-2",
           prompt: { en: "Which sentence is Past Perfect?", bn: "কোন বাক্যটি Past Perfect?" },
           options: options(
-            ["Mina had cooked rice before we came."],
-            ["Mina has cooked rice before we came."],
-            ["Mina cooks rice before we came."],
+            ["Aisha had cooked rice before we came."],
+            ["Aisha has cooked rice before we came."],
+            ["Aisha cooks rice before we came."],
           ),
           englishOptions: true,
           correctOptionId: "a",
@@ -109,8 +109,8 @@ export const PAST_PERF_STEP: ChatLessonStep = {
             ],
             [
               ["I", "had", "I had eaten."],
-              [{ en: "he, she, it, Rafi", bn: "he, she, it, Rafi" }, "had", "Rafi had gone."],
-              [{ en: "you, we, they, Rafi and Mina", bn: "you, we, they, Rafi and Mina" }, "had", "They had finished."],
+              [{ en: "he, she, it, Abdullah", bn: "he, she, it, Abdullah" }, "had", "Abdullah had gone."],
+              [{ en: "you, we, they, Abdullah and Aisha", bn: "you, we, they, Abdullah and Aisha" }, "had", "They had finished."],
             ],
           ),
         },
@@ -128,7 +128,7 @@ export const PAST_PERF_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-pastph-1",
-          prompt: { en: "Mina ___ eaten before we arrived.", bn: "আমরা পৌঁছানোর আগেই মিনা খেয়েছিল: Mina ___ eaten before we arrived." },
+          prompt: { en: "Aisha ___ eaten before we arrived.", bn: "আমরা পৌঁছানোর আগেই আয়শা খেয়েছিল: Aisha ___ eaten before we arrived." },
           options: options(["has"], ["had"], ["have"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -137,8 +137,8 @@ export const PAST_PERF_STEP: ChatLessonStep = {
             bn: "খাওয়া অতীতের আগের ঘটনা। এর জন্য কোন সাহায্যকারী শব্দ?",
           },
           explanation: {
-            en: "Earlier past takes had: Mina had eaten.",
-            bn: "আগের অতীতে had: Mina had eaten।",
+            en: "Earlier past takes had: Aisha had eaten.",
+            bn: "আগের অতীতে had: Aisha had eaten।",
           },
           praise: PRAISE.great,
         },
@@ -190,8 +190,8 @@ export const PAST_PERF_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "After I had eaten, I went out.\nI called Mina before she had left.\nBy the time we reached the field, the match had begun.",
-          bn: "খাওয়ার পর আমি বাইরে গেলাম।\nমিনা বেরিয়ে যাওয়ার আগে আমি ফোন করলাম।\nআমরা মাঠে পৌঁছানোর আগেই খেলা শুরু হয়ে গিয়েছিল।",
+          en: "After I had eaten, I went out.\nI called Aisha before she had left.\nBy the time we reached the field, the match had begun.",
+          bn: "খাওয়ার পর আমি বাইরে গেলাম।\nআয়শা বেরিয়ে যাওয়ার আগে আমি ফোন করলাম।\nআমরা মাঠে পৌঁছানোর আগেই খেলা শুরু হয়ে গিয়েছিল।",
           glosses: [
             { text: "had eaten", bn: "খেয়েছিলাম (আগে)", focus: true },
             { text: "went out", bn: "বাইরে গেলাম (পরে)", focus: true },
@@ -201,8 +201,8 @@ export const PAST_PERF_STEP: ChatLessonStep = {
           ],
         },
         {
-          en: "Story order tip: ask “What happened first?” Put **had + V3** on that action. Cox's Bazar example: **Rafi had never seen the sea before he went to Cox's Bazar.**",
-          bn: "গল্পের ক্রমের টিপ: জিজ্ঞেস করুন “আগে কী ঘটেছিল?” সেই কাজে **had + V3** দিন। কক্সবাজারের উদাহরণ: **Rafi had never seen the sea before he went to Cox's Bazar.**",
+          en: "Story order tip: ask “What happened first?” Put **had + V3** on that action. Cox's Bazar example: **Abdullah had never seen the sea before he went to Cox's Bazar.**",
+          bn: "গল্পের ক্রমের টিপ: জিজ্ঞেস করুন “আগে কী ঘটেছিল?” সেই কাজে **had + V3** দিন। কক্সবাজারের উদাহরণ: **Abdullah had never seen the sea before he went to Cox's Bazar.**",
         },
         {
           variant: "remember",
@@ -230,7 +230,7 @@ export const PAST_PERF_STEP: ChatLessonStep = {
         },
         {
           id: "q-pastpb-2",
-          prompt: { en: "After Rafi ___ lunch, he went out.", bn: "রাফি দুপুরের খাবার খাওয়ার পর বাইরে গেল: After Rafi ___ lunch, he went out." },
+          prompt: { en: "After Abdullah ___ lunch, he went out.", bn: "আবদুল্লাহ দুপুরের খাবার খাওয়ার পর বাইরে গেল: After Abdullah ___ lunch, he went out." },
           options: options(["has eaten"], ["had eaten"], ["eats"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -271,8 +271,8 @@ export const PAST_PERF_STEP: ChatLessonStep = {
       title: { en: "Past Perfect review", bn: "Past Perfect রিভিউ" },
       messages: [
         {
-          en: "Bangla trap 1: Bangla uses one form for both times (করেছিলাম). English needs **had** for the earlier one: **I had finished before Rafi came**.",
-          bn: "বাংলা ফাঁদ ১: বাংলায় দুটি সময়ের জন্য একই রূপ (করেছিলাম)। ইংরেজিতে আগের কাজে **had** লাগে: **I had finished before Rafi came**।",
+          en: "Bangla trap 1: Bangla uses one form for both times (করেছিলাম). English needs **had** for the earlier one: **I had finished before Abdullah came**.",
+          bn: "বাংলা ফাঁদ ১: বাংলায় দুটি সময়ের জন্য একই রূপ (করেছিলাম)। ইংরেজিতে আগের কাজে **had** লাগে: **I had finished before Abdullah came**।",
         },
         {
           en: "Bangla trap 2: do not use **have** or **has** for the earlier past. And never drop **had**: **The match begun before we arrived** misses it.",
@@ -280,8 +280,8 @@ export const PAST_PERF_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "I had finished before Rafi came.\nThe match had begun before we arrived.\nShe had eaten before we reached her house.",
-          bn: "রাফি আসার আগেই আমি শেষ করেছিলাম।\nআমরা পৌঁছানোর আগেই খেলা শুরু হয়ে গিয়েছিল।\nআমরা তার বাসায় পৌঁছানোর আগেই সে খেয়েছিল।",
+          en: "I had finished before Abdullah came.\nThe match had begun before we arrived.\nShe had eaten before we reached her house.",
+          bn: "আবদুল্লাহ আসার আগেই আমি শেষ করেছিলাম।\nআমরা পৌঁছানোর আগেই খেলা শুরু হয়ে গিয়েছিল।\nআমরা তার বাসায় পৌঁছানোর আগেই সে খেয়েছিল।",
           glosses: [
             { text: "had finished", bn: "শেষ করেছিলাম", focus: true },
             { text: "had begun", bn: "শুরু হয়ে গিয়েছিল", focus: true },
@@ -294,11 +294,11 @@ export const PAST_PERF_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-pastpr-1",
-          prompt: { en: "Pick the English for: রাফি আসার আগেই আমি শেষ করেছিলাম।", bn: "ইংরেজি বেছে নিন: রাফি আসার আগেই আমি শেষ করেছিলাম।" },
+          prompt: { en: "Pick the English for: আবদুল্লাহ আসার আগেই আমি শেষ করেছিলাম।", bn: "ইংরেজি বেছে নিন: আবদুল্লাহ আসার আগেই আমি শেষ করেছিলাম।" },
           options: options(
-            ["I have finished before Rafi came."],
-            ["I had finished before Rafi came."],
-            ["I finished before Rafi had come."],
+            ["I have finished before Abdullah came."],
+            ["I had finished before Abdullah came."],
+            ["I finished before Abdullah had come."],
           ),
           englishOptions: true,
           correctOptionId: "b",
@@ -318,7 +318,7 @@ export const PAST_PERF_STEP: ChatLessonStep = {
           options: options(
             ["The train had left before we arrived."],
             ["The match begun before we arrived."],
-            ["Mina had cooked before the guests came."],
+            ["Aisha had cooked before the guests came."],
           ),
           englishOptions: true,
           correctOptionId: "b",
@@ -334,7 +334,7 @@ export const PAST_PERF_STEP: ChatLessonStep = {
         },
         {
           id: "q-pastpr-3",
-          prompt: { en: "Rafi ___ never seen the sea before he went to Cox's Bazar.", bn: "কক্সবাজারে যাওয়ার আগে রাফি কখনো সমুদ্র দেখেনি: Rafi ___ never seen the sea before he went to Cox's Bazar." },
+          prompt: { en: "Abdullah ___ never seen the sea before he went to Cox's Bazar.", bn: "কক্সবাজারে যাওয়ার আগে আবদুল্লাহ কখনো সমুদ্র দেখেনি: Abdullah ___ never seen the sea before he went to Cox's Bazar." },
           options: options(["has"], ["have"], ["had"]),
           englishOptions: true,
           correctOptionId: "c",
@@ -343,8 +343,8 @@ export const PAST_PERF_STEP: ChatLessonStep = {
             bn: "সমুদ্র দেখা কক্সবাজারে যাওয়ার আগের ঘটনা।",
           },
           explanation: {
-            en: "Earlier past takes had: Rafi had never seen the sea.",
-            bn: "আগের অতীতে had: Rafi had never seen the sea।",
+            en: "Earlier past takes had: Abdullah had never seen the sea.",
+            bn: "আগের অতীতে had: Abdullah had never seen the sea।",
           },
           praise: PRAISE.amazing,
         },

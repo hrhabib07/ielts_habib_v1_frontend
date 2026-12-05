@@ -21,8 +21,8 @@ export const ANCHORS_STEP: ChatLessonStep = {
       title: { en: "Planned mix or accident?", bn: "পরিকল্পিত মিশ্রণ না ভুল?" },
       messages: [
         {
-          en: "Mixing tenses is **not** a mistake. Rafi says: “I **lived** in Dhaka in 2015. Now I **live** in Chattogram.” The time changed, so the tense changed. That is a **planned mix**.",
-          bn: "Tense মেশানো **ভুল নয়**। রাফি বলে: “I **lived** in Dhaka in 2015. Now I **live** in Chattogram।” সময় বদলেছে, তাই tense বদলেছে। এটি **পরিকল্পিত মিশ্রণ**।",
+          en: "Mixing tenses is **not** a mistake. Abdullah says: “I **lived** in Dhaka in 2015. Now I **live** in Chattogram.” The time changed, so the tense changed. That is a **planned mix**.",
+          bn: "Tense মেশানো **ভুল নয়**। আবদুল্লাহ বলে: “I **lived** in Dhaka in 2015. Now I **live** in Chattogram।” সময় বদলেছে, তাই tense বদলেছে। এটি **পরিকল্পিত মিশ্রণ**।",
         },
         {
           en: "An **accidental mix** happens when the time did **not** change but the tense did: “Yesterday I **go** to the bazar.” Yesterday is finished, but **go** is present. That is the mistake.",
@@ -39,7 +39,7 @@ export const ANCHORS_STEP: ChatLessonStep = {
             ],
             [
               ["I lived in Dhaka in 2015. Now I live in Chattogram.", "Yesterday I go to the bazar."],
-              ["Mina studied hard. Now she feels ready.", "Mina studied hard and she is happy yesterday."],
+              ["Aisha studied hard. Now she feels ready.", "Aisha studied hard and she is happy yesterday."],
             ],
             [1],
           ),
@@ -120,8 +120,8 @@ export const ANCHORS_STEP: ChatLessonStep = {
               { en: "Example", bn: "উদাহরণ" },
             ],
             [
-              [{ en: "Now", bn: "এখন (সাধারণ)" }, "Present Simple", "Rafi plays cricket every Friday."],
-              [{ en: "Around now", bn: "এখন বা এই সময়ে" }, "Present Continuous", "Mina is studying for IELTS this month."],
+              [{ en: "Now", bn: "এখন (সাধারণ)" }, "Present Simple", "Abdullah plays cricket every Friday."],
+              [{ en: "Around now", bn: "এখন বা এই সময়ে" }, "Present Continuous", "Aisha is studying for IELTS this month."],
               [{ en: "Before now, linked", bn: "আগে, এখনের সঙ্গে যুক্ত" }, "have, has + V3 or been + V-ing", "I have lived here since 2019."],
               [{ en: "Finished past", bn: "শেষ হওয়া অতীত" }, "Past Simple, or had + V3", "We visited Cox's Bazar last year."],
               [{ en: "Future", bn: "ভবিষ্যৎ" }, "will, going to", "I will take the test in June."],
@@ -155,9 +155,9 @@ export const ANCHORS_STEP: ChatLessonStep = {
           id: "q-fa-2",
           prompt: bi("Which form fits Around now?", "Around now-এ কোন রূপ?"),
           choices: [
-            ["Mina is studying for IELTS this month."],
-            ["Mina studied for IELTS last month."],
-            ["Mina will study for IELTS next month."],
+            ["Aisha is studying for IELTS this month."],
+            ["Aisha studied for IELTS last month."],
+            ["Aisha will study for IELTS next month."],
           ],
           english: true,
           answer: "a",
@@ -243,7 +243,7 @@ export const ANCHORS_STEP: ChatLessonStep = {
         }),
         mcq({
           id: "q-sw-3",
-          prompt: bi("Mina ___ English for three years.", "মিনা তিন বছর ধরে ইংরেজি শিখছে: Mina ___ English for three years. (learn)"),
+          prompt: bi("Aisha ___ English for three years.", "আয়শা তিন বছর ধরে ইংরেজি শিখছে: Aisha ___ English for three years. (learn)"),
           choices: [["has learned"], ["learned"], ["learns"]],
           english: true,
           answer: "a",
@@ -263,8 +263,8 @@ export const ANCHORS_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi plays cricket every Friday.\nHe is practising for the final this week.\nHe has played since he was ten.\nLast year his team won the cup.\nNext month he will play in Dhaka.",
-          bn: "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।\nএই সপ্তাহে সে ফাইনালের জন্য অনুশীলন করছে।\nদশ বছর বয়স থেকে সে খেলছে।\nগত বছর তার দল কাপ জিতেছিল।\nপরের মাসে সে ঢাকায় খেলবে।",
+          en: "Abdullah plays cricket every Friday.\nHe is practising for the final this week.\nHe has played since he was ten.\nLast year his team won the cup.\nNext month he will play in Dhaka.",
+          bn: "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।\nএই সপ্তাহে সে ফাইনালের জন্য অনুশীলন করছে।\nদশ বছর বয়স থেকে সে খেলছে।\nগত বছর তার দল কাপ জিতেছিল।\nপরের মাসে সে ঢাকায় খেলবে।",
           glosses: [
             { text: "plays", bn: "খেলে (Now)", focus: true },
             { text: "is practising", bn: "অনুশীলন করছে (Around now)", focus: true },
@@ -288,7 +288,7 @@ export const ANCHORS_STEP: ChatLessonStep = {
         }),
         mcq({
           id: "q-ar-2",
-          prompt: bi("Last year Rafi's team ___ the cup.", "গত বছর রাফির দল কাপ জিতেছিল: Last year Rafi's team ___ the cup. (win)"),
+          prompt: bi("Last year Abdullah's team ___ the cup.", "গত বছর আবদুল্লাহর দল কাপ জিতেছিল: Last year Abdullah's team ___ the cup. (win)"),
           choices: [["won"], ["has won"], ["wins"]],
           english: true,
           answer: "a",

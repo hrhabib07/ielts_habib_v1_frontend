@@ -34,11 +34,11 @@ function pick(id: string, before: string, answer: Pair, after: string, bn: strin
 }
 
 const PAIR_PICK: NameSwapItem[] = [
-  pick("rickshaw-school", "Mina goes to school", "by", "rickshaw.", "মিনা রিকশায় স্কুলে যায়।", {
+  pick("rickshaw-school", "Aisha goes to school", "by", "rickshaw.", "আয়শা রিকশায় স্কুলে যায়।", {
     en: "A vehicle takes by: by rickshaw.",
     bn: "যানবাহনের সঙ্গে by: by rickshaw।",
   }),
-  pick("pen", "Rafi writes", "with", "a pen.", "রাফি কলম দিয়ে লেখে।", {
+  pick("pen", "Abdullah writes", "with", "a pen.", "আবদুল্লাহ কলম দিয়ে লেখে।", {
     en: "A tool takes with: with a pen.",
     bn: "হাতিয়ারের সঙ্গে with: with a pen।",
   }),
@@ -50,11 +50,11 @@ const PAIR_PICK: NameSwapItem[] = [
     en: "A vehicle takes by: by train.",
     bn: "যানবাহনের সঙ্গে by: by train।",
   }),
-  pick("friends-cricket", "Mina plays cricket", "with", "her friends.", "মিনা বন্ধুদের সঙ্গে ক্রিকেট খেলে।", {
+  pick("friends-cricket", "Aisha plays cricket", "with", "her friends.", "আয়শা বন্ধুদের সঙ্গে ক্রিকেট খেলে।", {
     en: "Together with people takes with: with her friends.",
     bn: "মানুষের সঙ্গে থাকলে with: with her friends।",
   }),
-  pick("exam", "Rafi studies hard", "for", "the exam.", "রাফি পরীক্ষার জন্য কঠিন পড়াশোনা করে।", {
+  pick("exam", "Abdullah studies hard", "for", "the exam.", "আবদুল্লাহ পরীক্ষার জন্য কঠিন পড়াশোনা করে।", {
     en: "A purpose takes for: for the exam.",
     bn: "উদ্দেশ্যের সঙ্গে for: for the exam।",
   }),
@@ -62,11 +62,11 @@ const PAIR_PICK: NameSwapItem[] = [
     en: "A vehicle takes by: by bus.",
     bn: "যানবাহনের সঙ্গে by: by bus।",
   }),
-  pick("knife", "Mina cuts the mango", "with", "a knife.", "মিনা ছুরি দিয়ে আম কাটে।", {
+  pick("knife", "Aisha cuts the mango", "with", "a knife.", "আয়শা ছুরি দিয়ে আম কাটে।", {
     en: "A tool takes with: with a knife.",
     bn: "হাতিয়ারের সঙ্গে with: with a knife।",
   }),
-  pick("book-sister", "Rafi bought a book", "for", "his sister.", "রাফি তার বোনের জন্য একটি বই কিনল।", {
+  pick("book-sister", "Abdullah bought a book", "for", "his sister.", "আবদুল্লাহ তার বোনের জন্য একটি বই কিনল।", {
     en: "The person it is meant for takes for: for his sister.",
     bn: "যার উদ্দেশে তার সঙ্গে for: for his sister।",
   }),
@@ -74,11 +74,11 @@ const PAIR_PICK: NameSwapItem[] = [
     en: "A vehicle takes by: by boat.",
     bn: "যানবাহনের সঙ্গে by: by boat।",
   }),
-  pick("lunch", "Mina eats lunch", "with", "her classmates.", "মিনা সহপাঠীদের সঙ্গে দুপুরের খাবার খায়।", {
+  pick("lunch", "Aisha eats lunch", "with", "her classmates.", "আয়শা সহপাঠীদের সঙ্গে দুপুরের খাবার খায়।", {
     en: "Together with people takes with: with her classmates.",
     bn: "মানুষের সঙ্গে থাকলে with: with her classmates।",
   }),
-  pick("tea", "Karim makes tea", "for", "the customers.", "করিম ক্রেতাদের জন্য চা বানায়।", {
+  pick("tea", "Yusuf makes tea", "for", "the customers.", "ইউসুফ ক্রেতাদের জন্য চা বানায়।", {
     en: "The people it is meant for take for: for the customers.",
     bn: "যাদের উদ্দেশে তাদের সঙ্গে for: for the customers।",
   }),
@@ -101,20 +101,20 @@ function fixed({ id, before, after, answer, others, bn, why }: FixedPair): NameS
 const PAIR_USE: NameSwapItem[] = [
   fixed({
     id: "good-english",
-    before: "Mina is good",
+    before: "Aisha is good",
     after: "English.",
     answer: "at",
     others: ["in", "on"],
-    bn: "মিনা ইংরেজিতে ভালো।",
+    bn: "আয়শা ইংরেজিতে ভালো।",
     why: { en: "The pair is good at.", bn: "জোড়াটি good at।" },
   }),
   fixed({
     id: "interested-cricket",
-    before: "Rafi is interested",
+    before: "Abdullah is interested",
     after: "cricket.",
     answer: "in",
     others: ["at", "on"],
-    bn: "রাফি ক্রিকেটে আগ্রহী।",
+    bn: "আবদুল্লাহ ক্রিকেটে আগ্রহী।",
     why: { en: "The pair is interested in.", bn: "জোড়াটি interested in।" },
   }),
   fixed({
@@ -128,11 +128,11 @@ const PAIR_USE: NameSwapItem[] = [
   }),
   fixed({
     id: "afraid-dogs",
-    before: "Mina is afraid",
+    before: "Aisha is afraid",
     after: "dogs.",
     answer: "of",
     others: ["from", "at"],
-    bn: "মিনা কুকুরকে ভয় পায়।",
+    bn: "আয়শা কুকুরকে ভয় পায়।",
     why: { en: "The pair is afraid of.", bn: "জোড়াটি afraid of।" },
   }),
   fixed({
@@ -146,29 +146,29 @@ const PAIR_USE: NameSwapItem[] = [
   }),
   fixed({
     id: "listen-music",
-    before: "Rafi listens",
+    before: "Abdullah listens",
     after: "music every evening.",
     answer: "to",
     others: ["for", "at"],
-    bn: "রাফি প্রতি সন্ধ্যায় গান শোনে।",
+    bn: "আবদুল্লাহ প্রতি সন্ধ্যায় গান শোনে।",
     why: { en: "The pair is listen to.", bn: "জোড়াটি listen to।" },
   }),
   fixed({
     id: "good-maths",
-    before: "Rafi is good",
+    before: "Abdullah is good",
     after: "maths.",
     answer: "at",
     others: ["on", "for"],
-    bn: "রাফি অঙ্কে ভালো।",
+    bn: "আবদুল্লাহ অঙ্কে ভালো।",
     why: { en: "The pair is good at.", bn: "জোড়াটি good at।" },
   }),
   fixed({
     id: "interested-english",
-    before: "Mina is interested",
+    before: "Aisha is interested",
     after: "learning English.",
     answer: "in",
     others: ["of", "to"],
-    bn: "মিনা ইংরেজি শিখতে আগ্রহী।",
+    bn: "আয়শা ইংরেজি শিখতে আগ্রহী।",
     why: { en: "The pair is interested in.", bn: "জোড়াটি interested in।" },
   }),
   fixed({
@@ -191,11 +191,11 @@ const PAIR_USE: NameSwapItem[] = [
   }),
   fixed({
     id: "wait-friend",
-    before: "Mina waits",
+    before: "Aisha waits",
     after: "her friend at the gate.",
     answer: "for",
     others: ["to", "on"],
-    bn: "মিনা গেটে তার বন্ধুর জন্য অপেক্ষা করে।",
+    bn: "আয়শা গেটে তার বন্ধুর জন্য অপেক্ষা করে।",
     why: { en: "The pair is wait for.", bn: "জোড়াটি wait for।" },
   }),
 ];
@@ -233,9 +233,9 @@ const PAIR_TALK: TalkItem[] = [
     ],
   ),
   talk(
-    "mina-bazar",
-    { en: "How does Mina go to the bazar? Type by + a vehicle.", bn: "মিনা কীভাবে বাজারে যায়? by + একটি যানবাহন লিখুন।" },
-    "Mina goes to the bazar.",
+    "Aisha-bazar",
+    { en: "How does Aisha go to the bazar? Type by + a vehicle.", bn: "আয়শা কীভাবে বাজারে যায়? by + একটি যানবাহন লিখুন।" },
+    "Aisha goes to the bazar.",
     ["By CNG", "By rickshaw", "By bus", "On foot"],
     [
       { text: "with cng", hint: PAIR_TRAP.by },
@@ -244,8 +244,8 @@ const PAIR_TALK: TalkItem[] = [
   ),
   talk(
     "cut-vegetables",
-    { en: "What does Mina cut vegetables with? Type with + a tool.", bn: "মিনা কী দিয়ে সবজি কাটে? with + একটি হাতিয়ার লিখুন।" },
-    "Mina cuts vegetables.",
+    { en: "What does Aisha cut vegetables with? Type with + a tool.", bn: "আয়শা কী দিয়ে সবজি কাটে? with + একটি হাতিয়ার লিখুন।" },
+    "Aisha cuts vegetables.",
     ["With a knife", "With a kitchen knife", "With a cutter", "With a blade"],
     [
       { text: "by a knife", hint: PAIR_TRAP.with },
@@ -254,8 +254,8 @@ const PAIR_TALK: TalkItem[] = [
   ),
   talk(
     "play-with",
-    { en: "Who does Rafi play cricket with? Type with + the people.", bn: "রাফি কাদের সঙ্গে ক্রিকেট খেলে? with + মানুষগুলো লিখুন।" },
-    "Rafi plays cricket.",
+    { en: "Who does Abdullah play cricket with? Type with + the people.", bn: "আবদুল্লাহ কাদের সঙ্গে ক্রিকেট খেলে? with + মানুষগুলো লিখুন।" },
+    "Abdullah plays cricket.",
     ["With his friends", "With his brother", "With his cousins", "With his classmates"],
     [
       { text: "by his friends", hint: PAIR_TRAP.with },
@@ -274,8 +274,8 @@ const PAIR_TALK: TalkItem[] = [
   ),
   talk(
     "study-hard",
-    { en: "What does Mina study hard for? Type for + the reason.", bn: "মিনা কীসের জন্য কঠিন পড়াশোনা করে? for + কারণটি লিখুন।" },
-    "Mina studies hard.",
+    { en: "What does Aisha study hard for? Type for + the reason.", bn: "আয়শা কীসের জন্য কঠিন পড়াশোনা করে? for + কারণটি লিখুন।" },
+    "Aisha studies hard.",
     ["For the IELTS exam", "For her exam", "For the test", "For her future"],
     [
       { text: "with the exam", hint: PAIR_TRAP.for },
@@ -304,7 +304,7 @@ export const PAIRS_PLAYGROUND: Playground = {
           en: "by = vehicle · with = tool or company · for = person or purpose.",
           bn: "by = যানবাহন · with = হাতিয়ার বা সঙ্গী · for = ব্যক্তি বা উদ্দেশ্য।",
         },
-        example: "Mina goes to school by rickshaw.",
+        example: "Aisha goes to school by rickshaw.",
         mark: "by",
       },
       pick: 6,
@@ -324,7 +324,7 @@ export const PAIRS_PLAYGROUND: Playground = {
           en: "good at · interested in · depend on · afraid of · wait for · listen to.",
           bn: "good at · interested in · depend on · afraid of · wait for · listen to।",
         },
-        example: "Mina is good at English.",
+        example: "Aisha is good at English.",
         mark: "at",
       },
       pick: 6,

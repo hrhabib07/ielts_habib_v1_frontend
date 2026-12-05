@@ -10,8 +10,8 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
   intro: {
     title: { en: "Why Present Perfect?", bn: "Present Perfect কেন?" },
     text: {
-      en: "Some talk links the past to now: I have seen that film, Mina has finished her homework, we have lived here for five years. Past Simple closes the time. Present Perfect keeps it open. Learn have, has + V3, then play the Present Perfect Playground.",
-      bn: "কিছু কথা অতীতকে এখনের সঙ্গে জোড়ে: আমি সিনেমাটি দেখেছি, মিনা হোমওয়ার্ক শেষ করেছে, আমরা পাঁচ বছর ধরে এখানে আছি। Past Simple সময় বন্ধ করে। Present Perfect সময় খোলা রাখে। have, has + V3 শিখুন, তারপর Present Perfect Playground খেলুন।",
+      en: "Some talk links the past to now: I have seen that film, Aisha has finished her homework, we have lived here for five years. Past Simple closes the time. Present Perfect keeps it open. Learn have, has + V3, then play the Present Perfect Playground.",
+      bn: "কিছু কথা অতীতকে এখনের সঙ্গে জোড়ে: আমি সিনেমাটি দেখেছি, আয়শা হোমওয়ার্ক শেষ করেছে, আমরা পাঁচ বছর ধরে এখানে আছি। Past Simple সময় বন্ধ করে। Present Perfect সময় খোলা রাখে। have, has + V3 শিখুন, তারপর Present Perfect Playground খেলুন।",
     },
   },
   chunks: [
@@ -20,8 +20,8 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
       title: { en: "What is Present Perfect?", bn: "Present Perfect কী?" },
       messages: [
         {
-          en: "Mina asks Rafi: “Have you seen the new film?” Rafi: “Yes, I have seen it.” The time is not important. What matters is the **experience now**.",
-          bn: "মিনা রাফিকে জিজ্ঞেস করল: “নতুন সিনেমাটা দেখেছ?” Rafi: “Yes, I have seen it।” সময় গুরুত্বপূর্ণ নয়। গুরুত্বপূর্ণ হলো **এখনকার অভিজ্ঞতা**।",
+          en: "Aisha asks Abdullah: “Have you seen the new film?” Abdullah: “Yes, I have seen it.” The time is not important. What matters is the **experience now**.",
+          bn: "আয়শা আবদুল্লাহকে জিজ্ঞেস করল: “নতুন সিনেমাটা দেখেছ?” Abdullah: “Yes, I have seen it।” সময় গুরুত্বপূর্ণ নয়। গুরুত্বপূর্ণ হলো **এখনকার অভিজ্ঞতা**।",
         },
         {
           en: "**Present Perfect** links the past to the present: life experience, a result now, or a time that is **not finished** (today, this week, so far).",
@@ -30,7 +30,7 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I have eaten biryani in Dhaka.\nMina has finished her homework.\nWe have lived here for five years.",
-          bn: "আমি ঢাকায় বিরিয়ানি খেয়েছি।\nমিনা তার হোমওয়ার্ক শেষ করেছে।\nআমরা পাঁচ বছর ধরে এখানে আছি।",
+          bn: "আমি ঢাকায় বিরিয়ানি খেয়েছি।\nআয়শা তার হোমওয়ার্ক শেষ করেছে।\nআমরা পাঁচ বছর ধরে এখানে আছি।",
           glosses: [
             { text: "have eaten", bn: "খেয়েছি", focus: true },
             { text: "has finished", bn: "শেষ করেছে", focus: true },
@@ -108,8 +108,8 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
               { en: "Example", bn: "উদাহরণ" },
             ],
             [
-              [{ en: "I, you, we, they, Rafi and Mina", bn: "I, you, we, they, Rafi and Mina" }, "have", "We have finished."],
-              [{ en: "he, she, it, Rafi", bn: "he, she, it, Rafi" }, "has", "Rafi has finished."],
+              [{ en: "I, you, we, they, Abdullah and Aisha", bn: "I, you, we, they, Abdullah and Aisha" }, "have", "We have finished."],
+              [{ en: "he, she, it, Abdullah", bn: "he, she, it, Abdullah" }, "has", "Abdullah has finished."],
             ],
           ),
         },
@@ -143,17 +143,17 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
         },
         {
           id: "q-pph-2",
-          prompt: { en: "Mina ___ seen that film.", bn: "মিনা সিনেমাটি দেখেছে: Mina ___ seen that film." },
+          prompt: { en: "Aisha ___ seen that film.", bn: "আয়শা সিনেমাটি দেখেছে: Aisha ___ seen that film." },
           options: options(["have"], ["has"], ["had"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: {
-            en: "Mina is one person.",
-            bn: "মিনা একজন।",
+            en: "Aisha is one person.",
+            bn: "আয়শা একজন।",
           },
           explanation: {
-            en: "One person takes has: Mina has seen.",
-            bn: "একজনের সঙ্গে has: Mina has seen।",
+            en: "One person takes has: Aisha has seen.",
+            bn: "একজনের সঙ্গে has: Aisha has seen।",
           },
           praise: PRAISE.exactly,
         },
@@ -216,8 +216,8 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi has never seen snow.\nI have already done my homework.\nWe have lived here since 2019.",
-          bn: "রাফি কখনো তুষার দেখেনি।\nআমি ইতিমধ্যে হোমওয়ার্ক করে ফেলেছি।\nআমরা ২০১৯ সাল থেকে এখানে আছি।",
+          en: "Abdullah has never seen snow.\nI have already done my homework.\nWe have lived here since 2019.",
+          bn: "আবদুল্লাহ কখনো তুষার দেখেনি।\nআমি ইতিমধ্যে হোমওয়ার্ক করে ফেলেছি।\nআমরা ২০১৯ সাল থেকে এখানে আছি।",
           glosses: [
             { text: "never", bn: "কখনো না", focus: true },
             { text: "already", bn: "ইতিমধ্যে", focus: true },
@@ -251,7 +251,7 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
         },
         {
           id: "q-ppv-2",
-          prompt: { en: "Rafi has ___ to Cox's Bazar twice.", bn: "রাফি দুবার কক্সবাজার গেছে: Rafi has ___ to Cox's Bazar twice. (be)" },
+          prompt: { en: "Abdullah has ___ to Cox's Bazar twice.", bn: "আবদুল্লাহ দুবার কক্সবাজার গেছে: Abdullah has ___ to Cox's Bazar twice. (be)" },
           options: options(["was"], ["be"], ["been"]),
           englishOptions: true,
           correctOptionId: "c",
@@ -288,8 +288,8 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
       title: { en: "Present Perfect review", bn: "Present Perfect রিভিউ" },
       messages: [
         {
-          en: "Bangla trap 1: Bangla has no separate helper (করেছে). English needs **have or has**. **She finished already** misses it. Say **She has finished already**.",
-          bn: "বাংলা ফাঁদ ১: বাংলায় আলাদা সাহায্যকারী শব্দ নেই (করেছে)। ইংরেজিতে **have বা has** লাগে। **She finished already**-এ এটি বাদ গেছে। বলুন **She has finished already**।",
+          en: "Bangla trap 1: Bangla has no separate helper (করেছে). Everyday English sometimes says **She finished already**. Better in IELTS: **She has finished already**.",
+          bn: "বাংলা ফাঁদ ১: বাংলায় আলাদা সাহায্যকারী শব্দ নেই (করেছে)। দৈনন্দিন ইংরেজিতে কখনো **She finished already** বলা হয়। IELTS-এ ভালো: **She has finished already**।",
         },
         {
           en: "Bangla trap 2: after have or has use **V3**, never Past Simple. **I have went** is wrong. Say **I have gone**.",
@@ -333,7 +333,7 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
           id: "q-ppr-2",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
-            ["Rafi has seen the film."],
+            ["Abdullah has seen the film."],
             ["I have went to the bazar."],
             ["We have eaten lunch."],
           ),

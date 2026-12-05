@@ -19,6 +19,7 @@ import {
   playWrongEvalSfx,
   primeEvalSfx,
 } from "@/src/lib/player-eval-sfx";
+import { recordPlayMistake } from "@/src/features/habit/lib/recordFromPlay";
 
 const GUIDE_THINKING_MS = 750;
 
@@ -62,6 +63,25 @@ export function useChatLesson(step: ChatLessonStep) {
       if (correct) void playCorrectEvalSfx();
       else if (phase.draft.attempt === 1) void playThinkAgainEvalSfx();
       else void playWrongEvalSfx();
+      if (!correct) {
+        const levelMatch = /level-(\d+)/i.exec(stepRef.current.id);
+        const chosen = phase.selectedOptionId;
+        const correctOpt = activeQuestion.options.find(
+          (opt) => opt.id === activeQuestion.correctOptionId,
+        );
+        const wrongOpt = activeQuestion.options.find((opt) => opt.id === chosen);
+        recordPlayMistake({
+          level: levelMatch ? Number(levelMatch[1]) : 1,
+          topic: stepRef.current.id,
+          promptEn: activeQuestion.prompt.en,
+          promptBn: activeQuestion.prompt.bn,
+          wrongAnswer: wrongOpt?.text.en ?? chosen,
+          correctAnswer: correctOpt?.text.en ?? activeQuestion.correctOptionId,
+          whyEn: activeQuestion.explanation.en,
+          whyBn: activeQuestion.explanation.bn,
+          itemKey: `${stepRef.current.id}:${activeQuestion.id}`,
+        });
+      }
       dispatch({ type: "RESOLVE" });
     }, GUIDE_THINKING_MS);
     return () => window.clearTimeout(timer);

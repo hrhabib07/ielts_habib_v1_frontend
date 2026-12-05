@@ -63,7 +63,7 @@ export type LessonQuestion = {
   id: string;
   /** Defaults to `choice`. */
   kind?: LessonQuestionKind;
-  /** Short game-style heading shown above the prompt, e.g. "Meet Rafi!". */
+  /** Short game-style heading shown above the prompt, e.g. "Meet Abdullah!". */
   title?: Bilingual;
   prompt: Bilingual;
   /** Bangla sentence to turn into English, shown once above the options in both languages. */

@@ -66,11 +66,11 @@ const SIX_BOX: SixBoxItem[] = [
     why: { en: "Many listeners.", bn: "অনেক শ্রোতা।" },
   },
   {
-    id: "mina-and-i",
-    card: "Mina and I",
+    id: "Aisha-and-i",
+    card: "Aisha and I",
     number: "plural",
     person: "first",
-    bn: "মিনা এবং আমি",
+    bn: "আয়শা এবং আমি",
     why: { en: "Two people, and the speaker is one of them.", bn: "দুজন, আর বক্তা তাদের একজন।" },
   },
   {
@@ -98,11 +98,11 @@ const SIX_BOX: SixBoxItem[] = [
     why: { en: "People is the Plural of person.", bn: "People হলো person-এর Plural।" },
   },
   {
-    id: "rafi-and-you",
-    card: "Rafi and you",
+    id: "Abdullah-and-you",
+    card: "Abdullah and you",
     number: "plural",
     person: "second",
-    bn: "রাফি এবং তুমি",
+    bn: "আবদুল্লাহ এবং তুমি",
     why: { en: "Two people, You inside, no I.", bn: "দুজন, ভেতরে You আছে, I নেই।" },
   },
   {
@@ -215,14 +215,14 @@ const CODE_LOCK: CodeLockItem[] = [
     why: { en: "Women is the Plural of woman.", bn: "Women হলো woman-এর Plural।" },
   },
   {
-    id: "you-write-rafi",
+    id: "you-write-Abdullah",
     words: ["You", "write", "very neatly."],
     subject: [0],
-    context: { en: "talking to Rafi", bn: "রাফিকে বলছেন" },
+    context: { en: "talking to Abdullah", bn: "আবদুল্লাহকে বলছেন" },
     number: "singular",
     person: "second",
     bn: "তুমি খুব সুন্দর করে লেখো।",
-    why: { en: "One listener: Rafi.", bn: "একজন শ্রোতা: রাফি।" },
+    why: { en: "One listener: Abdullah.", bn: "একজন শ্রোতা: আবদুল্লাহ।" },
   },
 ];
 
@@ -283,9 +283,9 @@ const CODE_PICK: CodePickItem[] = [
     why: { en: "Many friends being talked about.", bn: "অনেক বন্ধু, যাদের নিয়ে কথা হচ্ছে।" },
   },
   {
-    id: "rafi-and-i-code",
-    card: "Rafi and I",
-    bn: "রাফি আর আমি",
+    id: "Abdullah-and-i-code",
+    card: "Abdullah and I",
+    bn: "আবদুল্লাহ আর আমি",
     number: "plural",
     person: "first",
     options: ["Plural · Third", "Plural · First", "Singular · First"],
@@ -314,11 +314,11 @@ const BUILD_ORDER: BuildOrderItem[] = [
     hint: PUT_I_LAST,
   },
   {
-    id: "you-and-rafi",
+    id: "you-and-Abdullah",
     number: "plural",
     person: "second",
-    tiles: ["You", "and", "Rafi", "I", "he"],
-    accepted: ["You and Rafi", "Rafi and you"],
+    tiles: ["You", "and", "Abdullah", "I", "he"],
+    accepted: ["You and Abdullah", "Abdullah and you"],
     hint: { en: "Two people with You inside, and no I.", bn: "দুজন, ভেতরে You, কিন্তু I নেই।" },
   },
   {
@@ -349,11 +349,11 @@ const BUILD_ORDER: BuildOrderItem[] = [
     hint: { en: "One speaker.", bn: "একজন বক্তা।" },
   },
   {
-    id: "mina-and-rafi",
+    id: "Aisha-and-Abdullah",
     number: "plural",
     person: "third",
-    tiles: ["Mina", "and", "Rafi", "I", "you"],
-    accepted: ["Mina and Rafi", "Rafi and Mina"],
+    tiles: ["Aisha", "and", "Abdullah", "I", "you"],
+    accepted: ["Aisha and Abdullah", "Abdullah and Aisha"],
     hint: { en: "Two people being talked about. No I, no You.", bn: "দুজন, যাদের নিয়ে কথা হচ্ছে। I নেই, You নেই।" },
   },
   {

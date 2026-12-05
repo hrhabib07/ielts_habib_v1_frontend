@@ -85,6 +85,10 @@ export type ChatMissionState =
       suggestedNameEn: string | null;
       accountAvatarUrl: string | null;
       hasPaidAccess: boolean;
+      /** Release free game · Levels 1-10 open; cert checkout after Level 10. */
+      releaseFreeGame?: boolean;
+      /** Hide Double Duration / unlock sheets for new release learners. */
+      hideLegacyUnlockOffer?: boolean;
       earlyAdopter: boolean;
       /** Older cached states may not have it yet. */
       legacy?: { state: "permanent" | "pending" | "none"; deadline: number | null };

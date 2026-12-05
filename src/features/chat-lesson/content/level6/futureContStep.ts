@@ -20,8 +20,8 @@ export const FUTURE_CONT_STEP: ChatLessonStep = {
       title: { en: "What is Future Continuous?", bn: "Future Continuous কী?" },
       messages: [
         {
-          en: "Mina asks Rafi: “What will you be doing this time tomorrow?” Rafi: “I will be sitting in the exam hall.”",
-          bn: "মিনা রাফিকে জিজ্ঞেস করল: “আগামীকাল এই সময়ে কী করতে থাকবে?” Rafi: “I will be sitting in the exam hall।”",
+          en: "Aisha asks Abdullah: “What will you be doing this time tomorrow?” Abdullah: “I will be sitting in the exam hall.”",
+          bn: "আয়শা আবদুল্লাহকে জিজ্ঞেস করল: “আগামীকাল এই সময়ে কী করতে থাকবে?” Abdullah: “I will be sitting in the exam hall।”",
         },
         {
           en: "**Future Continuous** shows an action **in progress** at a **future time**: this time tomorrow, at nine tomorrow, this time next week.",
@@ -29,8 +29,8 @@ export const FUTURE_CONT_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "This time tomorrow, I will be sitting in the exam hall.\nAt nine tomorrow, Rafi will be studying.\nThis time next week, we will be flying to Sylhet.",
-          bn: "আগামীকাল এই সময়ে আমি পরীক্ষার হলে বসে থাকব।\nআগামীকাল নয়টায় রাফি পড়তে থাকবে।\nআগামী সপ্তাহে এই সময়ে আমরা সিলেটের পথে উড়ে যাব।",
+          en: "This time tomorrow, I will be sitting in the exam hall.\nAt nine tomorrow, Abdullah will be studying.\nThis time next week, we will be flying to Sylhet.",
+          bn: "আগামীকাল এই সময়ে আমি পরীক্ষার হলে বসে থাকব।\nআগামীকাল নয়টায় আবদুল্লাহ পড়তে থাকবে।\nআগামী সপ্তাহে এই সময়ে আমরা সিলেটের পথে উড়ে যাব।",
           glosses: [
             { text: "will be sitting", bn: "বসে থাকব", focus: true },
             { text: "will be studying", bn: "পড়তে থাকবে", focus: true },
@@ -109,7 +109,7 @@ export const FUTURE_CONT_STEP: ChatLessonStep = {
             ],
             [
               ["I", "will be + -ing", "I will be studying."],
-              [{ en: "he, she, it, Mina", bn: "he, she, it, Mina" }, "will be + -ing", "She will be sleeping."],
+              [{ en: "he, she, it, Aisha", bn: "he, she, it, Aisha" }, "will be + -ing", "She will be sleeping."],
               [{ en: "you, we, they", bn: "you, we, they" }, "will be + -ing", "They will be waiting."],
             ],
           ),
@@ -229,7 +229,7 @@ export const FUTURE_CONT_STEP: ChatLessonStep = {
         },
         {
           id: "q-fcat-2",
-          prompt: { en: "At nine tomorrow, Mina ___ English.", bn: "আগামীকাল নয়টায় মিনা ইংরেজি পড়তে থাকবে: At nine tomorrow, Mina ___ English." },
+          prompt: { en: "At nine tomorrow, Aisha ___ English.", bn: "আগামীকাল নয়টায় আয়শা ইংরেজি পড়তে থাকবে: At nine tomorrow, Aisha ___ English." },
           options: options(["will be studying"], ["was studying"], ["studied"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -238,8 +238,8 @@ export const FUTURE_CONT_STEP: ChatLessonStep = {
             bn: "Tomorrow ভবিষ্যৎ। will be + -ing বেছে নিন।",
           },
           explanation: {
-            en: "A future time point takes will be + -ing: Mina will be studying.",
-            bn: "ভবিষ্যতের সময়ে will be + -ing: Mina will be studying।",
+            en: "A future time point takes will be + -ing: Aisha will be studying.",
+            bn: "ভবিষ্যতের সময়ে will be + -ing: Aisha will be studying।",
           },
           praise: PRAISE.great,
         },
@@ -295,7 +295,7 @@ export const FUTURE_CONT_STEP: ChatLessonStep = {
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
             ["They will be waiting at six."],
-            ["Rafi will working at ten."],
+            ["Abdullah will working at ten."],
             ["We will be flying to Sylhet."],
           ),
           englishOptions: true,
@@ -305,8 +305,8 @@ export const FUTURE_CONT_STEP: ChatLessonStep = {
             bn: "একটি বাক্যে will-এর পরে be নেই।",
           },
           explanation: {
-            en: "Do not forget be after will: Rafi will be working.",
-            bn: "will-এর পরে be ভুলবেন না: Rafi will be working।",
+            en: "Do not forget be after will: Abdullah will be working.",
+            bn: "will-এর পরে be ভুলবেন না: Abdullah will be working।",
           },
           praise: PRAISE.exactly,
         },

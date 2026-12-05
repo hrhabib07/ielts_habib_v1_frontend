@@ -20,8 +20,8 @@ export const FUTURE_PERF_STEP: ChatLessonStep = {
       title: { en: "What is Future Perfect?", bn: "Future Perfect কী?" },
       messages: [
         {
-          en: "Mina says: “By next June, I will have finished school.” Today she is still studying. But on that future day, school will be **complete**.",
-          bn: "মিনা বলল: “By next June, I will have finished school।” আজ সে এখনো পড়ছে। কিন্তু সেই ভবিষ্যৎ দিনে স্কুল **শেষ** হয়ে যাবে।",
+          en: "Aisha says: “By next June, I will have finished school.” Today she is still studying. But on that future day, school will be **complete**.",
+          bn: "আয়শা বলল: “By next June, I will have finished school।” আজ সে এখনো পড়ছে। কিন্তু সেই ভবিষ্যৎ দিনে স্কুল **শেষ** হয়ে যাবে।",
         },
         {
           en: "**Future Perfect** shows an action that will be **finished by a future time**. You stand in the future and look back.",
@@ -29,8 +29,8 @@ export const FUTURE_PERF_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "By Friday, I will have finished the book.\nBy noon, we will have reached Sylhet.\nBy 2030, Mina will have saved enough money.",
-          bn: "শুক্রবারের মধ্যে আমি বইটি শেষ করে ফেলব।\nদুপুরের মধ্যে আমরা সিলেটে পৌঁছে যাব।\n২০৩০ সালের মধ্যে মিনা যথেষ্ট টাকা জমিয়ে ফেলবে।",
+          en: "By Friday, I will have finished the book.\nBy noon, we will have reached Sylhet.\nBy 2030, Aisha will have saved enough money.",
+          bn: "শুক্রবারের মধ্যে আমি বইটি শেষ করে ফেলব।\nদুপুরের মধ্যে আমরা সিলেটে পৌঁছে যাব।\n২০৩০ সালের মধ্যে আয়শা যথেষ্ট টাকা জমিয়ে ফেলবে।",
           glosses: [
             { text: "will have finished", bn: "শেষ করে ফেলব", focus: true },
             { text: "will have reached", bn: "পৌঁছে যাব", focus: true },
@@ -109,14 +109,14 @@ export const FUTURE_PERF_STEP: ChatLessonStep = {
             ],
             [
               ["I", "will have", "I will have finished."],
-              [{ en: "he, she, it, Rafi", bn: "he, she, it, Rafi" }, "will have", "Rafi will have finished."],
-              [{ en: "you, we, they, Rafi and Mina", bn: "you, we, they, Rafi and Mina" }, "will have", "They will have finished."],
+              [{ en: "he, she, it, Abdullah", bn: "he, she, it, Abdullah" }, "will have", "Abdullah will have finished."],
+              [{ en: "you, we, they, Abdullah and Aisha", bn: "you, we, they, Abdullah and Aisha" }, "will have", "They will have finished."],
             ],
           ),
         },
         {
-          en: "Keep all three parts. **I will finished** and **Rafi will has finished** are traps. Say **I will have finished**. Use V3: **will have gone**, not will have went.",
-          bn: "তিনটি অংশই রাখুন। **I will finished** আর **Rafi will has finished** ফাঁদ। বলুন **I will have finished**। V3 ব্যবহার করুন: **will have gone**, will have went নয়।",
+          en: "Keep all three parts. **I will finished** and **Abdullah will has finished** are traps. Say **I will have finished**. Use V3: **will have gone**, not will have went.",
+          bn: "তিনটি অংশই রাখুন। **I will finished** আর **Abdullah will has finished** ফাঁদ। বলুন **I will have finished**। V3 ব্যবহার করুন: **will have gone**, will have went নয়।",
         },
         {
           variant: "remember",
@@ -146,9 +146,9 @@ export const FUTURE_PERF_STEP: ChatLessonStep = {
           id: "q-fpwh-2",
           prompt: { en: "Which sentence is correct?", bn: "কোন বাক্যটি সঠিক?" },
           options: options(
-            ["Rafi will has finished school by June."],
-            ["Rafi will finished school by June."],
-            ["Rafi will have finished school by June."],
+            ["Abdullah will has finished school by June."],
+            ["Abdullah will finished school by June."],
+            ["Abdullah will have finished school by June."],
           ),
           englishOptions: true,
           correctOptionId: "c",
@@ -157,14 +157,14 @@ export const FUTURE_PERF_STEP: ChatLessonStep = {
             bn: "একটি বাক্যে has আছে। আরেকটিতে have বাদ গেছে।",
           },
           explanation: {
-            en: "Will have goes with every Subject: Rafi will have finished.",
-            bn: "Will have সব Subject-এর সঙ্গে: Rafi will have finished।",
+            en: "Will have goes with every Subject: Abdullah will have finished.",
+            bn: "Will have সব Subject-এর সঙ্গে: Abdullah will have finished।",
           },
           praise: PRAISE.wellDone,
         },
         {
           id: "q-fpwh-3",
-          prompt: { en: "By tonight, Rafi will have ___ all the letters.", bn: "আজ রাতের মধ্যে রাফি সব চিঠি লিখে ফেলবে: By tonight, Rafi will have ___ all the letters. (write)" },
+          prompt: { en: "By tonight, Abdullah will have ___ all the letters.", bn: "আজ রাতের মধ্যে আবদুল্লাহ সব চিঠি লিখে ফেলবে: By tonight, Abdullah will have ___ all the letters. (write)" },
           options: options(["wrote"], ["written"], ["write"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -189,13 +189,13 @@ export const FUTURE_PERF_STEP: ChatLessonStep = {
           bn: "Future Perfect সময়সীমার শব্দ পছন্দ করে: **by Friday, by noon, by 2030, by then**। **by** ব্যবহার করুন, until নয়: until মানে একটি সময় পর্যন্ত পুরোটা সময়।",
         },
         {
-          en: "After **by the time**, use **Present Simple**, not will. **By the time Mina arrives, we will have eaten.** Never: By the time Mina will arrive.",
-          bn: "**by the time**-এর পরে **Present Simple**, will নয়। **By the time Mina arrives, we will have eaten.** কখনো নয়: By the time Mina will arrive।",
+          en: "After **by the time**, use **Present Simple**, not will. **By the time Aisha arrives, we will have eaten.** Never: By the time Aisha will arrive.",
+          bn: "**by the time**-এর পরে **Present Simple**, will নয়। **By the time Aisha arrives, we will have eaten.** কখনো নয়: By the time Aisha will arrive।",
         },
         {
           variant: "example",
-          en: "By then, I will have taken the test.\nBy the time you come home, I will have cooked dinner.\nBy next June, Rafi will have finished school.",
-          bn: "ততক্ষণে আমি পরীক্ষা দিয়ে ফেলব।\nতুমি বাসায় আসার আগেই আমি রাতের খাবার রান্না করে ফেলব।\nআগামী জুনের মধ্যে রাফি স্কুল শেষ করে ফেলবে।",
+          en: "By then, I will have taken the test.\nBy the time you come home, I will have cooked dinner.\nBy next June, Abdullah will have finished school.",
+          bn: "ততক্ষণে আমি পরীক্ষা দিয়ে ফেলব।\nতুমি বাসায় আসার আগেই আমি রাতের খাবার রান্না করে ফেলব।\nআগামী জুনের মধ্যে আবদুল্লাহ স্কুল শেষ করে ফেলবে।",
           glosses: [
             { text: "by then", bn: "ততক্ষণে", focus: true },
             { text: "by the time", bn: "যতক্ষণে, ততক্ষণে", focus: true },
@@ -251,9 +251,9 @@ export const FUTURE_PERF_STEP: ChatLessonStep = {
           id: "q-fpb-3",
           prompt: { en: "Which sentence is correct?", bn: "কোন বাক্যটি সঠিক?" },
           options: options(
-            ["By 2030, Mina will have saved enough money."],
-            ["By 2030, Mina saved enough money."],
-            ["By 2030, Mina will saved enough money."],
+            ["By 2030, Aisha will have saved enough money."],
+            ["By 2030, Aisha saved enough money."],
+            ["By 2030, Aisha will saved enough money."],
           ),
           englishOptions: true,
           correctOptionId: "a",

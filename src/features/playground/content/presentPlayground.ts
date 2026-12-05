@@ -75,9 +75,9 @@ const PRESENT_SPOT: SpotlightItem[] = [
     en: "Read is the action. Usually only tells how often.",
     bn: "Read হলো কাজ। Usually শুধু কত ঘন ঘন তা বলে।",
   }),
-  spot("friends-play", ["Rafi", "and", "Mina", "play", "cricket."], 3, [0, 1, 2], [], "রাফি আর মিনা ক্রিকেট খেলে।", {
-    en: "Play is the action. Rafi and Mina are the Subject.",
-    bn: "Play হলো কাজ। Rafi and Mina হলো Subject।",
+  spot("friends-play", ["Abdullah", "and", "Aisha", "play", "cricket."], 3, [0, 1, 2], [], "আবদুল্লাহ আর আয়শা ক্রিকেট খেলে।", {
+    en: "Play is the action. Abdullah and Aisha are the Subject.",
+    bn: "Play হলো কাজ। Abdullah and Aisha হলো Subject।",
   }),
   spot("never-fish", ["I", "never", "eat", "fish."], 2, [0], [1], "আমি কখনো মাছ খাই না।", {
     en: "Eat is the action. Never only tells how often.",
@@ -117,7 +117,7 @@ const PRESENT_ROWS: readonly Base[] = [
   { id: "live", before: "They", base: "live", s: "lives", ed: "lived", after: "in Dhaka.", bn: "তারা ঢাকায় থাকে।" },
   { id: "cook", before: "We", base: "cook", s: "cooks", ed: "cooked", after: "rice and fish every day.", bn: "আমরা প্রতিদিন ভাত আর মাছ রান্না করি।" },
   { id: "help", before: "I", base: "help", s: "helps", ed: "helped", after: "my mother in the kitchen.", bn: "আমি রান্নাঘরে মাকে সাহায্য করি।" },
-  { id: "walk", before: "Rafi and Mina", base: "walk", s: "walks", ed: "walked", after: "to the bazar.", bn: "রাফি আর মিনা বাজারে হেঁটে যায়।" },
+  { id: "walk", before: "Abdullah and Aisha", base: "walk", s: "walks", ed: "walked", after: "to the bazar.", bn: "আবদুল্লাহ আর আয়শা বাজারে হেঁটে যায়।" },
   { id: "sleep", before: "We", base: "sleep", s: "sleeps", ed: "slept", after: "at ten o'clock.", bn: "আমরা দশটায় ঘুমাই।" },
   { id: "speak", before: "You", base: "speak", s: "speaks", ed: "spoke", after: "English with your friends.", bn: "তুমি বন্ধুদের সঙ্গে ইংরেজিতে কথা বলো।" },
 ];
@@ -169,7 +169,7 @@ const PRESENT_TALK: TalkItem[] = [
   ),
   present(
     "school",
-    { en: "How do Rafi and Mina go to school? Type They / We / I + go.", bn: "রাফি আর মিনা কীভাবে স্কুলে যায়? They / We / I + go লিখুন।" },
+    { en: "How do Abdullah and Aisha go to school? Type They / We / I + go.", bn: "আবদুল্লাহ আর আয়শা কীভাবে স্কুলে যায়? They / We / I + go লিখুন।" },
     "to school by rickshaw.",
     ["They", "We", "I", "You"],
     "go",

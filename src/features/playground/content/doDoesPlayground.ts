@@ -48,17 +48,17 @@ function neg(id: string, before: string, answer: "don't" | "doesn't", after: str
 
 const DO_PICK: NameSwapItem[] = [
   ask("you-play", "Do", "you play cricket on Fridays?", "তুমি কি শুক্রবারে ক্রিকেট খেলো?"),
-  ask("mina-study", "Does", "Mina study English every night?", "মিনা কি প্রতি রাতে ইংরেজি পড়ে?"),
+  ask("Aisha-study", "Does", "Aisha study English every night?", "আয়শা কি প্রতি রাতে ইংরেজি পড়ে?"),
   ask("they-live", "Do", "they live in Dhaka?", "তারা কি ঢাকায় থাকে?"),
-  ask("rafi-eat", "Does", "Rafi eat fish?", "রাফি কি মাছ খায়?"),
+  ask("Abdullah-eat", "Does", "Abdullah eat fish?", "আবদুল্লাহ কি মাছ খায়?"),
   ask("we-have", "Do", "we have class on Friday?", "আমাদের কি শুক্রবারে ক্লাস আছে?"),
   ask("bus-stop", "Does", "the bus stop near your house?", "বাসটি কি তোমার বাড়ির কাছে থামে?"),
   ask("friends-walk", "Do", "your friends walk to school?", "তোমার বন্ধুরা কি হেঁটে স্কুলে যায়?"),
   ask("father-work", "Does", "your father work in a bank?", "তোমার বাবা কি ব্যাংকে কাজ করেন?"),
   neg("they-fish", "They", "don't", "eat fish.", "তারা মাছ খায় না।"),
-  neg("rafi-tea", "Rafi", "doesn't", "drink tea.", "রাফি চা খায় না।"),
+  neg("Abdullah-tea", "Abdullah", "doesn't", "drink tea.", "আবদুল্লাহ চা খায় না।"),
   neg("we-tv", "We", "don't", "watch TV in the morning.", "আমরা সকালে টিভি দেখি না।"),
-  neg("mina-coffee", "Mina", "doesn't", "like coffee.", "মিনা কফি পছন্দ করে না।"),
+  neg("Aisha-coffee", "Aisha", "doesn't", "like coffee.", "আয়শা কফি পছন্দ করে না।"),
 ];
 
 const DO_FORM_HINT: Bilingual = {
@@ -77,11 +77,11 @@ const DO_FIX: DoctorItem[] = [
     "He don't likes fish.",
     "He doesn't likes fish.",
   ], { en: "He is one person: doesn't, and the Verb stays plain.", bn: "He একজন: doesn't, আর Verb সাধারণ থাকে।" }),
-  doctor("mina-go", "মিনা কি স্কুলে যায়?", "Do Mina go to school?", [
-    "Does Mina go to school?",
-    "Do Mina goes to school?",
-    "Does Mina goes to school?",
-  ], { en: "Mina is one person: Does Mina go?", bn: "মিনা একজন: Does Mina go?" }),
+  doctor("Aisha-go", "আয়শা কি স্কুলে যায়?", "Do Aisha go to school?", [
+    "Does Aisha go to school?",
+    "Do Aisha goes to school?",
+    "Does Aisha goes to school?",
+  ], { en: "Aisha is one person: Does Aisha go?", bn: "আয়শা একজন: Does Aisha go?" }),
   doctor("she-likes", "সে চা পছন্দ করে না।", "She doesn't likes tea.", [
     "She doesn't like tea.",
     "She don't like tea.",
@@ -97,10 +97,10 @@ const DO_FIX: DoctorItem[] = [
     "They doesn't eats fish.",
     "They don't eats fish.",
   ], { en: "They is many people: don't.", bn: "They অনেকজন: don't।" }),
-  doctor("rafi-goes", "রাফি কি বাজারে যায়?", "Does Rafi goes to the bazar?", [
-    "Does Rafi go to the bazar?",
-    "Do Rafi go to the bazar?",
-    "Does Rafi went to the bazar?",
+  doctor("Abdullah-goes", "আবদুল্লাহ কি বাজারে যায়?", "Does Abdullah goes to the bazar?", [
+    "Does Abdullah go to the bazar?",
+    "Do Abdullah go to the bazar?",
+    "Does Abdullah went to the bazar?",
   ], { en: "Does carries the -s. The Verb is plain: go.", bn: "Does-ই -s বহন করে। Verb সাধারণ: go।" }),
   doctor("i-doesnt", "আমি টিভি দেখি না।", "I doesn't watch TV.", [
     "I don't watch TV.",
@@ -122,11 +122,11 @@ const DO_FIX: DoctorItem[] = [
     "We doesn't has class on Friday.",
     "We don't has class on Friday.",
   ], { en: "We is many: don't, and the plain Verb have.", bn: "We অনেকজন: don't, আর সাধারণ Verb have।" }),
-  doctor("mina-dont", "মিনা হেঁটে স্কুলে যায় না।", "Mina don't walk to school.", [
-    "Mina doesn't walk to school.",
-    "Mina don't walks to school.",
-    "Mina doesn't walks to school.",
-  ], { en: "Mina is one person: doesn't walk.", bn: "মিনা একজন: doesn't walk।" }),
+  doctor("Aisha-dont", "আয়শা হেঁটে স্কুলে যায় না।", "Aisha don't walk to school.", [
+    "Aisha doesn't walk to school.",
+    "Aisha don't walks to school.",
+    "Aisha doesn't walks to school.",
+  ], { en: "Aisha is one person: doesn't walk.", bn: "আয়শা একজন: doesn't walk।" }),
 ];
 
 const WRONG_AUX_DO: Bilingual = {
@@ -202,14 +202,14 @@ const DO_TALK: TalkItem[] = [
     ["you", "they", "we"],
   ),
   doesTalk(
-    "ask-mina",
-    { en: "Ask about Mina. Type Does + she / Mina.", bn: "মিনা সম্পর্কে জিজ্ঞেস করুন। Does + she / Mina লিখুন।" },
+    "ask-Aisha",
+    { en: "Ask about Aisha. Type Does + she / Aisha.", bn: "আয়শা সম্পর্কে জিজ্ঞেস করুন। Does + she / Aisha লিখুন।" },
     "study English every night?",
-    ["she", "Mina", "your sister"],
+    ["she", "Aisha", "your sister"],
   ),
   doTalk(
     "ask-parents",
-    { en: "Ask about Rafi's parents. Type Do + they / his parents.", bn: "রাফির বাবা-মা সম্পর্কে জিজ্ঞেস করুন। Do + they / his parents লিখুন।" },
+    { en: "Ask about Abdullah's parents. Type Do + they / his parents.", bn: "আবদুল্লাহর বাবা-মা সম্পর্কে জিজ্ঞেস করুন। Do + they / his parents লিখুন।" },
     "live in Dhaka?",
     ["they", "his parents", "your friends"],
   ),
@@ -221,16 +221,16 @@ const DO_TALK: TalkItem[] = [
   ),
   negTalk(
     "no-fish",
-    { en: "Rafi does not eat fish. Type He / Rafi + doesn't.", bn: "রাফি মাছ খায় না। He / Rafi + doesn't লিখুন।" },
+    { en: "Abdullah does not eat fish. Type He / Abdullah + doesn't.", bn: "আবদুল্লাহ মাছ খায় না। He / Abdullah + doesn't লিখুন।" },
     "eat fish.",
-    ["He", "Rafi", "My brother"],
+    ["He", "Abdullah", "My brother"],
     "doesn't",
   ),
   negTalk(
     "no-tea",
-    { en: "Mina does not like tea. Type She / Mina + doesn't.", bn: "মিনা চা পছন্দ করে না। She / Mina + doesn't লিখুন।" },
+    { en: "Aisha does not like tea. Type She / Aisha + doesn't.", bn: "আয়শা চা পছন্দ করে না। She / Aisha + doesn't লিখুন।" },
     "like tea.",
-    ["She", "Mina", "My sister"],
+    ["She", "Aisha", "My sister"],
     "doesn't",
   ),
   negTalk(
@@ -269,7 +269,7 @@ export const DO_DOES_PLAYGROUND: Playground = {
           en: "I · you · we · they: do, don't. He · she · it · one name: does, doesn't.",
           bn: "I · you · we · they: do, don't। He · she · it · একটি নাম: does, doesn't।",
         },
-        example: "Does Mina study English every night?",
+        example: "Does Aisha study English every night?",
         mark: "Does",
       },
       pick: 8,
@@ -280,8 +280,8 @@ export const DO_DOES_PLAYGROUND: Playground = {
       kind: "sentence-doctor",
       title: { en: "Do · Does Doctor", bn: "Do · Does ডাক্তার" },
       goal: {
-        en: "Mixed slips: Does he plays, He don't, Do Mina go. Cure each one.",
-        bn: "মিশ্র ভুল: Does he plays, He don't, Do Mina go। প্রতিটি সারান।",
+        en: "Mixed slips: Does he plays, He don't, Do Aisha go. Cure each one.",
+        bn: "মিশ্র ভুল: Does he plays, He don't, Do Aisha go। প্রতিটি সারান।",
       },
       instruction: { en: "What's wrong? Pick the fixed sentence.", bn: "কী ভুল? তারপর ঠিক বাক্যটি বেছে নিন।" },
       rule: {

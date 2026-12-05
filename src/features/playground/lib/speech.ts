@@ -44,7 +44,7 @@ const joinWords = (...parts: string[]): string =>
     .join(" ")
     .replace(/\s+([.,!?])/g, "$1");
 
-/** "Rahim is my cousin." becomes "He is my cousin." Label-mode items keep the original sentence. */
+/** "Abdullah is my cousin." becomes "He is my cousin." Label-mode items keep the original sentence. */
 export const swappedSentence = (item: NameSwapItem): string =>
   item.mode === "label"
     ? item.words.join(" ")

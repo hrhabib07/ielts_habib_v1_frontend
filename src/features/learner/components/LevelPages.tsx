@@ -32,6 +32,7 @@ import {
   startChatMissionFinalTest,
   submitChatMissionFinalTest,
 } from "@/src/lib/api/chatMission";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 const PHOTO_PROMPT_DELAY_MS = 2800;
 const ADDRESS_PROMPT_DELAY_MS = 1600;
@@ -236,6 +237,7 @@ function MapScreen({ ctx, levelId }: { ctx: MissionShellContext; levelId: Playab
         celebrateStepId={celebrateStepId}
         contentSource="built-in"
         backHref="/player"
+        testOutHref={RELEASE_V2_UI_ENABLED ? `/player/level/${levelId}/test-out` : undefined}
       />
       <LearnerProfileHost />
       {addressOpen ? (

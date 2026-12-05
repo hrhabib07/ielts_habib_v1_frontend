@@ -20,8 +20,8 @@ export const STATIVE_STEP: ChatLessonStep = {
       title: { en: "What is a stative Verb?", bn: "Stative Verb কী?" },
       messages: [
         {
-          en: "Mina asks Rafi: “Do you know the answer?” Rafi: “Yes, I know it.” Rafi does not say “I am knowing”.",
-          bn: "মিনা রাফিকে জিজ্ঞেস করল: “তুমি কি উত্তরটা জানো?” Rafi: “Yes, I know it।” Rafi “I am knowing” বলে না।",
+          en: "Aisha asks Abdullah: “Do you know the answer?” Abdullah: “Yes, I know it.” Abdullah does not say “I am knowing”.",
+          bn: "আয়শা আবদুল্লাহকে জিজ্ঞেস করল: “তুমি কি উত্তরটা জানো?” Abdullah: “Yes, I know it।” Abdullah “I am knowing” বলে না।",
         },
         {
           en: "**Stative Verbs** show a **state**: what you know, feel, want, or own. They are not actions you can watch in progress.",
@@ -30,7 +30,7 @@ export const STATIVE_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I know the answer.\nMina wants a new phone.\nWe need more time.",
-          bn: "আমি উত্তরটা জানি।\nমিনা একটি নতুন ফোন চায়।\nআমাদের আরও সময় দরকার।",
+          bn: "আমি উত্তরটা জানি।\nআয়শা একটি নতুন ফোন চায়।\nআমাদের আরও সময় দরকার।",
           glosses: [
             { text: "know", bn: "জানি", focus: true },
             { text: "wants", bn: "চায়", focus: true },
@@ -109,14 +109,14 @@ export const STATIVE_STEP: ChatLessonStep = {
             [
               [{ en: "Thinking", bn: "চিন্তা" }, "know, understand, believe, remember", "I understand the lesson."],
               [{ en: "Feeling", bn: "অনুভূতি" }, "like, love, hate, prefer", "We like English."],
-              [{ en: "Wanting", bn: "চাওয়া" }, "want, need", "Mina wants a new phone."],
+              [{ en: "Wanting", bn: "চাওয়া" }, "want, need", "Aisha wants a new phone."],
               [{ en: "Having", bn: "থাকা" }, "own, have (own)", "My father owns a small shop."],
             ],
           ),
         },
         {
-          en: "One person adds -s as usual: **Mina wants**, **Rafi likes**, **he knows**. Still no -ing.",
-          bn: "একজনের জন্য যথারীতি -s: **Mina wants**, **Rafi likes**, **he knows**। তবুও -ing নেই।",
+          en: "One person adds -s as usual: **Aisha wants**, **Abdullah likes**, **he knows**. Still no -ing.",
+          bn: "একজনের জন্য যথারীতি -s: **Aisha wants**, **Abdullah likes**, **he knows**। তবুও -ing নেই।",
         },
         {
           en: "Note: **have** for owning is a state (I have a bike). **Having breakfast** is an action, so -ing is fine there.",
@@ -132,7 +132,7 @@ export const STATIVE_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-stc-1",
-          prompt: { en: "Mina ___ a new phone.", bn: "মিনা একটি নতুন ফোন চায়: Mina ___ a new phone." },
+          prompt: { en: "Aisha ___ a new phone.", bn: "আয়শা একটি নতুন ফোন চায়: Aisha ___ a new phone." },
           options: options(["wants"], ["is wanting"], ["want"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -141,8 +141,8 @@ export const STATIVE_STEP: ChatLessonStep = {
             bn: "Want অবস্থার Verb। একজনের জন্য তবু -s।",
           },
           explanation: {
-            en: "State Verb, one person: Mina wants.",
-            bn: "অবস্থার Verb, একজন: Mina wants।",
+            en: "State Verb, one person: Aisha wants.",
+            bn: "অবস্থার Verb, একজন: Aisha wants।",
           },
           praise: PRAISE.great,
         },
@@ -183,7 +183,7 @@ export const STATIVE_STEP: ChatLessonStep = {
             ],
             [
               ["I drink tea every morning.", "I am drinking tea now."],
-              ["Mina studies every night.", "Mina is studying now."],
+              ["Aisha studies every night.", "Aisha is studying now."],
               ["They play cricket on Fridays.", "They are playing cricket today."],
             ],
           ),
@@ -218,7 +218,7 @@ export const STATIVE_STEP: ChatLessonStep = {
         },
         {
           id: "q-sth-2",
-          prompt: { en: "Rafi ___ tea right now.", bn: "রাফি এখন চা খাচ্ছে: Rafi ___ tea right now." },
+          prompt: { en: "Abdullah ___ tea right now.", bn: "আবদুল্লাহ এখন চা খাচ্ছে: Abdullah ___ tea right now." },
           options: options(["is drinking"], ["drinks"], ["drink"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -227,8 +227,8 @@ export const STATIVE_STEP: ChatLessonStep = {
             bn: "Right now মানে এখনকার ছবি।",
           },
           explanation: {
-            en: "Right now takes be + -ing: Rafi is drinking.",
-            bn: "Right now-তে be + -ing: Rafi is drinking।",
+            en: "Right now takes be + -ing: Abdullah is drinking.",
+            bn: "Right now-তে be + -ing: Abdullah is drinking।",
           },
           praise: PRAISE.great,
         },
@@ -238,7 +238,7 @@ export const STATIVE_STEP: ChatLessonStep = {
           options: options(
             ["We eat rice every day."],
             ["I am going to school every day."],
-            ["Mina is cooking now."],
+            ["Aisha is cooking now."],
           ),
           englishOptions: true,
           correctOptionId: "b",
@@ -300,9 +300,9 @@ export const STATIVE_STEP: ChatLessonStep = {
           id: "q-str-2",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
-            ["Rafi likes cricket."],
-            ["Rafi is liking cricket."],
-            ["Rafi is playing cricket now."],
+            ["Abdullah likes cricket."],
+            ["Abdullah is liking cricket."],
+            ["Abdullah is playing cricket now."],
           ),
           englishOptions: true,
           correctOptionId: "b",
@@ -311,8 +311,8 @@ export const STATIVE_STEP: ChatLessonStep = {
             bn: "Like অবস্থার Verb।",
           },
           explanation: {
-            en: "Keep the state Verb Simple: Rafi likes cricket.",
-            bn: "অবস্থার Verb Simple রাখুন: Rafi likes cricket।",
+            en: "Keep the state Verb Simple: Abdullah likes cricket.",
+            bn: "অবস্থার Verb Simple রাখুন: Abdullah likes cricket।",
           },
           praise: PRAISE.exactly,
         },

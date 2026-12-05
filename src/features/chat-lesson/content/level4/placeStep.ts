@@ -20,8 +20,8 @@ export const PLACE_STEP: ChatLessonStep = {
       title: { en: "What is a preposition?", bn: "Preposition কী?" },
       messages: [
         {
-          en: "Rafi texts Mina: “I am Dhaka.” Mina: “In Dhaka? From Dhaka? 😄”",
-          bn: "Rafi মিনাকে লিখল: “I am Dhaka।” মিনা: “In Dhaka? From Dhaka? 😄”",
+          en: "Abdullah texts Aisha: “I am Dhaka.” Aisha: “In Dhaka? From Dhaka? 😄”",
+          bn: "Abdullah আয়েশাকে লিখল: “I am Dhaka।” আয়শা: “In Dhaka? From Dhaka? 😄”",
         },
         {
           en: "A **preposition** is a small word that links a Noun to the rest of the sentence. It shows **where**, **when**, or **which way**.",
@@ -29,8 +29,8 @@ export const PLACE_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi lives in Dhaka.\nThe book is on the table.\nMina waits at the bus stop.",
-          bn: "রাফি ঢাকায় থাকে।\nবইটি টেবিলের ওপর আছে।\nমিনা বাস স্টপে অপেক্ষা করে।",
+          en: "Abdullah lives in Dhaka.\nThe book is on the table.\nMina waits at the bus stop.",
+          bn: "আবদুল্লাহ ঢাকায় থাকে।\nবইটি টেবিলের ওপর আছে।\nআয়শা বাস স্টপে অপেক্ষা করে।",
           glosses: [
             { text: "in", bn: "-এ (ভেতরে)", focus: true },
             { text: "on", bn: "ওপরে", focus: true },
@@ -53,13 +53,13 @@ export const PLACE_STEP: ChatLessonStep = {
         {
           id: "q-prep-1",
           prompt: { en: "Which word is a preposition?", bn: "কোন শব্দটি preposition?" },
-          sentence: "Mina waits at the bus stop.",
+          sentence: "Aisha waits at the bus stop.",
           options: options(["waits"], ["at"], ["stop"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: {
-            en: "Find the small word that links Mina's waiting to the place.",
-            bn: "মিনার অপেক্ষাকে জায়গার সঙ্গে জোড়া ছোট শব্দটি খুঁজুন।",
+            en: "Find the small word that links Aisha's waiting to the place.",
+            bn: "আয়েশার অপেক্ষাকে জায়গার সঙ্গে জোড়া ছোট শব্দটি খুঁজুন।",
           },
           explanation: {
             en: "At links the Verb waits to the place bus stop. That is a preposition.",
@@ -137,7 +137,7 @@ export const PLACE_STEP: ChatLessonStep = {
         },
         {
           id: "q-ioa-2",
-          prompt: { en: "Rafi lives ___ Dhaka.", bn: "রাফি ঢাকায় থাকে: Rafi lives ___ Dhaka।" },
+          prompt: { en: "Abdullah lives ___ Dhaka.", bn: "আবদুল্লাহ ঢাকায় থাকে: Abdullah lives ___ Dhaka।" },
           options: options(["on"], ["at"], ["in"]),
           englishOptions: true,
           correctOptionId: "c",
@@ -157,8 +157,8 @@ export const PLACE_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi flies his kite on the roof.\nMina waits at the bus stop.\nThe students sit in the classroom.\nRickshaws run on the road.",
-          bn: "রাফি ছাদে ঘুড়ি ওড়ায়।\nমিনা বাস স্টপে অপেক্ষা করে।\nশিক্ষার্থীরা শ্রেণিকক্ষে বসে।\nরিকশা রাস্তায় চলে।",
+          en: "Abdullah flies his kite on the roof.\nMina waits at the bus stop.\nThe students sit in the classroom.\nRickshaws run on the road.",
+          bn: "আবদুল্লাহ ছাদে ঘুড়ি ওড়ায়।\nআয়শা বাস স্টপে অপেক্ষা করে।\nশিক্ষার্থীরা শ্রেণিকক্ষে বসে।\nরিকশা রাস্তায় চলে।",
           glosses: [
             { text: "roof", bn: "ছাদ" },
             { text: "bus stop", bn: "বাস স্টপ" },
@@ -190,7 +190,7 @@ export const PLACE_STEP: ChatLessonStep = {
         },
         {
           id: "q-bdp-2",
-          prompt: { en: "Rafi waits ___ the bus stop.", bn: "রাফি বাস স্টপে অপেক্ষা করছে: Rafi waits ___ the bus stop।" },
+          prompt: { en: "Abdullah waits ___ the bus stop.", bn: "আবদুল্লাহ বাস স্টপে অপেক্ষা করছে: Abdullah waits ___ the bus stop।" },
           options: options(["in"], ["on"], ["at"]),
           englishOptions: true,
           correctOptionId: "c",
@@ -222,8 +222,8 @@ export const PLACE_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-plr-1",
-          prompt: { en: "Pick the English for: মিনা ছাদে আছে।", bn: "ইংরেজি বেছে নিন: মিনা ছাদে আছে।" },
-          options: options(["Mina is in the roof."], ["Mina is on the roof."], ["Mina is at the roof."]),
+          prompt: { en: "Pick the English for: আয়শা ছাদে আছে।", bn: "ইংরেজি বেছে নিন: আয়শা ছাদে আছে।" },
+          options: options(["Aisha is in the roof."], ["Aisha is on the roof."], ["Aisha is at the roof."]),
           englishOptions: true,
           correctOptionId: "b",
           hint: { en: "Bangla ছাদে hides the word. Is the roof a surface or a room?", bn: "বাংলা ছাদে-তে শব্দটি লুকিয়ে আছে। ছাদ কি তল, নাকি ঘর?" },
@@ -232,7 +232,7 @@ export const PLACE_STEP: ChatLessonStep = {
         },
         {
           id: "q-plr-2",
-          prompt: { en: "It is Friday. Mina rests ___ home.", bn: "আজ শুক্রবার। মিনা বাসায় বিশ্রাম নিচ্ছে: Mina rests ___ home।" },
+          prompt: { en: "It is Friday. Aisha rests ___ home.", bn: "আজ শুক্রবার। আয়শা বাসায় বিশ্রাম নিচ্ছে: Aisha rests ___ home।" },
           options: options(["at"], ["in"], ["on"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -245,7 +245,7 @@ export const PLACE_STEP: ChatLessonStep = {
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
             ["My grandparents live in Bangladesh."],
-            ["Rafi waits in the bus stop."],
+            ["Abdullah waits in the bus stop."],
             ["The phone is on the table."],
           ),
           englishOptions: true,

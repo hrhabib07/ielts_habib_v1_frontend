@@ -20,8 +20,8 @@ export const DO_DOES_STEP: ChatLessonStep = {
       title: { en: "Ask with Do", bn: "Do দিয়ে প্রশ্ন" },
       messages: [
         {
-          en: "Rafi asks Mina: “You play cricket?” Mina: “In English, start with **Do**: Do you play cricket?”",
-          bn: "রাফি মিনাকে জিজ্ঞেস করল: “You play cricket?” মিনা: “ইংরেজিতে **Do** দিয়ে শুরু করো: Do you play cricket?”",
+          en: "Abdullah asks Aisha: “You play cricket?” Aisha: “In English, start with **Do**: Do you play cricket?”",
+          bn: "আবদুল্লাহ আয়েশাকে জিজ্ঞেস করল: “You play cricket?” আয়শা: “ইংরেজিতে **Do** দিয়ে শুরু করো: Do you play cricket?”",
         },
         {
           en: "For **I, you, we, they**, make a Present Simple question with **Do** at the start.",
@@ -110,8 +110,8 @@ export const DO_DOES_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi plays cricket.\nDoes Rafi play cricket?\nMina goes to school.\nDoes Mina go to school?",
-          bn: "রাফি ক্রিকেট খেলে।\nরাফি কি ক্রিকেট খেলে?\nমিনা স্কুলে যায়।\nমিনা কি স্কুলে যায়?",
+          en: "Abdullah plays cricket.\nDoes Abdullah play cricket?\nMina goes to school.\nDoes Aisha go to school?",
+          bn: "আবদুল্লাহ ক্রিকেট খেলে।\nআবদুল্লাহ কি ক্রিকেট খেলে?\nআয়শা স্কুলে যায়।\nআয়শা কি স্কুলে যায়?",
           glosses: [
             { text: "plays", bn: "খেলে", focus: true },
             { text: "Does", bn: "(প্রশ্নের সাহায্যকারী)", focus: true },
@@ -121,8 +121,8 @@ export const DO_DOES_STEP: ChatLessonStep = {
           ],
         },
         {
-          en: "The -s moves to **Does**. So it is **Does Rafi play**, not Does Rafi plays.",
-          bn: "-s চলে যায় **Does**-এ। তাই **Does Rafi play**, Does Rafi plays নয়।",
+          en: "The -s moves to **Does**. So it is **Does Abdullah play**, not Does Abdullah plays.",
+          bn: "-s চলে যায় **Does**-এ। তাই **Does Abdullah play**, Does Abdullah plays নয়।",
         },
         {
           variant: "remember",
@@ -134,23 +134,23 @@ export const DO_DOES_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-dz-1",
-          prompt: { en: "___ Mina study English every night?", bn: "মিনা কি প্রতি রাতে ইংরেজি পড়ে: ___ Mina study English?" },
+          prompt: { en: "___ Aisha study English every night?", bn: "আয়শা কি প্রতি রাতে ইংরেজি পড়ে: ___ Aisha study English?" },
           options: options(["Do"], ["Does"], ["Is"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: {
-            en: "Mina is one person.",
-            bn: "মিনা একজন।",
+            en: "Aisha is one person.",
+            bn: "আয়শা একজন।",
           },
           explanation: {
-            en: "One person takes Does: Does Mina study?",
-            bn: "একজনের জন্য Does: Does Mina study?",
+            en: "One person takes Does: Does Aisha study?",
+            bn: "একজনের জন্য Does: Does Aisha study?",
           },
           praise: PRAISE.great,
         },
         {
           id: "q-dz-2",
-          prompt: { en: "Does Rafi ___ cricket?", bn: "রাফি কি ক্রিকেট খেলে: Does Rafi ___ cricket?" },
+          prompt: { en: "Does Abdullah ___ cricket?", bn: "আবদুল্লাহ কি ক্রিকেট খেলে: Does Abdullah ___ cricket?" },
           options: options(["play"], ["plays"], ["played"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -159,8 +159,8 @@ export const DO_DOES_STEP: ChatLessonStep = {
             bn: "Does ইতিমধ্যে -s বহন করছে। Verb-এর জন্য কোন রূপ বাকি?",
           },
           explanation: {
-            en: "After Does the Verb stays plain: Does Rafi play?",
-            bn: "Does-এর পরে Verb সাধারণ থাকে: Does Rafi play?",
+            en: "After Does the Verb stays plain: Does Abdullah play?",
+            bn: "Does-এর পরে Verb সাধারণ থাকে: Does Abdullah play?",
           },
           praise: PRAISE.wellDone,
         },
@@ -177,7 +177,7 @@ export const DO_DOES_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "I don't eat fish.\nThey don't play cricket.\nRafi doesn't eat fish.\nMina doesn't like tea.",
-          bn: "আমি মাছ খাই না।\nতারা ক্রিকেট খেলে না।\nরাফি মাছ খায় না।\nমিনা চা পছন্দ করে না।",
+          bn: "আমি মাছ খাই না।\nতারা ক্রিকেট খেলে না।\nআবদুল্লাহ মাছ খায় না।\nআয়শা চা পছন্দ করে না।",
           glosses: [
             { text: "don't", bn: "(না) I, you, we, they-এর জন্য", focus: true },
             { text: "doesn't", bn: "(না) he, she, it-এর জন্য", focus: true },
@@ -199,17 +199,17 @@ export const DO_DOES_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-dn-1",
-          prompt: { en: "Rafi ___ eat fish.", bn: "রাফি মাছ খায় না: Rafi ___ eat fish." },
+          prompt: { en: "Abdullah ___ eat fish.", bn: "আবদুল্লাহ মাছ খায় না: Abdullah ___ eat fish." },
           options: options(["don't"], ["doesn't"], ["isn't"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: {
-            en: "Rafi is one person. Pick the helper for one person.",
-            bn: "রাফি একজন। একজনের সাহায্যকারী বেছে নিন।",
+            en: "Abdullah is one person. Pick the helper for one person.",
+            bn: "আবদুল্লাহ একজন। একজনের সাহায্যকারী বেছে নিন।",
           },
           explanation: {
-            en: "One person takes doesn't: Rafi doesn't eat.",
-            bn: "একজনের জন্য doesn't: Rafi doesn't eat।",
+            en: "One person takes doesn't: Abdullah doesn't eat.",
+            bn: "একজনের জন্য doesn't: Abdullah doesn't eat।",
           },
           praise: PRAISE.correct,
         },
@@ -217,9 +217,9 @@ export const DO_DOES_STEP: ChatLessonStep = {
           id: "q-dn-2",
           prompt: { en: "Which sentence is correct?", bn: "কোন বাক্যটি সঠিক?" },
           options: options(
-            ["Mina doesn't likes tea."],
-            ["Mina doesn't like tea."],
-            ["Mina don't like tea."],
+            ["Aisha doesn't likes tea."],
+            ["Aisha doesn't like tea."],
+            ["Aisha don't like tea."],
           ),
           englishOptions: true,
           correctOptionId: "b",
@@ -228,8 +228,8 @@ export const DO_DOES_STEP: ChatLessonStep = {
             bn: "দুটি জিনিস দেখুন: সঠিক সাহায্যকারী, আর তার পরে সাধারণ Verb।",
           },
           explanation: {
-            en: "Mina is one person, so doesn't. The Verb stays plain: like.",
-            bn: "মিনা একজন, তাই doesn't। Verb সাধারণ থাকে: like।",
+            en: "Aisha is one person, so doesn't. The Verb stays plain: like.",
+            bn: "আয়শা একজন, তাই doesn't। Verb সাধারণ থাকে: like।",
           },
           praise: PRAISE.great,
         },
@@ -253,21 +253,21 @@ export const DO_DOES_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-dr-1",
-          prompt: { en: "Pick the English for: রাফি কি প্রতিদিন স্কুলে যায়?", bn: "ইংরেজি বেছে নিন: রাফি কি প্রতিদিন স্কুলে যায়?" },
+          prompt: { en: "Pick the English for: আবদুল্লাহ কি প্রতিদিন স্কুলে যায়?", bn: "ইংরেজি বেছে নিন: আবদুল্লাহ কি প্রতিদিন স্কুলে যায়?" },
           options: options(
-            ["Do Rafi go to school every day?"],
-            ["Does Rafi goes to school every day?"],
-            ["Does Rafi go to school every day?"],
+            ["Do Abdullah go to school every day?"],
+            ["Does Abdullah goes to school every day?"],
+            ["Does Abdullah go to school every day?"],
           ),
           englishOptions: true,
           correctOptionId: "c",
           hint: {
-            en: "Rafi is one person. And the Verb after Does stays plain.",
-            bn: "রাফি একজন। আর Does-এর পরে Verb সাধারণ থাকে।",
+            en: "Abdullah is one person. And the Verb after Does stays plain.",
+            bn: "আবদুল্লাহ একজন। আর Does-এর পরে Verb সাধারণ থাকে।",
           },
           explanation: {
-            en: "Does + Rafi + plain Verb: Does Rafi go?",
-            bn: "Does + Rafi + সাধারণ Verb: Does Rafi go?",
+            en: "Does + Abdullah + plain Verb: Does Abdullah go?",
+            bn: "Does + Abdullah + সাধারণ Verb: Does Abdullah go?",
           },
           praise: PRAISE.great,
         },

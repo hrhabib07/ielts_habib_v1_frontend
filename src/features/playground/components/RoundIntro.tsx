@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, type ReactNode } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
@@ -76,7 +76,7 @@ function AskFirstDemo({ step }: { step: number }) {
       </div>
       <div className="flex justify-center gap-2">
         <DemoChip tone={step >= 3 ? "subject" : "idle"} hand={step === 2}>
-          Rafi
+          Abdullah
         </DemoChip>
         <DemoChip tone="idle">plays</DemoChip>
         <DemoChip tone="idle">cricket.</DemoChip>
@@ -228,10 +228,10 @@ type DemoScript = {
 };
 
 const SCRIPTS: Partial<Record<SessionRound["kind"], DemoScript>> = {
-  "group-chat": { top: "Rafi: “I am at the bus stop.”", chips: ["First", "Second", "Third"], picks: [0] },
-  "name-swap": { top: "Rahim is my cousin.", chips: ["He", "She", "It", "They"], picks: [0] },
+  "group-chat": { top: "Abdullah: “I am at the bus stop.”", chips: ["First", "Second", "Third"], picks: [0] },
+  "name-swap": { top: "Abdullah is my cousin.", chips: ["He", "She", "It", "They"], picks: [0] },
   "respect-trap": { top: "দাদা, আপনি কেমন আছেন?", topBangla: true, chips: ["You", "He", "She", "They"], picks: [0] },
-  "team-up": { top: "Rafi and I", chips: ["First", "Second", "Third", "We", "You", "They"], picks: [0, 3] },
+  "team-up": { top: "Abdullah and I", chips: ["First", "Second", "Third", "We", "You", "They"], picks: [0, 3] },
   "six-box": { top: "The children", chips: ["Singular · Third", "Plural · Third", "Plural · First"], picks: [1] },
   "code-lock": { chips: ["The keys", "on the table", "are mine.", "Plural", "Third"], picks: [0, 1, 3, 4] },
   "code-pick": { top: "She", chips: ["Singular · First", "Singular · Third", "Plural · Third"], picks: [1] },
@@ -246,12 +246,12 @@ const SCRIPTS: Partial<Record<SessionRound["kind"], DemoScript>> = {
   },
   "bin-extra": { top: "আমরা ঘর পরিষ্কার করি।", topBangla: true, chips: ["We", "do", "clean", "the room."], picks: [1], fill: { 1: "🗑️" } },
   "action-camera": { top: "🏏", chips: ["We", "___", "cricket."], picks: [1], fill: { 1: "play" } },
-  "pass-ball": { chips: ["What?", "Whom?", "Rafi", "kicks", "the ball."], picks: [0, 4] },
+  "pass-ball": { chips: ["What?", "Whom?", "Abdullah", "kicks", "the ball."], picks: [0, 4] },
   "object-place": { top: "We play in the park.", chips: ["Object", "Place"], picks: [1] },
   "mirror-words": {
     top: "রাফি আমাকে সাহায্য করে।",
     topBangla: true,
-    chips: ["Rafi helps", "___", "I", "me", "my"],
+    chips: ["Abdullah helps", "___", "I", "me", "my"],
     picks: [3],
     fill: { 1: "me" },
   },

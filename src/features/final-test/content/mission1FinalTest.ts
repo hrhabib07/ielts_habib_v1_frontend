@@ -47,11 +47,11 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: { en: "Which sentence has a Compound Subject?", bn: "কোন বাক্যে Compound Subject আছে?" },
     options: [
       o("My uncle sells rice.", "আমার চাচা চাল বিক্রি করেন।"),
-      o("Sadia and her cousin study together.", "সাদিয়া এবং তার কাজিন একসাথে পড়ে।"),
+      o("Maryam and her cousin study together.", "মারিয়াম এবং তার কাজিন একসাথে পড়ে।"),
       o("The shop opens early.", "দোকান তাড়াতাড়ি খোলে।"),
       o("We help our parents.", "আমরা আমাদের বাবা-মাকে সাহায্য করি।"),
     ],
-    answer: "Sadia and her cousin study together.",
+    answer: "Maryam and her cousin study together.",
     why: { en: "Two people are joined with and to make one Subject.", bn: "and দিয়ে দুজন মিলে একটি Subject তৈরি করেছে।" },
   },
   {
@@ -76,7 +76,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: { en: "Type the complete Subject of this sentence.", bn: "এই বাক্যের পুরো Subject-টি লিখুন।" },
     sentence: "My grandmother and my aunt cook lunch.",
     answer: "My grandmother and my aunt",
-    why: { en: "Both people together are the Subject.", bn: "দুজন মিলেই Subject।" },
+    accepted: ["My grandmother and my aunt"],why: { en: "Both people together are the Subject.", bn: "দুজন মিলেই Subject।" },
   },
   {
     id: "b1",
@@ -112,7 +112,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     kind: "type",
     prompt: { en: "Type the Plural of “woman”.", bn: "“woman”-এর Plural লিখুন।" },
     answer: "women",
-    why: { en: "Woman becomes women. It is a special Plural.", bn: "Woman থেকে women। এটি বিশেষ Plural।" },
+    accepted: ["women"],why: { en: "Woman becomes women. It is a special Plural.", bn: "Woman থেকে women। এটি বিশেষ Plural।" },
   },
   {
     id: "b4",
@@ -190,7 +190,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     id: "c4",
     section: "person",
     kind: "choice",
-    prompt: { en: "Which Person is the Subject “Nadia and you”?", bn: "“Nadia and you” Subject-টি কোন Person?" },
+    prompt: { en: "Which Person is the Subject “Fatima and you”?", bn: "“Fatima and you” Subject-টি কোন Person?" },
     options: [
       o("First Person", "উত্তম পুরুষ (I / we)"),
       o("Second Person", "মধ্যম পুরুষ (you)"),
@@ -205,12 +205,12 @@ const QUESTIONS: FinalTestQuestion[] = [
     kind: "choice",
     prompt: { en: "Which Subject is First Person?", bn: "কোন Subject-টি First Person?" },
     options: [
-      o("You and Rafi", "তুমি এবং রাফি"),
-      o("Rafi and his brother", "রাফি এবং তার ভাই"),
-      o("Rafi and I", "রাফি এবং আমি"),
+      o("You and Abdullah", "তুমি এবং আবদুল্লাহ"),
+      o("Abdullah and his brother", "আবদুল্লাহ এবং তার ভাই"),
+      o("Abdullah and I", "আবদুল্লাহ এবং আমি"),
       o("They", "তারা"),
     ],
-    answer: "Rafi and I",
+    answer: "Abdullah and I",
     why: { en: "I is inside, so First Person.", bn: "ভেতরে I আছে, তাই First Person।" },
   },
   {
@@ -341,16 +341,16 @@ const QUESTIONS: FinalTestQuestion[] = [
     id: "e5",
     section: "verb",
     kind: "choice",
-    prompt: WHICH_CORRECT,
+    prompt: { en: "Which sentence is the natural simple sentence?", bn: "কোন বাক্যটি স্বাভাবিক সরল বাক্য?" },
     sourceBn: "আমরা ঘর পরিষ্কার করি।",
     options: [
-      o("We do clean the room."),
-      o("We clean the room."),
       o("We clean do the room."),
+      o("We clean the room."),
       o("We the room clean."),
+      o("Clean we the room."),
     ],
     answer: "We clean the room.",
-    why: { en: "পরিষ্কার করা = clean. No extra do.", bn: "পরিষ্কার করা = clean। বাড়তি do নয়।" },
+    why: { en: "পরিষ্কার করা = clean. Subject + Verb + Object. No extra do.", bn: "পরিষ্কার করা = clean। Subject + Verb + Object। বাড়তি do নয়।" },
   },
   {
     id: "e6",
@@ -371,15 +371,15 @@ const QUESTIONS: FinalTestQuestion[] = [
     section: "object",
     kind: "choice",
     prompt: { en: "What is the complete Object?", bn: "পুরো Object কোনটি?" },
-    sentence: "Rafi buys fresh vegetables.",
+    sentence: "Abdullah buys fresh vegetables.",
     options: [
       o("vegetables", "সবজি"),
       o("fresh vegetables", "তাজা সবজি"),
-      o("Rafi", "রাফি"),
+      o("Abdullah", "আবদুল্লাহ"),
       o("buys", "কেনে"),
     ],
     answer: "fresh vegetables",
-    why: { en: "What does Rafi buy? Fresh vegetables, all the words.", bn: "রাফি কী কেনে? তাজা সবজি, সব শব্দ মিলিয়ে।" },
+    why: { en: "What does Abdullah buy? Fresh vegetables, all the words.", bn: "আবদুল্লাহ কী কেনে? তাজা সবজি, সব শব্দ মিলিয়ে।" },
   },
   {
     id: "f2",
@@ -401,8 +401,8 @@ const QUESTIONS: FinalTestQuestion[] = [
     section: "object",
     kind: "choice",
     prompt: {
-      en: "Fill in the blank: Mina's grandmother lives in Rajshahi. Mina calls ___ every day.",
-      bn: "শূন্যস্থান পূরণ করুন: Mina's grandmother lives in Rajshahi. Mina calls ___ every day.",
+      en: "Fill in the blank: Aisha's grandmother lives in Rajshahi. Aisha calls ___ every day.",
+      bn: "শূন্যস্থান পূরণ করুন: Aisha's grandmother lives in Rajshahi. Aisha calls ___ every day.",
     },
     options: [
       o("she", "সে (Subject রূপ)"),
@@ -513,7 +513,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE_IT,
     sourceBn: "আমরা প্রতিদিন পানি পান করি।",
     answer: "We drink water every day.",
-    accepted: ["Every day, we drink water."],
+    accepted: ["We drink water every day.", "We drink water every day", "Every day, we drink water.", "Every day we drink water.", "Every day we drink water"],
     why: { en: "Subject + Verb + Object + Time.", bn: "Subject + Verb + Object + Time।" },
   },
   {
@@ -523,7 +523,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE_IT,
     sourceBn: "আমি ক্লাসের পর আমার বন্ধুকে সাহায্য করি।",
     answer: "I help my friend after class.",
-    accepted: ["After class, I help my friend."],
+    accepted: ["I help my friend after class.", "I help my friend after class", "After class, I help my friend.", "After class I help my friend.", "After class I help my friend"],
     why: { en: "সাহায্য করা = help, with no do. The Object comes after the Verb.", bn: "সাহায্য করা = help, do ছাড়া। Object বসে Verb-এর পরে।" },
   },
   {
@@ -577,8 +577,8 @@ export const MISSION_1_FINAL_TEST: FinalTest = {
   id: "level-1-final-test",
   title: { en: "Mission 1 Final Test", bn: "মিশন 1 ফাইনাল টেস্ট" },
   minutes: 15,
-  /** 6 out of 10. Friendly for Level 1 learners. */
-  passMark: 0.6,
+  /** 7 out of 10. Same pass rule as Levels 2-10. */
+  passMark: 0.7,
   /** Each official try draws 10 from the pool below, balanced across topics. */
   questionsPerAttempt: 10,
   /** Up to 3 official tries with different questions. Soft unlock after the first submit. */

@@ -385,5 +385,5 @@ export async function downloadAdminIssuedCertificate(certificateId: string): Pro
   );
 }
 
-export const SAMPLE_CERTIFICATE_ID = "GML-CERT-FE-2026-XXXXXX";
+export const SAMPLE_CERTIFICATE_ID = "GML-CERT-BE-2026-XXXXXX";
 export const SAMPLE_LEARNER_ID = "GML-2026-XXXXXX";

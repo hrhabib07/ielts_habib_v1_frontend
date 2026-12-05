@@ -1,6 +1,6 @@
 export const CERTIFICATE_SIGNER_NAME = "MD HABIBUR RAHMAN";
-export const CERTIFICATE_SIGNER_TITLE = "Founder & Program Director";
-export const CERTIFICATE_SIGNER_ORG = "Gamlish";
+export const CERTIFICATE_SIGNER_TITLE = "Founder & English Trainer";
+export const CERTIFICATE_SIGNER_ORG = "GAMLISH - The Game of English";
 
 export interface CertificatePerformanceView {
   completionResult: string;
@@ -36,6 +36,6 @@ export function buildLinkedInCertificateText(input: {
     `Verified Gamlish Learner ID: ${input.gamlishLearnerId}`,
     `Verify my certificate: ${input.verifyUrl}`,
     "",
-    "#Gamlish #EnglishLearning #FundamentalEnglish",
+    "#Gamlish #EnglishLearning #BasicEnglish",
   ].join("\n");
 }

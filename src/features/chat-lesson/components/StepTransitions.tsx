@@ -17,6 +17,7 @@ import {
 import type { ChatLessonStep } from "@/src/features/chat-lesson/types";
 import { useLearner } from "@/src/features/learner/LearnerContext";
 import { addressed } from "@/src/features/learner/lib/personalize";
+import { SessionSummaryCard } from "@/src/features/habit/components/SessionSummaryCard";
 import { cn } from "@/lib/utils";
 
 const SPLASH_MS = 1600;
@@ -310,6 +311,9 @@ export function StepCompleteScreen({
         <p className={cn(EN_FACE, "mt-3 text-xs font-semibold text-slate-400")}>
           {formatPoints(score)} / {max}
         </p>
+        <div className="mx-auto mt-4 w-full max-w-sm text-left">
+          <SessionSummaryCard />
+        </div>
       </div>
 
       <motion.div

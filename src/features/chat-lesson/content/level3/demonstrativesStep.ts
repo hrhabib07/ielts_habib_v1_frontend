@@ -20,8 +20,8 @@ export const DEMONSTRATIVES_STEP: ChatLessonStep = {
       title: { en: "Near or far?", bn: "কাছে নাকি দূরে?" },
       messages: [
         {
-          en: "Rafi holds a book and points at a rickshaw far away: “**This** book is mine. **That** rickshaw is my uncle's.”",
-          bn: "Rafi হাতে একটি বই ধরে আছে আর দূরের একটি রিকশা দেখাচ্ছে: “**This** book is mine। **That** rickshaw is my uncle's।”",
+          en: "Abdullah holds a book and points at a rickshaw far away: “**This** book is mine. **That** rickshaw is my uncle's.”",
+          bn: "Abdullah হাতে একটি বই ধরে আছে আর দূরের একটি রিকশা দেখাচ্ছে: “**This** book is mine। **That** rickshaw is my uncle's।”",
         },
         {
           en: "**This** is for something **near** you. **That** is for something **far** from you.",
@@ -46,7 +46,10 @@ export const DEMONSTRATIVES_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-near-1",
-          prompt: { en: "Rafi holds a book. “___ book is mine.”", bn: "Rafi হাতে একটি বই ধরে আছে। “___ book is mine।”" },
+          prompt: {
+            en: "Abdullah holds a book in his hand. He can touch it. “___ book is mine.”",
+            bn: "Abdullah হাতে একটি বই ধরে আছে। তিনি ছুঁতে পারেন। “___ book is mine।”",
+          },
           options: options(["This"], ["That"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -56,7 +59,7 @@ export const DEMONSTRATIVES_STEP: ChatLessonStep = {
         },
         {
           id: "q-near-2",
-          prompt: { en: "Mina points at a bus across the road. “___ bus is late.”", bn: "মিনা রাস্তার ওপারের একটি বাস দেখাচ্ছে। “___ bus is late।”" },
+          prompt: { en: "Aisha points at a bus across the road. “___ bus is late.”", bn: "আয়শা রাস্তার ওপারের একটি বাস দেখাচ্ছে। “___ bus is late।”" },
           options: options(["This"], ["That"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -109,7 +112,7 @@ export const DEMONSTRATIVES_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-many-1",
-          prompt: { en: "Rafi holds mangoes. “___ mangoes are sweet.”", bn: "Rafi আম ধরে আছে। “___ mangoes are sweet।”" },
+          prompt: { en: "Abdullah holds mangoes. “___ mangoes are sweet.”", bn: "Abdullah আম ধরে আছে। “___ mangoes are sweet।”" },
           options: options(["This"], ["These"], ["That"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -119,7 +122,7 @@ export const DEMONSTRATIVES_STEP: ChatLessonStep = {
         },
         {
           id: "q-many-2",
-          prompt: { en: "Mina points at two far rickshaws. “___ rickshaws are red.”", bn: "মিনা দূরের দুটি রিকশা দেখাচ্ছে। “___ rickshaws are red।”" },
+          prompt: { en: "Aisha points at two far rickshaws. “___ rickshaws are red.”", bn: "আয়শা দূরের দুটি রিকশা দেখাচ্ছে। “___ rickshaws are red।”" },
           options: options(["That"], ["These"], ["Those"]),
           englishOptions: true,
           correctOptionId: "c",
@@ -144,30 +147,30 @@ export const DEMONSTRATIVES_STEP: ChatLessonStep = {
       title: { en: "This + Noun, or on its own", bn: "This + Noun, বা একা" },
       messages: [
         {
-          en: "Demonstratives sit before a Noun: **this book**, **those boys**. They can also stand alone: “**This is Rafi.**”",
-          bn: "Demonstrative Noun-এর আগে বসে: **this book**, **those boys**। একাও বসতে পারে: “**This is Rafi।**”",
+          en: "Demonstratives sit before a Noun: **this book**, **those boys**. They can also stand alone: “**This is Abdullah.**”",
+          bn: "Demonstrative Noun-এর আগে বসে: **this book**, **those boys**। একাও বসতে পারে: “**This is Abdullah।**”",
         },
         {
           variant: "example",
-          en: "This is my friend Rafi.\nThose are my books.\nThat boy is my cousin.",
-          bn: "This is my friend Rafi.\nThose are my books.\nThat boy is my cousin.",
+          en: "This is my friend Abdullah.\nThose are my books.\nThat boy is my cousin.",
+          bn: "This is my friend Abdullah.\nThose are my books.\nThat boy is my cousin.",
         },
         {
           variant: "remember",
-          en: "Meeting someone? Say: This is Rafi. Many things? Say: These are my books.",
-          bn: "কারও সঙ্গে পরিচয় করাচ্ছেন? বলুন: This is Rafi। অনেক জিনিস? বলুন: These are my books।",
+          en: "Meeting someone? Say: This is Abdullah. Many things? Say: These are my books.",
+          bn: "কারও সঙ্গে পরিচয় করাচ্ছেন? বলুন: This is Abdullah। অনেক জিনিস? বলুন: These are my books।",
         },
         LETS_TEST,
       ],
       questions: [
         {
           id: "q-dnoun-1",
-          prompt: { en: "Mina introduces Rafi: “___ is my friend Rafi.”", bn: "মিনা Rafi-র সঙ্গে পরিচয় করাচ্ছে: “___ is my friend Rafi।”" },
+          prompt: { en: "Aisha introduces Abdullah: “___ is my friend Abdullah.”", bn: "আয়শা Abdullah-র সঙ্গে পরিচয় করাচ্ছে: “___ is my friend Abdullah।”" },
           options: options(["This"], ["These"], ["Those"]),
           englishOptions: true,
           correctOptionId: "a",
           hint: { en: "One person, standing right next to her.", bn: "একজন মানুষ, ঠিক তার পাশে।" },
-          explanation: { en: "One near person: This is Rafi.", bn: "একজন কাছের মানুষ: This is Rafi।" },
+          explanation: { en: "One near person: This is Abdullah.", bn: "একজন কাছের মানুষ: This is Abdullah।" },
           praise: PRAISE.correct,
         },
         {
@@ -229,7 +232,7 @@ export const DEMONSTRATIVES_STEP: ChatLessonStep = {
         },
         {
           id: "q-bn-3",
-          prompt: { en: "Rafi says: ওই ছেলেরা ক্রিকেট খেলে। Pick the English.", bn: "Rafi বলে: ওই ছেলেরা ক্রিকেট খেলে। ইংরেজি বেছে নিন।" },
+          prompt: { en: "Abdullah says: ওই ছেলেরা ক্রিকেট খেলে। Pick the English.", bn: "Abdullah বলে: ওই ছেলেরা ক্রিকেট খেলে। ইংরেজি বেছে নিন।" },
           options: options(["That boys play cricket."], ["Those boys play cricket."], ["These boys play cricket."]),
           englishOptions: true,
           correctOptionId: "b",
@@ -265,7 +268,7 @@ export const DEMONSTRATIVES_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-demo-rev-1",
-          prompt: { en: "Mina holds two pens. “___ pens are new.”", bn: "মিনা দুটি কলম ধরে আছে। “___ pens are new।”" },
+          prompt: { en: "Aisha holds two pens. “___ pens are new.”", bn: "আয়শা দুটি কলম ধরে আছে। “___ pens are new।”" },
           options: options(["This"], ["These"], ["Those"]),
           englishOptions: true,
           correctOptionId: "b",

@@ -53,30 +53,30 @@ function sort(id: string, words: readonly string[], focus: number, answer: Kind,
 }
 
 const KIT_SORT: NameSwapItem[] = [
-  sort("rafi-playing", ["Rafi", "is playing", "cricket", "now."], 1, "Present Continuous", "রাফি এখন ক্রিকেট খেলছে।"),
-  sort("mina-was-cooking", ["Mina", "was cooking", "rice", "at", "eight."], 1, "Past Continuous", "আটটায় মিনা ভাত রান্না করছিল।"),
+  sort("Abdullah-playing", ["Abdullah", "is playing", "cricket", "now."], 1, "Present Continuous", "আবদুল্লাহ এখন ক্রিকেট খেলছে।"),
+  sort("Aisha-was-cooking", ["Aisha", "was cooking", "rice", "at", "eight."], 1, "Past Continuous", "আটটায় আয়শা ভাত রান্না করছিল।"),
   sort("tomorrow-studying", ["At nine tomorrow,", "I", "will be studying", "English."], 2, "Future Continuous", "আগামীকাল নয়টায় আমি ইংরেজি পড়তে থাকব।"),
   sort("i-know", ["I", "know", "the", "answer."], 1, "Stative (Simple)", "আমি উত্তরটা জানি।"),
   sort("we-waiting", ["We", "are waiting", "for", "the", "bus."], 1, "Present Continuous", "আমরা বাসের জন্য অপেক্ষা করছি।"),
   sort("we-watching", ["We", "were watching", "TV", "last", "night."], 1, "Past Continuous", "গত রাতে আমরা টিভি দেখছিলাম।"),
   sort("flying-sylhet", ["This time next week,", "we", "will be flying", "to", "Sylhet."], 2, "Future Continuous", "আগামী সপ্তাহে এই সময়ে আমরা সিলেটের পথে উড়ে যাব।"),
-  sort("mina-wants", ["Mina", "wants", "a", "new", "phone."], 1, "Stative (Simple)", "মিনা একটি নতুন ফোন চায়।"),
+  sort("Aisha-wants", ["Aisha", "wants", "a", "new", "phone."], 1, "Stative (Simple)", "আয়শা একটি নতুন ফোন চায়।"),
   sort("i-studying", ["I", "am studying", "English", "at", "the", "moment."], 1, "Present Continuous", "আমি এই মুহূর্তে ইংরেজি পড়ছি।"),
-  sort("i-sleeping", ["I", "was sleeping", "when", "Rafi", "called."], 1, "Past Continuous", "রাফি যখন ফোন করল আমি ঘুমাচ্ছিলাম।"),
-  sort("rafi-sleeping", ["Rafi", "will be sleeping", "at", "midnight."], 1, "Future Continuous", "মধ্যরাতে রাফি ঘুমিয়ে থাকবে।"),
+  sort("i-sleeping", ["I", "was sleeping", "when", "Abdullah", "called."], 1, "Past Continuous", "আবদুল্লাহ যখন ফোন করল আমি ঘুমাচ্ছিলাম।"),
+  sort("Abdullah-sleeping", ["Abdullah", "will be sleeping", "at", "midnight."], 1, "Future Continuous", "মধ্যরাতে আবদুল্লাহ ঘুমিয়ে থাকবে।"),
   sort("we-need", ["We", "need", "more", "time."], 1, "Stative (Simple)", "আমাদের আরও সময় দরকার।"),
   sort("they-walking", ["They", "are walking", "to", "school", "today."], 1, "Present Continuous", "তারা আজ হেঁটে স্কুলে যাচ্ছে।"),
   sort("boys-playing", ["The", "boys", "were playing", "when", "it", "rained."], 2, "Past Continuous", "বৃষ্টির সময় ছেলেরা খেলছিল।"),
   sort("father-working", ["My", "father", "will be working", "in", "the", "office", "at", "ten."], 2, "Future Continuous", "দশটায় আমার বাবা অফিসে কাজ করতে থাকবেন।"),
   sort("they-like", ["They", "like", "cricket."], 1, "Stative (Simple)", "তারা ক্রিকেট পছন্দ করে।"),
-  sort("rafi-believes", ["Rafi", "believes", "in", "hard", "work."], 1, "Stative (Simple)", "রাফি পরিশ্রমে বিশ্বাস করে।"),
+  sort("Abdullah-believes", ["Abdullah", "believes", "in", "hard", "work."], 1, "Stative (Simple)", "আবদুল্লাহ পরিশ্রমে বিশ্বাস করে।"),
 ];
 
 const KIT_FIX: DoctorItem[] = [
-  fix("rafi-playing", "রাফি এখন ক্রিকেট খেলছে।", "Rafi playing cricket now.", [
-    "Rafi is playing cricket now.",
-    "Rafi play cricket now.",
-    "Rafi are playing cricket now.",
+  fix("Abdullah-playing", "আবদুল্লাহ এখন ক্রিকেট খেলছে।", "Abdullah playing cricket now.", [
+    "Abdullah is playing cricket now.",
+    "Abdullah play cricket now.",
+    "Abdullah are playing cricket now.",
   ], { en: "Now needs be + -ing. Never drop be: is playing.", bn: "Now-তে be + -ing। be বাদ দেবেন না: is playing।" }, "verb"),
   fix("they-was", "তারা গত রাতে টিভি দেখছিল।", "They was watching TV last night.", [
     "They were watching TV last night.",
@@ -103,30 +103,30 @@ const KIT_FIX: DoctorItem[] = [
     "We am waiting for the bus.",
     "We is wait for the bus.",
   ], { en: "We takes are: we are waiting.", bn: "We-এর সঙ্গে are: we are waiting।" }),
-  fix("walk-saw", "আমি হাঁটছিলাম যখন রাফিকে দেখলাম।", "I was walking when I was seeing Rafi.", [
-    "I was walking when I saw Rafi.",
-    "I walked when I was seeing Rafi.",
-    "I was walking when I seeing Rafi.",
+  fix("walk-saw", "আমি হাঁটছিলাম যখন আবদুল্লাহকে দেখলাম।", "I was walking when I was seeing Abdullah.", [
+    "I was walking when I saw Abdullah.",
+    "I walked when I was seeing Abdullah.",
+    "I was walking when I seeing Abdullah.",
   ], { en: "The short action that interrupts uses Past Simple: saw.", bn: "যে ছোট কাজ বাধা দেয় সেটি Past Simple: saw।" }),
-  fix("mina-wanting", "মিনা একটি নতুন ফোন চায়।", "Mina is wanting a new phone.", [
-    "Mina wants a new phone.",
-    "Mina want a new phone.",
-    "Mina is want a new phone.",
+  fix("Aisha-wanting", "আয়শা একটি নতুন ফোন চায়।", "Aisha is wanting a new phone.", [
+    "Aisha wants a new phone.",
+    "Aisha want a new phone.",
+    "Aisha is want a new phone.",
   ], { en: "Want is a state Verb. Keep it Simple: wants.", bn: "Want একটি অবস্থার Verb। Simple রাখুন: wants।" }),
-  fix("rafi-runing", "রাফি মাঠে দৌড়াচ্ছে।", "Rafi is runing in the field.", [
-    "Rafi is running in the field.",
-    "Rafi is runs in the field.",
-    "Rafi is runned in the field.",
+  fix("Abdullah-runing", "আবদুল্লাহ মাঠে দৌড়াচ্ছে।", "Abdullah is runing in the field.", [
+    "Abdullah is running in the field.",
+    "Abdullah is runs in the field.",
+    "Abdullah is runned in the field.",
   ], { en: "Short sound, one vowel: double the last letter. Run becomes running.", bn: "ছোট শব্দ, একটি স্বর: শেষ অক্ষর দ্বিগুণ। Run হয় running।" }),
   fix("will-be-fly", "আগামী সপ্তাহে এই সময়ে আমরা সিলেটের পথে উড়ে যাব।", "This time next week, we will be fly to Sylhet.", [
     "This time next week, we will be flying to Sylhet.",
     "This time next week, we will flying to Sylhet.",
     "This time next week, we will be flown to Sylhet.",
   ], { en: "After will be the Verb takes -ing: flying.", bn: "will be-এর পরে Verb-এ -ing: flying।" }),
-  fix("while-cooking", "মিনা যখন রান্না করছিল তখন বিদ্যুৎ চলে গেল।", "While Mina cooking, the lights went out.", [
-    "While Mina was cooking, the lights went out.",
-    "While Mina is cooking, the lights went out.",
-    "While Mina were cooking, the lights went out.",
+  fix("while-cooking", "আয়শা যখন রান্না করছিল তখন বিদ্যুৎ চলে গেল।", "While Aisha cooking, the lights went out.", [
+    "While Aisha was cooking, the lights went out.",
+    "While Aisha is cooking, the lights went out.",
+    "While Aisha were cooking, the lights went out.",
   ], { en: "The long action needs was + -ing: was cooking.", bn: "লম্বা কাজে was + -ing: was cooking।" }, "verb"),
   fix("they-needing", "তাদের সাহায্য দরকার।", "They are needing help.", [
     "They need help.",
@@ -142,11 +142,11 @@ const BAZAR: Bilingual = { en: "Bazar", bn: "বাজার" };
 
 const KIT_WRITE: DiaryItem[] = [
   {
-    id: "rafi-cricket-now",
+    id: "Abdullah-cricket-now",
     time: HOME,
-    bangla: "রাফি এখন ক্রিকেট খেলছে।",
-    accepted: ["Rafi is playing cricket now.", "Now Rafi is playing cricket.", "Rafi is playing cricket right now.", "Rafi's playing cricket now."],
-    hint: { en: "Rafi + is + playing + cricket + now. Never drop be.", bn: "Rafi + is + playing + cricket + now। be বাদ দেবেন না।" },
+    bangla: "আবদুল্লাহ এখন ক্রিকেট খেলছে।",
+    accepted: ["Abdullah is playing cricket now.", "Now Abdullah is playing cricket.", "Abdullah is playing cricket right now.", "Abdullah's playing cricket now."],
+    hint: { en: "Abdullah + is + playing + cricket + now. Never drop be.", bn: "Abdullah + is + playing + cricket + now। be বাদ দেবেন না।" },
   },
   {
     id: "we-bus",
@@ -156,17 +156,17 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "We + are + waiting + for the bus. We takes are.", bn: "We + are + waiting + for the bus। We-এর সঙ্গে are।" },
   },
   {
-    id: "mina-cooking-eight",
+    id: "Aisha-cooking-eight",
     time: HOME,
-    bangla: "আটটায় মিনা ভাত রান্না করছিল।",
+    bangla: "আটটায় আয়শা ভাত রান্না করছিল।",
     accepted: [
-      "Mina was cooking rice at eight.",
-      "At eight Mina was cooking rice.",
-      "At eight, Mina was cooking rice.",
-      "Mina was cooking rice at eight o'clock.",
-      "Mina was cooking rice at 8.",
+      "Aisha was cooking rice at eight.",
+      "At eight Aisha was cooking rice.",
+      "At eight, Aisha was cooking rice.",
+      "Aisha was cooking rice at eight o'clock.",
+      "Aisha was cooking rice at 8.",
     ],
-    hint: { en: "Mina + was + cooking + rice + at eight. Past Continuous: was + -ing.", bn: "Mina + was + cooking + rice + at eight। Past Continuous: was + -ing।" },
+    hint: { en: "Aisha + was + cooking + rice + at eight. Past Continuous: was + -ing.", bn: "Aisha + was + cooking + rice + at eight। Past Continuous: was + -ing।" },
   },
   {
     id: "we-tv-last-night",
@@ -178,9 +178,9 @@ const KIT_WRITE: DiaryItem[] = [
   {
     id: "walking-saw",
     time: ROAD,
-    bangla: "আমি হাঁটছিলাম যখন রাফিকে দেখলাম।",
-    accepted: ["I was walking when I saw Rafi.", "I was walking when I saw Rafi", "While I was walking, I saw Rafi."],
-    hint: { en: "I was walking (long action) + when I saw Rafi (short interrupt).", bn: "I was walking (লম্বা কাজ) + when I saw Rafi (ছোট বাধা)।" },
+    bangla: "আমি হাঁটছিলাম যখন আবদুল্লাহকে দেখলাম।",
+    accepted: ["I was walking when I saw Abdullah.", "I was walking when I saw Abdullah", "While I was walking, I saw Abdullah."],
+    hint: { en: "I was walking (long action) + when I saw Abdullah (short interrupt).", bn: "I was walking (লম্বা কাজ) + when I saw Abdullah (ছোট বাধা)।" },
   },
   {
     id: "exam-hall",
@@ -194,16 +194,16 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "This time tomorrow + I + will be + sitting + in the exam hall.", bn: "This time tomorrow + I + will be + sitting + in the exam hall।" },
   },
   {
-    id: "rafi-sleeping-night",
+    id: "Abdullah-sleeping-night",
     time: HOME,
-    bangla: "আগামীকাল রাত দশটায় রাফি ঘুমিয়ে থাকবে।",
+    bangla: "আগামীকাল রাত দশটায় আবদুল্লাহ ঘুমিয়ে থাকবে।",
     accepted: [
-      "Rafi will be sleeping at ten tomorrow night.",
-      "Tomorrow night at ten Rafi will be sleeping.",
-      "At ten tomorrow night, Rafi will be sleeping.",
-      "Rafi will be sleeping at ten o'clock tomorrow night.",
+      "Abdullah will be sleeping at ten tomorrow night.",
+      "Tomorrow night at ten Abdullah will be sleeping.",
+      "At ten tomorrow night, Abdullah will be sleeping.",
+      "Abdullah will be sleeping at ten o'clock tomorrow night.",
     ],
-    hint: { en: "Rafi + will be + sleeping + at ten tomorrow night.", bn: "Rafi + will be + sleeping + at ten tomorrow night।" },
+    hint: { en: "Abdullah + will be + sleeping + at ten tomorrow night.", bn: "Abdullah + will be + sleeping + at ten tomorrow night।" },
   },
   {
     id: "know-answer",
@@ -213,11 +213,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "I + know + the answer. Know is a state Verb: no be, no -ing.", bn: "I + know + the answer। Know অবস্থার Verb: be নেই, -ing নেই।" },
   },
   {
-    id: "mina-phone",
+    id: "Aisha-phone",
     time: BAZAR,
-    bangla: "মিনা একটি নতুন ফোন চায়।",
-    accepted: ["Mina wants a new phone.", "Mina wants a new mobile phone.", "Mina wants a new mobile."],
-    hint: { en: "Mina + wants + a new phone. State Verb, and one person takes -s.", bn: "Mina + wants + a new phone। অবস্থার Verb, আর একজনের সঙ্গে -s।" },
+    bangla: "আয়শা একটি নতুন ফোন চায়।",
+    accepted: ["Aisha wants a new phone.", "Aisha wants a new mobile phone.", "Aisha wants a new mobile."],
+    hint: { en: "Aisha + wants + a new phone. State Verb, and one person takes -s.", bn: "Aisha + wants + a new phone। অবস্থার Verb, আর একজনের সঙ্গে -s।" },
   },
   {
     id: "school-daily",
@@ -234,11 +234,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "We + are + drinking + tea + now.", bn: "We + are + drinking + tea + now।" },
   },
   {
-    id: "rafi-english-night",
+    id: "Abdullah-english-night",
     time: CLASS,
-    bangla: "রাফি প্রতি রাতে ইংরেজি পড়ে।",
-    accepted: ["Rafi studies English every night.", "Every night Rafi studies English.", "Every night, Rafi studies English."],
-    hint: { en: "Rafi + studies + English + every night. A habit stays Simple.", bn: "Rafi + studies + English + every night। অভ্যাস Simple থাকে।" },
+    bangla: "আবদুল্লাহ প্রতি রাতে ইংরেজি পড়ে।",
+    accepted: ["Abdullah studies English every night.", "Every night Abdullah studies English.", "Every night, Abdullah studies English."],
+    hint: { en: "Abdullah + studies + English + every night. A habit stays Simple.", bn: "Abdullah + studies + English + every night। অভ্যাস Simple থাকে।" },
   },
 ];
 
@@ -273,8 +273,8 @@ export const CONTINUOUS_KIT_PLAYGROUND: Playground = {
       kind: "sentence-doctor",
       title: { en: "Kit Fix", bn: "কিট ঠিক করুন" },
       goal: {
-        en: "Mixed slips: Rafi playing, They was, will studying, I am knowing. Cure each one.",
-        bn: "মিশ্র ভুল: Rafi playing, They was, will studying, I am knowing। প্রতিটি সারান।",
+        en: "Mixed slips: Abdullah playing, They was, will studying, I am knowing. Cure each one.",
+        bn: "মিশ্র ভুল: Abdullah playing, They was, will studying, I am knowing। প্রতিটি সারান।",
       },
       instruction: { en: "What's wrong? Pick the fixed sentence.", bn: "কী ভুল? তারপর ঠিক বাক্যটি বেছে নিন।" },
       rule: {
@@ -282,7 +282,7 @@ export const CONTINUOUS_KIT_PLAYGROUND: Playground = {
           en: "Check the kit: keep be, match was or were, use will be + -ing, and keep state Verbs and habits Simple.",
           bn: "কিট দেখুন: be রাখুন, was বা were মেলান, will be + -ing ব্যবহার করুন, আর অবস্থার Verb ও অভ্যাস Simple রাখুন।",
         },
-        example: "Rafi is playing cricket now.",
+        example: "Abdullah is playing cricket now.",
         mark: "is playing",
       },
       pick: 8,
@@ -302,7 +302,7 @@ export const CONTINUOUS_KIT_PLAYGROUND: Playground = {
           en: "Now: am, is, are + -ing. Past moment: was, were + -ing. Future moment: will be + -ing. State or habit: Simple.",
           bn: "এখন: am, is, are + -ing। অতীতের মুহূর্ত: was, were + -ing। ভবিষ্যতের মুহূর্ত: will be + -ing। অবস্থা বা অভ্যাস: Simple।",
         },
-        example: "Rafi is playing cricket now.",
+        example: "Abdullah is playing cricket now.",
         mark: "is playing",
       },
       pick: 5,

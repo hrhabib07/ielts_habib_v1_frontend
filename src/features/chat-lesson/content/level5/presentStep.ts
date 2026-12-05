@@ -20,8 +20,8 @@ export const PRESENT_STEP: ChatLessonStep = {
       title: { en: "What is Present Simple?", bn: "Present Simple কী?" },
       messages: [
         {
-          en: "Rafi texts Mina: “I play cricket every Friday.” Mina: “Every Friday? So it is your habit! 😄”",
-          bn: "Rafi মিনাকে লিখল: “I play cricket every Friday।” মিনা: “প্রতি শুক্রবার? তাহলে এটা তোমার অভ্যাস! 😄”",
+          en: "Abdullah texts Aisha: “I play cricket every Friday.” Aisha: “Every Friday? So it is your habit! 😄”",
+          bn: "Abdullah আয়েশাকে লিখল: “I play cricket every Friday।” আয়শা: “প্রতি শুক্রবার? তাহলে এটা তোমার অভ্যাস! 😄”",
         },
         {
           en: "**Present Simple** talks about **habits**, **routines**, and **facts**. It is not only for \"now\". It is for what is usually true.",
@@ -73,9 +73,9 @@ export const PRESENT_STEP: ChatLessonStep = {
           id: "q-prs-2",
           prompt: { en: "Which sentence is a habit?", bn: "কোন বাক্যটি অভ্যাস?" },
           options: options(
-            ["Rafi played cricket yesterday."],
+            ["Abdullah played cricket yesterday."],
             ["We eat rice every day."],
-            ["Mina went to the bazar last night."],
+            ["Aisha went to the bazar last night."],
           ),
           englishOptions: true,
           correctOptionId: "b",
@@ -190,8 +190,8 @@ export const PRESENT_STEP: ChatLessonStep = {
           ),
         },
         {
-          en: "A plural name works the same: **Rickshaws run. Rafi and Mina play.**",
-          bn: "বহুবচন নামেও একই: **Rickshaws run. Rafi and Mina play.**",
+          en: "A plural name works the same: **Rickshaws run. Abdullah and Aisha play.**",
+          bn: "বহুবচন নামেও একই: **Rickshaws run. Abdullah and Aisha play.**",
         },
         {
           en: "Bangla changes the Verb for each person: খেলি, খেলো, খেলে. English keeps **one plain Verb** for I, you, we, they.",
@@ -298,7 +298,7 @@ export const PRESENT_STEP: ChatLessonStep = {
         {
           id: "q-prr-3",
           prompt: { en: "Which word shows Present Simple?", bn: "কোন শব্দ Present Simple বোঝায়?" },
-          sentence: "Rafi and Mina usually walk to school.",
+          sentence: "Abdullah and Aisha usually walk to school.",
           options: options(["usually"], ["school"], ["and"]),
           englishOptions: true,
           correctOptionId: "a",

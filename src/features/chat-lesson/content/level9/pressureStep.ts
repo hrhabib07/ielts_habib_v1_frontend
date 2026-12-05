@@ -21,8 +21,8 @@ export const PRESSURE_STEP: ChatLessonStep = {
       title: { en: "Story slips to present", bn: "গল্প present-এ পিছলে যায়" },
       messages: [
         {
-          en: "Bangla storytellers often say past events in the present: **রাফি দরজা খুলল, তারপর ঘরে ঢোকে**. In English this is the **story slip**: “Rafi opened the door, then he **enters** the room.” Once the story is past, keep it past.",
-          bn: "বাংলায় গল্পকাররা অতীতের ঘটনা প্রায়ই present-এ বলেন: **রাফি দরজা খুলল, তারপর ঘরে ঢোকে**। ইংরেজিতে এটিই **story slip**: “Rafi opened the door, then he **enters** the room।” গল্প অতীতে শুরু হলে অতীতেই রাখুন।",
+          en: "Bangla storytellers often say past events in the present: **আবদুল্লাহ দরজা খুলল, তারপর ঘরে ঢোকে**. In English this is the **story slip**: “Abdullah opened the door, then he **enters** the room.” Once the story is past, keep it past.",
+          bn: "বাংলায় গল্পকাররা অতীতের ঘটনা প্রায়ই present-এ বলেন: **আবদুল্লাহ দরজা খুলল, তারপর ঘরে ঢোকে**। ইংরেজিতে এটিই **story slip**: “Abdullah opened the door, then he **enters** the room।” গল্প অতীতে শুরু হলে অতীতেই রাখুন।",
         },
         {
           variant: "example",
@@ -34,7 +34,7 @@ export const PRESSURE_STEP: ChatLessonStep = {
               { en: "Fixed", bn: "ঠিক" },
             ],
             [
-              ["Rafi opened the door, then he enters the room.", "Rafi opened the door, then he entered the room."],
+              ["Abdullah opened the door, then he enters the room.", "Abdullah opened the door, then he entered the room."],
               ["Last night it rains, so we stay home.", "Last night it rained, so we stayed home."],
               ["Then it started to rain and we run into a shop.", "Then it started to rain and we ran into a shop."],
             ],
@@ -57,9 +57,9 @@ export const PRESSURE_STEP: ChatLessonStep = {
           id: "q-ss-1",
           prompt: bi("Which line keeps the story in the past?", "কোন লাইনটি গল্প অতীতে রেখেছে?"),
           choices: [
-            ["Rafi opened the door, then he entered the room."],
-            ["Rafi opened the door, then he enters the room."],
-            ["Rafi opened the door, then he has entered the room."],
+            ["Abdullah opened the door, then he entered the room."],
+            ["Abdullah opened the door, then he enters the room."],
+            ["Abdullah opened the door, then he has entered the room."],
           ],
           english: true,
           answer: "a",
@@ -111,7 +111,7 @@ export const PRESSURE_STEP: ChatLessonStep = {
             ],
             [
               ["I finished my work yesterday.", "I have finished my work."],
-              ["Mina took the exam last week.", "Mina has taken three exams so far."],
+              ["Aisha took the exam last week.", "Aisha has taken three exams so far."],
               ["We lived in Dhaka in 2018.", "We have lived in Dhaka since 2018."],
             ],
           ),
@@ -140,7 +140,7 @@ export const PRESSURE_STEP: ChatLessonStep = {
         }),
         mcq({
           id: "q-ft-2",
-          prompt: bi("Mina ___ three exams so far.", "এ পর্যন্ত মিনা তিনটি পরীক্ষা দিয়েছে: Mina ___ three exams so far. (take)"),
+          prompt: bi("Aisha ___ three exams so far.", "এ পর্যন্ত আয়শা তিনটি পরীক্ষা দিয়েছে: Aisha ___ three exams so far. (take)"),
           choices: [["took"], ["has taken"], ["takes"]],
           english: true,
           answer: "b",
@@ -178,15 +178,18 @@ export const PRESSURE_STEP: ChatLessonStep = {
           bn: "ভুল আর সঠিক",
           table: table(
             [
-              { en: "Wrong", bn: "ভুল" },
-              { en: "Right", bn: "সঠিক" },
+              { en: "Risky / everyday", bn: "ঝুঁকিপূর্ণ / দৈনন্দিন" },
+              { en: "Safer in a story / exam", bn: "গল্প / পরীক্ষায় নিরাপদ" },
             ],
             [
               ["Yesterday I go to the bazar.", "Yesterday I went to the bazar."],
               ["I have finished it yesterday.", "I finished it yesterday."],
-              ["Then Rafi enters the room. (in a past story)", "Then Rafi entered the room."],
+              ["Then Abdullah enters the room. (in a past story)", "Then Abdullah entered the room."],
               ["If it will rain, we will cancel.", "If it rains, we will cancel."],
-              ["Rafi said he is tired. (said yesterday)", "Rafi said he was tired."],
+              [
+                "Abdullah said he is tired. (also fine when still true)",
+                "Safer in a story: Abdullah said he was tired.",
+              ],
             ],
             [0],
           ),
@@ -258,7 +261,7 @@ export const PRESSURE_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "Yesterday I went to the bazar.\nI have not finished my homework yet.\nIf it rains tomorrow, we will stay home.\nRafi said he was tired.",
-          bn: "গতকাল আমি বাজারে গিয়েছিলাম।\nআমি এখনো হোমওয়ার্ক শেষ করিনি।\nআগামীকাল বৃষ্টি হলে আমরা বাসায় থাকব।\nরাফি বলল সে ক্লান্ত।",
+          bn: "গতকাল আমি বাজারে গিয়েছিলাম।\nআমি এখনো হোমওয়ার্ক শেষ করিনি।\nআগামীকাল বৃষ্টি হলে আমরা বাসায় থাকব।\nআবদুল্লাহ বলল সে ক্লান্ত।",
           glosses: [
             { text: "went", bn: "গিয়েছিলাম (শেষ সময়)", focus: true },
             { text: "have not finished", bn: "শেষ করিনি (এখনের সঙ্গে যুক্ত)", focus: true },
@@ -291,7 +294,7 @@ export const PRESSURE_STEP: ChatLessonStep = {
         }),
         mcq({
           id: "q-pr-3",
-          prompt: bi("Rafi said he ___ tired, so we went home.", "রাফি বলল সে ক্লান্ত, তাই আমরা বাসায় গেলাম: Rafi said he ___ tired, so we went home. (be)"),
+          prompt: bi("Abdullah said he ___ tired, so we went home.", "আবদুল্লাহ বলল সে ক্লান্ত, তাই আমরা বাসায় গেলাম: Abdullah said he ___ tired, so we went home. (be)"),
           choices: [["was"], ["will be"], ["has been"]],
           english: true,
           answer: "a",

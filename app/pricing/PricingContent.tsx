@@ -33,6 +33,7 @@ import { useUiLocale } from "@/src/contexts/UiLocaleContext";
 import { Button } from "@/components/ui/button";
 import { brandStatus } from "@/src/lib/brand-theme";
 import { PLAY_A_LITTLE } from "@/src/lib/play-cta";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 import { cn } from "@/lib/utils";
 
 export function PricingContent({
@@ -49,6 +50,7 @@ export function PricingContent({
   const [feedback, setFeedback] = useState<LearnerFeedbackPublicItem[]>([]);
   const { locale } = useUiLocale();
   const bn = locale === "bn";
+  const releaseLive = RELEASE_V2_UI_ENABLED;
 
   const isLoggedIn = Boolean(initialUser);
   const { isFoundingMember } = useStudentSession({
@@ -174,6 +176,34 @@ export function PricingContent({
       />
 
       <div className="mx-auto max-w-3xl space-y-8 px-4 pb-28 pt-8 sm:px-6 sm:pt-10">
+        {releaseLive ? (
+          <section className="rounded-3xl border border-sky-200 bg-sky-50 p-6 text-sky-950 sm:p-8">
+            <p className="text-xs font-black uppercase tracking-wider text-sky-700">
+              {bn ? "এখন যা পাচ্ছ" : "What you get now"}
+            </p>
+            <h1 className="mt-2 text-2xl font-black sm:text-3xl">
+              {bn
+                ? "Levels 1-10 ফ্রি · সার্টিফিকেট Level 10-এর পর"
+                : "Levels 1-10 free · certificate after Level 10"}
+            </h1>
+            <p className="mt-3 text-sm font-semibold leading-relaxed text-sky-900/80">
+              {bn
+                ? "প্রথমে খেলো। Tense Graduation পাস করলে সার্টিফিকেট + Advanced Founding (৳590 early / ৳690 later, list ৳1,590) বা শুধু সার্টিফিকেট ৳500।"
+                : "Play first. After Tense Graduation you can unlock Certificate + Advanced Founding (৳590 early / ৳690 later, list ৳1,590) or certificate only ৳500."}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Button asChild className={cn("rounded-xl", LANDING_CTA_CLASS)}>
+                <Link href={isLoggedIn ? "/player" : `/register?next=${encodeURIComponent("/placement")}`}>
+                  {bn ? "ফ্রি শুরু করো" : "Start free"}
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="rounded-xl border-sky-300 bg-white">
+                <Link href="/placement">{bn ? "Placement খেলো" : "Take placement"}</Link>
+              </Button>
+            </div>
+          </section>
+        ) : null}
+
         {isFoundingMember ? (
           <div className="flex justify-center">
             <FoundingMemberBadge />
@@ -204,7 +234,7 @@ export function PricingContent({
           </div>
         ) : null}
 
-        {canBuy ? (
+        {canBuy && !releaseLive ? (
           <>
             <section className="text-center">
               <p className={cn(LANDING_EYEBROW_CLASS, "mb-4")}>
@@ -400,7 +430,7 @@ export function PricingContent({
         ) : null}
       </div>
 
-      {canBuy ? (
+      {canBuy && !releaseLive ? (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/95 p-3 backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95">
           <div className="mx-auto w-full max-w-md space-y-2">
             <DoubleDurationUrgency variant="sticky" showBuy={false} />

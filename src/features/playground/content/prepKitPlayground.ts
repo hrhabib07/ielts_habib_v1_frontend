@@ -62,20 +62,20 @@ function sort(id: string, words: readonly string[], focus: number, answer: Kind,
 }
 
 const KIT_SORT: NameSwapItem[] = [
-  sort("in-dhaka", ["Rafi", "lives", "in", "Dhaka."], 2, "Place", "রাফি ঢাকায় থাকে।"),
+  sort("in-dhaka", ["Abdullah", "lives", "in", "Dhaka."], 2, "Place", "আবদুল্লাহ ঢাকায় থাকে।"),
   sort("on-friday", ["We", "play", "cricket", "on", "Friday."], 3, "Time", "আমরা শুক্রবারে ক্রিকেট খেলি।"),
   sort("to-sylhet", ["The", "bus", "goes", "from", "Dhaka", "to", "Sylhet."], 5, "Direction", "বাসটি ঢাকা থেকে সিলেটে যায়।"),
-  sort("by-rickshaw", ["Mina", "goes", "to", "school", "by", "rickshaw."], 4, "Way · Tool · Purpose", "মিনা রিকশায় স্কুলে যায়।"),
-  sort("with-pen", ["Rafi", "writes", "with", "a", "pen."], 2, "Way · Tool · Purpose", "রাফি কলম দিয়ে লেখে।"),
-  sort("at-stop", ["Mina", "waits", "at", "the", "bus", "stop."], 2, "Place", "মিনা বাস স্টপে অপেক্ষা করে।"),
+  sort("by-rickshaw", ["Aisha", "goes", "to", "school", "by", "rickshaw."], 4, "Way · Tool · Purpose", "আয়শা রিকশায় স্কুলে যায়।"),
+  sort("with-pen", ["Abdullah", "writes", "with", "a", "pen."], 2, "Way · Tool · Purpose", "আবদুল্লাহ কলম দিয়ে লেখে।"),
+  sort("at-stop", ["Aisha", "waits", "at", "the", "bus", "stop."], 2, "Place", "আয়শা বাস স্টপে অপেক্ষা করে।"),
   sort("at-nine", ["Class", "starts", "at", "9", "o'clock."], 2, "Time", "ক্লাস ৯টায় শুরু হয়।"),
   sort("in-june", ["Mangoes", "are", "sweet", "in", "June."], 3, "Time", "জুনে আম মিষ্টি হয়।"),
   sort("for-mother", ["This", "gift", "is", "for", "my", "mother."], 3, "Way · Tool · Purpose", "এই উপহার আমার মায়ের জন্য।"),
-  sort("from-father", ["Mina", "gets", "a", "gift", "from", "her", "father."], 4, "Direction", "মিনা তার বাবার কাছ থেকে একটি উপহার পায়।"),
+  sort("from-father", ["Aisha", "gets", "a", "gift", "from", "her", "father."], 4, "Direction", "আয়শা তার বাবার কাছ থেকে একটি উপহার পায়।"),
   sort("on-table", ["The", "book", "is", "on", "the", "table."], 3, "Place", "বইটি টেবিলের ওপর আছে।"),
-  sort("for-exam", ["Rafi", "studies", "for", "the", "exam."], 2, "Way · Tool · Purpose", "রাফি পরীক্ষার জন্য পড়ে।"),
+  sort("for-exam", ["Abdullah", "studies", "for", "the", "exam."], 2, "Way · Tool · Purpose", "আবদুল্লাহ পরীক্ষার জন্য পড়ে।"),
   sort("at-night", ["Stars", "shine", "at", "night."], 2, "Time", "রাতে তারা জ্বলে।"),
-  sort("to-bazar", ["Mina", "walks", "to", "the", "bazar."], 2, "Direction", "মিনা বাজারে হেঁটে যায়।"),
+  sort("to-bazar", ["Aisha", "walks", "to", "the", "bazar."], 2, "Direction", "আয়শা বাজারে হেঁটে যায়।"),
 ];
 
 /** `[cure, wrongA, wrongB]`: the cure is moved to a slot taken from the id so it is not always first. */
@@ -93,10 +93,10 @@ function doctor(
 }
 
 const KIT_FIX: DoctorItem[] = [
-  doctor("day-on", "রাফি শুক্রবারে ক্রিকেট খেলে।", "Rafi plays cricket in Friday.", "form", [
-    "Rafi plays cricket on Friday.",
-    "Rafi plays cricket at Friday.",
-    "Rafi play cricket on Friday.",
+  doctor("day-on", "আবদুল্লাহ শুক্রবারে ক্রিকেট খেলে।", "Abdullah plays cricket in Friday.", "form", [
+    "Abdullah plays cricket on Friday.",
+    "Abdullah plays cricket at Friday.",
+    "Abdullah play cricket on Friday.",
   ], {
     en: "A day takes on: on Friday.",
     bn: "বারের সঙ্গে on: on Friday।",
@@ -109,26 +109,26 @@ const KIT_FIX: DoctorItem[] = [
     en: "Bangla hides to inside স্কুলে. English must say it: go to school.",
     bn: "বাংলায় to লুকিয়ে থাকে স্কুলে-র ভেতরে। ইংরেজিতে বলতেই হয়: go to school।",
   }),
-  doctor("by-rickshaw", "মিনা রিকশায় স্কুলে যায়।", "Mina goes to school with rickshaw.", "form", [
-    "Mina goes to school by rickshaw.",
-    "Mina goes to school by a rickshaw.",
-    "Mina goes to school for rickshaw.",
+  doctor("by-rickshaw", "আয়শা রিকশায় স্কুলে যায়।", "Aisha goes to school with rickshaw.", "form", [
+    "Aisha goes to school by rickshaw.",
+    "Aisha goes to school by a rickshaw.",
+    "Aisha goes to school for rickshaw.",
   ], {
     en: "A vehicle takes by, with no a / an: by rickshaw.",
     bn: "যানবাহনের সঙ্গে by, a / an ছাড়া: by rickshaw।",
   }),
-  doctor("stop-at", "রাফি বাস স্টপে অপেক্ষা করে।", "Rafi waits in the bus stop.", "form", [
-    "Rafi waits at the bus stop.",
-    "Rafi waits on the bus stop.",
-    "Rafi wait at the bus stop.",
+  doctor("stop-at", "আবদুল্লাহ বাস স্টপে অপেক্ষা করে।", "Abdullah waits in the bus stop.", "form", [
+    "Abdullah waits at the bus stop.",
+    "Abdullah waits on the bus stop.",
+    "Abdullah wait at the bus stop.",
   ], {
     en: "A bus stop is one exact spot: at the bus stop.",
     bn: "বাস স্টপ একটি নির্দিষ্ট বিন্দু: at the bus stop।",
   }),
-  doctor("good-at", "মিনা ইংরেজিতে ভালো।", "Mina is good in English.", "form", [
-    "Mina is good at English.",
-    "Mina is good on English.",
-    "Mina are good at English.",
+  doctor("good-at", "আয়শা ইংরেজিতে ভালো।", "Aisha is good in English.", "form", [
+    "Aisha is good at English.",
+    "Aisha is good on English.",
+    "Aisha are good at English.",
   ], {
     en: "The fixed pair is good at.",
     bn: "স্থির জোড়া good at।",
@@ -141,10 +141,10 @@ const KIT_FIX: DoctorItem[] = [
     en: "Noon is one exact moment: at noon.",
     bn: "Noon একটি নির্দিষ্ট মুহূর্ত: at noon।",
   }),
-  doctor("home-extra", "রাফি ক্লাসের পর বাসায় যায়।", "Rafi goes to home after class.", "extra", [
-    "Rafi goes home after class.",
-    "Rafi goes in home after class.",
-    "Rafi go home after class.",
+  doctor("home-extra", "আবদুল্লাহ ক্লাসের পর বাসায় যায়।", "Abdullah goes to home after class.", "extra", [
+    "Abdullah goes home after class.",
+    "Abdullah goes in home after class.",
+    "Abdullah go home after class.",
   ], {
     en: "Home is special. We say go home, with no to.",
     bn: "Home বিশেষ। আমরা বলি go home, to ছাড়া।",
@@ -157,18 +157,18 @@ const KIT_FIX: DoctorItem[] = [
     en: "A table top is a surface: on the table.",
     bn: "টেবিলের ওপরটা একটি তল: on the table।",
   }),
-  doctor("interested-in", "রাফি ক্রিকেটে আগ্রহী।", "Rafi is interested on cricket.", "form", [
-    "Rafi is interested in cricket.",
-    "Rafi is interested at cricket.",
-    "Rafi are interested in cricket.",
+  doctor("interested-in", "আবদুল্লাহ ক্রিকেটে আগ্রহী।", "Abdullah is interested on cricket.", "form", [
+    "Abdullah is interested in cricket.",
+    "Abdullah is interested at cricket.",
+    "Abdullah are interested in cricket.",
   ], {
     en: "The fixed pair is interested in.",
     bn: "স্থির জোড়া interested in।",
   }),
-  doctor("with-pen", "রাফি কলম দিয়ে লেখে।", "Rafi writes by a pen.", "form", [
-    "Rafi writes with a pen.",
-    "Rafi writes for a pen.",
-    "Rafi write with a pen.",
+  doctor("with-pen", "আবদুল্লাহ কলম দিয়ে লেখে।", "Abdullah writes by a pen.", "form", [
+    "Abdullah writes with a pen.",
+    "Abdullah writes for a pen.",
+    "Abdullah write with a pen.",
   ], {
     en: "A tool you use takes with: with a pen.",
     bn: "ব্যবহার করা হাতিয়ারের সঙ্গে with: with a pen।",
@@ -200,16 +200,16 @@ const KIT_WRITE: DiaryItem[] = [
   {
     id: "lives-dhaka",
     time: HOME,
-    bangla: "রাফি ঢাকায় থাকে।",
-    accepted: ["Rafi lives in Dhaka."],
-    hint: { en: "Rafi + lives + in + Dhaka. A city is an area: in.", bn: "Rafi + lives + in + Dhaka। শহর একটি এলাকা: in।" },
+    bangla: "আবদুল্লাহ ঢাকায় থাকে।",
+    accepted: ["Abdullah lives in Dhaka."],
+    hint: { en: "Abdullah + lives + in + Dhaka. A city is an area: in.", bn: "Abdullah + lives + in + Dhaka। শহর একটি এলাকা: in।" },
   },
   {
     id: "stop-wait",
     time: ROAD,
-    bangla: "মিনা বাস স্টপে অপেক্ষা করছে।",
-    accepted: ["Mina waits at the bus stop.", "Mina is waiting at the bus stop."],
-    hint: { en: "Mina + waits + at + the bus stop. One exact spot: at.", bn: "Mina + waits + at + the bus stop। একটি নির্দিষ্ট বিন্দু: at।" },
+    bangla: "আয়শা বাস স্টপে অপেক্ষা করছে।",
+    accepted: ["Aisha waits at the bus stop.", "Aisha is waiting at the bus stop."],
+    hint: { en: "Aisha + waits + at + the bus stop. One exact spot: at.", bn: "Aisha + waits + at + the bus stop। একটি নির্দিষ্ট বিন্দু: at।" },
   },
   {
     id: "friday-cricket",
@@ -247,9 +247,9 @@ const KIT_WRITE: DiaryItem[] = [
   {
     id: "pen-write",
     time: CLASS,
-    bangla: "রাফি কলম দিয়ে লেখে।",
-    accepted: ["Rafi writes with a pen."],
-    hint: { en: "Rafi + writes + with + a pen. A tool takes with.", bn: "Rafi + writes + with + a pen। হাতিয়ারের সঙ্গে with।" },
+    bangla: "আবদুল্লাহ কলম দিয়ে লেখে।",
+    accepted: ["Abdullah writes with a pen."],
+    hint: { en: "Abdullah + writes + with + a pen. A tool takes with.", bn: "Abdullah + writes + with + a pen। হাতিয়ারের সঙ্গে with।" },
   },
   {
     id: "gift-mother",
@@ -261,9 +261,9 @@ const KIT_WRITE: DiaryItem[] = [
   {
     id: "good-english",
     time: CLASS,
-    bangla: "মিনা ইংরেজিতে ভালো।",
-    accepted: ["Mina is good at English."],
-    hint: { en: "Mina + is + good at + English. The pair is good at.", bn: "Mina + is + good at + English। জোড়াটি good at।" },
+    bangla: "আয়শা ইংরেজিতে ভালো।",
+    accepted: ["Aisha is good at English."],
+    hint: { en: "Aisha + is + good at + English. The pair is good at.", bn: "Aisha + is + good at + English। জোড়াটি good at।" },
   },
   {
     id: "mango-june",
@@ -282,9 +282,9 @@ const KIT_WRITE: DiaryItem[] = [
   {
     id: "interested-cricket",
     time: CLASS,
-    bangla: "রাফি ক্রিকেটে আগ্রহী।",
-    accepted: ["Rafi is interested in cricket."],
-    hint: { en: "Rafi + is + interested in + cricket. The pair is interested in.", bn: "Rafi + is + interested in + cricket। জোড়াটি interested in।" },
+    bangla: "আবদুল্লাহ ক্রিকেটে আগ্রহী।",
+    accepted: ["Abdullah is interested in cricket."],
+    hint: { en: "Abdullah + is + interested in + cricket. The pair is interested in.", bn: "Abdullah + is + interested in + cricket। জোড়াটি interested in।" },
   },
 ];
 
@@ -308,7 +308,7 @@ export const PREP_KIT_PLAYGROUND: Playground = {
           en: "Place: in, on, at. Time: in, on, at. Direction: to, from. Way, Tool, Purpose: by, with, for.",
           bn: "স্থান: in, on, at। সময়: in, on, at। দিক: to, from। উপায়, হাতিয়ার, উদ্দেশ্য: by, with, for।",
         },
-        example: "Mina goes to school by rickshaw.",
+        example: "Aisha goes to school by rickshaw.",
         mark: "by",
       },
       pick: 6,
@@ -348,7 +348,7 @@ export const PREP_KIT_PLAYGROUND: Playground = {
           en: "Small word + Noun: in Dhaka, on Friday, at 9, to school, by bus.",
           bn: "ছোট শব্দ + Noun: in Dhaka, on Friday, at 9, to school, by bus।",
         },
-        example: "Rafi lives in Dhaka.",
+        example: "Abdullah lives in Dhaka.",
         mark: "in Dhaka",
       },
       pick: 4,

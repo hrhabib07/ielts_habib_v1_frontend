@@ -145,7 +145,7 @@ export const GUEST_UI = {
 
   nameQuestion: { en: "What should we call you?", bn: "আপনাকে কী নামে ডাকব?" },
   nameHint: { en: "Your name in English letters", bn: "ইংরেজি অক্ষরে আপনার নাম" },
-  nameInvalid: { en: "Please use English letters, like Rahim.", bn: "ইংরেজি অক্ষরে লিখুন, যেমন Rahim।" },
+  nameInvalid: { en: "Please use English letters, like Abdullah.", bn: "ইংরেজি অক্ষরে লিখুন, যেমন Abdullah।" },
   saveAndPlay: { en: "Save and play", bn: "সেভ করে খেলি" },
   saving: { en: "Saving...", bn: "সেভ হচ্ছে..." },
   saveFailed: { en: "Could not save. Please try again.", bn: "সেভ হয়নি। আবার চেষ্টা করুন।" },

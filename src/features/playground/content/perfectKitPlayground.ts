@@ -53,14 +53,14 @@ function sort(id: string, words: readonly string[], focus: number, answer: Kind,
 }
 
 const KIT_SORT: NameSwapItem[] = [
-  sort("rafi-finished", ["Rafi", "has finished", "his", "homework."], 1, "Present Perfect", "রাফি তার হোমওয়ার্ক শেষ করেছে।"),
-  sort("mina-cooked", ["Mina", "had cooked", "rice", "before", "we", "arrived."], 1, "Past Perfect", "আমরা পৌঁছানোর আগেই মিনা ভাত রান্না করেছিল।"),
+  sort("Abdullah-finished", ["Abdullah", "has finished", "his", "homework."], 1, "Present Perfect", "আবদুল্লাহ তার হোমওয়ার্ক শেষ করেছে।"),
+  sort("Aisha-cooked", ["Aisha", "had cooked", "rice", "before", "we", "arrived."], 1, "Past Perfect", "আমরা পৌঁছানোর আগেই আয়শা ভাত রান্না করেছিল।"),
   sort("friday-finish", ["By", "Friday,", "I", "will have finished", "the", "book."], 3, "Future Perfect", "শুক্রবারের মধ্যে আমি বইটি শেষ করে ফেলব।"),
   sort("we-visited", ["We", "visited", "Cox's Bazar", "last", "year."], 1, "Past Simple", "আমরা গত বছর কক্সবাজার গিয়েছিলাম।"),
   sort("i-never-seen", ["I", "have never seen", "snow."], 1, "Present Perfect", "আমি কখনো তুষার দেখিনি।"),
   sort("train-left", ["The", "train", "had left", "before", "we", "reached", "the", "station."], 2, "Past Perfect", "আমরা স্টেশনে পৌঁছানোর আগেই ট্রেন ছেড়ে গিয়েছিল।"),
-  sort("mina-saved", ["By", "2030,", "Mina", "will have saved", "enough", "money."], 3, "Future Perfect", "২০৩০ সালের মধ্যে মিনা যথেষ্ট টাকা জমিয়ে ফেলবে।"),
-  sort("rafi-ate", ["Rafi", "ate", "biryani", "last", "night."], 1, "Past Simple", "রাফি গত রাতে বিরিয়ানি খেয়েছিল।"),
+  sort("Aisha-saved", ["By", "2030,", "Aisha", "will have saved", "enough", "money."], 3, "Future Perfect", "২০৩০ সালের মধ্যে আয়শা যথেষ্ট টাকা জমিয়ে ফেলবে।"),
+  sort("Abdullah-ate", ["Abdullah", "ate", "biryani", "last", "night."], 1, "Past Simple", "আবদুল্লাহ গত রাতে বিরিয়ানি খেয়েছিল।"),
   sort("we-lived", ["We", "have lived", "in", "Dhaka", "since", "2019."], 1, "Present Perfect", "আমরা ২০১৯ সাল থেকে ঢাকায় আছি।"),
   sort("rain-stopped", ["When", "I", "woke", "up,", "it", "had stopped", "raining."], 5, "Past Perfect", "আমি যখন ঘুম থেকে উঠলাম তখন বৃষ্টি থেমে গিয়েছিল।"),
   sort("noon-eaten", ["By", "noon,", "we", "will have eaten", "lunch."], 3, "Future Perfect", "দুপুরের মধ্যে আমরা দুপুরের খাবার খেয়ে ফেলব।"),
@@ -68,8 +68,8 @@ const KIT_SORT: NameSwapItem[] = [
   sort("ever-been", ["Have you ever been", "to", "Sylhet?"], 0, "Present Perfect", "তুমি কি কখনো সিলেটে গিয়েছ?"),
   sort("they-finished", ["They", "had finished", "the", "game", "before", "it", "rained."], 1, "Past Perfect", "বৃষ্টির আগেই তারা খেলা শেষ করেছিল।"),
   sort("dinner-cooked", ["By", "the", "time", "you", "arrive,", "I", "will have cooked", "dinner."], 6, "Future Perfect", "তুমি পৌঁছানোর আগেই আমি রাতের খাবার রান্না করে ফেলব।"),
-  sort("mina-wrote", ["Mina", "wrote", "a", "letter", "yesterday."], 1, "Past Simple", "মিনা গতকাল একটি চিঠি লিখেছিল।"),
-  sort("mina-already", ["Mina", "has already eaten", "lunch."], 1, "Present Perfect", "মিনা ইতিমধ্যে দুপুরের খাবার খেয়েছে।"),
+  sort("Aisha-wrote", ["Aisha", "wrote", "a", "letter", "yesterday."], 1, "Past Simple", "আয়শা গতকাল একটি চিঠি লিখেছিল।"),
+  sort("Aisha-already", ["Aisha", "has already eaten", "lunch."], 1, "Present Perfect", "আয়শা ইতিমধ্যে দুপুরের খাবার খেয়েছে।"),
 ];
 
 const KIT_FIX: DoctorItem[] = [
@@ -83,10 +83,10 @@ const KIT_FIX: DoctorItem[] = [
     "She have finished already.",
     "She had finish already.",
   ], { en: "Already points to a result now. Do not drop has: She has finished.", bn: "Already এখনকার ফলাফল দেখায়। has বাদ দেবেন না: She has finished।" }, "verb"),
-  fix("rafi-had-ate", "আমরা আসার আগেই রাফি খেয়েছিল।", "Rafi had ate before we came.", [
-    "Rafi had eaten before we came.",
-    "Rafi had eat before we came.",
-    "Rafi has eaten before we came.",
+  fix("Abdullah-had-ate", "আমরা আসার আগেই আবদুল্লাহ খেয়েছিল।", "Abdullah had ate before we came.", [
+    "Abdullah had eaten before we came.",
+    "Abdullah had eat before we came.",
+    "Abdullah has eaten before we came.",
   ], { en: "After had use V3: eaten, not ate.", bn: "had-এর পরে V3: eaten, ate নয়।" }),
   fix("friday-will-finished", "শুক্রবারের মধ্যে আমি বইটি শেষ করে ফেলব।", "By Friday, I will finished the book.", [
     "By Friday, I will have finished the book.",
@@ -123,10 +123,10 @@ const KIT_FIX: DoctorItem[] = [
     "I has gone to Sylhet.",
     "I have go to Sylhet.",
   ], { en: "After have use V3: gone, not went.", bn: "have-এর পরে V3: gone, went নয়।" }),
-  fix("mina-had-finish", "রাতের খাবারের আগেই মিনা হোমওয়ার্ক শেষ করেছিল।", "Mina had finish her homework before dinner.", [
-    "Mina had finished her homework before dinner.",
-    "Mina had finishing her homework before dinner.",
-    "Mina has finished her homework before dinner.",
+  fix("Aisha-had-finish", "রাতের খাবারের আগেই আয়শা হোমওয়ার্ক শেষ করেছিল।", "Aisha had finish her homework before dinner.", [
+    "Aisha had finished her homework before dinner.",
+    "Aisha had finishing her homework before dinner.",
+    "Aisha has finished her homework before dinner.",
   ], { en: "After had use V3: finished.", bn: "had-এর পরে V3: finished।" }),
   fix("will-have-took", "২০৩০ সালের মধ্যে আমি IELTS পরীক্ষা দিয়ে ফেলব।", "By 2030, I will have took the IELTS test.", [
     "By 2030, I will have taken the IELTS test.",
@@ -149,11 +149,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "I + have + finished + my homework. Present Perfect: have + V3.", bn: "I + have + finished + my homework। Present Perfect: have + V3।" },
   },
   {
-    id: "rafi-snow",
+    id: "Abdullah-snow",
     time: HOME,
-    bangla: "রাফি কখনো তুষার দেখেনি।",
-    accepted: ["Rafi has never seen snow.", "Rafi has never seen snow", "Rafi has not seen snow.", "Rafi hasn't seen snow."],
-    hint: { en: "Rafi + has + never + seen + snow. Rafi takes has.", bn: "Rafi + has + never + seen + snow। Rafi-র সঙ্গে has।" },
+    bangla: "আবদুল্লাহ কখনো তুষার দেখেনি।",
+    accepted: ["Abdullah has never seen snow.", "Abdullah has never seen snow", "Abdullah has not seen snow.", "Abdullah hasn't seen snow."],
+    hint: { en: "Abdullah + has + never + seen + snow. Abdullah takes has.", bn: "Abdullah + has + never + seen + snow। Abdullah-র সঙ্গে has।" },
   },
   {
     id: "dhaka-since",
@@ -169,16 +169,16 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "We + have lived + in Dhaka + since 2019. Since needs Present Perfect.", bn: "We + have lived + in Dhaka + since 2019। Since-এ Present Perfect লাগে।" },
   },
   {
-    id: "rafi-homework-yesterday",
+    id: "Abdullah-homework-yesterday",
     time: HOME,
-    bangla: "রাফি গতকাল হোমওয়ার্ক শেষ করেছে।",
+    bangla: "আবদুল্লাহ গতকাল হোমওয়ার্ক শেষ করেছে।",
     accepted: [
-      "Rafi finished his homework yesterday.",
-      "Rafi finished his homework yesterday",
-      "Yesterday Rafi finished his homework.",
-      "Yesterday, Rafi finished his homework.",
+      "Abdullah finished his homework yesterday.",
+      "Abdullah finished his homework yesterday",
+      "Yesterday Abdullah finished his homework.",
+      "Yesterday, Abdullah finished his homework.",
     ],
-    hint: { en: "Rafi + finished + his homework + yesterday. Yesterday is a finished time: Past Simple.", bn: "Rafi + finished + his homework + yesterday। Yesterday শেষ হওয়া সময়: Past Simple।" },
+    hint: { en: "Abdullah + finished + his homework + yesterday. Yesterday is a finished time: Past Simple.", bn: "Abdullah + finished + his homework + yesterday। Yesterday শেষ হওয়া সময়: Past Simple।" },
   },
   {
     id: "shop-closed",
@@ -221,14 +221,14 @@ const KIT_WRITE: DiaryItem[] = [
   {
     id: "ielts-2030",
     time: CLASS,
-    bangla: "২০৩০ সালের মধ্যে রাফি IELTS পরীক্ষা দিয়ে ফেলবে।",
+    bangla: "২০৩০ সালের মধ্যে আবদুল্লাহ IELTS পরীক্ষা দিয়ে ফেলবে।",
     accepted: [
-      "By 2030, Rafi will have taken the IELTS test.",
-      "By 2030 Rafi will have taken the IELTS test.",
-      "Rafi will have taken the IELTS test by 2030.",
-      "By 2030, Rafi will have taken IELTS.",
+      "By 2030, Abdullah will have taken the IELTS test.",
+      "By 2030 Abdullah will have taken the IELTS test.",
+      "Abdullah will have taken the IELTS test by 2030.",
+      "By 2030, Abdullah will have taken IELTS.",
     ],
-    hint: { en: "By 2030 + Rafi + will have taken + the IELTS test.", bn: "By 2030 + Rafi + will have taken + the IELTS test।" },
+    hint: { en: "By 2030 + Abdullah + will have taken + the IELTS test.", bn: "By 2030 + Abdullah + will have taken + the IELTS test।" },
   },
   {
     id: "ever-sylhet",
@@ -262,17 +262,17 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "I + went + to Sylhet + last week. Last week is a finished time: Past Simple.", bn: "I + went + to Sylhet + last week। Last week শেষ হওয়া সময়: Past Simple।" },
   },
   {
-    id: "mina-lunch",
+    id: "Aisha-lunch",
     time: HOME,
-    bangla: "মিনা ইতিমধ্যে দুপুরের খাবার খেয়েছে।",
+    bangla: "আয়শা ইতিমধ্যে দুপুরের খাবার খেয়েছে।",
     accepted: [
-      "Mina has already eaten lunch.",
-      "Mina has eaten lunch already.",
-      "Mina has already eaten lunch",
-      "Mina has eaten lunch already",
-      "Mina's already eaten lunch.",
+      "Aisha has already eaten lunch.",
+      "Aisha has eaten lunch already.",
+      "Aisha has already eaten lunch",
+      "Aisha has eaten lunch already",
+      "Aisha's already eaten lunch.",
     ],
-    hint: { en: "Mina + has + already + eaten + lunch. Mina takes has.", bn: "Mina + has + already + eaten + lunch। Mina-র সঙ্গে has।" },
+    hint: { en: "Aisha + has + already + eaten + lunch. Aisha takes has.", bn: "Aisha + has + already + eaten + lunch। Aisha-র সঙ্গে has।" },
   },
 ];
 

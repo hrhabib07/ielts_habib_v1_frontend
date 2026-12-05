@@ -23,13 +23,13 @@ function bridge(
 
 const BE_WHEEL: BridgeItem[] = [
   bridge("class-seven", "আমি সপ্তম শ্রেণিতে পড়ি।", "I", "in Class 7.", "am", { en: "I → am.", bn: "I → am।" }, { pick: "is", hint: HINT.i }),
-  bridge("rafi-friend", "রাফি আমার বন্ধু।", "Rafi", "my friend.", "is", { en: "One person → is.", bn: "একজন → is।" }),
+  bridge("Abdullah-friend", "আবদুল্লাহ আমার বন্ধু।", "Abdullah", "my friend.", "is", { en: "One person → is.", bn: "একজন → is।" }),
   bridge("we-home", "আমরা বাসায় আছি।", "We", "at home.", "are", { en: "We → are.", bn: "We → are।" }),
   bridge("you-late", "তুমি দেরি করেছ।", "You", "late.", "are", { en: "You → are, always.", bn: "You → সবসময় are।" }, { pick: "is", hint: HINT.you }),
   bridge(
-    "mina-sadia",
-    "মিনা আর সাদিয়া বন্ধু।",
-    "Mina and Sadia",
+    "Aisha-sadia",
+    "আয়শা আর মারিয়াম বন্ধু।",
+    "Aisha and Maryam",
     "friends.",
     "are",
     { en: "Two people → are.", bn: "দুজন → are।" },
@@ -60,9 +60,9 @@ const BE_WHEEL: BridgeItem[] = [
     { pick: "is", hint: { en: "Children is already Plural.", bn: "Children আগে থেকেই Plural।" } },
   ),
   bridge(
-    "rafi-and-i",
-    "রাফি আর আমি ক্লাসে।",
-    "Rafi and I",
+    "Abdullah-and-i",
+    "আবদুল্লাহ আর আমি ক্লাসে।",
+    "Abdullah and I",
     "in class.",
     "are",
     { en: "Two people → are.", bn: "দুজন → are।" },
@@ -82,7 +82,7 @@ const BE_COMPLETE: BridgeItem[] = [
     en: "Be + place (in the park). They → are.",
     bn: "Be + জায়গা (in the park)। They → are।",
   }),
-  bridge("mina-doctor", "মিনা একজন ডাক্তার।", "Mina", "a doctor.", "is", {
+  bridge("Aisha-doctor", "আয়শা একজন ডাক্তার।", "Aisha", "a doctor.", "is", {
     en: "Be + Noun (a doctor). One person → is.",
     bn: "Be + Noun (a doctor)। একজন → is।",
   }),
@@ -95,7 +95,7 @@ const BE_COMPLETE: BridgeItem[] = [
     en: "Be + Noun phrase (my good friend). You → are.",
     bn: "Be + Noun phrase (my good friend)। You → are।",
   }, { pick: "is", hint: HINT.you }),
-  bridge("rafi-karim-stadium", "রাফি আর করিম স্টেডিয়ামে।", "Rafi and Karim", "at the stadium.", "are", {
+  bridge("Abdullah-karim-stadium", "আবদুল্লাহ আর ইউসুফ স্টেডিয়ামে।", "Abdullah and Yusuf", "at the stadium.", "are", {
     en: "Be + place (at the stadium). Two people → are.",
     bn: "Be + জায়গা (at the stadium)। দুজন → are।",
   }, { pick: "is", hint: HINT.and }),
@@ -140,7 +140,7 @@ const WRONG_BE: Bilingual = {
 
 const BE_DOCTOR: DoctorItem[] = [
   doctor("student", "আমি একজন ছাত্র।", "I a student.", "verb", ["I am a student.", "I is a student.", "Me a student."], MISSING_BE),
-  doctor("mina-kind", "মিনা খুব দয়ালু।", "Mina very kind.", "verb", ["Mina is very kind.", "Mina are very kind.", "Mina am very kind."], MISSING_BE),
+  doctor("Aisha-kind", "আয়শা খুব দয়ালু।", "Aisha very kind.", "verb", ["Aisha is very kind.", "Aisha are very kind.", "Aisha am very kind."], MISSING_BE),
   doctor("they-bazar", "তারা বাজারে।", "They at the bazar.", "verb", ["They are at the bazar.", "They is at the bazar.", "They am at the bazar."], MISSING_BE),
   doctor("father-farmer", "আমার বাবা একজন কৃষক।", "My father a farmer.", "verb", ["My father is a farmer.", "My father are a farmer.", "My father a farmer is."], MISSING_BE),
   doctor("tea-hot", "চা খুব গরম।", "The tea very hot.", "verb", ["The tea is very hot.", "The tea are very hot.", "The tea am very hot."], MISSING_BE),
@@ -153,7 +153,7 @@ const BE_DOCTOR: DoctorItem[] = [
     "The boys am in the field.",
     "The boy are in the field.",
   ], WRONG_BE),
-  doctor("rafi-friend", "রাফি আমার বন্ধু।", "Rafi are my friend.", "form", ["Rafi is my friend.", "Rafi am my friend.", "Rafi be my friend."], WRONG_BE),
+  doctor("Abdullah-friend", "আবদুল্লাহ আমার বন্ধু।", "Abdullah are my friend.", "form", ["Abdullah is my friend.", "Abdullah am my friend.", "Abdullah be my friend."], WRONG_BE),
   doctor("you-late", "তুমি দেরি করেছ।", "You is late.", "form", ["You are late.", "You am late.", "You be late."], WRONG_BE),
   doctor("brother-and-i", "আমার ভাই আর আমি বাসায়।", "My brother and I is at home.", "form", [
     "My brother and I are at home.",
@@ -179,7 +179,7 @@ export const BE_PLAYGROUND: Playground = {
       instruction: { en: "Pick am, is or are.", bn: "am, is নাকি are বেছে নিন।" },
       rule: {
         text: { en: "I am. He, she, it, one thing is. You, we, they, many are.", bn: "I-এর সঙ্গে am। He, she, it, একটি জিনিসের সঙ্গে is। You, we, they, একাধিকের সঙ্গে are।" },
-        example: "Rafi is my friend.",
+        example: "Abdullah is my friend.",
         mark: "is",
       },
       pick: 6,

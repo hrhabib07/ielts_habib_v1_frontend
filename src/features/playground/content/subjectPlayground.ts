@@ -23,11 +23,11 @@ const THING_WHAT = (thing: string, thingBn: string) => ({
 
 const ASK_FIRST: AskFirstItem[] = [
   {
-    id: "rafi-cricket",
-    words: ["Rafi", "plays", "cricket."],
-    meaningBn: "রাফি ক্রিকেট খেলে।",
+    id: "Abdullah-cricket",
+    words: ["Abdullah", "plays", "cricket."],
+    meaningBn: "আবদুল্লাহ ক্রিকেট খেলে।",
     kind: "who",
-    kindWhy: PERSON_WHO("Rafi", "রাফি"),
+    kindWhy: PERSON_WHO("Abdullah", "আবদুল্লাহ"),
     question: { en: "Who plays cricket?", bn: "কে ক্রিকেট খেলে?" },
     subject: 0,
     trap: {
@@ -76,11 +76,11 @@ const ASK_FIRST: AskFirstItem[] = [
     subject: 0,
   },
   {
-    id: "mina-helps",
-    words: ["Mina", "helps", "her mother."],
-    meaningBn: "মিনা তার মাকে সাহায্য করে।",
+    id: "Aisha-helps",
+    words: ["Aisha", "helps", "her mother."],
+    meaningBn: "আয়শা তার মাকে সাহায্য করে।",
     kind: "who",
-    kindWhy: PERSON_WHO("Mina", "মিনা"),
+    kindWhy: PERSON_WHO("Aisha", "আয়শা"),
     question: { en: "Who helps her mother?", bn: "কে তার মাকে সাহায্য করে?" },
     subject: 0,
     trap: {
@@ -197,14 +197,14 @@ const STRETCH: StretchItem[] = [
   },
   {
     id: "rahim-karim",
-    words: ["Rahim", "and", "Karim", "play", "football."],
-    meaningBn: "রহিম ও করিম ফুটবল খেলে।",
+    words: ["Ibrahim", "and", "Yusuf", "play", "football."],
+    meaningBn: "ইব্রাহিম ও ইউসুফ ফুটবল খেলে।",
     question: { en: "Who plays football?", bn: "কারা ফুটবল খেলে?" },
     subjectEnd: 2,
     compound: true,
     shortHint: {
-      en: "Karim plays too! Take both names with and.",
-      bn: "করিমও খেলে! and সহ দুটি নামই নিন।",
+      en: "Yusuf plays too! Take both names with and.",
+      bn: "ইউসুফও খেলে! and সহ দুটি নামই নিন।",
     },
   },
   {
@@ -243,8 +243,8 @@ const STRETCH: StretchItem[] = [
   },
   {
     id: "three-girls",
-    words: ["Mina,", "Rina", "and", "Tania", "read", "books."],
-    meaningBn: "মিনা, রিনা ও তানিয়া বই পড়ে।",
+    words: ["Aisha,", "Rina", "and", "Tania", "read", "books."],
+    meaningBn: "আয়শা, রিনা ও তানিয়া বই পড়ে।",
     question: { en: "Who reads books?", bn: "কারা বই পড়ে?" },
     subjectEnd: 3,
     compound: true,
@@ -355,11 +355,11 @@ const HIDDEN_YOU: HiddenYouItem[] = [
     },
   },
   {
-    id: "rafi-every-day",
+    id: "Abdullah-every-day",
     speaker: "friend",
     speakerLabel: SPEAKER.friend,
-    words: ["Rafi", "plays cricket", "every day."],
-    meaningBn: "রাফি প্রতিদিন ক্রিকেট খেলে।",
+    words: ["Abdullah", "plays cricket", "every day."],
+    meaningBn: "আবদুল্লাহ প্রতিদিন ক্রিকেট খেলে।",
     subject: 0,
   },
   {
@@ -406,11 +406,11 @@ const HIDDEN_YOU: HiddenYouItem[] = [
     meaningBn: "আরও পানি পান করুন।",
   },
   {
-    id: "mina-writes",
+    id: "Aisha-writes",
     speaker: "friend",
     speakerLabel: SPEAKER.friend,
-    words: ["Mina", "writes", "very well."],
-    meaningBn: "মিনা খুব ভালো লেখে।",
+    words: ["Aisha", "writes", "very well."],
+    meaningBn: "আয়শা খুব ভালো লেখে।",
     subject: 0,
   },
   {
@@ -526,7 +526,7 @@ const TALK: TalkItem[] = [
       en: "I is already in the sentence! Type who you play with.",
       bn: "I তো বাক্যে আগেই আছে! আপনি কার সঙ্গে খেলেন, সেটি লিখুন।",
     },
-    cards: ["My brother", "My friend Rafi", "My cousin", "My classmates"],
+    cards: ["My brother", "My friend Abdullah", "My cousin", "My classmates"],
     traps: [
       { text: "football", hint: { en: "That's the game! Who do you play with?", bn: "এটা তো খেলার নাম! আপনি কার সঙ্গে খেলেন?" } },
       { text: "cricket", hint: { en: "That's the game! Who do you play with?", bn: "এটা তো খেলার নাম! আপনি কার সঙ্গে খেলেন?" } },
@@ -539,7 +539,7 @@ const TALK: TalkItem[] = [
     accepts: "person",
     allowSelf: false,
     selfHint: NOT_YOURSELF,
-    cards: ["My best friend", "Rafi", "Mina", "The new boy"],
+    cards: ["My best friend", "Abdullah", "Aisha", "The new boy"],
   },
   {
     id: "buys-food",
@@ -610,8 +610,8 @@ export const SUBJECT_PLAYGROUND: Playground = {
       ],
       rule: {
         text: { en: "The Subject does the action. Ask Who for people, What for things.", bn: "কাজটি যে করে, সে-ই Subject। মানুষ হলে Who (কে), জিনিস হলে What (কী)।" },
-        example: "Rafi plays cricket.",
-        mark: "Rafi",
+        example: "Abdullah plays cricket.",
+        mark: "Abdullah",
       },
       pick: 5,
       items: ASK_FIRST,

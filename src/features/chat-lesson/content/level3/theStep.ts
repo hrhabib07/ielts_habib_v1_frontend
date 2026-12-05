@@ -20,8 +20,8 @@ export const THE_STEP: ChatLessonStep = {
       title: { en: "What is the?", bn: "The কী?" },
       messages: [
         {
-          en: "Rafi at the tea stall: “Pass the salt.” Mina: “Which salt? 😄” Rafi: “That one! Right there.”",
-          bn: "চায়ের দোকানে Rafi: “Pass the salt।” মিনা: “কোন salt? 😄” Rafi: “ওই যে! ওখানে।”",
+          en: "Abdullah at the tea stall: “Pass the salt.” Aisha: “Which salt? 😄” Abdullah: “That one! Right there.”",
+          bn: "চায়ের দোকানে Abdullah: “Pass the salt।” আয়শা: “কোন salt? 😄” Abdullah: “ওই যে! ওখানে।”",
         },
         {
           en: "We say **the** when both people know **which one**. It is that exact one, not any one.",
@@ -50,7 +50,7 @@ export const THE_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-the-1",
-          prompt: { en: "Rafi: “Close ___ door, please.” (You both see the door.)", bn: "Rafi: “Close ___ door, please।” (আপনারা দুজনেই দরজাটি দেখছেন।)" },
+          prompt: { en: "Abdullah: “Close ___ door, please.” (You both see the door.)", bn: "Abdullah: “Close ___ door, please।” (আপনারা দুজনেই দরজাটি দেখছেন।)" },
           options: options(["a"], ["the"], ["(nothing)"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -67,7 +67,7 @@ export const THE_STEP: ChatLessonStep = {
             ["Only before Plural Nouns", "শুধু Plural Noun-এর আগে"],
           ),
           correctOptionId: "a",
-          hint: { en: "Think of Rafi and the salt. What did both of them know?", bn: "Rafi আর salt-এর কথা ভাবুন। দুজনেই কী জানত?" },
+          hint: { en: "Think of Abdullah and the salt. What did both of them know?", bn: "Abdullah আর salt-এর কথা ভাবুন। দুজনেই কী জানত?" },
           explanation: { en: "The points to one exact, known thing.", bn: "The একটি নির্দিষ্ট, জানা জিনিস দেখায়।" },
           praise: PRAISE.right,
         },
@@ -78,8 +78,8 @@ export const THE_STEP: ChatLessonStep = {
       title: { en: "First a, then the", bn: "আগে a, তারপর the" },
       messages: [
         {
-          en: "Mina: “I saw a cat on the roof.” Rafi: “What colour was the cat?” See the switch?",
-          bn: "মিনা: “I saw a cat on the roof।” Rafi: “What colour was the cat?” বদলটি দেখেছেন?",
+          en: "Aisha: “I saw a cat on the roof.” Abdullah: “What colour was the cat?” See the switch?",
+          bn: "আয়শা: “I saw a cat on the roof।” Abdullah: “What colour was the cat?” বদলটি দেখেছেন?",
         },
         {
           en: "First time we mention something new, we say **a / an**. Next time, it is known, so we say **the**.",
@@ -109,17 +109,17 @@ export const THE_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-story-1",
-          prompt: { en: "Rafi has a bike. ___ bike is red.", bn: "Rafi has a bike। ___ bike is red।" },
+          prompt: { en: "Abdullah has a bike. ___ bike is red.", bn: "Abdullah has a bike। ___ bike is red।" },
           options: options(["A"], ["An"], ["The"]),
           englishOptions: true,
           correctOptionId: "c",
-          hint: { en: "Which bike? Rafi just told us.", bn: "কোন বাইক? Rafi তো এইমাত্র বলল।" },
+          hint: { en: "Which bike? Abdullah just told us.", bn: "কোন বাইক? Abdullah তো এইমাত্র বলল।" },
           explanation: { en: "The bike is already known: The bike is red.", bn: "বাইকটি এখন জানা: The bike is red।" },
           praise: PRAISE.great,
         },
         {
           id: "q-story-2",
-          prompt: { en: "Mina bought ___ orange. The orange was sweet.", bn: "Mina bought ___ orange। The orange was sweet।" },
+          prompt: { en: "Aisha bought ___ orange. The orange was sweet.", bn: "Aisha bought ___ orange। The orange was sweet।" },
           options: options(["a"], ["an"], ["the"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -199,8 +199,8 @@ export const THE_STEP: ChatLessonStep = {
       title: { en: "The or nothing?", bn: "The নাকি কিছুই না?" },
       messages: [
         {
-          en: "Mina: “I like tea.” (any tea, in general). Mina: “The tea on the table is cold.” (that exact tea).",
-          bn: "মিনা: “I like tea।” (যেকোনো চা, সাধারণভাবে)। মিনা: “The tea on the table is cold।” (ওই নির্দিষ্ট চা)।",
+          en: "Aisha: “I like tea.” (any tea, in general). Aisha: “The tea on the table is cold.” (that exact tea).",
+          bn: "আয়শা: “I like tea।” (যেকোনো চা, সাধারণভাবে)। আয়শা: “The tea on the table is cold।” (ওই নির্দিষ্ট চা)।",
         },
         {
           en: "**General** idea with Plural or stuff like tea: use **nothing**. **Exact** one we both know: use **the**.",
@@ -231,12 +231,12 @@ export const THE_STEP: ChatLessonStep = {
         },
         {
           id: "q-or-not-2",
-          prompt: { en: "Rafi loves ___ cricket.", bn: "Rafi loves ___ cricket।" },
+          prompt: { en: "Abdullah loves ___ cricket.", bn: "Abdullah loves ___ cricket।" },
           options: options(["a"], ["the"], ["(nothing)"]),
           englishOptions: true,
           correctOptionId: "c",
-          hint: { en: "Rafi loves the game in general, not one exact match.", bn: "Rafi খেলাটিকে সাধারণভাবে ভালোবাসে, কোনো নির্দিষ্ট ম্যাচ নয়।" },
-          explanation: { en: "A general idea: no article. Rafi loves cricket.", bn: "সাধারণ ধারণা: article নেই। Rafi loves cricket।" },
+          hint: { en: "Abdullah loves the game in general, not one exact match.", bn: "Abdullah খেলাটিকে সাধারণভাবে ভালোবাসে, কোনো নির্দিষ্ট ম্যাচ নয়।" },
+          explanation: { en: "A general idea: no article. Abdullah loves cricket.", bn: "সাধারণ ধারণা: article নেই। Abdullah loves cricket।" },
           praise: PRAISE.right,
         },
       ],
@@ -255,8 +255,8 @@ export const THE_STEP: ChatLessonStep = {
           bn: "ভুল: Moon is bright.\nঠিক: The moon is bright.\nভুল: The Dhaka is big.\nঠিক: Dhaka is big.\nঠিক: I go to school. (ছাত্র হিসেবে)\nঠিক: The school is near. (ভবনটি)",
         },
         {
-          en: "**Go to school** means study there. **The school** means one building. Names like Dhaka and Rafi take **no the**.",
-          bn: "**Go to school** মানে পড়তে যাওয়া। **The school** মানে একটি নির্দিষ্ট ভবন। Dhaka, Rafi-র মতো নামে **the নেই**।",
+          en: "**Go to school** means study there. **The school** means one building. Names like Dhaka and Abdullah take **no the**.",
+          bn: "**Go to school** মানে পড়তে যাওয়া। **The school** মানে একটি নির্দিষ্ট ভবন। Dhaka, Abdullah-র মতো নামে **the নেই**।",
         },
         {
           variant: "remember",
@@ -268,7 +268,7 @@ export const THE_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-trap-the-1",
-          prompt: { en: "Mina studies in Class 7. Pick the natural sentence.", bn: "মিনা সপ্তম শ্রেণিতে পড়ে। স্বাভাবিক বাক্যটি বেছে নিন।" },
+          prompt: { en: "Aisha studies in Class 7. Pick the natural sentence.", bn: "আয়শা সপ্তম শ্রেণিতে পড়ে। স্বাভাবিক বাক্যটি বেছে নিন।" },
           options: options(
             ["She goes to school by bus."],
             ["She goes to the school by bus."],
@@ -276,7 +276,7 @@ export const THE_STEP: ChatLessonStep = {
           ),
           englishOptions: true,
           correctOptionId: "a",
-          hint: { en: "Mina goes there to study. Is she pointing at one building?", bn: "মিনা সেখানে পড়তে যায়। সে কি একটি ভবনের দিকে আঙুল তুলছে?" },
+          hint: { en: "Aisha goes there to study. Is she pointing at one building?", bn: "আয়শা সেখানে পড়তে যায়। সে কি একটি ভবনের দিকে আঙুল তুলছে?" },
           explanation: { en: "Going to school as a student: no the. The school is only for one exact building.", bn: "ছাত্র হিসেবে স্কুলে যাওয়া: the নয়। The school শুধু একটি নির্দিষ্ট ভবন বোঝাতে।" },
           praise: PRAISE.great,
         },
@@ -335,19 +335,19 @@ export const THE_STEP: ChatLessonStep = {
           id: "q-the-rev-1",
           prompt: { en: "Which sentence is correct?", bn: "কোন বাক্যটি সঠিক?" },
           options: options(
-            ["The Rafi is my friend."],
+            ["The Abdullah is my friend."],
             ["The Bangladesh is warm."],
             ["The Padma is a long river."],
           ),
           englishOptions: true,
           correctOptionId: "c",
           hint: { en: "Person and country names take no the. Which Noun is a one-of-a-kind river?", bn: "মানুষ আর দেশের নামে the নেই। কোন Noun-টি একমাত্র নদী?" },
-          explanation: { en: "The Padma is one exact river. Rafi and Bangladesh are names, so no the.", bn: "The Padma একটি নির্দিষ্ট নদী। Rafi আর Bangladesh নাম, তাই the নেই।" },
+          explanation: { en: "The Padma is one exact river. Abdullah and Bangladesh are names, so no the.", bn: "The Padma একটি নির্দিষ্ট নদী। Abdullah আর Bangladesh নাম, তাই the নেই।" },
           praise: PRAISE.amazing,
         },
         {
           id: "q-the-rev-2",
-          prompt: { en: "Rafi bought an umbrella. ___ umbrella is blue.", bn: "Rafi bought an umbrella। ___ umbrella is blue।" },
+          prompt: { en: "Abdullah bought an umbrella. ___ umbrella is blue.", bn: "Abdullah bought an umbrella। ___ umbrella is blue।" },
           options: options(["An"], ["A"], ["The"]),
           englishOptions: true,
           correctOptionId: "c",

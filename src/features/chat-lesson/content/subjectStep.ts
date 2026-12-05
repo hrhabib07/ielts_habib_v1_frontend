@@ -42,8 +42,8 @@ export const SUBJECT_STEP: ChatLessonStep = {
           bn: "Subject খুঁজে বের করতে নিজেকে প্রশ্ন করুন, “কার সম্পর্কে বা কী সম্পর্কে বলা হচ্ছে?”",
         },
         {
-          en: "Ask **Who** for people, like Rafi, my mother, we. Ask **What** for things, like the bus, my phone.",
-          bn: "মানুষ হলে প্রশ্ন করুন Who (কে), যেমন Rafi, my mother, we। জিনিস হলে প্রশ্ন করুন What (কী), যেমন the bus, my phone।",
+          en: "Ask **Who** for people, like Abdullah, my mother, we. Ask **What** for things, like the bus, my phone.",
+          bn: "মানুষ হলে প্রশ্ন করুন Who (কে), যেমন Abdullah, my mother, we। জিনিস হলে প্রশ্ন করুন What (কী), যেমন the bus, my phone।",
         },
         {
           variant: "example",
@@ -214,19 +214,19 @@ export const SUBJECT_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rahim and Karim play football.",
-          bn: "রহিম ও করিম ফুটবল খেলে।",
+          en: "Ibrahim and Yusuf play football.",
+          bn: "ইব্রাহিম ও ইউসুফ ফুটবল খেলে।",
           glosses: [
-            { text: "Rahim", bn: "রহিম" },
+            { text: "Ibrahim", bn: "ইব্রাহিম" },
             { text: "and", bn: "ও / এবং" },
-            { text: "Karim", bn: "করিম" },
+            { text: "Yusuf", bn: "ইউসুফ" },
             { text: "play", bn: "খেলে" },
             { text: "football", bn: "ফুটবল" },
           ],
         },
         {
-          en: "Who are we talking about in this sentence? We are talking about both **Rahim and Karim**. Here, Rahim and Karim work together as **one Subject**.",
-          bn: "এই বাক্যে কার সম্পর্কে বলা হচ্ছে? এখানে রহিম ও করিম দুজনের সম্পর্কেই বলা হচ্ছে। তাই Rahim and Karim একসঙ্গে মিলে বাক্যটির Subject তৈরি করেছে।",
+          en: "Who are we talking about in this sentence? We are talking about both **Ibrahim and Yusuf**. Here, Ibrahim and Yusuf work together as **one Subject**.",
+          bn: "এই বাক্যে কার সম্পর্কে বলা হচ্ছে? এখানে ইব্রাহিম ও ইউসুফ দুজনের সম্পর্কেই বলা হচ্ছে। তাই Ibrahim and Yusuf একসঙ্গে মিলে বাক্যটির Subject তৈরি করেছে।",
         },
         {
           en: "A Subject can include two or more people or things. When two or more people or things form one Subject, we call it a **Compound Subject**.",
@@ -242,13 +242,13 @@ export const SUBJECT_STEP: ChatLessonStep = {
         {
           id: "q-compound-rahim",
           prompt: {
-            en: "In “Rahim and Karim play football,” which words form the Subject?",
-            bn: "“Rahim and Karim play football.” (রহিম ও করিম ফুটবল খেলে।) এখানে কোন শব্দগুলো মিলে Subject তৈরি করেছে?",
+            en: "In “Ibrahim and Yusuf play football,” which words form the Subject?",
+            bn: "“Ibrahim and Yusuf play football.” (ইব্রাহিম ও ইউসুফ ফুটবল খেলে।) এখানে কোন শব্দগুলো মিলে Subject তৈরি করেছে?",
           },
           options: options(
-            ["Rahim", "রহিম"],
+            ["Ibrahim", "ইব্রাহিম"],
             ["Play football", "ফুটবল খেলে"],
-            ["Rahim and Karim", "রহিম ও করিম"],
+            ["Ibrahim and Yusuf", "ইব্রাহিম ও ইউসুফ"],
           ),
           englishOptions: true,
           correctOptionId: "c",
@@ -264,7 +264,7 @@ export const SUBJECT_STEP: ChatLessonStep = {
           prompt: { en: "Which sentence has a Compound Subject?", bn: "কোন বাক্যে Compound Subject আছে?" },
           options: options(
             ["We learn English.", "আমরা ইংরেজি শিখি।"],
-            ["Mina and Rina read books.", "মিনা ও রিনা বই পড়ে।"],
+            ["Aisha and Rina read books.", "আয়শা ও রিনা বই পড়ে।"],
             ["They play football.", "তারা ফুটবল খেলে।"],
           ),
           englishOptions: true,
@@ -272,8 +272,8 @@ export const SUBJECT_STEP: ChatLessonStep = {
           praise: GREAT,
           hint: { en: "Look for two names joined by “and”.", bn: "“and” দিয়ে যুক্ত দুটি নাম খুঁজুন।" },
           explanation: {
-            en: "“Mina and Rina” form one Compound Subject.",
-            bn: "“Mina and Rina” একসঙ্গে মিলে একটি Compound Subject তৈরি করেছে।",
+            en: "“Aisha and Rina” form one Compound Subject.",
+            bn: "“Aisha and Rina” একসঙ্গে মিলে একটি Compound Subject তৈরি করেছে।",
           },
         },
         {
@@ -457,7 +457,7 @@ export const SUBJECT_STEP: ChatLessonStep = {
           options: options(
             ["They play football.", "তারা ফুটবল খেলে।"],
             ["We learn English.", "আমরা ইংরেজি শিখি।"],
-            ["Rahim and Karim read books.", "রহিম ও করিম বই পড়ে।"],
+            ["Ibrahim and Yusuf read books.", "ইব্রাহিম ও ইউসুফ বই পড়ে।"],
           ),
           englishOptions: true,
           correctOptionId: "c",
@@ -467,8 +467,8 @@ export const SUBJECT_STEP: ChatLessonStep = {
             bn: "Compound Subject-এ “and” দিয়ে দুই বা তার বেশি জনকে যুক্ত করা হয়।",
           },
           explanation: {
-            en: "“Rahim and Karim” work together as one Subject.",
-            bn: "“Rahim and Karim” একসঙ্গে মিলে একটি Subject তৈরি করেছে।",
+            en: "“Ibrahim and Yusuf” work together as one Subject.",
+            bn: "“Ibrahim and Yusuf” একসঙ্গে মিলে একটি Subject তৈরি করেছে।",
           },
         },
         {

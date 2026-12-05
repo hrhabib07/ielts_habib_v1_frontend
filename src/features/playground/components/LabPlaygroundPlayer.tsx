@@ -18,8 +18,10 @@ import { personalizeDeep } from "@/src/features/learner/lib/personalize";
 import { GameLoading } from "@/src/features/playground/components/GameLoading";
 import { PlaygroundPlayer } from "@/src/features/playground/components/PlaygroundPlayer";
 import { usePlaygroundEntry } from "@/src/features/playground/hooks/usePlaygroundEntry";
-import { flushAnswers, trackAnswer } from "@/src/features/playground/lib/answerTracker";
+import { flushAnswers, trackAnswer, type AnswerEvent } from "@/src/features/playground/lib/answerTracker";
 import { resumePoint, type ResumePoint } from "@/src/features/playground/lib/session";
+import { recordPlayMistake } from "@/src/features/habit/lib/recordFromPlay";
+import { syncHabitLevelComplete } from "@/src/features/habit/lib/syncHabit";
 
 /** Play only the first rounds and save the score under its own id (the free taste of a paid game). */
 export type PlaygroundTaste = {
@@ -130,8 +132,30 @@ export function LabPlaygroundPlayer({
         saveResult(resultId, score, max);
       }
       if (trackAnswers) void flushAnswers();
+      const levelMatch = /^level-(\d+)/i.exec(playgroundId);
+      if (levelMatch && !interleave) {
+        void syncHabitLevelComplete(Number(levelMatch[1]));
+      }
     },
     [saveResult, resultId, trackAnswers, interleave, playgroundId, doneInterleaveRounds.length, entry],
+  );
+
+  const handleAnswerEvent = useCallback(
+    (event: AnswerEvent) => {
+      if (trackAnswers) trackAnswer(event);
+      if (event.outcome === "wrong" || event.outcome === "revealed") {
+        const levelMatch = /^level-(\d+)/i.exec(playgroundId);
+        recordPlayMistake({
+          level: levelMatch ? Number(levelMatch[1]) : 1,
+          topic: playgroundId,
+          promptEn: `${event.roundId} · ${event.itemId}`,
+          wrongAnswer: event.picked ?? event.outcome,
+          correctAnswer: event.itemId,
+          itemKey: `${playgroundId}:${event.roundId}:${event.itemId}`,
+        });
+      }
+    },
+    [trackAnswers, playgroundId],
   );
 
   const handleContinue = useCallback(
@@ -191,7 +215,7 @@ export function LabPlaygroundPlayer({
       audio={entry.audio}
       backHref={interleave ? stepHref(interleave.returnStepId) : levelHref}
       onComplete={handleComplete}
-      onAnswerEvent={trackAnswers ? trackAnswer : undefined}
+      onAnswerEvent={handleAnswerEvent}
       onContinue={handleContinue}
       autoStart={Boolean(interleave)}
       skipFinishScreen={Boolean(interleave)}

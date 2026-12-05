@@ -10,8 +10,8 @@ export const PAST_STEP: ChatLessonStep = {
   intro: {
     title: { en: "Why Past Simple?", bn: "Past Simple কেন?" },
     text: {
-      en: "To tell a story you need the Past: I went to the bazar, Rafi played cricket. Good news: the Past form is the same for every Subject. No -s here. Learn the -ed pattern, then taste six common irregular Verbs.",
-      bn: "গল্প বলতে Past লাগে: I went to the bazar, Rafi played cricket। সুখবর: Past রূপ সব Subject-এর জন্য একই। এখানে -s নেই। -ed প্যাটার্ন শিখুন, তারপর ছয়টি সাধারণ অনিয়মিত Verb চেখে দেখুন।",
+      en: "To tell a story you need the Past: I went to the bazar, Abdullah played cricket. Good news: the Past form is the same for every Subject. No -s here. Learn the -ed pattern, then taste six common irregular Verbs.",
+      bn: "গল্প বলতে Past লাগে: I went to the bazar, Abdullah played cricket। সুখবর: Past রূপ সব Subject-এর জন্য একই। এখানে -s নেই। -ed প্যাটার্ন শিখুন, তারপর ছয়টি সাধারণ অনিয়মিত Verb চেখে দেখুন।",
     },
   },
   chunks: [
@@ -20,8 +20,8 @@ export const PAST_STEP: ChatLessonStep = {
       title: { en: "What is Past Simple?", bn: "Past Simple কী?" },
       messages: [
         {
-          en: "Mina asks Rafi: “What did you do on Friday?” Rafi: “I played cricket.” The action is **finished**.",
-          bn: "মিনা রাফিকে জিজ্ঞেস করল: “শুক্রবার কী করলে?” Rafi: “I played cricket।” কাজটি **শেষ হয়ে গেছে**।",
+          en: "Aisha asks Abdullah: “What did you do on Friday?” Abdullah: “I played cricket.” The action is **finished**.",
+          bn: "আয়শা আবদুল্লাহকে জিজ্ঞেস করল: “শুক্রবার কী করলে?” Abdullah: “I played cricket।” কাজটি **শেষ হয়ে গেছে**।",
         },
         {
           en: "**Past Simple** talks about a **finished** action at a **finished time**: yesterday, last week, two days ago.",
@@ -29,8 +29,8 @@ export const PAST_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi played cricket yesterday.\nWe went to the bazar last night.\nMina watched TV two hours ago.",
-          bn: "রাফি গতকাল ক্রিকেট খেলেছিল।\nআমরা গত রাতে বাজারে গিয়েছিলাম।\nমিনা দুই ঘণ্টা আগে টিভি দেখেছিল।",
+          en: "Abdullah played cricket yesterday.\nWe went to the bazar last night.\nMina watched TV two hours ago.",
+          bn: "আবদুল্লাহ গতকাল ক্রিকেট খেলেছিল।\nআমরা গত রাতে বাজারে গিয়েছিলাম।\nআয়শা দুই ঘণ্টা আগে টিভি দেখেছিল।",
           glosses: [
             { text: "played", bn: "খেলেছিল", focus: true },
             { text: "went", bn: "গিয়েছিলাম", focus: true },
@@ -69,7 +69,7 @@ export const PAST_STEP: ChatLessonStep = {
         },
         {
           id: "q-pa-2",
-          prompt: { en: "Rafi ___ cricket yesterday.", bn: "রাফি গতকাল ক্রিকেট খেলেছিল: Rafi ___ cricket yesterday." },
+          prompt: { en: "Abdullah ___ cricket yesterday.", bn: "আবদুল্লাহ গতকাল ক্রিকেট খেলেছিল: Abdullah ___ cricket yesterday." },
           options: options(["play"], ["plays"], ["played"]),
           englishOptions: true,
           correctOptionId: "c",
@@ -78,8 +78,8 @@ export const PAST_STEP: ChatLessonStep = {
             bn: "Yesterday শেষ হয়ে গেছে। কোন Verb -ed দিয়ে শেষ?",
           },
           explanation: {
-            en: "A finished time takes the Past: Rafi played.",
-            bn: "শেষ হওয়া সময়ে Past: Rafi played।",
+            en: "A finished time takes the Past: Abdullah played.",
+            bn: "শেষ হওয়া সময়ে Past: Abdullah played।",
           },
           praise: PRAISE.right,
         },
@@ -121,7 +121,7 @@ export const PAST_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-ed-1",
-          prompt: { en: "Mina ___ TV last night.", bn: "মিনা গত রাতে টিভি দেখেছিল: Mina ___ TV last night." },
+          prompt: { en: "Aisha ___ TV last night.", bn: "আয়শা গত রাতে টিভি দেখেছিল: Aisha ___ TV last night." },
           options: options(["watched"], ["watch"], ["watching"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -137,7 +137,7 @@ export const PAST_STEP: ChatLessonStep = {
         },
         {
           id: "q-ed-2",
-          prompt: { en: "Rafi ___ English last night.", bn: "রাফি গত রাতে ইংরেজি পড়েছিল: Rafi ___ English last night." },
+          prompt: { en: "Abdullah ___ English last night.", bn: "আবদুল্লাহ গত রাতে ইংরেজি পড়েছিল: Abdullah ___ English last night." },
           options: options(["studyed"], ["studied"], ["studies"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -173,10 +173,10 @@ export const PAST_STEP: ChatLessonStep = {
             ],
             [
               ["go", "went", "We went to the bazar."],
-              ["eat", "ate", "Rafi ate rice."],
-              ["see", "saw", "I saw Mina."],
+              ["eat", "ate", "Abdullah ate rice."],
+              ["see", "saw", "I saw Aisha."],
               ["have", "had", "They had tea."],
-              ["is / am", "was", "Mina was at home."],
+              ["is / am", "was", "Aisha was at home."],
               ["are", "were", "We were at school."],
             ],
           ),
@@ -211,17 +211,17 @@ export const PAST_STEP: ChatLessonStep = {
         },
         {
           id: "q-irr-2",
-          prompt: { en: "Mina ___ at home yesterday.", bn: "মিনা গতকাল বাসায় ছিল: Mina ___ at home yesterday." },
+          prompt: { en: "Aisha ___ at home yesterday.", bn: "আয়শা গতকাল বাসায় ছিল: Aisha ___ at home yesterday." },
           options: options(["was"], ["were"], ["is"]),
           englishOptions: true,
           correctOptionId: "a",
           hint: {
-            en: "Mina is one person. Yesterday is finished.",
-            bn: "মিনা একজন। Yesterday শেষ হয়ে গেছে।",
+            en: "Aisha is one person. Yesterday is finished.",
+            bn: "আয়শা একজন। Yesterday শেষ হয়ে গেছে।",
           },
           explanation: {
-            en: "One person in the Past takes was: Mina was.",
-            bn: "একজনের Past-এ was: Mina was।",
+            en: "One person in the Past takes was: Aisha was.",
+            bn: "একজনের Past-এ was: Aisha was।",
           },
           praise: PRAISE.great,
         },
@@ -237,16 +237,16 @@ export const PAST_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi plays cricket every Friday.\nRafi played cricket yesterday.\nRafi ate rice at noon.",
-          bn: "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।\nরাফি গতকাল ক্রিকেট খেলেছিল।\nরাফি দুপুরে ভাত খেয়েছিল।",
+          en: "Abdullah plays cricket every Friday.\nRafi played cricket yesterday.\nRafi ate rice at noon.",
+          bn: "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।\nআবদুল্লাহ গতকাল ক্রিকেট খেলেছিল।\nআবদুল্লাহ দুপুরে ভাত খেয়েছিল।",
         },
         LETS_TEST,
       ],
       questions: [
         {
           id: "q-par-1",
-          prompt: { en: "Pick the English for: রাফি গতকাল ভাত খেয়েছিল।", bn: "ইংরেজি বেছে নিন: রাফি গতকাল ভাত খেয়েছিল।" },
-          options: options(["Rafi eats rice yesterday."], ["Rafi ate rice yesterday."], ["Rafi eated rice yesterday."]),
+          prompt: { en: "Pick the English for: আবদুল্লাহ গতকাল ভাত খেয়েছিল।", bn: "ইংরেজি বেছে নিন: আবদুল্লাহ গতকাল ভাত খেয়েছিল।" },
+          options: options(["Abdullah eats rice yesterday."], ["Abdullah ate rice yesterday."], ["Abdullah eated rice yesterday."]),
           englishOptions: true,
           correctOptionId: "b",
           hint: {
@@ -254,8 +254,8 @@ export const PAST_STEP: ChatLessonStep = {
             bn: "Yesterday শেষ হয়ে গেছে। Eat অনিয়মিত।",
           },
           explanation: {
-            en: "The Past of eat is ate: Rafi ate.",
-            bn: "eat-এর Past হলো ate: Rafi ate।",
+            en: "The Past of eat is ate: Abdullah ate.",
+            bn: "eat-এর Past হলো ate: Abdullah ate।",
           },
           praise: PRAISE.great,
         },
@@ -263,8 +263,8 @@ export const PAST_STEP: ChatLessonStep = {
           id: "q-par-2",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
-            ["Rafi played cricket yesterday."],
-            ["Mina goed to school yesterday."],
+            ["Abdullah played cricket yesterday."],
+            ["Aisha goed to school yesterday."],
             ["We were at the bazar."],
           ),
           englishOptions: true,

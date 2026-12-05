@@ -7,8 +7,8 @@ type PickKind = "state" | "now";
 
 const PICK_TRAP: Readonly<Record<PickKind, Bilingual>> = {
   state: {
-    en: "Know, want, like, need, believe, own, prefer, love show a state. Keep them Simple: no be, no -ing. One person (he, she, Mina) still adds -s.",
-    bn: "know, want, like, need, believe, own, prefer, love অবস্থা দেখায়। এগুলো Simple রাখুন: be নেই, -ing নেই। একজনের (he, she, Mina) জন্য তবু -s।",
+    en: "Know, want, like, need, believe, own, prefer, love show a state. Keep them Simple: no be, no -ing. One person (he, she, Aisha) still adds -s.",
+    bn: "know, want, like, need, believe, own, prefer, love অবস্থা দেখায়। এগুলো Simple রাখুন: be নেই, -ing নেই। একজনের (he, she, Aisha) জন্য তবু -s।",
   },
   now: {
     en: "Right now, at the moment, Look! point to an action in progress: be + -ing.",
@@ -36,17 +36,17 @@ function pick({ id, before, answer, wrong, after, kind, bn }: PickRow): NameSwap
 
 const PICK_ROWS: readonly PickRow[] = [
   { id: "i-know", before: "I", answer: "know", wrong: ["am knowing", "knowing"], after: "the answer.", kind: "state", bn: "আমি উত্তরটা জানি।" },
-  { id: "mina-wants", before: "Mina", answer: "wants", wrong: ["is wanting", "want"], after: "a new phone.", kind: "state", bn: "মিনা একটি নতুন ফোন চায়।" },
+  { id: "Aisha-wants", before: "Aisha", answer: "wants", wrong: ["is wanting", "want"], after: "a new phone.", kind: "state", bn: "আয়শা একটি নতুন ফোন চায়।" },
   { id: "we-like", before: "We", answer: "like", wrong: ["are liking", "likes"], after: "English.", kind: "state", bn: "আমরা ইংরেজি পছন্দ করি।" },
   { id: "they-need", before: "They", answer: "need", wrong: ["are needing", "needs"], after: "more time.", kind: "state", bn: "তাদের আরও সময় দরকার।" },
   { id: "i-understand", before: "I", answer: "understand", wrong: ["am understanding", "understands"], after: "the lesson.", kind: "state", bn: "আমি পাঠটা বুঝি।" },
-  { id: "rafi-believes", before: "Rafi", answer: "believes", wrong: ["is believing", "believe"], after: "in hard work.", kind: "state", bn: "রাফি পরিশ্রমে বিশ্বাস করে।" },
+  { id: "Abdullah-believes", before: "Abdullah", answer: "believes", wrong: ["is believing", "believe"], after: "in hard work.", kind: "state", bn: "আবদুল্লাহ পরিশ্রমে বিশ্বাস করে।" },
   { id: "father-owns", before: "My father", answer: "owns", wrong: ["is owning", "own"], after: "a small shop.", kind: "state", bn: "আমার বাবার একটি ছোট দোকান আছে।" },
   { id: "i-prefer", before: "I", answer: "prefer", wrong: ["am preferring", "prefers"], after: "tea to coffee.", kind: "state", bn: "আমি কফির চেয়ে চা বেশি পছন্দ করি।" },
-  { id: "mina-loves", before: "Mina", answer: "loves", wrong: ["is loving", "love"], after: "her little brother.", kind: "state", bn: "মিনা তার ছোট ভাইকে ভালোবাসে।" },
-  { id: "rafi-drinking", before: "Rafi", answer: "is drinking", wrong: ["drinks", "drink"], after: "tea right now.", kind: "now", bn: "রাফি এখন চা খাচ্ছে।" },
+  { id: "Aisha-loves", before: "Aisha", answer: "loves", wrong: ["is loving", "love"], after: "her little brother.", kind: "state", bn: "আয়শা তার ছোট ভাইকে ভালোবাসে।" },
+  { id: "Abdullah-drinking", before: "Abdullah", answer: "is drinking", wrong: ["drinks", "drink"], after: "tea right now.", kind: "now", bn: "আবদুল্লাহ এখন চা খাচ্ছে।" },
   { id: "boys-playing", before: "Look! The boys", answer: "are playing", wrong: ["play", "plays"], after: "cricket.", kind: "now", bn: "দেখো! ছেলেরা ক্রিকেট খেলছে।" },
-  { id: "mina-studying", before: "Mina", answer: "is studying", wrong: ["studies", "study"], after: "English at the moment.", kind: "now", bn: "মিনা এই মুহূর্তে ইংরেজি পড়ছে।" },
+  { id: "Aisha-studying", before: "Aisha", answer: "is studying", wrong: ["studies", "study"], after: "English at the moment.", kind: "now", bn: "আয়শা এই মুহূর্তে ইংরেজি পড়ছে।" },
   { id: "i-doing", before: "I", answer: "am doing", wrong: ["do", "does"], after: "my homework now.", kind: "now", bn: "আমি এখন আমার হোমওয়ার্ক করছি।" },
   { id: "we-waiting", before: "We", answer: "are waiting", wrong: ["wait", "waits"], after: "for the bus now.", kind: "now", bn: "আমরা এখন বাসের জন্য অপেক্ষা করছি।" },
 ];
@@ -79,10 +79,10 @@ const STATIVE_FIX: DoctorItem[] = [
     "We needs water.",
     "We are need water.",
   ], { en: "Need is a state Verb. Keep it Simple: we need.", bn: "Need একটি অবস্থার Verb। Simple রাখুন: we need।" }),
-  fix("rafi-liking", "রাফি ক্রিকেট পছন্দ করে।", "Rafi is liking cricket.", [
-    "Rafi likes cricket.",
-    "Rafi like cricket.",
-    "Rafi is like cricket.",
+  fix("Abdullah-liking", "আবদুল্লাহ ক্রিকেট পছন্দ করে।", "Abdullah is liking cricket.", [
+    "Abdullah likes cricket.",
+    "Abdullah like cricket.",
+    "Abdullah is like cricket.",
   ], { en: "Like is a state Verb. Keep it Simple, and add -s for one person: likes.", bn: "Like একটি অবস্থার Verb। Simple রাখুন, একজনের জন্য -s: likes।" }),
   fix("they-eating-daily", "তারা প্রতিদিন ভাত খায়।", "They are eating rice every day.", [
     "They eat rice every day.",
@@ -109,11 +109,11 @@ const STATIVE_FIX: DoctorItem[] = [
     "I believes you.",
     "I am believe you.",
   ], { en: "Believe is a state Verb. Keep it Simple: I believe.", bn: "Believe একটি অবস্থার Verb। Simple রাখুন: I believe।" }),
-  fix("mina-drinking-daily", "মিনা প্রতি সকালে চা খায়।", "Mina is drinking tea every morning.", [
-    "Mina drinks tea every morning.",
-    "Mina drink tea every morning.",
-    "Mina is drink tea every morning.",
-  ], { en: "Every morning shows a habit. A habit stays Simple: Mina drinks.", bn: "Every morning অভ্যাস দেখায়। অভ্যাস Simple থাকে: Mina drinks।" }),
+  fix("Aisha-drinking-daily", "আয়শা প্রতি সকালে চা খায়।", "Aisha is drinking tea every morning.", [
+    "Aisha drinks tea every morning.",
+    "Aisha drink tea every morning.",
+    "Aisha is drink tea every morning.",
+  ], { en: "Every morning shows a habit. A habit stays Simple: Aisha drinks.", bn: "Every morning অভ্যাস দেখায়। অভ্যাস Simple থাকে: Aisha drinks।" }),
 ];
 
 const STATIVE_TALK: TalkItem[] = [
@@ -121,42 +121,42 @@ const STATIVE_TALK: TalkItem[] = [
     "know",
     { en: "Do you know the answer? Type I / We + know.", bn: "আপনি কি উত্তরটা জানেন? I / We + know লিখুন।" },
     "the answer.",
-    [["I", "know"], ["We", "know"], ["Rafi", "knows"], ["They", "know"]],
+    [["I", "know"], ["We", "know"], ["Abdullah", "knows"], ["They", "know"]],
     stativeSlips("knowing"),
   ),
   helperTalk(
     "want",
-    { en: "What does Mina want for her birthday? Type She / Mina + wants.", bn: "মিনা জন্মদিনে কী চায়? She / Mina + wants লিখুন।" },
+    { en: "What does Aisha want for her birthday? Type She / Aisha + wants.", bn: "আয়শা জন্মদিনে কী চায়? She / Aisha + wants লিখুন।" },
     "a new phone for her birthday.",
-    [["She", "wants"], ["Mina", "wants"], ["I", "want"], ["We", "want"]],
+    [["She", "wants"], ["Aisha", "wants"], ["I", "want"], ["We", "want"]],
     stativeSlips("wanting"),
   ),
   helperTalk(
     "like",
     { en: "Do you like cricket? Type I / We + like.", bn: "আপনি কি ক্রিকেট পছন্দ করেন? I / We + like লিখুন।" },
     "cricket very much.",
-    [["I", "like"], ["We", "like"], ["Rafi", "likes"], ["They", "like"]],
+    [["I", "like"], ["We", "like"], ["Abdullah", "likes"], ["They", "like"]],
     stativeSlips("liking"),
   ),
   helperTalk(
     "need",
     { en: "What do you need for the exam? Type I / We + need.", bn: "পরীক্ষার জন্য আপনার কী দরকার? I / We + need লিখুন।" },
     "more time for practice.",
-    [["I", "need"], ["We", "need"], ["Mina", "needs"], ["They", "need"]],
+    [["I", "need"], ["We", "need"], ["Aisha", "needs"], ["They", "need"]],
     stativeSlips("needing"),
   ),
   helperTalk(
     "believe",
-    { en: "Does Rafi believe in hard work? Type He / Rafi + believes.", bn: "রাফি কি পরিশ্রমে বিশ্বাস করে? He / Rafi + believes লিখুন।" },
+    { en: "Does Abdullah believe in hard work? Type He / Abdullah + believes.", bn: "আবদুল্লাহ কি পরিশ্রমে বিশ্বাস করে? He / Abdullah + believes লিখুন।" },
     "in hard work.",
-    [["He", "believes"], ["Rafi", "believes"], ["I", "believe"], ["We", "believe"]],
+    [["He", "believes"], ["Abdullah", "believes"], ["I", "believe"], ["We", "believe"]],
     stativeSlips("believing"),
   ),
   helperTalk(
     "understand",
-    { en: "Do Rafi and Mina understand English? Type They / We + understand.", bn: "রাফি আর মিনা কি ইংরেজি বোঝে? They / We + understand লিখুন।" },
+    { en: "Do Abdullah and Aisha understand English? Type They / We + understand.", bn: "আবদুল্লাহ আর আয়শা কি ইংরেজি বোঝে? They / We + understand লিখুন।" },
     "English well.",
-    [["They", "understand"], ["We", "understand"], ["Mina", "understands"], ["I", "understand"]],
+    [["They", "understand"], ["We", "understand"], ["Aisha", "understands"], ["I", "understand"]],
     stativeSlips("understanding"),
   ),
   helperTalk(

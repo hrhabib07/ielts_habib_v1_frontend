@@ -18,6 +18,7 @@ import {
   startChatMissionFinalTest,
   submitChatMissionFinalTest,
 } from "@/src/lib/api/chatMission";
+import { graduateReleaseLevel10 } from "@/src/lib/api/release";
 import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 const TEST_ID = LEVEL_10_FINAL_TEST.id;
@@ -119,6 +120,22 @@ function useLevel10FinalTestStore(ctx: MissionShellContext): FinalTestStore {
               }
             : current.results,
         }));
+        const passed =
+          attemptResult.max > 0 && attemptResult.score / attemptResult.max >= LEVEL_10_FINAL_TEST.passMark;
+        if (passed) {
+          try {
+            await graduateReleaseLevel10({
+              scorePercent: Math.round((attemptResult.score / Math.max(1, attemptResult.max)) * 100),
+            });
+            if (typeof window !== "undefined") {
+              window.location.assign("/player/graduation");
+            }
+          } catch {
+            if (typeof window !== "undefined") {
+              window.location.assign("/player/graduation?issue=1");
+            }
+          }
+        }
         return attemptResult;
       },
       recordPractice: (result) => {
@@ -171,11 +188,12 @@ function BossScreen({ ctx }: { ctx: MissionShellContext }) {
     <FinalTestStoreProvider store={store}>
       <div className="mx-auto max-w-3xl px-4 py-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-          Level 10 · Tense Graduation (release switch)
+          Level 10 · Tense Graduation
         </p>
-        <h1 className="mt-2 text-2xl font-semibold text-slate-900">Final Boss</h1>
+        <h1 className="mt-2 text-2xl font-semibold text-slate-900">You learned 12 tenses. Now prove it.</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Reused questions from Levels 1-9. Pass at 70%. Use practice links after the result if a topic is weak.
+          New mixed questions · about 70% tenses, 30% basics. Pass at 70% (7/10). Weak topic tags send you back to the
+          right level. Pass opens your certificate checkout.
         </p>
         <div className="mt-6">
           <FinalTestPlayer test={LEVEL_10_FINAL_TEST} backHref={BACK} practiceHref={practiceHref} />

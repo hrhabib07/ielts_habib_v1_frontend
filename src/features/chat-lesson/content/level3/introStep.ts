@@ -22,8 +22,8 @@ export const LEVEL3_INTRO_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi has a bike.\nThe bike is red.\nThis bike is fast.\nMy bike is old.",
-          bn: "Rafi has a bike.\nThe bike is red.\nThis bike is fast.\nMy bike is old.",
+          en: "Abdullah has a bike.\nThe bike is red.\nThis bike is fast.\nMy bike is old.",
+          bn: "Abdullah has a bike.\nThe bike is red.\nThis bike is fast.\nMy bike is old.",
           glosses: [
             { text: "a", bn: "একটি", focus: true },
             { text: "The", bn: "সেই / ওই (জানা)", focus: true },
@@ -33,7 +33,7 @@ export const LEVEL3_INTRO_STEP: ChatLessonStep = {
         },
         {
           en: "Today you will lock **a / an / the**, then **this / that / these / those**, then **my / his / their**. No fear. Short chats, quick games.",
-          bn: "আজ আপনি লক করবেন **a / an / the**, তারপর **this / that / these / those**, তারপর **my / his / their**। ভয় নেই। ছোট চ্যাট, ছোট গেম।",
+          bn: "আজ আপনি লক করবেন **a / an / the**, তারপর **this / that / these / those**, তারপর **my / his / their**। ভয় নেই। ছোট চ্যাট, ছোট গেইম।",
         },
         {
           variant: "remember",

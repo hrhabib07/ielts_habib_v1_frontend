@@ -41,22 +41,22 @@ function pick({ id, before, answer, wrong, after, kind, bn }: PickRow): NameSwap
 
 const PICK_ROWS: readonly PickRow[] = [
   { id: "train-left", before: "The train", answer: "had left", wrong: ["has left", "leaves"], after: "before we reached the station.", kind: "had", bn: "আমরা স্টেশনে পৌঁছানোর আগেই ট্রেন ছেড়ে গিয়েছিল।" },
-  { id: "mina-cooked", before: "Mina", answer: "had cooked", wrong: ["has cooked", "cooks"], after: "rice before the guests came.", kind: "had", bn: "অতিথিরা আসার আগেই মিনা ভাত রান্না করেছিল।" },
-  { id: "i-finished", before: "I", answer: "had finished", wrong: ["have finished", "finish"], after: "my homework before Rafi called.", kind: "had", bn: "রাফি ফোন করার আগেই আমি হোমওয়ার্ক শেষ করেছিলাম।" },
+  { id: "Aisha-cooked", before: "Aisha", answer: "had cooked", wrong: ["has cooked", "cooks"], after: "rice before the guests came.", kind: "had", bn: "অতিথিরা আসার আগেই আয়শা ভাত রান্না করেছিল।" },
+  { id: "i-finished", before: "I", answer: "had finished", wrong: ["have finished", "finish"], after: "my homework before Abdullah called.", kind: "had", bn: "আবদুল্লাহ ফোন করার আগেই আমি হোমওয়ার্ক শেষ করেছিলাম।" },
   { id: "they-eaten", before: "They", answer: "had eaten", wrong: ["have eaten", "eat"], after: "before we arrived at the restaurant.", kind: "had", bn: "আমরা রেস্তোরাঁয় পৌঁছানোর আগেই তারা খেয়েছিল।" },
   { id: "rain-stopped", before: "When I woke up, it", answer: "had stopped", wrong: ["has stopped", "stops"], after: "raining.", kind: "had", bn: "আমি যখন ঘুম থেকে উঠলাম তখন বৃষ্টি থেমে গিয়েছিল।" },
   { id: "match-begun", before: "The match", answer: "had begun", wrong: ["has begun", "begins"], after: "when we reached the field.", kind: "had", bn: "আমরা মাঠে পৌঁছানোর সময় খেলা শুরু হয়ে গিয়েছিল।" },
-  { id: "rafi-sea", before: "Rafi", answer: "had never seen", wrong: ["has never seen", "never sees"], after: "the sea before he went to Cox's Bazar.", kind: "had", bn: "কক্সবাজারে যাওয়ার আগে রাফি কখনো সমুদ্র দেখেনি।" },
-  { id: "mina-eaten", before: "Mina had", answer: "eaten", wrong: ["ate", "eat"], after: "before we came.", kind: "form", bn: "আমরা আসার আগেই মিনা খেয়েছিল।" },
+  { id: "Abdullah-sea", before: "Abdullah", answer: "had never seen", wrong: ["has never seen", "never sees"], after: "the sea before he went to Cox's Bazar.", kind: "had", bn: "কক্সবাজারে যাওয়ার আগে আবদুল্লাহ কখনো সমুদ্র দেখেনি।" },
+  { id: "Aisha-eaten", before: "Aisha had", answer: "eaten", wrong: ["ate", "eat"], after: "before we came.", kind: "form", bn: "আমরা আসার আগেই আয়শা খেয়েছিল।" },
   { id: "we-gone", before: "We had", answer: "gone", wrong: ["went", "go"], after: "home before it rained.", kind: "form", bn: "বৃষ্টির আগেই আমরা বাসায় চলে গিয়েছিলাম।" },
   { id: "i-written", before: "I had", answer: "written", wrong: ["wrote", "write"], after: "the letter before dinner.", kind: "form", bn: "রাতের খাবারের আগেই আমি চিঠিটি লিখেছিলাম।" },
   { id: "they-taken", before: "They had", answer: "taken", wrong: ["took", "take"], after: "their seats before the film began.", kind: "form", bn: "সিনেমা শুরুর আগেই তারা নিজেদের আসনে বসেছিল।" },
-  { id: "class-begun", before: "The class had", answer: "begun", wrong: ["began", "begin"], after: "before Rafi arrived.", kind: "form", bn: "রাফি আসার আগেই ক্লাস শুরু হয়ে গিয়েছিল।" },
+  { id: "class-begun", before: "The class had", answer: "begun", wrong: ["began", "begin"], after: "before Abdullah arrived.", kind: "form", bn: "আবদুল্লাহ আসার আগেই ক্লাস শুরু হয়ে গিয়েছিল।" },
   { id: "he-done", before: "He had", answer: "done", wrong: ["did", "do"], after: "his work before he played cricket.", kind: "form", bn: "ক্রিকেট খেলার আগেই সে তার কাজ করে ফেলেছিল।" },
   { id: "she-been", before: "She had", answer: "been", wrong: ["was", "be"], after: "ill before the exam.", kind: "form", bn: "পরীক্ষার আগে সে অসুস্থ ছিল।" },
-  { id: "after-eaten", before: "After Rafi", answer: "had eaten", wrong: ["has eaten", "eats"], after: "lunch, he went out.", kind: "order", bn: "রাফি দুপুরের খাবার খাওয়ার পর বাইরে গেল।" },
-  { id: "called-gone", before: "Before I called Mina, she", answer: "had gone", wrong: ["has gone", "goes"], after: "to bed.", kind: "order", bn: "আমি মিনাকে ফোন করার আগেই সে ঘুমাতে গিয়েছিল।" },
-  { id: "arrived-finished", before: "By the time Rafi arrived, we", answer: "had finished", wrong: ["have finished", "finish"], after: "the tea.", kind: "order", bn: "রাফি আসার আগেই আমরা চা শেষ করেছিলাম।" },
+  { id: "after-eaten", before: "After Abdullah", answer: "had eaten", wrong: ["has eaten", "eats"], after: "lunch, he went out.", kind: "order", bn: "আবদুল্লাহ দুপুরের খাবার খাওয়ার পর বাইরে গেল।" },
+  { id: "called-gone", before: "Before I called Aisha, she", answer: "had gone", wrong: ["has gone", "goes"], after: "to bed.", kind: "order", bn: "আমি আয়েশাকে ফোন করার আগেই সে ঘুমাতে গিয়েছিল।" },
+  { id: "arrived-finished", before: "By the time Abdullah arrived, we", answer: "had finished", wrong: ["have finished", "finish"], after: "the tea.", kind: "order", bn: "আবদুল্লাহ আসার আগেই আমরা চা শেষ করেছিলাম।" },
 ];
 
 const PASTP_PICK: NameSwapItem[] = PICK_ROWS.map(pick);
@@ -77,10 +77,10 @@ const PASTP_FIX: DoctorItem[] = [
     "When we reached the station, the train have left.",
     "When we reached the station, the train had leave.",
   ], { en: "The train left earlier in the past: had left.", bn: "ট্রেন অতীতের আগের সময়ে ছেড়েছে: had left।" }),
-  fix("rafi-had-ate", "অতিথিরা আসার আগেই রাফি খেয়েছিল।", "Rafi had ate before the guests came.", [
-    "Rafi had eaten before the guests came.",
-    "Rafi had eat before the guests came.",
-    "Rafi has eaten before the guests came.",
+  fix("Abdullah-had-ate", "অতিথিরা আসার আগেই আবদুল্লাহ খেয়েছিল।", "Abdullah had ate before the guests came.", [
+    "Abdullah had eaten before the guests came.",
+    "Abdullah had eat before the guests came.",
+    "Abdullah has eaten before the guests came.",
   ], { en: "After had use V3: eaten, not ate.", bn: "had-এর পরে V3: eaten, ate নয়।" }),
   fix("they-had-finish", "অন্ধকারের আগেই তারা কাজ শেষ করেছিল।", "They had finish the work before dark.", [
     "They had finished the work before dark.",
@@ -92,10 +92,10 @@ const PASTP_FIX: DoctorItem[] = [
     "After I had eat, I went out.",
     "After I have eaten, I go out.",
   ], { en: "Eating came first: had eaten. Going out is the later Past Simple.", bn: "খাওয়া আগে: had eaten। বাইরে যাওয়া পরের Past Simple।" }),
-  fix("mina-had-not-wrote", "রাতের খাবারের আগে মিনা চিঠিটি লেখেনি।", "Mina had not wrote the letter before dinner.", [
-    "Mina had not written the letter before dinner.",
-    "Mina had not write the letter before dinner.",
-    "Mina has not written the letter before dinner.",
+  fix("Aisha-had-not-wrote", "রাতের খাবারের আগে আয়শা চিঠিটি লেখেনি।", "Aisha had not wrote the letter before dinner.", [
+    "Aisha had not written the letter before dinner.",
+    "Aisha had not write the letter before dinner.",
+    "Aisha has not written the letter before dinner.",
   ], { en: "After had not use V3: written.", bn: "had not-এর পরে V3: written।" }),
   fix("called-has-gone", "আমি ফোন করার আগেই সে ঘুমাতে গিয়েছিল।", "Before I called, he has gone to bed.", [
     "Before I called, he had gone to bed.",
@@ -129,28 +129,28 @@ const PASTP_TALK: TalkItem[] = [
     "train",
     { en: "Why did you miss the train? Type The train + had.", bn: "আপনি ট্রেন মিস করলেন কেন? The train + had লিখুন।" },
     "left before we reached the station.",
-    [["The train", "had"], ["It", "had"], ["They", "had"], ["Rafi", "had"]],
+    [["The train", "had"], ["It", "had"], ["They", "had"], ["Abdullah", "had"]],
     pastPerfSlips,
   ),
   helperTalk(
     "rice",
-    { en: "What had Mina done before the guests came? Type She / Mina + had.", bn: "অতিথিরা আসার আগে মিনা কী করেছিল? She / Mina + had লিখুন।" },
+    { en: "What had Aisha done before the guests came? Type She / Aisha + had.", bn: "অতিথিরা আসার আগে আয়শা কী করেছিল? She / Aisha + had লিখুন।" },
     "cooked rice before the guests came.",
-    [["She", "had"], ["Mina", "had"], ["I", "had"], ["We", "had"]],
+    [["She", "had"], ["Aisha", "had"], ["I", "had"], ["We", "had"]],
     pastPerfSlips,
   ),
   helperTalk(
     "not-hungry",
-    { en: "Why was Rafi not hungry? Type He / Rafi + had.", bn: "রাফির খিদে ছিল না কেন? He / Rafi + had লিখুন।" },
+    { en: "Why was Abdullah not hungry? Type He / Abdullah + had.", bn: "আবদুল্লাহর খিদে ছিল না কেন? He / Abdullah + had লিখুন।" },
     "eaten before we came.",
-    [["He", "had"], ["Rafi", "had"], ["I", "had"], ["They", "had"]],
+    [["He", "had"], ["Abdullah", "had"], ["I", "had"], ["They", "had"]],
     pastPerfSlips,
   ),
   helperTalk(
     "homework",
     { en: "What had you done before dinner? Type I / We + had.", bn: "রাতের খাবারের আগে আপনি কী করেছিলেন? I / We + had লিখুন।" },
     "finished the homework before dinner.",
-    [["I", "had"], ["We", "had"], ["Mina", "had"], ["They", "had"]],
+    [["I", "had"], ["We", "had"], ["Aisha", "had"], ["They", "had"]],
     pastPerfSlips,
   ),
   helperTalk(
@@ -162,9 +162,9 @@ const PASTP_TALK: TalkItem[] = [
   ),
   helperTalk(
     "sea",
-    { en: "Had Rafi seen the sea before Cox's Bazar? Type He / Rafi + had.", bn: "কক্সবাজারের আগে রাফি কি সমুদ্র দেখেছিল? He / Rafi + had লিখুন।" },
+    { en: "Had Abdullah seen the sea before Cox's Bazar? Type He / Abdullah + had.", bn: "কক্সবাজারের আগে আবদুল্লাহ কি সমুদ্র দেখেছিল? He / Abdullah + had লিখুন।" },
     "never seen the sea before that trip.",
-    [["He", "had"], ["Rafi", "had"], ["I", "had"], ["We", "had"]],
+    [["He", "had"], ["Abdullah", "had"], ["I", "had"], ["We", "had"]],
     pastPerfSlips,
   ),
   helperTalk(
@@ -176,9 +176,9 @@ const PASTP_TALK: TalkItem[] = [
   ),
   helperTalk(
     "tired",
-    { en: "Why were Rafi and Mina tired? Type They + had.", bn: "রাফি আর মিনা ক্লান্ত ছিল কেন? They + had লিখুন।" },
+    { en: "Why were Abdullah and Aisha tired? Type They + had.", bn: "আবদুল্লাহ আর আয়শা ক্লান্ত ছিল কেন? They + had লিখুন।" },
     "walked a long way before the bus came.",
-    [["They", "had"], ["Rafi and Mina", "had"], ["We", "had"], ["I", "had"]],
+    [["They", "had"], ["Abdullah and Aisha", "had"], ["We", "had"], ["I", "had"]],
     pastPerfSlips,
   ),
 ];
@@ -257,8 +257,8 @@ export const PAST_PERF_PLAYGROUND: Playground = {
     { en: "Bangla traps: She have finished, I had went, The match begun.", bn: "বাংলা ফাঁদ: She have finished, I had went, The match begun।" },
   ],
   realLifeTip: {
-    en: "{name}, tell a small story today with two past actions: When I reached the bazar, the shop had closed. When Mina came, I had already eaten.",
-    bn: "{name}, আজ অতীতের দুটি কাজ নিয়ে একটি ছোট গল্প বলুন: When I reached the bazar, the shop had closed. When Mina came, I had already eaten।",
+    en: "{name}, tell a small story today with two past actions: When I reached the bazar, the shop had closed. When Aisha came, I had already eaten.",
+    bn: "{name}, আজ অতীতের দুটি কাজ নিয়ে একটি ছোট গল্প বলুন: When I reached the bazar, the shop had closed. When Aisha came, I had already eaten।",
   },
   passMark: 0.8,
   collection: {

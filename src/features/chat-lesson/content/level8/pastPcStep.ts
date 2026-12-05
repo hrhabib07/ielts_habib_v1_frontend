@@ -10,8 +10,8 @@ export const PAST_PC_STEP: ChatLessonStep = {
   intro: {
     title: { en: "Why Past Perfect Continuous?", bn: "Past Perfect Continuous কেন?" },
     text: {
-      en: "In a story, an action may have been going on for some time before another past event. Rafi was tired because he had been running. Past Perfect Continuous gives the background. Learn had been + V-ing, then play the Past Perfect Cont. Playground.",
-      bn: "গল্পে অতীতের কোনো ঘটনার আগে একটি কাজ কিছুক্ষণ ধরে চলতে পারে। রাফি ক্লান্ত ছিল কারণ সে দৌড়াচ্ছিল। Past Perfect Continuous পটভূমি দেয়। had been + V-ing শিখুন, তারপর Past Perfect Cont. Playground খেলুন।",
+      en: "In a story, an action may have been going on for some time before another past event. Abdullah was tired because he had been running. Past Perfect Continuous gives the background. Learn had been + V-ing, then play the Past Perfect Cont. Playground.",
+      bn: "গল্পে অতীতের কোনো ঘটনার আগে একটি কাজ কিছুক্ষণ ধরে চলতে পারে। আবদুল্লাহ ক্লান্ত ছিল কারণ সে দৌড়াচ্ছিল। Past Perfect Continuous পটভূমি দেয়। had been + V-ing শিখুন, তারপর Past Perfect Cont. Playground খেলুন।",
     },
   },
   chunks: [
@@ -20,8 +20,8 @@ export const PAST_PC_STEP: ChatLessonStep = {
       title: { en: "What is Past Perfect Continuous?", bn: "Past Perfect Continuous কী?" },
       messages: [
         {
-          en: "Mina reaches school late. The class had been waiting for an hour when the teacher arrived. First the class waited, for an hour. Then the teacher arrived. The waiting is the **background**.",
-          bn: "মিনা স্কুলে দেরিতে পৌঁছাল। শিক্ষক আসার সময় ক্লাস এক ঘণ্টা ধরে অপেক্ষা করছিল। আগে ক্লাস অপেক্ষা করল, এক ঘণ্টা ধরে। তারপর শিক্ষক এলেন। অপেক্ষাটি হলো **পটভূমি**।",
+          en: "Aisha reaches school late. The class had been waiting for an hour when the teacher arrived. First the class waited, for an hour. Then the teacher arrived. The waiting is the **background**.",
+          bn: "আয়শা স্কুলে দেরিতে পৌঁছাল। শিক্ষক আসার সময় ক্লাস এক ঘণ্টা ধরে অপেক্ষা করছিল। আগে ক্লাস অপেক্ষা করল, এক ঘণ্টা ধরে। তারপর শিক্ষক এলেন। অপেক্ষাটি হলো **পটভূমি**।",
         },
         {
           en: "**Past Perfect Continuous** shows an action that had been going on **up to a moment in the past**. It stresses **how long** before that moment.",
@@ -30,7 +30,7 @@ export const PAST_PC_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "The class had been waiting for an hour.\nRafi had been running before the match.\nMina had been cooking since morning.",
-          bn: "ক্লাস এক ঘণ্টা ধরে অপেক্ষা করছিল।\nখেলার আগে রাফি দৌড়াচ্ছিল।\nমিনা সকাল থেকে রান্না করছিল।",
+          bn: "ক্লাস এক ঘণ্টা ধরে অপেক্ষা করছিল।\nখেলার আগে আবদুল্লাহ দৌড়াচ্ছিল।\nআয়শা সকাল থেকে রান্না করছিল।",
           glosses: [
             { text: "had been waiting", bn: "অপেক্ষা করছিল (আগে থেকে)", focus: true },
             { text: "had been running", bn: "দৌড়াচ্ছিল (আগে থেকে)", focus: true },
@@ -55,9 +55,9 @@ export const PAST_PC_STEP: ChatLessonStep = {
           id: "q-pastpcw-1",
           prompt: { en: "Which sentence is Past Perfect Continuous?", bn: "কোন বাক্যটি Past Perfect Continuous?" },
           options: options(
-            ["Rafi had been running."],
-            ["Rafi has been running."],
-            ["Rafi was running."],
+            ["Abdullah had been running."],
+            ["Abdullah has been running."],
+            ["Abdullah was running."],
           ),
           englishOptions: true,
           correctOptionId: "a",
@@ -112,7 +112,7 @@ export const PAST_PC_STEP: ChatLessonStep = {
             ],
             [
               [{ en: "I, you, we, they", bn: "I, you, we, they" }, "had been", "We had been waiting."],
-              [{ en: "he, she, it, Rafi", bn: "he, she, it, Rafi" }, "had been", "Rafi had been waiting."],
+              [{ en: "he, she, it, Abdullah", bn: "he, she, it, Abdullah" }, "had been", "Abdullah had been waiting."],
             ],
           ),
         },
@@ -166,7 +166,7 @@ export const PAST_PC_STEP: ChatLessonStep = {
         },
         {
           id: "q-pastpch-3",
-          prompt: { en: "Rafi had been ___ for an hour.", bn: "রাফি এক ঘণ্টা ধরে অপেক্ষা করছিল: Rafi had been ___ for an hour. (wait)" },
+          prompt: { en: "Abdullah had been ___ for an hour.", bn: "আবদুল্লাহ এক ঘণ্টা ধরে অপেক্ষা করছিল: Abdullah had been ___ for an hour. (wait)" },
           options: options(["wait"], ["waiting"], ["waited"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -187,8 +187,8 @@ export const PAST_PC_STEP: ChatLessonStep = {
       title: { en: "Before another event", bn: "আরেকটি ঘটনার আগে" },
       messages: [
         {
-          en: "Use Past Perfect Continuous to explain a past situation. **Rafi was tired because he had been running.** The reason (running) was going on before the result (tired).",
-          bn: "অতীতের একটি অবস্থা ব্যাখ্যা করতে Past Perfect Continuous ব্যবহার করুন। **Rafi was tired because he had been running.** কারণ (দৌড়ানো) ফলাফলের (ক্লান্ত) আগে চলছিল।",
+          en: "Use Past Perfect Continuous to explain a past situation. **Abdullah was tired because he had been running.** The reason (running) was going on before the result (tired).",
+          bn: "অতীতের একটি অবস্থা ব্যাখ্যা করতে Past Perfect Continuous ব্যবহার করুন। **Abdullah was tired because he had been running.** কারণ (দৌড়ানো) ফলাফলের (ক্লান্ত) আগে চলছিল।",
         },
         {
           en: "It often comes with **because, when, before, by the time**. The later event stays in **Past Simple**.",
@@ -197,7 +197,7 @@ export const PAST_PC_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "The road was wet because it had been raining all night.\nWhen the teacher arrived, we had been waiting for an hour.\nMina was tired because she had been working in the bazar.",
-          bn: "রাস্তা ভেজা ছিল কারণ সারা রাত বৃষ্টি হচ্ছিল।\nশিক্ষক আসার সময় আমরা এক ঘণ্টা ধরে অপেক্ষা করছিলাম।\nমিনা ক্লান্ত ছিল কারণ সে বাজারে কাজ করছিল।",
+          bn: "রাস্তা ভেজা ছিল কারণ সারা রাত বৃষ্টি হচ্ছিল।\nশিক্ষক আসার সময় আমরা এক ঘণ্টা ধরে অপেক্ষা করছিলাম।\nআয়শা ক্লান্ত ছিল কারণ সে বাজারে কাজ করছিল।",
           glosses: [
             { text: "had been raining", bn: "বৃষ্টি হচ্ছিল", focus: true },
             { text: "had been waiting", bn: "অপেক্ষা করছিলাম", focus: true },
@@ -232,7 +232,7 @@ export const PAST_PC_STEP: ChatLessonStep = {
         },
         {
           id: "q-pastpcb-2",
-          prompt: { en: "When Rafi arrived, Mina ___ for an hour.", bn: "রাফি যখন এল, মিনা এক ঘণ্টা ধরে অপেক্ষা করছিল: When Rafi arrived, Mina ___ for an hour." },
+          prompt: { en: "When Abdullah arrived, Aisha ___ for an hour.", bn: "আবদুল্লাহ যখন এল, আয়শা এক ঘণ্টা ধরে অপেক্ষা করছিল: When Abdullah arrived, Aisha ___ for an hour." },
           options: options(["had been waiting"], ["has been waiting"], ["is waiting"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -241,8 +241,8 @@ export const PAST_PC_STEP: ChatLessonStep = {
             bn: "Arrived Past Simple, তাই অপেক্ষাটি আগের পটভূমি।",
           },
           explanation: {
-            en: "The waiting came before Rafi arrived: had been waiting.",
-            bn: "অপেক্ষা রাফির আসার আগে হয়েছে: had been waiting।",
+            en: "The waiting came before Abdullah arrived: had been waiting.",
+            bn: "অপেক্ষা আবদুল্লাহর আসার আগে হয়েছে: had been waiting।",
           },
           praise: PRAISE.correct,
         },
@@ -319,7 +319,7 @@ export const PAST_PC_STEP: ChatLessonStep = {
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
             ["We had been playing cricket."],
-            ["I had waiting for Rafi."],
+            ["I had waiting for Abdullah."],
             ["They had been working."],
           ),
           englishOptions: true,

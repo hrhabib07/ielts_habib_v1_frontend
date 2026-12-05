@@ -63,17 +63,17 @@ export const PERSON_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rahim learns English.",
-          bn: "রহিম ইংরেজি শেখে।",
+          en: "Ibrahim learns English.",
+          bn: "ইব্রাহিম ইংরেজি শেখে।",
           glosses: [
-            { text: "Rahim", bn: "রহিম" },
+            { text: "Ibrahim", bn: "ইব্রাহিম" },
             { text: "learns", bn: "শেখে" },
             { text: "English", bn: "ইংরেজি" },
           ],
         },
         {
-          en: "Subject: **Rahim**\nPerson: the person being talked about",
-          bn: "Subject: Rahim (রহিম)\nPerson: যার সম্পর্কে কথা বলা হচ্ছে",
+          en: "Subject: **Ibrahim**\nPerson: the person being talked about",
+          bn: "Subject: Ibrahim (ইব্রাহিম)\nPerson: যার সম্পর্কে কথা বলা হচ্ছে",
         },
         {
           en: "In English grammar, these differences are called **Person**.",
@@ -81,7 +81,7 @@ export const PERSON_STEP: ChatLessonStep = {
         },
         {
           variant: "remember",
-          en: "**I** = the speaker\n**You** = the person being spoken to\n**Rahim** = the person being talked about",
+          en: "**I** = the speaker\n**You** = the person being spoken to\n**Ibrahim** = the person being talked about",
           bn: "I = যে কথা বলছে\nYou = যাকে উদ্দেশ্য করে কথা বলা হচ্ছে\nRahim = যার সম্পর্কে কথা বলা হচ্ছে",
         },
       ],
@@ -92,7 +92,7 @@ export const PERSON_STEP: ChatLessonStep = {
             en: "In “I play football,” who is speaking?",
             bn: "“I play football.” (আমি ফুটবল খেলি।) বাক্যটিতে কে কথা বলছে?",
           },
-          options: options(["I", "আমি"], ["You", "তুমি"], ["Rahim", "রহিম"]),
+          options: options(["I", "আমি"], ["You", "তুমি"], ["Ibrahim", "ইব্রাহিম"]),
           englishOptions: true,
           correctOptionId: "a",
           praise: { en: "Correct, {name}!", bn: "সঠিক, {name}!" },
@@ -111,7 +111,7 @@ export const PERSON_STEP: ChatLessonStep = {
             en: "In “You learn English,” who is being spoken to?",
             bn: "“You learn English.” (তুমি ইংরেজি শেখো।) বাক্যটিতে কাকে উদ্দেশ্য করে কথা বলা হচ্ছে?",
           },
-          options: options(["The speaker", "যে কথা বলছে"], ["You", "তুমি"], ["Rahim", "রহিম"]),
+          options: options(["The speaker", "যে কথা বলছে"], ["You", "তুমি"], ["Ibrahim", "ইব্রাহিম"]),
           correctOptionId: "b",
           praise: PRAISE.correct,
           hint: {
@@ -126,17 +126,17 @@ export const PERSON_STEP: ChatLessonStep = {
         {
           id: "q-person-talked-about",
           prompt: {
-            en: "In “Rahim plays football,” who is being talked about?",
-            bn: "“Rahim plays football.” (রহিম ফুটবল খেলে।) বাক্যটিতে কার সম্পর্কে কথা বলা হচ্ছে?",
+            en: "In “Ibrahim plays football,” who is being talked about?",
+            bn: "“Ibrahim plays football.” (ইব্রাহিম ফুটবল খেলে।) বাক্যটিতে কার সম্পর্কে কথা বলা হচ্ছে?",
           },
-          options: options(["I", "আমি"], ["You", "তুমি"], ["Rahim", "রহিম"]),
+          options: options(["I", "আমি"], ["You", "তুমি"], ["Ibrahim", "ইব্রাহিম"]),
           englishOptions: true,
           correctOptionId: "c",
           praise: PRAISE.correct,
           hint: { en: "Whose name is in the sentence?", bn: "বাক্যে কার নাম আছে?" },
           explanation: {
-            en: "The sentence is about Rahim.",
-            bn: "বাক্যটিতে রহিমের সম্পর্কে বলা হচ্ছে।",
+            en: "The sentence is about Ibrahim.",
+            bn: "বাক্যটিতে ইব্রাহিমের সম্পর্কে বলা হচ্ছে।",
           },
         },
       ],
@@ -175,7 +175,7 @@ export const PERSON_STEP: ChatLessonStep = {
               ["She", "সে"],
               ["It", "এটি"],
               ["They", "তারা"],
-              ["Rahim", "রহিম"],
+              ["Ibrahim", "ইব্রাহিম"],
               ["The students", "শিক্ষার্থীরা"],
             ],
           ),
@@ -253,10 +253,10 @@ export const PERSON_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi is my friend. He is in Class 7.",
-          bn: "রাফি আমার বন্ধু। সে সপ্তম শ্রেণিতে পড়ে।",
+          en: "Abdullah is my friend. He is in Class 7.",
+          bn: "আবদুল্লাহ আমার বন্ধু। সে সপ্তম শ্রেণিতে পড়ে।",
           glosses: [
-            { text: "Rafi", bn: "রাফি" },
+            { text: "Abdullah", bn: "আবদুল্লাহ" },
             { text: "my friend", bn: "আমার বন্ধু" },
             { text: "He", bn: "সে (ছেলে)" },
             { text: "in Class 7", bn: "সপ্তম শ্রেণিতে" },
@@ -264,10 +264,10 @@ export const PERSON_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Mina is my sister. She is in Class 5.",
-          bn: "মিনা আমার বোন। সে পঞ্চম শ্রেণিতে পড়ে।",
+          en: "Aisha is my sister. She is in Class 5.",
+          bn: "আয়শা আমার বোন। সে পঞ্চম শ্রেণিতে পড়ে।",
           glosses: [
-            { text: "Mina", bn: "মিনা" },
+            { text: "Aisha", bn: "আয়শা" },
             { text: "my sister", bn: "আমার বোন" },
             { text: "She", bn: "সে (মেয়ে)" },
             { text: "in Class 5", bn: "পঞ্চম শ্রেণিতে" },
@@ -631,9 +631,9 @@ export const PERSON_STEP: ChatLessonStep = {
               { en: "One word", bn: "এক শব্দে" },
             ],
             [
-              ["Rafi and I", "First", "We"],
-              ["You and Rafi", "Second", "You"],
-              ["Rafi and Mina", "Third", "They"],
+              ["Abdullah and I", "First", "We"],
+              ["You and Abdullah", "Second", "You"],
+              ["Abdullah and Aisha", "Third", "They"],
             ],
           ),
         },
@@ -677,10 +677,10 @@ export const PERSON_STEP: ChatLessonStep = {
           },
         },
         {
-          id: "q-person-mixed-rafi-cousin",
+          id: "q-person-mixed-Abdullah-cousin",
           prompt: {
-            en: "Which Person is “Rafi and his cousin”?",
-            bn: "“Rafi and his cousin” (রাফি এবং তার কাজিন) কোন Person?",
+            en: "Which Person is “Abdullah and his cousin”?",
+            bn: "“Abdullah and his cousin” (আবদুল্লাহ এবং তার কাজিন) কোন Person?",
           },
           options: PERSONS(["first", "second", "third"]),
           englishOptions: true,
@@ -695,8 +695,8 @@ export const PERSON_STEP: ChatLessonStep = {
         {
           id: "q-person-mixed-replace",
           prompt: {
-            en: "Which one word can replace “You and Rafi”?",
-            bn: "“You and Rafi”-কে কোন একটি শব্দ দিয়ে বদলানো যায়?",
+            en: "Which one word can replace “You and Abdullah”?",
+            bn: "“You and Abdullah”-কে কোন একটি শব্দ দিয়ে বদলানো যায়?",
           },
           options: options(["We"], ["You"], ["They"]),
           englishOptions: true,
@@ -704,8 +704,8 @@ export const PERSON_STEP: ChatLessonStep = {
           praise: PRAISE.excellent,
           hint: { en: "“You” is inside, and “I” is not.", bn: "ভেতরে “You” আছে, “I” নেই।" },
           explanation: {
-            en: "“You and Rafi” is Second Person, so the one word is “You”.",
-            bn: "“You and Rafi” হলো Second Person, তাই এক শব্দে “You”।",
+            en: "“You and Abdullah” is Second Person, so the one word is “You”.",
+            bn: "“You and Abdullah” হলো Second Person, তাই এক শব্দে “You”।",
           },
         },
       ],
@@ -785,20 +785,20 @@ export const PERSON_STEP: ChatLessonStep = {
         {
           id: "q-person-review-aunt",
           prompt: {
-            en: "In “Mina and Sadia visit their aunt,” which Person is the Subject?",
-            bn: "“Mina and Sadia visit their aunt.” (মিনা ও সাদিয়া তাদের খালাকে দেখতে যায়।) বাক্যটিতে Subject কোন Person?",
+            en: "In “Aisha and Maryam visit their aunt,” which Person is the Subject?",
+            bn: "“Aisha and Maryam visit their aunt.” (আয়শা ও মারিয়াম তাদের খালাকে দেখতে যায়।) বাক্যটিতে Subject কোন Person?",
           },
           options: PERSONS(["first", "second", "third"]),
           englishOptions: true,
           correctOptionId: "c",
           praise: PRAISE.correct,
           hint: {
-            en: "Are Mina and Sadia speaking, or being talked about?",
-            bn: "মিনা আর সাদিয়া কি কথা বলছে, নাকি ওদের নিয়ে কথা হচ্ছে?",
+            en: "Are Aisha and Maryam speaking, or being talked about?",
+            bn: "আয়শা আর মারিয়াম কি কথা বলছে, নাকি ওদের নিয়ে কথা হচ্ছে?",
           },
           explanation: {
-            en: "“Mina and Sadia” are the people being talked about.",
-            bn: "“Mina and Sadia” বলতে যাদের সম্পর্কে কথা বলা হচ্ছে, তাদের বোঝায়।",
+            en: "“Aisha and Maryam” are the people being talked about.",
+            bn: "“Aisha and Maryam” বলতে যাদের সম্পর্কে কথা বলা হচ্ছে, তাদের বোঝায়।",
           },
         },
         {

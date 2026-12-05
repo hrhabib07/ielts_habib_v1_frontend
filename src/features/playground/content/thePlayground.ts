@@ -47,7 +47,7 @@ function decide(
 }
 
 const THE_SPOT: NameSwapItem[] = [
-  decide("moon", "Rafi looks at", "moon", "from his roof.", "the", "রাফি ছাদ থেকে চাঁদের দিকে তাকিয়ে আছে।", {
+  decide("moon", "Abdullah looks at", "moon", "from his roof.", "the", "আবদুল্লাহ ছাদ থেকে চাঁদের দিকে তাকিয়ে আছে।", {
     en: "There is one moon in our sky: the moon.",
     bn: "আমাদের আকাশে চাঁদ একটিই: the moon।",
   }),
@@ -71,19 +71,19 @@ const THE_SPOT: NameSwapItem[] = [
     en: "Rivers take the: the Padma.",
     bn: "নদীর আগে the বসে: the Padma।",
   }),
-  decide("rickshaw", "Rafi has a rickshaw. Mina rides", "rickshaw", "to school.", "the", "রাফির একটি রিকশা আছে। মিনা সেটি করে স্কুলে যায়।", {
-    en: "Rafi's rickshaw was mentioned already: the rickshaw.",
-    bn: "Rafi-র রিকশার কথা আগেই বলা হয়েছে: the rickshaw।",
+  decide("rickshaw", "Abdullah has a rickshaw. Aisha rides", "rickshaw", "to school.", "the", "আবদুল্লাহর একটি রিকশা আছে। আয়শা সেটি করে স্কুলে যায়।", {
+    en: "Abdullah's rickshaw was mentioned already: the rickshaw.",
+    bn: "Abdullah-র রিকশার কথা আগেই বলা হয়েছে: the rickshaw।",
   }),
   decide("sky", "Look at", "sky", "after the rain.", "the", "বৃষ্টির পর আকাশের দিকে তাকাও।", {
     en: "There is one sky for all of us: the sky.",
     bn: "আমাদের সবার আকাশ একটিই: the sky।",
   }),
-  decide("cricket", "Rafi loves", "cricket", "very much.", "none", "রাফি ক্রিকেট খুব ভালোবাসে।", {
+  decide("cricket", "Abdullah loves", "cricket", "very much.", "none", "আবদুল্লাহ ক্রিকেট খুব ভালোবাসে।", {
     en: "A game in general takes no article: loves cricket.",
     bn: "সাধারণ অর্থে খেলার নামে article নেই: loves cricket।",
   }),
-  decide("dhaka", "Mina lives in", "Dhaka", "with her family.", "none", "মিনা পরিবারের সঙ্গে ঢাকায় থাকে।", {
+  decide("dhaka", "Aisha lives in", "Dhaka", "with her family.", "none", "আয়শা পরিবারের সঙ্গে ঢাকায় থাকে।", {
     en: "City names take no article: lives in Dhaka.",
     bn: "শহরের নামে article নেই: lives in Dhaka।",
   }),
@@ -91,7 +91,7 @@ const THE_SPOT: NameSwapItem[] = [
     en: "A new egg, and egg starts with a vowel sound: an egg.",
     bn: "নতুন একটি ডিম, আর egg শুরু হয় vowel sound দিয়ে: an egg।",
   }),
-  decide("quran", "Nadia reads", "Quran", "every morning.", "the", "নাদিয়া প্রতিদিন সকালে কুরআন পড়ে।", {
+  decide("quran", "Fatima reads", "Quran", "every morning.", "the", "ফাতিমা প্রতিদিন সকালে কুরআন পড়ে।", {
     en: "The Quran is one of a kind: the Quran.",
     bn: "Quran একমাত্র একটিই: the Quran।",
   }),
@@ -134,15 +134,15 @@ function story(
 }
 
 const A_THE_STORY: NameSwapItem[] = [
-  story("bike", "Rafi has a bike. Mina likes", "the", "bike a lot.", "রাফির একটি বাইক আছে। মিনা বাইকটি খুব পছন্দ করে।", {
+  story("bike", "Abdullah has a bike. Aisha likes", "the", "bike a lot.", "আবদুল্লাহর একটি বাইক আছে। আয়শা বাইকটি খুব পছন্দ করে।", {
     en: "The bike was mentioned first with a: now it is the bike.",
     bn: "বাইকের কথা প্রথমে a দিয়ে বলা হয়েছে: এখন the bike।",
   }),
-  story("orange", "Mina bought", "an", "orange. It was sweet.", "মিনা একটি কমলা কিনল। এটি মিষ্টি ছিল।", {
+  story("orange", "Aisha bought", "an", "orange. It was sweet.", "আয়শা একটি কমলা কিনল। এটি মিষ্টি ছিল।", {
     en: "First mention, vowel sound: an orange.",
     bn: "প্রথম উল্লেখ, vowel sound: an orange।",
   }),
-  story("crow", "I saw a crow. Rafi threw a stone at", "the", "crow.", "আমি একটি কাক দেখলাম। রাফি কাকটির দিকে ঢিল ছুড়ল।", {
+  story("crow", "I saw a crow. Abdullah threw a stone at", "the", "crow.", "আমি একটি কাক দেখলাম। আবদুল্লাহ কাকটির দিকে ঢিল ছুড়ল।", {
     en: "The crow was already mentioned: the crow.",
     bn: "কাকটির কথা আগেই বলা হয়েছে: the crow।",
   }),
@@ -150,11 +150,11 @@ const A_THE_STORY: NameSwapItem[] = [
     en: "A new thing, vowel sound: an umbrella.",
     bn: "একটি নতুন জিনিস, vowel sound: an umbrella।",
   }),
-  story("dog", "Mina has a dog. She loves", "the", "dog very much.", "মিনার একটি কুকুর আছে। সে কুকুরটিকে খুব ভালোবাসে।", {
+  story("dog", "Aisha has a dog. She loves", "the", "dog very much.", "আয়েশার একটি কুকুর আছে। সে কুকুরটিকে খুব ভালোবাসে।", {
     en: "We know her dog already: the dog.",
     bn: "তার কুকুরের কথা আমরা জানি: the dog।",
   }),
-  story("egg", "Rafi ate", "an", "egg and a banana. The egg was boiled.", "রাফি একটি ডিম আর একটি কলা খেল। ডিমটি সিদ্ধ ছিল।", {
+  story("egg", "Abdullah ate", "an", "egg and a banana. The egg was boiled.", "আবদুল্লাহ একটি ডিম আর একটি কলা খেল। ডিমটি সিদ্ধ ছিল।", {
     en: "First mention, vowel sound: an egg.",
     bn: "প্রথম উল্লেখ, vowel sound: an egg।",
   }),
@@ -162,7 +162,7 @@ const A_THE_STORY: NameSwapItem[] = [
     en: "The film is the one we just saw: the film.",
     bn: "সিনেমাটি আমরা এইমাত্র দেখেছি: the film।",
   }),
-  story("sister", "Sadia has", "a", "sister. The sister is a doctor.", "সাদিয়ার একটি বোন আছে। বোনটি ডাক্তার।", {
+  story("sister", "Maryam has", "a", "sister. The sister is a doctor.", "মারিয়ামর একটি বোন আছে। বোনটি ডাক্তার।", {
     en: "A new person, consonant sound: a sister.",
     bn: "একজন নতুন মানুষ, consonant sound: a sister।",
   }),
@@ -174,7 +174,7 @@ const A_THE_STORY: NameSwapItem[] = [
     en: "First mention, vowel sound: an apple.",
     bn: "প্রথম উল্লেখ, vowel sound: an apple।",
   }),
-  story("rickshaw", "Karim drives", "a", "rickshaw. The rickshaw is yellow.", "করিম একটি রিকশা চালায়। রিকশাটি হলুদ।", {
+  story("rickshaw", "Yusuf drives", "a", "rickshaw. The rickshaw is yellow.", "ইউসুফ একটি রিকশা চালায়। রিকশাটি হলুদ।", {
     en: "First mention, consonant sound: a rickshaw.",
     bn: "প্রথম উল্লেখ, consonant sound: a rickshaw।",
   }),
@@ -220,10 +220,10 @@ const THE_DOCTOR: DoctorItem[] = [
     "The Dhaka is big city.",
     "A Dhaka is a big city.",
   ], EXTRA_THE),
-  doctor("rafi-cricket", "রাফি ক্রিকেট খেলে।", "Rafi plays the cricket.", "extra", [
-    "Rafi plays cricket.",
-    "Rafi plays a cricket.",
-    "Rafi play the cricket.",
+  doctor("Abdullah-cricket", "আবদুল্লাহ ক্রিকেট খেলে।", "Abdullah plays the cricket.", "extra", [
+    "Abdullah plays cricket.",
+    "Abdullah plays a cricket.",
+    "Abdullah play the cricket.",
   ], EXTRA_THE),
   doctor("cat-story", "আমি একটি বিড়াল দেখলাম। বিড়ালটি কালো ছিল।", "I saw a cat. A cat was black.", "form", [
     "I saw a cat. The cat was black.",
@@ -248,10 +248,10 @@ const THE_DOCTOR: DoctorItem[] = [
     "We cross a Padma by ferry.",
     "We cross Padma by the ferry.",
   ], MISSING_THE),
-  doctor("rice-daily", "মিনা প্রতিদিন ভাত খায়।", "Mina eats the rice every day.", "extra", [
-    "Mina eats rice every day.",
-    "Mina eats a rice every day.",
-    "Mina eat the rice every day.",
+  doctor("rice-daily", "আয়শা প্রতিদিন ভাত খায়।", "Aisha eats the rice every day.", "extra", [
+    "Aisha eats rice every day.",
+    "Aisha eats a rice every day.",
+    "Aisha eat the rice every day.",
   ], EXTRA_THE),
   doctor("tea-like", "আমি চা পছন্দ করি।", "I like the tea.", "extra", [
     "I like tea.",
@@ -280,7 +280,7 @@ export const THE_PLAYGROUND: Playground = {
       instruction: { en: "Pick the right chunk for the blank.", bn: "শূন্যস্থানের জন্য সঠিক অংশটি বেছে নিন।" },
       rule: {
         text: { en: "Known or one of a kind: the. New: a / an. General or a name: nothing.", bn: "জানা বা একমাত্র: the। নতুন: a / an। সাধারণ বা নাম: কিছুই নয়।" },
-        example: "Rafi looks at the moon.",
+        example: "Abdullah looks at the moon.",
         mark: "the moon",
       },
       pick: 5,

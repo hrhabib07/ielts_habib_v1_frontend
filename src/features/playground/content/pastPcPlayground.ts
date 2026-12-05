@@ -46,23 +46,23 @@ function pick({ id, before, answer, wrong, after, kind, bn }: PickRow): NameSwap
 }
 
 const PICK_ROWS: readonly PickRow[] = [
-  { id: "rafi-tired", before: "Rafi was tired because he", answer: "had been", wrong: ["has been", "was"], after: "running.", kind: "had", bn: "রাফি ক্লান্ত ছিল কারণ সে দৌড়াচ্ছিল।" },
+  { id: "Abdullah-tired", before: "Abdullah was tired because he", answer: "had been", wrong: ["has been", "was"], after: "running.", kind: "had", bn: "আবদুল্লাহ ক্লান্ত ছিল কারণ সে দৌড়াচ্ছিল।" },
   { id: "road-wet", before: "The road was wet because it", answer: "had been", wrong: ["has been", "was"], after: "raining all night.", kind: "had", bn: "রাস্তা ভেজা ছিল কারণ সারা রাত বৃষ্টি হচ্ছিল।" },
-  { id: "mina-cooking", before: "Mina", answer: "had been", wrong: ["has been", "were"], after: "cooking since morning.", kind: "had", bn: "মিনা সকাল থেকে রান্না করছিল।" },
+  { id: "Aisha-cooking", before: "Aisha", answer: "had been", wrong: ["has been", "were"], after: "cooking since morning.", kind: "had", bn: "আয়শা সকাল থেকে রান্না করছিল।" },
   { id: "we-waiting", before: "We", answer: "had been", wrong: ["have been", "was"], after: "waiting for an hour.", kind: "had", bn: "আমরা এক ঘণ্টা ধরে অপেক্ষা করছিলাম।" },
   { id: "they-playing", before: "They", answer: "had been", wrong: ["have been", "was"], after: "playing in the rain.", kind: "had", bn: "তারা বৃষ্টিতে খেলছিল।" },
   { id: "i-studying", before: "I", answer: "had been", wrong: ["have been", "were"], after: "studying all night.", kind: "had", bn: "আমি সারা রাত পড়ছিলাম।" },
-  { id: "i-had-been", before: "I had", answer: "been", wrong: ["be", "being"], after: "waiting for Rafi.", kind: "been", bn: "আমি রাফির জন্য অপেক্ষা করছিলাম।" },
+  { id: "i-had-been", before: "I had", answer: "been", wrong: ["be", "being"], after: "waiting for Abdullah.", kind: "been", bn: "আমি আবদুল্লাহর জন্য অপেক্ষা করছিলাম।" },
   { id: "she-had-been", before: "She had", answer: "been", wrong: ["be", "being"], after: "working in the bazar.", kind: "been", bn: "সে বাজারে কাজ করছিল।" },
   { id: "they-had-been", before: "They had", answer: "been", wrong: ["be", "being"], after: "playing cricket since morning.", kind: "been", bn: "তারা সকাল থেকে ক্রিকেট খেলছিল।" },
   { id: "he-had-been", before: "He had", answer: "been", wrong: ["be", "being"], after: "sleeping for two hours.", kind: "been", bn: "সে দুই ঘণ্টা ধরে ঘুমাচ্ছিল।" },
   { id: "she-waiting", before: "She had been", answer: "waiting", wrong: ["waited", "wait"], after: "for an hour.", kind: "ing", bn: "সে এক ঘণ্টা ধরে অপেক্ষা করছিল।" },
-  { id: "rafi-running", before: "Rafi had been", answer: "running", wrong: ["ran", "runned"], after: "before the match.", kind: "ing", bn: "খেলার আগে রাফি দৌড়াচ্ছিল।" },
-  { id: "mina-cooking-ing", before: "Mina had been", answer: "cooking", wrong: ["cooked", "cook"], after: "rice for the guests.", kind: "ing", bn: "মিনা অতিথিদের জন্য ভাত রান্না করছিল।" },
+  { id: "Abdullah-running", before: "Abdullah had been", answer: "running", wrong: ["ran", "runned"], after: "before the match.", kind: "ing", bn: "খেলার আগে আবদুল্লাহ দৌড়াচ্ছিল।" },
+  { id: "Aisha-cooking-ing", before: "Aisha had been", answer: "cooking", wrong: ["cooked", "cook"], after: "rice for the guests.", kind: "ing", bn: "আয়শা অতিথিদের জন্য ভাত রান্না করছিল।" },
   { id: "we-writing", before: "We had been", answer: "writing", wrong: ["wrote", "written"], after: "letters all afternoon.", kind: "ing", bn: "আমরা সারা বিকেল চিঠি লিখছিলাম।" },
   { id: "teacher-arrived", before: "When the teacher arrived, we", answer: "had been waiting", wrong: ["have been waiting", "were wait"], after: "for an hour.", kind: "order", bn: "শিক্ষক আসার সময় আমরা এক ঘণ্টা ধরে অপেক্ষা করছিলাম।" },
-  { id: "before-called", before: "Before I called Mina, she", answer: "had been studying", wrong: ["has been studying", "had studying"], after: "for two hours.", kind: "order", bn: "আমি মিনাকে ফোন করার আগে সে দুই ঘণ্টা ধরে পড়ছিল।" },
-  { id: "by-the-time", before: "By the time Rafi came, the boys", answer: "had been playing", wrong: ["have been playing", "had playing"], after: "for hours.", kind: "order", bn: "রাফি আসার আগেই ছেলেরা কয়েক ঘণ্টা ধরে খেলছিল।" },
+  { id: "before-called", before: "Before I called Aisha, she", answer: "had been studying", wrong: ["has been studying", "had studying"], after: "for two hours.", kind: "order", bn: "আমি আয়েশাকে ফোন করার আগে সে দুই ঘণ্টা ধরে পড়ছিল।" },
+  { id: "by-the-time", before: "By the time Abdullah came, the boys", answer: "had been playing", wrong: ["have been playing", "had playing"], after: "for hours.", kind: "order", bn: "আবদুল্লাহ আসার আগেই ছেলেরা কয়েক ঘণ্টা ধরে খেলছিল।" },
 ];
 
 const PASTPC_PICK: NameSwapItem[] = PICK_ROWS.map(pick);
@@ -83,10 +83,10 @@ const PASTPC_FIX: DoctorItem[] = [
     "They had been played before it rained.",
     "They have been playing before it rained.",
   ], { en: "After had been use V-ing: playing.", bn: "had been-এর পরে V-ing: playing।" }),
-  fix("rafi-tired", "রাফি ক্লান্ত ছিল কারণ সে দৌড়াচ্ছিল।", "Rafi was tired because he has been running.", [
-    "Rafi was tired because he had been running.",
-    "Rafi was tired because he had running.",
-    "Rafi was tired because he was been running.",
+  fix("Abdullah-tired", "আবদুল্লাহ ক্লান্ত ছিল কারণ সে দৌড়াচ্ছিল।", "Abdullah was tired because he has been running.", [
+    "Abdullah was tired because he had been running.",
+    "Abdullah was tired because he had running.",
+    "Abdullah was tired because he was been running.",
   ], { en: "The running came before the tiredness, both in the past: had been running.", bn: "দৌড়ানো ক্লান্তির আগে, দুটিই অতীতে: had been running।" }),
   fix("we-studying", "শিক্ষক আসার আগে আমরা এক ঘণ্টা ধরে পড়ছিলাম।", "We have been studying for an hour before the teacher came.", [
     "We had been studying for an hour before the teacher came.",
@@ -98,10 +98,10 @@ const PASTPC_FIX: DoctorItem[] = [
     "The road was wet because it had raining all night.",
     "The road was wet because it had been rain all night.",
   ], { en: "Both are past, and the rain came first: had been raining.", bn: "দুটিই অতীত, আর বৃষ্টি আগে: had been raining।" }),
-  fix("mina-cooking", "মিনা সকাল থেকে রান্না করছিল।", "Mina had been cooked since morning.", [
-    "Mina had been cooking since morning.",
-    "Mina have been cooking since morning.",
-    "Mina had cooking since morning.",
+  fix("Aisha-cooking", "আয়শা সকাল থেকে রান্না করছিল।", "Aisha had been cooked since morning.", [
+    "Aisha had been cooking since morning.",
+    "Aisha have been cooking since morning.",
+    "Aisha had cooking since morning.",
   ], { en: "After had been use V-ing: cooking.", bn: "had been-এর পরে V-ing: cooking।" }),
   fix("he-had-be-working", "ক্রিকেট খেলার আগে সে সারা দিন কাজ করছিল।", "He had been work all day before the match.", [
     "He had been working all day before the match.",
@@ -122,10 +122,10 @@ const PASTPC_FIX: DoctorItem[] = [
 
 const PASTPC_TALK: TalkItem[] = [
   helperTalk(
-    "rafi-tired",
-    { en: "Why was Rafi tired? Type He / Rafi + had been.", bn: "রাফি ক্লান্ত ছিল কেন? He / Rafi + had been লিখুন।" },
+    "Abdullah-tired",
+    { en: "Why was Abdullah tired? Type He / Abdullah + had been.", bn: "আবদুল্লাহ ক্লান্ত ছিল কেন? He / Abdullah + had been লিখুন।" },
     "running before the match.",
-    [["He", "had been"], ["Rafi", "had been"], ["I", "had been"], ["We", "had been"]],
+    [["He", "had been"], ["Abdullah", "had been"], ["I", "had been"], ["We", "had been"]],
     pastPcSlips,
   ),
   helperTalk(
@@ -136,38 +136,38 @@ const PASTPC_TALK: TalkItem[] = [
     pastPcSlips,
   ),
   helperTalk(
-    "mina-tired",
-    { en: "Why was Mina tired? Type She / Mina + had been.", bn: "মিনা ক্লান্ত ছিল কেন? She / Mina + had been লিখুন।" },
+    "Aisha-tired",
+    { en: "Why was Aisha tired? Type She / Aisha + had been.", bn: "আয়শা ক্লান্ত ছিল কেন? She / Aisha + had been লিখুন।" },
     "working in the bazar all day.",
-    [["She", "had been"], ["Mina", "had been"], ["I", "had been"], ["They", "had been"]],
+    [["She", "had been"], ["Aisha", "had been"], ["I", "had been"], ["They", "had been"]],
     pastPcSlips,
   ),
   helperTalk(
     "muddy-shoes",
     { en: "Why were your shoes muddy? Type I / We + had been.", bn: "আপনার জুতা কাদামাখা ছিল কেন? I / We + had been লিখুন।" },
     "playing football in the field.",
-    [["I", "had been"], ["We", "had been"], ["Rafi", "had been"], ["They", "had been"]],
+    [["I", "had been"], ["We", "had been"], ["Abdullah", "had been"], ["They", "had been"]],
     pastPcSlips,
   ),
   helperTalk(
-    "waiting-rafi",
-    { en: "How long had you been waiting when Rafi came? Type I / We + had been.", bn: "রাফি আসার সময় আপনি কতক্ষণ ধরে অপেক্ষা করছিলেন? I / We + had been লিখুন।" },
+    "waiting-Abdullah",
+    { en: "How long had you been waiting when Abdullah came? Type I / We + had been.", bn: "আবদুল্লাহ আসার সময় আপনি কতক্ষণ ধরে অপেক্ষা করছিলেন? I / We + had been লিখুন।" },
     "waiting for an hour.",
-    [["I", "had been"], ["We", "had been"], ["Mina", "had been"], ["They", "had been"]],
+    [["I", "had been"], ["We", "had been"], ["Aisha", "had been"], ["They", "had been"]],
     pastPcSlips,
   ),
   helperTalk(
     "hot-kitchen",
     { en: "Why was the kitchen so hot? Type She / My mother + had been.", bn: "রান্নাঘর এত গরম ছিল কেন? She / My mother + had been লিখুন।" },
     "cooking since morning.",
-    [["She", "had been"], ["My mother", "had been"], ["Mina", "had been"], ["I", "had been"]],
+    [["She", "had been"], ["My mother", "had been"], ["Aisha", "had been"], ["I", "had been"]],
     pastPcSlips,
   ),
   helperTalk(
     "dead-phone",
-    { en: "Why was Rafi's phone dead? Type He / Rafi + had been.", bn: "রাফির ফোন বন্ধ ছিল কেন? He / Rafi + had been লিখুন।" },
+    { en: "Why was Abdullah's phone dead? Type He / Abdullah + had been.", bn: "আবদুল্লাহর ফোন বন্ধ ছিল কেন? He / Abdullah + had been লিখুন।" },
     "using it all day.",
-    [["He", "had been"], ["Rafi", "had been"], ["I", "had been"], ["We", "had been"]],
+    [["He", "had been"], ["Abdullah", "had been"], ["I", "had been"], ["We", "had been"]],
     pastPcSlips,
   ),
   helperTalk(
@@ -199,7 +199,7 @@ export const PAST_PC_PLAYGROUND: Playground = {
           en: "Past Perfect Continuous = had been + V-ing, the same for every Subject.",
           bn: "Past Perfect Continuous = had been + V-ing, সব Subject-এর জন্য একই।",
         },
-        example: "Rafi had been running before the match.",
+        example: "Abdullah had been running before the match.",
         mark: "had been",
       },
       pick: 8,
@@ -249,12 +249,12 @@ export const PAST_PC_PLAYGROUND: Playground = {
   learned: [
     { en: "Past Perfect Continuous shows how long an action had been going on before a past moment.", bn: "Past Perfect Continuous দেখায় অতীতের একটি মুহূর্তের আগে একটি কাজ কতক্ষণ ধরে চলছিল।" },
     { en: "Form: had been + V-ing, the same for every Subject.", bn: "রূপ: had been + V-ing, সব Subject-এর জন্য একই।" },
-    { en: "It gives the background for a result: Rafi was tired because he had been running.", bn: "এটি ফলাফলের পটভূমি দেয়: Rafi was tired because he had been running।" },
+    { en: "It gives the background for a result: Abdullah was tired because he had been running.", bn: "এটি ফলাফলের পটভূমি দেয়: Abdullah was tired because he had been running।" },
     { en: "Bangla traps: I had waiting, She has been waiting when I arrived, had been play.", bn: "বাংলা ফাঁদ: I had waiting, She has been waiting when I arrived, had been play।" },
   ],
   realLifeTip: {
-    en: "{name}, explain one past mood today: I was tired because I had been studying. Rafi was wet because he had been playing in the rain.",
-    bn: "{name}, আজ অতীতের একটি অবস্থার কারণ বলুন: I was tired because I had been studying. Rafi was wet because he had been playing in the rain।",
+    en: "{name}, explain one past mood today: I was tired because I had been studying. Abdullah was wet because he had been playing in the rain.",
+    bn: "{name}, আজ অতীতের একটি অবস্থার কারণ বলুন: I was tired because I had been studying. Abdullah was wet because he had been playing in the rain।",
   },
   passMark: 0.8,
   collection: {

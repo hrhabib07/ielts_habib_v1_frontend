@@ -16,6 +16,7 @@ export const LEVEL_6_BASE = "/player/level/level-6";
 export const LEVEL_7_BASE = "/player/level/level-7";
 export const LEVEL_8_BASE = "/player/level/level-8";
 export const LEVEL_9_BASE = "/player/level/level-9";
+export const LEVEL_10_BASE = "/player/level/level-10";
 
 export const level2Href = (stepId: string) => `${LEVEL_2_BASE}/${stepId}`;
 export const level3Href = (stepId: string) => `${LEVEL_3_BASE}/${stepId}`;
@@ -25,8 +26,10 @@ export const level6Href = (stepId: string) => `${LEVEL_6_BASE}/${stepId}`;
 export const level7Href = (stepId: string) => `${LEVEL_7_BASE}/${stepId}`;
 export const level8Href = (stepId: string) => `${LEVEL_8_BASE}/${stepId}`;
 export const level9Href = (stepId: string) => `${LEVEL_9_BASE}/${stepId}`;
+export const level10Href = (stepId: string) => `${LEVEL_10_BASE}/${stepId}`;
 
 export function levelBaseHref(levelId: string): string {
+  if (levelId === "level-10") return LEVEL_10_BASE;
   if (levelId === "level-9") return LEVEL_9_BASE;
   if (levelId === "level-8") return LEVEL_8_BASE;
   if (levelId === "level-7") return LEVEL_7_BASE;

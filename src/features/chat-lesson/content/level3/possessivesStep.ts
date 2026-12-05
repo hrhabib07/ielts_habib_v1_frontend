@@ -20,8 +20,8 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
       title: { en: "Whose?", bn: "কার?" },
       messages: [
         {
-          en: "Rafi: “Whose phone is this?” Mina: “It is **my** phone!”",
-          bn: "Rafi: “Whose phone is this?” মিনা: “It is **my** phone!”",
+          en: "Abdullah: “Whose phone is this?” Aisha: “It is **my** phone!”",
+          bn: "Abdullah: “Whose phone is this?” আয়শা: “It is **my** phone!”",
         },
         {
           en: "Owner words answer **whose?** They sit before a Noun: **my**, **your**, **his**, **her**, **its**, **our**, **their**.",
@@ -47,7 +47,7 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-poss-1",
-          prompt: { en: "Rafi owns the bike. Mina says: “This is ___ bike.”", bn: "বাইকটি Rafi-র। মিনা বলে: “This is ___ bike।”" },
+          prompt: { en: "Abdullah owns the bike. Aisha says: “This is ___ bike.”", bn: "বাইকটি Abdullah-র। আয়শা বলে: “This is ___ bike।”" },
           options: options(["her"], ["his"], ["their"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -57,7 +57,7 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
         },
         {
           id: "q-poss-2",
-          prompt: { en: "Mina and Rafi own the dog. “___ dog is cute.”", bn: "কুকুরটি মিনা আর Rafi-র। “___ dog is cute।”" },
+          prompt: { en: "Aisha and Abdullah own the dog. “___ dog is cute.”", bn: "কুকুরটি আয়শা আর Abdullah-র। “___ dog is cute।”" },
           options: options(["Their"], ["His"], ["Her"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -68,8 +68,8 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
         {
           id: "q-poss-3",
           prompt: { en: "Which word shows whose mother it is?", bn: "কোন শব্দটি দেখায় মা কার?" },
-          sentence: "Mina loves her mother.",
-          options: options(["loves"], ["her"], ["Mina"]),
+          sentence: "Aisha loves her mother.",
+          options: options(["loves"], ["her"], ["Aisha"]),
           englishOptions: true,
           correctOptionId: "b",
           hint: { en: "Find the owner word right before mother.", bn: "mother-এর ঠিক আগের মালিকানার শব্দটি খুঁজুন।" },
@@ -126,21 +126,21 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
         },
         {
           id: "q-chart-2",
-          prompt: { en: "Rafi and I play cricket. ___ bat is old.", bn: "Rafi আর আমি ক্রিকেট খেলি। ___ bat is old।" },
+          prompt: { en: "Abdullah and I play cricket. ___ bat is old.", bn: "Abdullah আর আমি ক্রিকেট খেলি। ___ bat is old।" },
           options: options(["Their"], ["My"], ["Our"]),
           englishOptions: true,
           correctOptionId: "c",
-          hint: { en: "The owners are Rafi and the speaker together.", bn: "মালিক Rafi আর বক্তা একসঙ্গে।" },
-          explanation: { en: "Rafi and I = we, so our bat.", bn: "Rafi and I = we, তাই our bat।" },
+          hint: { en: "The owners are Abdullah and the speaker together.", bn: "মালিক Abdullah আর বক্তা একসঙ্গে।" },
+          explanation: { en: "Abdullah and I = we, so our bat.", bn: "Abdullah and I = we, তাই our bat।" },
           praise: PRAISE.exactly,
         },
         {
           id: "q-chart-3",
-          prompt: { en: "Karim is a boy. “___ mother is a teacher.”", bn: "Karim একটি ছেলে। “___ mother is a teacher।”" },
+          prompt: { en: "Yusuf is a boy. “___ mother is a teacher.”", bn: "Yusuf একটি ছেলে। “___ mother is a teacher।”" },
           options: options(["His"], ["Her"], ["Its"]),
           englishOptions: true,
           correctOptionId: "a",
-          hint: { en: "Karim is male. Which owner word goes with he?", bn: "Karim পুরুষ। he-এর সঙ্গে কোন মালিকানার শব্দ যায়?" },
+          hint: { en: "Yusuf is male. Which owner word goes with he?", bn: "Yusuf পুরুষ। he-এর সঙ্গে কোন মালিকানার শব্দ যায়?" },
           explanation: { en: "He → his: His mother is a teacher.", bn: "He → his: His mother is a teacher।" },
           praise: PRAISE.great,
         },
@@ -151,12 +151,12 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
       title: { en: "My book, not me book", bn: "My book, me book নয়" },
       messages: [
         {
-          en: "Rafi texts: “Me book is new.” Mina: “Whose book? You mean **my** book! 😄”",
-          bn: "Rafi লিখল: “Me book is new।” মিনা: “কার বই? তুমি বলতে চাইছ **my** book! 😄”",
+          en: "Abdullah texts: “Me book is new.” Aisha: “Whose book? You mean **my** book! 😄”",
+          bn: "Abdullah লিখল: “Me book is new।” আয়শা: “কার বই? তুমি বলতে চাইছ **my** book! 😄”",
         },
         {
-          en: "**Me, him, her, us, them** are Object words. They come **after a Verb**: Mina helps me. They do **not** go before a Noun.",
-          bn: "**Me, him, her, us, them** হলো Object-এর শব্দ। এরা বসে **Verb-এর পরে**: Mina helps me। Noun-এর আগে এরা **বসে না**।",
+          en: "**Me, him, her, us, them** are Object words. They come **after a Verb**: Aisha helps me. They do **not** go before a Noun.",
+          bn: "**Me, him, her, us, them** হলো Object-এর শব্দ। এরা বসে **Verb-এর পরে**: Aisha helps me। Noun-এর আগে এরা **বসে না**।",
         },
         {
           variant: "example",
@@ -173,7 +173,7 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-notobj-1",
-          prompt: { en: "Fix Rafi's text: “Me book is new.”", bn: "Rafi-র লেখা ঠিক করুন: “Me book is new।”" },
+          prompt: { en: "Fix Abdullah's text: “Me book is new.”", bn: "Abdullah-র লেখা ঠিক করুন: “Me book is new।”" },
           options: options(["Mine book is new."], ["My book is new."], ["I book is new."]),
           englishOptions: true,
           correctOptionId: "b",
@@ -263,7 +263,7 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-poss-rev-1",
-          prompt: { en: "Mina and Rafi love ___ teacher.", bn: "মিনা আর Rafi ___ teacher-কে ভালোবাসে।" },
+          prompt: { en: "Aisha and Abdullah love ___ teacher.", bn: "আয়শা আর Abdullah ___ teacher-কে ভালোবাসে।" },
           options: options(["their"], ["them"], ["they"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -283,11 +283,11 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
         },
         {
           id: "q-poss-rev-3",
-          prompt: { en: "Rafi asks Mina: “What is ___ name?”", bn: "Rafi মিনাকে জিজ্ঞেস করে: “What is ___ name?”" },
+          prompt: { en: "Abdullah asks Aisha: “What is ___ name?”", bn: "Abdullah আয়েশাকে জিজ্ঞেস করে: “What is ___ name?”" },
           options: options(["you"], ["yours"], ["your"]),
           englishOptions: true,
           correctOptionId: "c",
-          hint: { en: "Mina is the listener. Pick the owner word that sits before name.", bn: "মিনা শ্রোতা। name-এর আগে বসে এমন মালিকানার শব্দটি বেছে নিন।" },
+          hint: { en: "Aisha is the listener. Pick the owner word that sits before name.", bn: "আয়শা শ্রোতা। name-এর আগে বসে এমন মালিকানার শব্দটি বেছে নিন।" },
           explanation: { en: "You → your before a Noun: your name.", bn: "You → Noun-এর আগে your: your name।" },
           praise: PRAISE.wellDone,
         },

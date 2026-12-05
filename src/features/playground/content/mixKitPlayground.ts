@@ -56,21 +56,21 @@ const KIT_GUIDES: Readonly<Record<Kind, LabelGuide>> = {
 const sort = labelBuilder(KIT_OPTIONS, KIT_GUIDES);
 
 const KIT_SORT: NameSwapItem[] = [
-  sort("rafi-plays", ["Rafi", "plays", "cricket", "every", "Friday."], 1, "Present Simple", "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।"),
-  sort("mina-cooking", ["Mina", "is cooking", "rice", "now."], 1, "Present Cont.", "মিনা এখন ভাত রান্না করছে।"),
+  sort("Abdullah-plays", ["Abdullah", "plays", "cricket", "every", "Friday."], 1, "Present Simple", "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।"),
+  sort("Aisha-cooking", ["Aisha", "is cooking", "rice", "now."], 1, "Present Cont.", "আয়শা এখন ভাত রান্না করছে।"),
   sort("we-lived", ["We", "have lived", "here", "since", "2019."], 1, "Present Perfect", "আমরা ২০১৯ সাল থেকে এখানে থাকি।"),
   sort("i-went", ["I", "went", "to", "school", "yesterday."], 1, "Past Simple", "আমি গতকাল স্কুলে গিয়েছিলাম।"),
   sort("sun-rises", ["The", "sun", "rises", "in", "the", "east."], 2, "Present Simple", "সূর্য পূর্ব দিকে ওঠে।"),
-  sort("rafi-running", ["Look!", "Rafi", "is running", "to", "the", "bus."], 2, "Present Cont.", "দেখো! রাফি বাসের দিকে দৌড়াচ্ছে।"),
-  sort("mina-finished", ["Mina", "has finished", "her", "homework", "already."], 1, "Present Perfect", "মিনা ইতিমধ্যে তার হোমওয়ার্ক শেষ করেছে।"),
+  sort("Abdullah-running", ["Look!", "Abdullah", "is running", "to", "the", "bus."], 2, "Present Cont.", "দেখো! আবদুল্লাহ বাসের দিকে দৌড়াচ্ছে।"),
+  sort("Aisha-finished", ["Aisha", "has finished", "her", "homework", "already."], 1, "Present Perfect", "আয়শা ইতিমধ্যে তার হোমওয়ার্ক শেষ করেছে।"),
   sort("we-visited", ["We", "visited", "Dhaka", "in", "2022."], 1, "Past Simple", "আমরা ২০২২ সালে ঢাকা গিয়েছিলাম।"),
   sort("father-works", ["My", "father", "works", "in", "a", "bank."], 2, "Present Simple", "আমার বাবা ব্যাংকে কাজ করেন।"),
   sort("i-studying", ["I", "am studying", "for", "IELTS", "these", "days."], 1, "Present Cont.", "আমি আজকাল IELTS-এর জন্য পড়ছি।"),
   sort("i-read", ["I", "have read", "three", "chapters", "so", "far."], 1, "Present Perfect", "এ পর্যন্ত আমি তিনটি অধ্যায় পড়েছি।"),
   sort("it-rained", ["It", "rained", "heavily", "last", "night."], 1, "Past Simple", "গত রাতে ভারি বৃষ্টি হয়েছিল।"),
-  sort("rafi-known", ["Rafi", "has known", "Mina", "for", "ten", "years."], 1, "Present Perfect", "রাফি দশ বছর ধরে মিনাকে চেনে।"),
+  sort("Abdullah-known", ["Abdullah", "has known", "Aisha", "for", "ten", "years."], 1, "Present Perfect", "আবদুল্লাহ দশ বছর ধরে আয়েশাকে চেনে।"),
   sort("they-waiting", ["They", "are waiting", "at", "the", "bus", "stop", "right", "now."], 1, "Present Cont.", "তারা এখন বাস স্টপে অপেক্ষা করছে।"),
-  sort("mina-drinks", ["Mina", "drinks", "tea", "every", "morning."], 1, "Present Simple", "মিনা রোজ সকালে চা খায়।"),
+  sort("Aisha-drinks", ["Aisha", "drinks", "tea", "every", "morning."], 1, "Present Simple", "আয়শা রোজ সকালে চা খায়।"),
   sort("we-watched", ["We", "watched", "the", "match", "on", "Sunday."], 1, "Past Simple", "আমরা রবিবার ম্যাচ দেখেছিলাম।"),
 ];
 
@@ -95,11 +95,11 @@ const KIT_FIX: DoctorItem[] = [
     "If it rained, we will stay home.",
     "If it will rains, we will stay home.",
   ], { en: "After if, use the present: If it rains.", bn: "if-এর পরে present: If it rains।" }),
-  fix("rafi-play", "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।", "Rafi play cricket every Friday.", [
-    "Rafi plays cricket every Friday.",
-    "Rafi playing cricket every Friday.",
-    "Rafi played cricket every Friday.",
-  ], { en: "Rafi is one person: Present Simple needs -s, plays.", bn: "রাফি একজন: Present Simple-এ -s লাগে, plays।" }),
+  fix("Abdullah-play", "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।", "Abdullah play cricket every Friday.", [
+    "Abdullah plays cricket every Friday.",
+    "Abdullah playing cricket every Friday.",
+    "Abdullah played cricket every Friday.",
+  ], { en: "Abdullah is one person: Present Simple needs -s, plays.", bn: "আবদুল্লাহ একজন: Present Simple-এ -s লাগে, plays।" }),
   fix("she-cook", "সে এখন ভাত রান্না করছে।", "She is cook rice now.", [
     "She is cooking rice now.",
     "She cooking rice now.",
@@ -115,15 +115,15 @@ const KIT_FIX: DoctorItem[] = [
     "I have been knowing the answer.",
     "I am know the answer.",
   ], { en: "Know is a state Verb: no am, no -ing. I know.", bn: "Know অবস্থার Verb: am নয়, -ing নয়। I know।" }),
-  fix("has-went", "মিনা স্কুলে চলে গেছে।", "Mina has went to school.", [
-    "Mina has gone to school.",
-    "Mina have gone to school.",
-    "Mina has go to school.",
+  fix("has-went", "আয়শা স্কুলে চলে গেছে।", "Aisha has went to school.", [
+    "Aisha has gone to school.",
+    "Aisha have gone to school.",
+    "Aisha has go to school.",
   ], { en: "After has use V3: gone.", bn: "has-এর পরে V3: gone।" }),
-  fix("arrived-sleeps", "আমরা পৌঁছালে রাফি ঘুমাচ্ছিল।", "When we arrived, Rafi sleeps.", [
-    "When we arrived, Rafi was sleeping.",
-    "When we arrived, Rafi is sleeping.",
-    "When we arrived, Rafi has slept.",
+  fix("arrived-sleeps", "আমরা পৌঁছালে আবদুল্লাহ ঘুমাচ্ছিল।", "When we arrived, Abdullah sleeps.", [
+    "When we arrived, Abdullah was sleeping.",
+    "When we arrived, Abdullah is sleeping.",
+    "When we arrived, Abdullah has slept.",
   ], { en: "Background in progress in the past: was sleeping.", bn: "অতীতের চলমান পটভূমি: was sleeping।" }),
 ];
 
@@ -134,18 +134,18 @@ const BAZAR: Bilingual = { en: "Bazar", bn: "বাজার" };
 
 const KIT_WRITE: DiaryItem[] = [
   {
-    id: "rafi-friday",
+    id: "Abdullah-friday",
     time: HOME,
-    bangla: "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।",
-    accepted: ["Rafi plays cricket every Friday.", "Rafi plays cricket every Friday", "Every Friday Rafi plays cricket.", "Every Friday, Rafi plays cricket."],
-    hint: { en: "Rafi + plays + cricket + every Friday. Rafi takes -s.", bn: "Rafi + plays + cricket + every Friday। Rafi-র সঙ্গে -s।" },
+    bangla: "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।",
+    accepted: ["Abdullah plays cricket every Friday.", "Abdullah plays cricket every Friday", "Every Friday Abdullah plays cricket.", "Every Friday, Abdullah plays cricket."],
+    hint: { en: "Abdullah + plays + cricket + every Friday. Abdullah takes -s.", bn: "Abdullah + plays + cricket + every Friday। Abdullah-র সঙ্গে -s।" },
   },
   {
-    id: "mina-rice",
+    id: "Aisha-rice",
     time: HOME,
-    bangla: "মিনা এখন ভাত রান্না করছে।",
-    accepted: ["Mina is cooking rice now.", "Mina is cooking rice now", "Mina is cooking rice right now.", "Mina is cooking rice at the moment.", "Now Mina is cooking rice.", "Now, Mina is cooking rice."],
-    hint: { en: "Mina + is + cooking + rice + now. Around now: is + V-ing.", bn: "Mina + is + cooking + rice + now। এখন: is + V-ing।" },
+    bangla: "আয়শা এখন ভাত রান্না করছে।",
+    accepted: ["Aisha is cooking rice now.", "Aisha is cooking rice now", "Aisha is cooking rice right now.", "Aisha is cooking rice at the moment.", "Now Aisha is cooking rice.", "Now, Aisha is cooking rice."],
+    hint: { en: "Aisha + is + cooking + rice + now. Around now: is + V-ing.", bn: "Aisha + is + cooking + rice + now। এখন: is + V-ing।" },
   },
   {
     id: "lived-since",
@@ -191,11 +191,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "It + rained + in Dhaka + last night. Last night is finished.", bn: "It + rained + in Dhaka + last night। Last night শেষ সময়।" },
   },
   {
-    id: "mina-just",
+    id: "Aisha-just",
     time: HOME,
-    bangla: "মিনা এইমাত্র তার হোমওয়ার্ক শেষ করেছে।",
-    accepted: ["Mina has just finished her homework.", "Mina has just finished her homework", "Mina has finished her homework just now.", "Mina has just finished her homework now."],
-    hint: { en: "Mina + has just finished + her homework. Just links to now.", bn: "Mina + has just finished + her homework। Just এখনের সঙ্গে জোড়ে।" },
+    bangla: "আয়শা এইমাত্র তার হোমওয়ার্ক শেষ করেছে।",
+    accepted: ["Aisha has just finished her homework.", "Aisha has just finished her homework", "Aisha has finished her homework just now.", "Aisha has just finished her homework now."],
+    hint: { en: "Aisha + has just finished + her homework. Just links to now.", bn: "Aisha + has just finished + her homework। Just এখনের সঙ্গে জোড়ে।" },
   },
   {
     id: "studying-now",
@@ -222,11 +222,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "We + watched + the match + last Sunday. Finished time: Past Simple.", bn: "We + watched + the match + last Sunday। শেষ সময়: Past Simple।" },
   },
   {
-    id: "rafi-tea",
+    id: "Abdullah-tea",
     time: HOME,
-    bangla: "রাফি রোজ সকালে চা খায়।",
-    accepted: ["Rafi drinks tea every morning.", "Rafi drinks tea every morning", "Every morning Rafi drinks tea.", "Every morning, Rafi drinks tea."],
-    hint: { en: "Rafi + drinks + tea + every morning. A habit takes Present Simple, with -s.", bn: "Rafi + drinks + tea + every morning। অভ্যাসে Present Simple, -s সহ।" },
+    bangla: "আবদুল্লাহ রোজ সকালে চা খায়।",
+    accepted: ["Abdullah drinks tea every morning.", "Abdullah drinks tea every morning", "Every morning Abdullah drinks tea.", "Every morning, Abdullah drinks tea."],
+    hint: { en: "Abdullah + drinks + tea + every morning. A habit takes Present Simple, with -s.", bn: "Abdullah + drinks + tea + every morning। অভ্যাসে Present Simple, -s সহ।" },
   },
 ];
 

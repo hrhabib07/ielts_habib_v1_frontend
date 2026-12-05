@@ -10,8 +10,8 @@ const KIT_OPTIONS: readonly Kind[] = ["Noun", "Pronoun", "Be word"];
 
 const KIND_TRAP: Readonly<Record<Kind, Bilingual>> = {
   Noun: {
-    en: "A Noun names a person, a place or a thing: Rafi, Dhaka, tea.",
-    bn: "Noun মানুষ, জায়গা বা জিনিসের নাম বলে: Rafi, Dhaka, tea।",
+    en: "A Noun names a person, a place or a thing: Abdullah, Dhaka, tea.",
+    bn: "Noun মানুষ, জায়গা বা জিনিসের নাম বলে: Abdullah, Dhaka, tea।",
   },
   Pronoun: {
     en: "A Pronoun is a small word that takes the place of a Noun: he, she, it, they, we.",
@@ -45,7 +45,7 @@ function sort(id: string, words: readonly string[], focus: number, answer: Kind,
 }
 
 const KIT_SORT: NameSwapItem[] = [
-  sort("mina-cousin", ["Mina", "is", "my", "cousin."], 0, "Noun", "মিনা আমার কাজিন।"),
+  sort("Aisha-cousin", ["Aisha", "is", "my", "cousin."], 0, "Noun", "আয়শা আমার কাজিন।"),
   sort("they-dhaka", ["They", "are", "in", "Dhaka."], 0, "Pronoun", "তারা ঢাকায় আছে।"),
   sort("i-am-tired", ["I", "am", "tired."], 1, "Be word", "আমি ক্লান্ত।"),
   sort("bus-late", ["The", "bus", "is", "late."], 1, "Noun", "বাসটি দেরিতে।"),
@@ -53,7 +53,7 @@ const KIT_SORT: NameSwapItem[] = [
   sort("we-are-ready", ["We", "are", "ready."], 1, "Be word", "আমরা প্রস্তুত।"),
   sort("father-home", ["My", "father", "is", "at", "home."], 2, "Be word", "আমার বাবা বাসায় আছেন।"),
   sort("it-hot", ["It", "is", "hot."], 0, "Pronoun", "আজ গরম।"),
-  sort("rafi-mina-are", ["Rafi", "and", "Mina", "are", "friends."], 3, "Be word", "রাফি আর মিনা বন্ধু।"),
+  sort("Abdullah-Aisha-are", ["Abdullah", "and", "Aisha", "are", "friends."], 3, "Be word", "আবদুল্লাহ আর আয়শা বন্ধু।"),
   sort("tea-hot", ["The", "tea", "is", "hot."], 1, "Noun", "চা গরম।"),
   sort("he-cricket", ["He", "plays", "cricket."], 2, "Noun", "সে ক্রিকেট খেলে।"),
   sort("dhaka-big", ["Dhaka", "is", "big."], 0, "Noun", "ঢাকা বড়।"),
@@ -84,15 +84,15 @@ const KIT_REPLACE: NameSwapItem[] = [
     en: "More than one: They are.",
     bn: "একাধিক: They are।",
   }),
-  replace("mina-cousin", "Mina is", "my cousin.", "She is", ["She are", "He is", "They are"], "সে আমার কাজিন।", {
-    en: "Mina is a girl: She is.",
-    bn: "মিনা একটি মেয়ে: She is।",
+  replace("Aisha-cousin", "Aisha is", "my cousin.", "She is", ["She are", "He is", "They are"], "সে আমার কাজিন।", {
+    en: "Aisha is a girl: She is.",
+    bn: "আয়শা একটি মেয়ে: She is।",
   }),
   replace("bus-late", "The bus is", "late.", "It is", ["It are", "They are", "He is"], "বাসটি দেরিতে।", {
     en: "One thing: It is.",
     bn: "একটি জিনিস: It is।",
   }),
-  replace("rafi-mina-classmates", "Rafi and Mina are", "classmates.", "They are", ["They is", "We are", "She is"], "তারা সহপাঠী।", {
+  replace("Abdullah-Aisha-classmates", "Abdullah and Aisha are", "classmates.", "They are", ["They is", "We are", "She is"], "তারা সহপাঠী।", {
     en: "Two people, not including you: They are.",
     bn: "দুজন মানুষ, আপনি নেই: They are।",
   }),
@@ -120,9 +120,9 @@ const KIT_REPLACE: NameSwapItem[] = [
     en: "More than one student: They are.",
     bn: "একাধিক শিক্ষার্থী: They are।",
   }),
-  replace("karim-neighbour", "Karim is", "my neighbour.", "He is", ["He are", "She is", "They are"], "সে আমার প্রতিবেশী।", {
-    en: "Karim is a boy: He is.",
-    bn: "করিম একটি ছেলে: He is।",
+  replace("karim-neighbour", "Yusuf is", "my neighbour.", "He is", ["He are", "She is", "They are"], "সে আমার প্রতিবেশী।", {
+    en: "Yusuf is a boy: He is.",
+    bn: "ইউসুফ একটি ছেলে: He is।",
   }),
   replace("parents-bazar", "My mother and father are", "at the bazar.", "They are", ["They is", "We are", "He is"], "তাঁরা বাজারে আছেন।", {
     en: "Two people: They are.",
@@ -170,11 +170,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: SUBJECT_BE_HINT("We", "are"),
   },
   {
-    id: "rafi-friend",
+    id: "Abdullah-friend",
     time: FRIENDS,
-    bangla: "রাফি আমার বন্ধু।",
-    accepted: ["Rafi is my friend."],
-    hint: SUBJECT_BE_HINT("Rafi", "is"),
+    bangla: "আবদুল্লাহ আমার বন্ধু।",
+    accepted: ["Abdullah is my friend."],
+    hint: SUBJECT_BE_HINT("Abdullah", "is"),
   },
   {
     id: "tea-hot",
@@ -184,11 +184,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: SUBJECT_BE_HINT("The tea", "is"),
   },
   {
-    id: "mina-sadia",
+    id: "Aisha-sadia",
     time: CLASS,
-    bangla: "মিনা আর সাদিয়া সহপাঠী।",
-    accepted: ["Mina and Sadia are classmates."],
-    hint: { en: "Mina and Sadia + are + classmates. Two names with and take are.", bn: "Mina and Sadia + are + classmates। and দিয়ে জোড়া দুটি নামের সঙ্গে are।" },
+    bangla: "আয়শা আর মারিয়াম সহপাঠী।",
+    accepted: ["Aisha and Maryam are classmates."],
+    hint: { en: "Aisha and Maryam + are + classmates. Two names with and take are.", bn: "Aisha and Maryam + are + classmates। and দিয়ে জোড়া দুটি নামের সঙ্গে are।" },
   },
   {
     id: "i-tired",
@@ -236,8 +236,8 @@ export const WORD_KIT_PLAYGROUND: Playground = {
       },
       instruction: { en: "Noun, Pronoun or be word?", bn: "Noun, Pronoun নাকি be শব্দ?" },
       rule: {
-        text: { en: "Noun: Rafi. Pronoun: he. Be word: is.", bn: "Noun: Rafi। Pronoun: he। be শব্দ: is।" },
-        example: "Rafi is happy. He is happy.",
+        text: { en: "Noun: Abdullah. Pronoun: he. Be word: is.", bn: "Noun: Abdullah। Pronoun: he। be শব্দ: is।" },
+        example: "Abdullah is happy. He is happy.",
         mark: "He",
       },
       pick: 5,

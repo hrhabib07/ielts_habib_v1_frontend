@@ -54,8 +54,8 @@ export const LEVEL_SIX_FINAL_TEST_ID = "level-6-final-test";
 export const LEVEL_SEVEN_FINAL_TEST_ID = "level-7-final-test";
 export const LEVEL_EIGHT_FINAL_TEST_ID = "level-8-final-test";
 export const LEVEL_NINE_FINAL_TEST_ID = "level-9-final-test";
-/** Soft unlock uses any submit; this mark is for graduate messaging / Level 1 pass (60%). */
-export const FINAL_TEST_PASS_MARK = 0.6;
+/** Soft unlock uses any submit; this mark is for graduate messaging / Final Test pass (70% = 7/10). */
+export const FINAL_TEST_PASS_MARK = 0.7;
 
 export type LevelTopic = {
   stepId: string;
@@ -322,9 +322,9 @@ export const ROADMAP_LEVELS: readonly RoadmapLevel[] = [
   { number: 11, title: "Modals", access: "paid" },
   { number: 12, title: "Describe & Compare", access: "paid" },
   { number: 13, title: "Passive Voice", access: "paid" },
-  { number: 14, title: "Verb Patterns", access: "paid" },
+  { number: 14, title: "Verb Patterns (Gerunds / Infinitives)", access: "paid" },
   { number: 15, title: "Conditionals", access: "paid" },
-  { number: 16, title: "Sentence Building", access: "paid" },
+  { number: 16, title: "Sentence Building (+ repair basics)", access: "paid" },
   { number: 17, title: "Relative Clauses", access: "paid" },
   { number: 18, title: "Noun Clauses & Reported Speech", access: "paid" },
   { number: 19, title: "Advanced Compression", access: "paid" },

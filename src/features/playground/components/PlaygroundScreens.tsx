@@ -17,6 +17,7 @@ import type { CollectedLine, Playground } from "@/src/features/playground/types"
 import type { Bilingual } from "@/src/features/chat-lesson/types";
 import { useLearner } from "@/src/features/learner/LearnerContext";
 import { addressed } from "@/src/features/learner/lib/personalize";
+import { SessionSummaryCard } from "@/src/features/habit/components/SessionSummaryCard";
 import { cn } from "@/lib/utils";
 
 const POP = { type: "spring", stiffness: 420, damping: 16 } as const;
@@ -290,6 +291,10 @@ export function PlaygroundComplete({
               {pick(PG_UI.topicsProgress(nextBridge.topicsDone, nextBridge.topicsTotal), lang)}
             </p>
           ) : null}
+
+          <div className="mt-4 w-full max-w-sm text-left">
+            <SessionSummaryCard />
+          </div>
 
           <div className="mt-4 flex items-end justify-center gap-2" aria-label={`${stars} of 3 stars`}>
             {[1, 2, 3].map((n) => (

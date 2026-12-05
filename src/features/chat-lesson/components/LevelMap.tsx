@@ -44,6 +44,7 @@ import {
   LEVEL_6_BASE,
   LEVEL_7_BASE,
   LEVEL_8_BASE,
+  LEVEL_9_BASE,
 } from "@/src/features/learner/lib/routes";
 import { setLessonLanguage, useLessonLanguage } from "@/src/features/chat-lesson/hooks/useLessonLanguage";
 import { starCount } from "@/src/features/chat-lesson/lib/format";
@@ -278,7 +279,7 @@ function primaryHrefOf(stop: Stop): string | null {
   return game?.summary?.href ?? stop.lesson?.summary?.href ?? stop.games[0]?.summary?.href ?? null;
 }
 
-const NEXT_LEVEL_BY_ID: Record<string, { number: 2 | 3 | 4 | 5 | 6 | 7 | 8; href: string }> = {
+const NEXT_LEVEL_BY_ID: Record<string, { number: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; href: string }> = {
   "level-1": { number: 2, href: LEVEL_2_BASE },
   "level-2": { number: 3, href: LEVEL_3_BASE },
   "level-3": { number: 4, href: LEVEL_4_BASE },
@@ -286,9 +287,10 @@ const NEXT_LEVEL_BY_ID: Record<string, { number: 2 | 3 | 4 | 5 | 6 | 7 | 8; href
   "level-5": { number: 6, href: LEVEL_6_BASE },
   "level-6": { number: 7, href: LEVEL_7_BASE },
   "level-7": { number: 8, href: LEVEL_8_BASE },
+  "level-8": { number: 9, href: LEVEL_9_BASE },
 };
 
-function nextLevelLink(levelId: string): { number: 2 | 3 | 4 | 5 | 6 | 7 | 8; href: string } | null {
+function nextLevelLink(levelId: string): { number: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; href: string } | null {
   const next = NEXT_LEVEL_BY_ID[levelId];
   if (!next) return null;
   if (next.number === 2 && isBeforeLevel2()) return null;
@@ -874,6 +876,8 @@ type LevelMapProps = {
   backHref?: string;
   /** The My Notes page (every topic's notes, without questions). */
   notesHref?: string;
+  /** Optional pre-level test-out (skip if they already know this level). */
+  testOutHref?: string;
 };
 
 /** The flags provider lets the guide on the map open the same Gamlish profile as in lessons. */
@@ -903,7 +907,15 @@ function GuideSheets({ level, lang }: { level: ChatLessonLevel; lang: LessonLang
   );
 }
 
-function LevelMapScreen({ level, summaries, celebrateStepId, contentSource, backHref, notesHref }: LevelMapProps) {
+function LevelMapScreen({
+  level,
+  summaries,
+  celebrateStepId,
+  contentSource,
+  backHref,
+  notesHref,
+  testOutHref,
+}: LevelMapProps) {
   const router = useRouter();
   const pathname = usePathname();
   const store = useMissionStore();
@@ -1035,6 +1047,29 @@ function LevelMapScreen({ level, summaries, celebrateStepId, contentSource, back
             <LanguageSwitch lang={lang} onChange={setLessonLanguage} />
           </div>
         </div>
+
+        {testOutHref ? (
+          <div className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-950">
+            <p className={cn(face, "text-sm font-black")}>
+              {lang === "bn" ? "এই লেভেল আগে থেকে জানো?" : "Already know this level?"}
+            </p>
+            <p className={cn(face, "mt-1 text-xs font-semibold text-emerald-900/80")}>
+              {lang === "bn"
+                ? "ছোট টেস্ট দাও। পাস করলে স্কিপ করতে পারবে। ফেল করলে কোনো সমস্যা নেই · নোট ও গেম দিয়ে শিখবে।"
+                : "Take a short test. Pass to skip. If not yet, that is fine · learn with the notes and games."}
+            </p>
+            <Link
+              href={testOutHref}
+              className={cn(
+                face,
+                "mt-2 inline-flex items-center gap-1 text-sm font-bold text-emerald-800 underline",
+              )}
+            >
+              {lang === "bn" ? "টেস্ট-আউট শুরু" : "Start test-out"}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        ) : null}
 
         <MapHeroCard level={level} path={path} stop={currentStop} lang={lang} />
 

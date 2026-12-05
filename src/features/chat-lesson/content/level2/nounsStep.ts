@@ -17,7 +17,7 @@ export const NOUNS_STEP: ChatLessonStep = {
     title: { en: "What you will learn", bn: "আপনি কী শিখবেন" },
     text: {
       en: "{name}, this is a short lesson with tiny games inside it. You will learn what a Noun is, sort Person / Place / Thing, find the Noun, and see why a sentence needs a naming word.",
-      bn: "{name}, এটি একটি ছোট লেসন, ভিতরে ছোট ছোট গেম আছে। আপনি জানবেন Noun কী, Person / Place / Thing ভাগ করতে পারবেন, Noun খুঁজতে পারবেন, আর বুঝবেন কেন বাক্যে নামের শব্দ লাগে।",
+      bn: "{name}, এটি একটি ছোট লেসন, ভিতরে ছোট ছোট গেইম আছে। আপনি জানবেন Noun কী, Person / Place / Thing ভাগ করতে পারবেন, Noun খুঁজতে পারবেন, আর বুঝবেন কেন বাক্যে নামের শব্দ লাগে।",
     },
   },
   chunks: [
@@ -35,17 +35,17 @@ export const NOUNS_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi plays cricket.",
-          bn: "রাফি ক্রিকেট খেলে।",
+          en: "Abdullah plays cricket.",
+          bn: "আবদুল্লাহ ক্রিকেট খেলে।",
           glosses: [
-            { text: "Rafi", bn: "রাফি", focus: true },
+            { text: "Abdullah", bn: "আবদুল্লাহ", focus: true },
             { text: "plays", bn: "খেলে" },
             { text: "cricket", bn: "ক্রিকেট", focus: true },
           ],
         },
         {
-          en: "**Rafi** is a person name. **Cricket** is a thing name. Both are Nouns.",
-          bn: "**Rafi** মানুষের নাম। **Cricket** জিনিসের নাম। দুটোই Noun।",
+          en: "**Abdullah** is a person name. **Cricket** is a thing name. Both are Nouns.",
+          bn: "**Abdullah** মানুষের নাম। **Cricket** জিনিসের নাম। দুটোই Noun।",
         },
         {
           variant: "remember",
@@ -58,15 +58,15 @@ export const NOUNS_STEP: ChatLessonStep = {
         {
           id: "q-noun-spot-1",
           prompt: { en: "Which word is a Noun?", bn: "কোন শব্দটি Noun?" },
-          sentence: "Mina drinks tea.",
+          sentence: "Aisha drinks tea.",
           sentenceGlosses: [
-            { text: "Mina", bn: "মীনা" },
+            { text: "Aisha", bn: "মীনা" },
             { text: "drinks", bn: "পান করে" },
             { text: "tea", bn: "চা" },
           ],
           options: options(
             ["drinks", "drinks"],
-            ["Mina", "Mina"],
+            ["Aisha", "Aisha"],
             ["quietly", "quietly"],
           ),
           englishOptions: true,
@@ -76,8 +76,8 @@ export const NOUNS_STEP: ChatLessonStep = {
             bn: "একজন মানুষের নাম খুঁজুন।",
           },
           explanation: {
-            en: "Mina is a person name. So Mina is a Noun.",
-            bn: "Mina মানুষের নাম। তাই Mina একটি Noun।",
+            en: "Aisha is a person name. So Aisha is a Noun.",
+            bn: "Aisha মানুষের নাম। তাই Aisha একটি Noun।",
           },
           praise: PRAISE.correct,
         },
@@ -115,8 +115,8 @@ export const NOUNS_STEP: ChatLessonStep = {
             {
               term: "Person",
               termBn: "মানুষ",
-              en: "Rafi, my mother, teachers",
-              bn: "Rafi, my mother, teachers",
+              en: "Abdullah, my mother, teachers",
+              bn: "Abdullah, my mother, teachers",
             },
             {
               term: "Place",
@@ -252,8 +252,8 @@ export const NOUNS_STEP: ChatLessonStep = {
         {
           id: "q-find-1",
           prompt: { en: "Which word is the Noun?", bn: "কোন শব্দটি Noun?" },
-          sentence: "Rafi is happy.",
-          options: options(["Rafi", "Rafi"], ["is", "is"], ["happy", "happy"]),
+          sentence: "Abdullah is happy.",
+          options: options(["Abdullah", "Abdullah"], ["is", "is"], ["happy", "happy"]),
           englishOptions: true,
           correctOptionId: "a",
           hint: {
@@ -261,8 +261,8 @@ export const NOUNS_STEP: ChatLessonStep = {
             bn: "কোন শব্দটি একজন মানুষের নাম?",
           },
           explanation: {
-            en: "Rafi names a person. Happy only describes. It does not name.",
-            bn: "Rafi একজন মানুষের নাম। Happy শুধু বর্ণনা করে। এটি নাম বলে না।",
+            en: "Abdullah names a person. Happy only describes. It does not name.",
+            bn: "Abdullah একজন মানুষের নাম। Happy শুধু বর্ণনা করে। এটি নাম বলে না।",
           },
           praise: PRAISE.correct,
         },
@@ -317,10 +317,10 @@ export const NOUNS_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi is happy.",
-          bn: "রাফি খুশি। · এখন সম্পূর্ণ",
+          en: "Abdullah is happy.",
+          bn: "আবদুল্লাহ খুশি। · এখন সম্পূর্ণ",
           glosses: [
-            { text: "Rafi", bn: "রাফি", focus: true },
+            { text: "Abdullah", bn: "আবদুল্লাহ", focus: true },
             { text: "is", bn: "হয় / আছে" },
             { text: "happy", bn: "খুশি" },
           ],
@@ -338,7 +338,7 @@ export const NOUNS_STEP: ChatLessonStep = {
           prompt: { en: "Which sentence is complete?", bn: "কোন বাক্যটি সম্পূর্ণ?" },
           options: options(
             ["plays cricket.", "plays cricket."],
-            ["Mina plays cricket.", "Mina plays cricket."],
+            ["Aisha plays cricket.", "Aisha plays cricket."],
             ["plays.", "plays."],
           ),
           englishOptions: true,
@@ -348,8 +348,8 @@ export const NOUNS_STEP: ChatLessonStep = {
             bn: "কোনটিতে স্পষ্ট কে আছে?",
           },
           explanation: {
-            en: "Mina is the Noun. Without Mina, we do not know who plays.",
-            bn: "Mina হলো Noun। Mina ছাড়া কে খেলে, তা বোঝা যায় না।",
+            en: "Aisha is the Noun. Without Aisha, we do not know who plays.",
+            bn: "Aisha হলো Noun। Aisha ছাড়া কে খেলে, তা বোঝা যায় না।",
           },
           praise: PRAISE.excellent,
         },

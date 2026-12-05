@@ -59,9 +59,9 @@ const KIT_SORT: NameSwapItem[] = [
   sort("my-mother", ["My", "mother", "is", "kind."], 0, "Possessive", "আমার মা দয়ালু।"),
   sort("the-moon", ["The", "moon", "is", "bright."], 0, "Article", "চাঁদ উজ্জ্বল।"),
   sort("those-boys", ["Those", "boys", "play", "cricket."], 0, "Demonstrative", "ওই ছেলেরা ক্রিকেট খেলে।"),
-  sort("his-sister", ["Rafi", "loves", "his", "sister."], 2, "Possessive", "রাফি তার বোনকে ভালোবাসে।"),
+  sort("his-sister", ["Abdullah", "loves", "his", "sister."], 2, "Possessive", "আবদুল্লাহ তার বোনকে ভালোবাসে।"),
   sort("an-engineer", ["She", "is", "an", "engineer."], 2, "Article", "সে একজন প্রকৌশলী।"),
-  sort("these-mangoes", ["Mina", "likes", "these", "mangoes."], 2, "Demonstrative", "মিনা এই আমগুলো পছন্দ করে।"),
+  sort("these-mangoes", ["Aisha", "likes", "these", "mangoes."], 2, "Demonstrative", "আয়শা এই আমগুলো পছন্দ করে।"),
   sort("their-teacher", ["They", "love", "their", "teacher."], 2, "Possessive", "তারা তাদের শিক্ষককে ভালোবাসে।"),
   sort("that-bus", ["That", "bus", "is", "late."], 0, "Demonstrative", "ওই বাসটি দেরি করছে।"),
   sort("our-classroom", ["Our", "classroom", "is", "big."], 0, "Possessive", "আমাদের শ্রেণিকক্ষ বড়।"),
@@ -117,10 +117,10 @@ const KIT_FIX: DoctorItem[] = [
     en: "Boys is many and ওই is far: those boys.",
     bn: "Boys অনেক আর ওই দূরে: those boys।",
   }),
-  doctor("umbrella-an", "মিনা একটি ছাতা নিয়েছে।", "Mina took a umbrella.", "form", [
-    "Mina took an umbrella.",
-    "Mina took umbrella.",
-    "Mina took an umbrellas.",
+  doctor("umbrella-an", "আয়শা একটি ছাতা নিয়েছে।", "Aisha took a umbrella.", "form", [
+    "Aisha took an umbrella.",
+    "Aisha took umbrella.",
+    "Aisha took an umbrellas.",
   ], {
     en: "Umbrella starts with a vowel sound: an umbrella.",
     bn: "Umbrella শুরু হয় vowel sound দিয়ে: an umbrella।",
@@ -133,10 +133,10 @@ const KIT_FIX: DoctorItem[] = [
     en: "Tea in general takes no the. Remove it.",
     bn: "সাধারণ অর্থে tea-তে the নেই। এটি সরিয়ে ফেলুন।",
   }),
-  doctor("lost-phone", "রাফি তার ফোন হারিয়েছে।", "Rafi lost he phone.", "form", [
-    "Rafi lost his phone.",
-    "Rafi lost him phone.",
-    "Rafi loses his phone.",
+  doctor("lost-phone", "আবদুল্লাহ তার ফোন হারিয়েছে।", "Abdullah lost he phone.", "form", [
+    "Abdullah lost his phone.",
+    "Abdullah lost him phone.",
+    "Abdullah loses his phone.",
   ], {
     en: "Before a Noun use his, not he or him.",
     bn: "Noun-এর আগে his, he বা him নয়।",
@@ -224,11 +224,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "These + mangoes + are + sweet. Near and many: these.", bn: "These + mangoes + are + sweet। কাছে আর অনেক: these।" },
   },
   {
-    id: "rafi-bike",
+    id: "Abdullah-bike",
     time: FRIENDS,
-    bangla: "রাফির একটি বাইক আছে।",
-    accepted: ["Rafi has a bike."],
-    hint: { en: "Rafi + has + a + bike. Bike starts with a consonant sound.", bn: "Rafi + has + a + bike। Bike শুরু হয় consonant sound দিয়ে।" },
+    bangla: "আবদুল্লাহর একটি বাইক আছে।",
+    accepted: ["Abdullah has a bike."],
+    hint: { en: "Abdullah + has + a + bike. Bike starts with a consonant sound.", bn: "Abdullah + has + a + bike। Bike শুরু হয় consonant sound দিয়ে।" },
   },
   {
     id: "sky-blue",
@@ -245,11 +245,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "Their + house + is + big. They becomes their before a Noun.", bn: "Their + house + is + big। Noun-এর আগে they হয় their।" },
   },
   {
-    id: "mina-apple",
+    id: "Aisha-apple",
     time: HOME,
-    bangla: "মিনা একটি আপেল খায়।",
-    accepted: ["Mina eats an apple."],
-    hint: { en: "Mina + eats + an + apple. Apple starts with a vowel sound.", bn: "Mina + eats + an + apple। Apple শুরু হয় vowel sound দিয়ে।" },
+    bangla: "আয়শা একটি আপেল খায়।",
+    accepted: ["Aisha eats an apple."],
+    hint: { en: "Aisha + eats + an + apple. Apple starts with a vowel sound.", bn: "Aisha + eats + an + apple। Apple শুরু হয় vowel sound দিয়ে।" },
   },
   {
     id: "our-teacher",

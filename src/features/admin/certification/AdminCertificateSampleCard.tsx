@@ -27,7 +27,7 @@ export function AdminCertificateSampleCard() {
           <ul className="text-xs text-muted-foreground space-y-1">
             <li>Learner ID: {SAMPLE_LEARNER_ID}</li>
             <li>Certificate ID: {SAMPLE_CERTIFICATE_ID}</li>
-            <li>Name: Example Learner · Performance: Explorer · 82%</li>
+            <li>Name: Ayesha Rahman · Basic English (Levels 1-10 of 21)</li>
           </ul>
         </div>
         <div className="flex flex-wrap gap-2">

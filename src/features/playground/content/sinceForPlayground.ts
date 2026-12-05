@@ -35,22 +35,22 @@ function pick({ id, before, answer, after, bn }: PickRow): NameSwapItem {
 }
 
 const PICK_ROWS: readonly PickRow[] = [
-  { id: "morning", before: "Rafi has been playing cricket", answer: "since", after: "morning.", bn: "রাফি সকাল থেকে ক্রিকেট খেলছে।" },
+  { id: "morning", before: "Abdullah has been playing cricket", answer: "since", after: "morning.", bn: "আবদুল্লাহ সকাল থেকে ক্রিকেট খেলছে।" },
   { id: "two-hours", before: "I have been waiting", answer: "for", after: "two hours.", bn: "আমি দুই ঘণ্টা ধরে অপেক্ষা করছি।" },
   { id: "year-2020", before: "We have lived in Dhaka", answer: "since", after: "2020.", bn: "আমরা ২০২০ সাল থেকে ঢাকায় আছি।" },
-  { id: "three-years", before: "Mina has been teaching", answer: "for", after: "three years.", bn: "মিনা তিন বছর ধরে পড়াচ্ছে।" },
+  { id: "three-years", before: "Aisha has been teaching", answer: "for", after: "three years.", bn: "আয়শা তিন বছর ধরে পড়াচ্ছে।" },
   { id: "monday", before: "It has been raining", answer: "since", after: "Monday.", bn: "সোমবার থেকে বৃষ্টি হচ্ছে।" },
   { id: "an-hour", before: "They have been cooking", answer: "for", after: "an hour.", bn: "তারা এক ঘণ্টা ধরে রান্না করছে।" },
   { id: "nine", before: "We have been studying", answer: "since", after: "nine o'clock.", bn: "আমরা নয়টা থেকে পড়ছি।" },
-  { id: "a-week", before: "Rafi has been ill", answer: "for", after: "a week.", bn: "রাফি এক সপ্তাহ ধরে অসুস্থ।" },
+  { id: "a-week", before: "Abdullah has been ill", answer: "for", after: "a week.", bn: "আবদুল্লাহ এক সপ্তাহ ধরে অসুস্থ।" },
   { id: "child", before: "I have loved cricket", answer: "since", after: "I was a child.", bn: "আমি ছোটবেলা থেকে ক্রিকেট ভালোবাসি।" },
   { id: "ten-minutes", before: "She has been waiting", answer: "for", after: "ten minutes.", bn: "সে দশ মিনিট ধরে অপেক্ষা করছে।" },
   { id: "january", before: "I have been learning IELTS", answer: "since", after: "January.", bn: "আমি জানুয়ারি থেকে IELTS শিখছি।" },
-  { id: "long-time", before: "We have known Mina", answer: "for", after: "a long time.", bn: "আমরা অনেক দিন ধরে মিনাকে চিনি।" },
-  { id: "eid", before: "Rafi has been in Sylhet", answer: "since", after: "Eid.", bn: "রাফি ঈদ থেকে সিলেটে আছে।" },
+  { id: "long-time", before: "We have known Aisha", answer: "for", after: "a long time.", bn: "আমরা অনেক দিন ধরে আয়েশাকে চিনি।" },
+  { id: "eid", before: "Abdullah has been in Sylhet", answer: "since", after: "Eid.", bn: "আবদুল্লাহ ঈদ থেকে সিলেটে আছে।" },
   { id: "ten-years", before: "My father has been working here", answer: "for", after: "ten years.", bn: "আমার বাবা দশ বছর ধরে এখানে কাজ করছেন।" },
   { id: "six", before: "The boys have been running", answer: "since", after: "six o'clock.", bn: "ছেলেরা ছয়টা থেকে দৌড়াচ্ছে।" },
-  { id: "three-hours", before: "Mina has been sleeping", answer: "for", after: "three hours.", bn: "মিনা তিন ঘণ্টা ধরে ঘুমাচ্ছে।" },
+  { id: "three-hours", before: "Aisha has been sleeping", answer: "for", after: "three hours.", bn: "আয়শা তিন ঘণ্টা ধরে ঘুমাচ্ছে।" },
 ];
 
 const SF_PICK: NameSwapItem[] = PICK_ROWS.map(pick);
@@ -71,15 +71,15 @@ const SF_FIX: DoctorItem[] = [
     "We are waiting since morning.",
     "We have waiting since morning.",
   ], { en: "Morning is a starting point: since morning.", bn: "Morning একটি শুরুর সময়: since morning।" }),
-  fix("since-two-hours", "রাফি দুই ঘণ্টা ধরে খেলছে।", "Rafi has been playing since two hours.", [
-    "Rafi has been playing for two hours.",
-    "Rafi is playing for two hours.",
-    "Rafi has playing for two hours.",
+  fix("since-two-hours", "আবদুল্লাহ দুই ঘণ্টা ধরে খেলছে।", "Abdullah has been playing since two hours.", [
+    "Abdullah has been playing for two hours.",
+    "Abdullah is playing for two hours.",
+    "Abdullah has playing for two hours.",
   ], { en: "Two hours is a length: for two hours.", bn: "Two hours একটি দৈর্ঘ্য: for two hours।" }),
-  fix("since-a-week", "মিনা এক সপ্তাহ ধরে অসুস্থ।", "Mina has been ill since a week.", [
-    "Mina has been ill for a week.",
-    "Mina is ill for a week.",
-    "Mina has ill for a week.",
+  fix("since-a-week", "আয়শা এক সপ্তাহ ধরে অসুস্থ।", "Aisha has been ill since a week.", [
+    "Aisha has been ill for a week.",
+    "Aisha is ill for a week.",
+    "Aisha has ill for a week.",
   ], { en: "A week is a length: for a week.", bn: "A week একটি দৈর্ঘ্য: for a week।" }),
   fix("for-monday", "আমি সোমবার থেকে পড়ছি।", "I have been studying for Monday.", [
     "I have been studying since Monday.",
@@ -101,20 +101,20 @@ const SF_FIX: DoctorItem[] = [
     "We study at this school for five years.",
     "We have studying at this school for five years.",
   ], { en: "Five years is a length: for five years.", bn: "Five years একটি দৈর্ঘ্য: for five years।" }),
-  fix("six-oclock", "রাফি ছয়টা থেকে জেগে আছে।", "Rafi has been awake for six o'clock.", [
-    "Rafi has been awake since six o'clock.",
-    "Rafi is awake since six o'clock.",
-    "Rafi has awake since six o'clock.",
+  fix("six-oclock", "আবদুল্লাহ ছয়টা থেকে জেগে আছে।", "Abdullah has been awake for six o'clock.", [
+    "Abdullah has been awake since six o'clock.",
+    "Abdullah is awake since six o'clock.",
+    "Abdullah has awake since six o'clock.",
   ], { en: "Six o'clock is a starting point: since six o'clock.", bn: "Six o'clock একটি শুরুর সময়: since six o'clock।" }),
   fix("ago-reached", "আমি দুই ঘণ্টা আগে পৌঁছেছি।", "I have reached two hours ago.", [
     "I reached two hours ago.",
     "I have been reaching two hours ago.",
     "I had reached two hours ago.",
   ], { en: "Ago closes the time. Use Past Simple: I reached.", bn: "Ago সময় বন্ধ করে। Past Simple: I reached।" }),
-  fix("know-mina", "আমি তিন বছর ধরে মিনাকে চিনি।", "I know Mina since three years.", [
-    "I have known Mina for three years.",
-    "I have known Mina since three years.",
-    "I have been knowing Mina for three years.",
+  fix("know-Aisha", "আমি তিন বছর ধরে আয়েশাকে চিনি।", "I know Aisha since three years.", [
+    "I have known Aisha for three years.",
+    "I have known Aisha since three years.",
+    "I have been knowing Aisha for three years.",
   ], { en: "A length up to now takes have known and for: for three years.", bn: "এখন পর্যন্ত দৈর্ঘ্যে have known আর for: for three years।" }),
 ];
 
@@ -123,35 +123,35 @@ const SF_TALK: TalkItem[] = [
     "living-dhaka",
     { en: "Since when have you been living in Dhaka? Type I / We + have been.", bn: "আপনি কবে থেকে ঢাকায় থাকছেন? I / We + have been লিখুন।" },
     "living in Dhaka since 2019.",
-    [["I", "have been"], ["We", "have been"], ["Mina", "has been"], ["They", "have been"]],
+    [["I", "have been"], ["We", "have been"], ["Aisha", "has been"], ["They", "have been"]],
     sinceForSlips,
   ),
   helperTalk(
-    "rafi-three-hours",
-    { en: "How long has Rafi been playing? Type He / Rafi + has been.", bn: "রাফি কতক্ষণ ধরে খেলছে? He / Rafi + has been লিখুন।" },
+    "Abdullah-three-hours",
+    { en: "How long has Abdullah been playing? Type He / Abdullah + has been.", bn: "আবদুল্লাহ কতক্ষণ ধরে খেলছে? He / Abdullah + has been লিখুন।" },
     "playing cricket for three hours.",
-    [["He", "has been"], ["Rafi", "has been"], ["I", "have been"], ["We", "have been"]],
+    [["He", "has been"], ["Abdullah", "has been"], ["I", "have been"], ["We", "have been"]],
     sinceForSlips,
   ),
   helperTalk(
     "studying-today",
     { en: "How long have you been studying today? Type I / We + have been.", bn: "আজ আপনি কতক্ষণ ধরে পড়ছেন? I / We + have been লিখুন।" },
     "studying for two hours.",
-    [["I", "have been"], ["We", "have been"], ["Rafi", "has been"], ["They", "have been"]],
+    [["I", "have been"], ["We", "have been"], ["Abdullah", "has been"], ["They", "have been"]],
     sinceForSlips,
   ),
   helperTalk(
-    "mina-cooking",
-    { en: "Since when has Mina been cooking? Type She / Mina + has been.", bn: "মিনা কখন থেকে রান্না করছে? She / Mina + has been লিখুন।" },
+    "Aisha-cooking",
+    { en: "Since when has Aisha been cooking? Type She / Aisha + has been.", bn: "আয়শা কখন থেকে রান্না করছে? She / Aisha + has been লিখুন।" },
     "cooking since morning.",
-    [["She", "has been"], ["Mina", "has been"], ["I", "have been"], ["My mother", "has been"]],
+    [["She", "has been"], ["Aisha", "has been"], ["I", "have been"], ["My mother", "has been"]],
     sinceForSlips,
   ),
   helperTalk(
     "waiting-here",
     { en: "How long have you been waiting here? Type I / We + have been.", bn: "আপনি এখানে কতক্ষণ ধরে অপেক্ষা করছেন? I / We + have been লিখুন।" },
     "waiting here for ten minutes.",
-    [["I", "have been"], ["We", "have been"], ["Mina", "has been"], ["They", "have been"]],
+    [["I", "have been"], ["We", "have been"], ["Aisha", "has been"], ["They", "have been"]],
     sinceForSlips,
   ),
   helperTalk(
@@ -165,14 +165,14 @@ const SF_TALK: TalkItem[] = [
     "brother-work",
     { en: "How long has your brother been working? Type He / My brother + has been.", bn: "আপনার ভাই কতদিন ধরে কাজ করছে? He / My brother + has been লিখুন।" },
     "working in Dhaka for five years.",
-    [["He", "has been"], ["My brother", "has been"], ["Rafi", "has been"], ["She", "has been"]],
+    [["He", "has been"], ["My brother", "has been"], ["Abdullah", "has been"], ["She", "has been"]],
     sinceForSlips,
   ),
   helperTalk(
     "ielts-january",
     { en: "Since when have you been learning IELTS? Type I / We + have been.", bn: "আপনি কবে থেকে IELTS শিখছেন? I / We + have been লিখুন।" },
     "learning IELTS since January.",
-    [["I", "have been"], ["We", "have been"], ["Rafi", "has been"], ["They", "have been"]],
+    [["I", "have been"], ["We", "have been"], ["Abdullah", "has been"], ["They", "have been"]],
     sinceForSlips,
   ),
 ];

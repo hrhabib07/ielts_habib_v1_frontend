@@ -15,6 +15,7 @@ import {
   LEVEL_7_BASE,
   LEVEL_8_BASE,
   LEVEL_9_BASE,
+  LEVEL_10_BASE,
 } from "@/src/features/learner/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +24,7 @@ type Props = {
   lang: LessonLanguage;
   className?: string;
   /** Which level to open next. Defaults to Level 2 (after Level 1 Final Test). */
-  nextLevel?: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  nextLevel?: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 };
 
 type LevelCopy = {
@@ -35,7 +36,7 @@ type LevelCopy = {
   href: string;
 };
 
-const LEVEL_COPY: Record<2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, LevelCopy> = {
+const LEVEL_COPY: Record<2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10, LevelCopy> = {
   2: {
     title: NEXT_LEVEL_UI.title,
     titleNoName: NEXT_LEVEL_UI.titleNoName,
@@ -99,6 +100,14 @@ const LEVEL_COPY: Record<2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, LevelCopy> = {
     tag: NEXT_LEVEL_UI.tagL9,
     cta: NEXT_LEVEL_UI.ctaL9,
     href: LEVEL_9_BASE,
+  },
+  10: {
+    title: NEXT_LEVEL_UI.titleL10,
+    titleNoName: NEXT_LEVEL_UI.titleL10NoName,
+    body: NEXT_LEVEL_UI.bodyL10,
+    tag: NEXT_LEVEL_UI.tagL10,
+    cta: NEXT_LEVEL_UI.ctaL10,
+    href: LEVEL_10_BASE,
   },
 };
 

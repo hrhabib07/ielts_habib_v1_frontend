@@ -22,8 +22,8 @@ export const LEVEL6_INTRO_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Rafi plays cricket every Friday.\nRafi is playing cricket now.",
-          bn: "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।\nরাফি এখন ক্রিকেট খেলছে।",
+          en: "Abdullah plays cricket every Friday.\nRafi is playing cricket now.",
+          bn: "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।\nআবদুল্লাহ এখন ক্রিকেট খেলছে।",
           glosses: [
             { text: "plays", bn: "খেলে (অভ্যাস)", focus: true },
             { text: "is playing", bn: "খেলছে (এখন চলছে)", focus: true },
@@ -33,7 +33,7 @@ export const LEVEL6_INTRO_STEP: ChatLessonStep = {
         },
         {
           en: "Today you learn four ideas: **Present Continuous** (now), **Past Continuous** (then), **Future Continuous** (later), and **Stative Verbs** that never take -ing, like know, want, need. Short chats, quick games.",
-          bn: "আজ চারটি ধারণা শিখবেন: **Present Continuous** (এখন), **Past Continuous** (তখন), **Future Continuous** (পরে), আর **Stative Verb** যা কখনো -ing নেয় না, যেমন know, want, need। ছোট চ্যাট, ছোট গেম।",
+          bn: "আজ চারটি ধারণা শিখবেন: **Present Continuous** (এখন), **Past Continuous** (তখন), **Future Continuous** (পরে), আর **Stative Verb** যা কখনো -ing নেয় না, যেমন know, want, need। ছোট চ্যাট, ছোট গেইম।",
         },
         {
           variant: "remember",
@@ -75,9 +75,9 @@ export const LEVEL6_INTRO_STEP: ChatLessonStep = {
           id: "q-l6-progress",
           prompt: { en: "Which sentence shows an action in progress?", bn: "কোন বাক্যটি চলমান কাজ দেখায়?" },
           options: options(
-            ["Rafi plays cricket every Friday."],
-            ["Rafi is playing cricket now."],
-            ["Rafi played cricket yesterday."],
+            ["Abdullah plays cricket every Friday."],
+            ["Abdullah is playing cricket now."],
+            ["Abdullah played cricket yesterday."],
           ),
           englishOptions: true,
           correctOptionId: "b",

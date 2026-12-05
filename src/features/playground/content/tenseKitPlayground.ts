@@ -45,32 +45,32 @@ function sort(id: string, words: readonly string[], focus: number, answer: Kind,
 }
 
 const KIT_SORT: NameSwapItem[] = [
-  sort("rafi-plays", ["Rafi", "plays", "cricket", "every", "Friday."], 1, "Present Simple", "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।"),
+  sort("Abdullah-plays", ["Abdullah", "plays", "cricket", "every", "Friday."], 1, "Present Simple", "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।"),
   sort("we-went", ["We", "went", "to", "the", "bazar", "yesterday."], 1, "Past Simple", "আমরা গতকাল বাজারে গিয়েছিলাম।"),
-  sort("does-study", ["Does", "Mina", "study", "English", "every", "night?"], 0, "Do · Does", "মিনা কি প্রতি রাতে ইংরেজি পড়ে?"),
+  sort("does-study", ["Does", "Aisha", "study", "English", "every", "night?"], 0, "Do · Does", "আয়শা কি প্রতি রাতে ইংরেজি পড়ে?"),
   sort("they-watch", ["They", "watch", "TV", "in", "the", "evening."], 1, "Present Simple", "তারা সন্ধ্যায় টিভি দেখে।"),
-  sort("rafi-ate", ["Rafi", "ate", "rice", "last", "night."], 1, "Past Simple", "রাফি গত রাতে ভাত খেয়েছিল।"),
+  sort("Abdullah-ate", ["Abdullah", "ate", "rice", "last", "night."], 1, "Past Simple", "আবদুল্লাহ গত রাতে ভাত খেয়েছিল।"),
   sort("he-doesnt", ["He", "doesn't", "eat", "fish."], 1, "Do · Does", "সে মাছ খায় না।"),
-  sort("mina-was", ["Mina", "was", "at", "home", "yesterday."], 1, "Past Simple", "মিনা গতকাল বাসায় ছিল।"),
+  sort("Aisha-was", ["Aisha", "was", "at", "home", "yesterday."], 1, "Past Simple", "আয়শা গতকাল বাসায় ছিল।"),
   sort("do-you-play", ["Do", "you", "play", "cricket", "on", "Fridays?"], 0, "Do · Does", "তুমি কি শুক্রবারে ক্রিকেট খেলো?"),
   sort("mother-cooks", ["My", "mother", "cooks", "rice", "every", "day."], 2, "Present Simple", "আমার মা প্রতিদিন ভাত রান্না করেন।"),
   sort("they-dont", ["They", "don't", "drink", "tea."], 1, "Do · Does", "তারা চা খায় না।"),
-  sort("i-saw", ["I", "saw", "Mina", "at", "the", "bazar."], 1, "Past Simple", "আমি বাজারে মিনাকে দেখেছিলাম।"),
+  sort("i-saw", ["I", "saw", "Aisha", "at", "the", "bazar."], 1, "Past Simple", "আমি বাজারে আয়েশাকে দেখেছিলাম।"),
   sort("we-eat", ["We", "eat", "rice", "every", "day."], 1, "Present Simple", "আমরা প্রতিদিন ভাত খাই।"),
-  sort("rafi-played", ["Rafi", "played", "cricket", "yesterday."], 1, "Past Simple", "রাফি গতকাল ক্রিকেট খেলেছিল।"),
+  sort("Abdullah-played", ["Abdullah", "played", "cricket", "yesterday."], 1, "Past Simple", "আবদুল্লাহ গতকাল ক্রিকেট খেলেছিল।"),
   sort("does-he-play", ["Does", "he", "play", "cricket?"], 0, "Do · Does", "সে কি ক্রিকেট খেলে?"),
 ];
 
 const KIT_FIX: DoctorItem[] = [
-  doctor("rafi-play", "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।", "Rafi play cricket every Friday.", [
-    "Rafi plays cricket every Friday.",
-    "Rafi played cricket every Friday.",
-    "Rafi playing cricket every Friday.",
+  doctor("Abdullah-play", "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।", "Abdullah play cricket every Friday.", [
+    "Abdullah plays cricket every Friday.",
+    "Abdullah played cricket every Friday.",
+    "Abdullah playing cricket every Friday.",
   ], { en: "One person in Present Simple takes -s: plays.", bn: "Present Simple-এ একজনের সঙ্গে -s: plays।" }),
-  doctor("does-goes", "মিনা কি স্কুলে যায়?", "Does Mina goes to school?", [
-    "Does Mina go to school?",
-    "Do Mina go to school?",
-    "Does Mina went to school?",
+  doctor("does-goes", "আয়শা কি স্কুলে যায়?", "Does Aisha goes to school?", [
+    "Does Aisha go to school?",
+    "Do Aisha go to school?",
+    "Does Aisha went to school?",
   ], { en: "After Does the Verb stays plain: go.", bn: "Does-এর পরে Verb সাধারণ থাকে: go।" }),
   doctor("we-goed", "আমরা গতকাল বাজারে গিয়েছিলাম।", "We goed to the bazar yesterday.", [
     "We went to the bazar yesterday.",
@@ -92,10 +92,10 @@ const KIT_FIX: DoctorItem[] = [
     "Do he plays cricket?",
     "Does he plays cricket?",
   ], { en: "He is one person: Does he play?", bn: "He একজন: Does he play?" }),
-  doctor("mina-watch", "মিনা গতকাল টিভি দেখেছিল।", "Mina watch TV yesterday.", [
-    "Mina watched TV yesterday.",
-    "Mina watches TV yesterday.",
-    "Mina watchd TV yesterday.",
+  doctor("Aisha-watch", "আয়শা গতকাল টিভি দেখেছিল।", "Aisha watch TV yesterday.", [
+    "Aisha watched TV yesterday.",
+    "Aisha watches TV yesterday.",
+    "Aisha watchd TV yesterday.",
   ], { en: "Yesterday is finished: watched.", bn: "Yesterday শেষ হয়ে গেছে: watched।" }),
   doctor("i-plays", "আমি শুক্রবারে ক্রিকেট খেলি।", "I plays cricket on Fridays.", [
     "I play cricket on Fridays.",
@@ -117,10 +117,10 @@ const KIT_FIX: DoctorItem[] = [
     "He don't like fish.",
     "He don't likes fish.",
   ], { en: "After doesn't the Verb stays plain: like.", bn: "doesn't-এর পরে Verb সাধারণ থাকে: like।" }),
-  doctor("rafi-eat", "রাফি গতকাল দুপুরে ভাত খেয়েছিল।", "Yesterday Rafi eat rice at noon.", [
-    "Yesterday Rafi ate rice at noon.",
-    "Yesterday Rafi eats rice at noon.",
-    "Yesterday Rafi eated rice at noon.",
+  doctor("Abdullah-eat", "আবদুল্লাহ গতকাল দুপুরে ভাত খেয়েছিল।", "Yesterday Abdullah eat rice at noon.", [
+    "Yesterday Abdullah ate rice at noon.",
+    "Yesterday Abdullah eats rice at noon.",
+    "Yesterday Abdullah eated rice at noon.",
   ], { en: "Yesterday is finished. The Past of eat is ate.", bn: "Yesterday শেষ হয়ে গেছে। eat-এর Past হলো ate।" }),
 ];
 
@@ -138,32 +138,32 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "I + go + to school + every day. I keeps the plain Verb.", bn: "I + go + to school + every day। I সাধারণ Verb রাখে।" },
   },
   {
-    id: "rafi-cricket",
+    id: "Abdullah-cricket",
     time: HOME,
-    bangla: "রাফি প্রতি শুক্রবার ক্রিকেট খেলে।",
-    accepted: ["Rafi plays cricket every Friday.", "Every Friday Rafi plays cricket."],
-    hint: { en: "Rafi + plays + cricket + every Friday. One person takes -s.", bn: "Rafi + plays + cricket + every Friday। একজনের সঙ্গে -s।" },
+    bangla: "আবদুল্লাহ প্রতি শুক্রবার ক্রিকেট খেলে।",
+    accepted: ["Abdullah plays cricket every Friday.", "Every Friday Abdullah plays cricket."],
+    hint: { en: "Abdullah + plays + cricket + every Friday. One person takes -s.", bn: "Abdullah + plays + cricket + every Friday। একজনের সঙ্গে -s।" },
   },
   {
-    id: "mina-study",
+    id: "Aisha-study",
     time: CLASS,
-    bangla: "মিনা প্রতি রাতে ইংরেজি পড়ে।",
-    accepted: ["Mina studies English every night.", "Every night Mina studies English."],
-    hint: { en: "Mina + studies + English + every night. Study becomes studies.", bn: "Mina + studies + English + every night। Study হয় studies।" },
+    bangla: "আয়শা প্রতি রাতে ইংরেজি পড়ে।",
+    accepted: ["Aisha studies English every night.", "Every night Aisha studies English."],
+    hint: { en: "Aisha + studies + English + every night. Study becomes studies.", bn: "Aisha + studies + English + every night। Study হয় studies।" },
   },
   {
-    id: "rafi-fish",
+    id: "Abdullah-fish",
     time: HOME,
-    bangla: "রাফি কি মাছ খায়?",
-    accepted: ["Does Rafi eat fish?"],
-    hint: { en: "Does + Rafi + eat + fish. After Does the Verb stays plain.", bn: "Does + Rafi + eat + fish। Does-এর পরে Verb সাধারণ থাকে।" },
+    bangla: "আবদুল্লাহ কি মাছ খায়?",
+    accepted: ["Does Abdullah eat fish?"],
+    hint: { en: "Does + Abdullah + eat + fish. After Does the Verb stays plain.", bn: "Does + Abdullah + eat + fish। Does-এর পরে Verb সাধারণ থাকে।" },
   },
   {
-    id: "mina-tea",
+    id: "Aisha-tea",
     time: HOME,
-    bangla: "মিনা চা পছন্দ করে না।",
-    accepted: ["Mina doesn't like tea.", "Mina does not like tea."],
-    hint: { en: "Mina + doesn't + like + tea. The Verb stays plain.", bn: "Mina + doesn't + like + tea। Verb সাধারণ থাকে।" },
+    bangla: "আয়শা চা পছন্দ করে না।",
+    accepted: ["Aisha doesn't like tea.", "Aisha does not like tea."],
+    hint: { en: "Aisha + doesn't + like + tea. The Verb stays plain.", bn: "Aisha + doesn't + like + tea। Verb সাধারণ থাকে।" },
   },
   {
     id: "you-rickshaw",
@@ -180,11 +180,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "We + went + to the bazar + yesterday. The Past of go is went.", bn: "We + went + to the bazar + yesterday। go-এর Past হলো went।" },
   },
   {
-    id: "rafi-ate",
+    id: "Abdullah-ate",
     time: HOME,
-    bangla: "রাফি গতকাল ভাত খেয়েছিল।",
-    accepted: ["Rafi ate rice yesterday.", "Yesterday Rafi ate rice."],
-    hint: { en: "Rafi + ate + rice + yesterday. The Past of eat is ate.", bn: "Rafi + ate + rice + yesterday। eat-এর Past হলো ate।" },
+    bangla: "আবদুল্লাহ গতকাল ভাত খেয়েছিল।",
+    accepted: ["Abdullah ate rice yesterday.", "Yesterday Abdullah ate rice."],
+    hint: { en: "Abdullah + ate + rice + yesterday. The Past of eat is ate.", bn: "Abdullah + ate + rice + yesterday। eat-এর Past হলো ate।" },
   },
   {
     id: "they-home",
@@ -194,11 +194,11 @@ const KIT_WRITE: DiaryItem[] = [
     hint: { en: "They + were + at home + yesterday. They takes were.", bn: "They + were + at home + yesterday। They-এর সঙ্গে were।" },
   },
   {
-    id: "mina-tv",
+    id: "Aisha-tv",
     time: CLASS,
-    bangla: "মিনা গতকাল টিভি দেখেছিল।",
-    accepted: ["Mina watched TV yesterday.", "Yesterday Mina watched TV."],
-    hint: { en: "Mina + watched + TV + yesterday. Regular Verbs add -ed.", bn: "Mina + watched + TV + yesterday। নিয়মিত Verb-এ -ed।" },
+    bangla: "আয়শা গতকাল টিভি দেখেছিল।",
+    accepted: ["Aisha watched TV yesterday.", "Yesterday Aisha watched TV."],
+    hint: { en: "Aisha + watched + TV + yesterday. Regular Verbs add -ed.", bn: "Aisha + watched + TV + yesterday। নিয়মিত Verb-এ -ed।" },
   },
   {
     id: "father-office",
@@ -240,8 +240,8 @@ export const TENSE_KIT_PLAYGROUND: Playground = {
       kind: "sentence-doctor",
       title: { en: "Kit Fix", bn: "কিট ঠিক করুন" },
       goal: {
-        en: "Mixed slips: Rafi play, Does Mina goes, We goed, She don't. Cure each one.",
-        bn: "মিশ্র ভুল: Rafi play, Does Mina goes, We goed, She don't। প্রতিটি সারান।",
+        en: "Mixed slips: Abdullah play, Does Aisha goes, We goed, She don't. Cure each one.",
+        bn: "মিশ্র ভুল: Abdullah play, Does Aisha goes, We goed, She don't। প্রতিটি সারান।",
       },
       instruction: { en: "What's wrong? Pick the fixed sentence.", bn: "কী ভুল? তারপর ঠিক বাক্যটি বেছে নিন।" },
       rule: {
@@ -249,7 +249,7 @@ export const TENSE_KIT_PLAYGROUND: Playground = {
           en: "Check the tense: habit, finished time, or a helper with a plain Verb.",
           bn: "Tense দেখুন: অভ্যাস, শেষ হওয়া সময়, বা সাধারণ Verb-সহ সাহায্যকারী শব্দ।",
         },
-        example: "Rafi plays cricket every Friday.",
+        example: "Abdullah plays cricket every Friday.",
         mark: "plays",
       },
       pick: 8,
@@ -269,7 +269,7 @@ export const TENSE_KIT_PLAYGROUND: Playground = {
           en: "Habit: play, plays. Question and no: do, does, don't, doesn't + plain Verb. Finished: played, went, ate.",
           bn: "অভ্যাস: play, plays। প্রশ্ন আর না: do, does, don't, doesn't + সাধারণ Verb। শেষ: played, went, ate।",
         },
-        example: "Rafi plays cricket every Friday.",
+        example: "Abdullah plays cricket every Friday.",
         mark: "plays",
       },
       pick: 5,

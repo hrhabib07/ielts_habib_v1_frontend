@@ -38,7 +38,7 @@ const TIME_PICK: NameSwapItem[] = [
     en: "A day takes on: on Friday.",
     bn: "বারের সঙ্গে on: on Friday।",
   }),
-  pick("six", "Rafi wakes up", "at", "6 o'clock.", "রাফি ৬টায় ঘুম থেকে ওঠে।", {
+  pick("six", "Abdullah wakes up", "at", "6 o'clock.", "আবদুল্লাহ ৬টায় ঘুম থেকে ওঠে।", {
     en: "Clock time takes at: at 6 o'clock.",
     bn: "ঘড়ির সময়ের সঙ্গে at: at 6 o'clock।",
   }),
@@ -50,7 +50,7 @@ const TIME_PICK: NameSwapItem[] = [
     en: "A date takes on: on 16 December.",
     bn: "তারিখের সঙ্গে on: on 16 December।",
   }),
-  pick("year", "Mina was born", "in", "2008.", "মিনা ২০০৮ সালে জন্মেছে।", {
+  pick("year", "Aisha was born", "in", "2008.", "আয়শা ২০০৮ সালে জন্মেছে।", {
     en: "A year takes in: in 2008.",
     bn: "বছরের সঙ্গে in: in 2008।",
   }),
@@ -66,7 +66,7 @@ const TIME_PICK: NameSwapItem[] = [
     en: "A day takes on: on Sunday.",
     bn: "বারের সঙ্গে on: on Sunday।",
   }),
-  pick("evening", "Rafi plays football", "in", "the evening.", "রাফি সন্ধ্যায় ফুটবল খেলে।", {
+  pick("evening", "Abdullah plays football", "in", "the evening.", "আবদুল্লাহ সন্ধ্যায় ফুটবল খেলে।", {
     en: "A part of the day takes in: in the evening.",
     bn: "দিনের অংশের সঙ্গে in: in the evening।",
   }),
@@ -74,7 +74,7 @@ const TIME_PICK: NameSwapItem[] = [
     en: "Night is the exception: at night.",
     bn: "Night ব্যতিক্রম: at night।",
   }),
-  pick("nine", "Mina's class starts", "at", "9 o'clock.", "মিনার ক্লাস ৯টায় শুরু হয়।", {
+  pick("nine", "Aisha's class starts", "at", "9 o'clock.", "আয়েশার ক্লাস ৯টায় শুরু হয়।", {
     en: "Clock time takes at: at 9 o'clock.",
     bn: "ঘড়ির সময়ের সঙ্গে at: at 9 o'clock।",
   }),
@@ -86,7 +86,7 @@ const TIME_PICK: NameSwapItem[] = [
     en: "A season takes in: in the monsoon.",
     bn: "ঋতুর সঙ্গে in: in the monsoon।",
   }),
-  pick("fri-morning", "Rafi visits his uncle", "on", "Friday morning.", "রাফি শুক্রবার সকালে তার চাচার সঙ্গে দেখা করে।", {
+  pick("fri-morning", "Abdullah visits his uncle", "on", "Friday morning.", "আবদুল্লাহ শুক্রবার সকালে তার চাচার সঙ্গে দেখা করে।", {
     en: "A day plus a part of the day takes on: on Friday morning.",
     bn: "বার আর দিনের অংশ একসঙ্গে থাকলে on: on Friday morning।",
   }),
@@ -135,9 +135,9 @@ const TIME_TRAP_DOCTOR: DoctorItem[] = [
   ),
   doctor(
     "wake-six",
-    "রাফি ৬টায় ঘুম থেকে ওঠে।",
-    "Rafi wakes up in 6 o'clock.",
-    ["Rafi wakes up at 6 o'clock.", "Rafi wakes up on 6 o'clock.", "Rafi wake up at 6 o'clock."],
+    "আবদুল্লাহ ৬টায় ঘুম থেকে ওঠে।",
+    "Abdullah wakes up in 6 o'clock.",
+    ["Abdullah wakes up at 6 o'clock.", "Abdullah wakes up on 6 o'clock.", "Abdullah wake up at 6 o'clock."],
     CLOCK_AT,
   ),
   doctor(
@@ -156,9 +156,9 @@ const TIME_TRAP_DOCTOR: DoctorItem[] = [
   ),
   doctor(
     "study-evening",
-    "মিনা সন্ধ্যায় পড়ে।",
-    "Mina studies on the evening.",
-    ["Mina studies in the evening.", "Mina studies at the evening.", "Mina study in the evening."],
+    "আয়শা সন্ধ্যায় পড়ে।",
+    "Aisha studies on the evening.",
+    ["Aisha studies in the evening.", "Aisha studies at the evening.", "Aisha study in the evening."],
     PART_IN,
   ),
   doctor(
@@ -177,9 +177,9 @@ const TIME_TRAP_DOCTOR: DoctorItem[] = [
   ),
   doctor(
     "born-year",
-    "মিনা ২০০৮ সালে জন্মেছে।",
-    "Mina was born on 2008.",
-    ["Mina was born in 2008.", "Mina was born at 2008.", "Mina were born in 2008."],
+    "আয়শা ২০০৮ সালে জন্মেছে।",
+    "Aisha was born on 2008.",
+    ["Aisha was born in 2008.", "Aisha was born at 2008.", "Aisha were born in 2008."],
     MONTH_IN,
   ),
   doctor(
@@ -231,8 +231,8 @@ function talk(
 const TIME_TALK: TalkItem[] = [
   talk(
     "class-start",
-    { en: "When does Mina's class start? Type at + a clock time.", bn: "মিনার ক্লাস কখন শুরু হয়? at + ঘড়ির সময় লিখুন।" },
-    "Mina's class starts.",
+    { en: "When does Aisha's class start? Type at + a clock time.", bn: "আয়েশার ক্লাস কখন শুরু হয়? at + ঘড়ির সময় লিখুন।" },
+    "Aisha's class starts.",
     ["At 9 o'clock", "At 8 o'clock", "At 10 o'clock", "At noon"],
     [
       { text: "in o'clock", hint: TIME_TRAP.at },
@@ -251,8 +251,8 @@ const TIME_TALK: TalkItem[] = [
   ),
   talk(
     "play-cricket",
-    { en: "When does Rafi play cricket? Type in + a part of the day or a season.", bn: "রাফি কখন ক্রিকেট খেলে? in + দিনের অংশ বা ঋতু লিখুন।" },
-    "Rafi plays cricket.",
+    { en: "When does Abdullah play cricket? Type in + a part of the day or a season.", bn: "আবদুল্লাহ কখন ক্রিকেট খেলে? in + দিনের অংশ বা ঋতু লিখুন।" },
+    "Abdullah plays cricket.",
     ["In the evening", "In the afternoon", "In winter", "In summer"],
     [
       { text: "on the evening", hint: PART_IN },
@@ -333,7 +333,7 @@ export const TIME_PLAYGROUND: Playground = {
           en: "শুক্রবারে → on Friday. জুনে → in June. ৬টায় → at 6.",
           bn: "শুক্রবারে → on Friday। জুনে → in June। ৬টায় → at 6।",
         },
-        example: "Rafi plays on Friday.",
+        example: "Abdullah plays on Friday.",
         mark: "on Friday",
       },
       pick: 6,

@@ -68,7 +68,7 @@ const LEXICON: Readonly<Record<string, string>> = {
   makes: "বানায় / করে",
   man: "মানুষ / পুরুষ",
   mangoes: "আম",
-  mina: "মিনা",
+  Aisha: "মিনা",
   mother: "মা",
   my: "আমার",
   near: "কাছে",
@@ -87,7 +87,7 @@ const LEXICON: Readonly<Record<string, string>> = {
   play: "খেলে",
   plays: "খেলে",
   quiet: "শান্ত",
-  rafi: "রাফি",
+  Abdullah: "রাফি",
   reads: "পড়ে",
   red: "লাল",
   rice: "ভাত / চাল",
@@ -139,8 +139,8 @@ const ITEM_GLOSS_OVERRIDES: Readonly<Record<string, readonly WordGloss[]>> = {
     { text: "the", bn: "টি / নির্দিষ্ট" },
     { text: "plants", bn: "গাছপালা" },
   ],
-  "rafi-drinks-water": [
-    { text: "Rafi", bn: "রাফি" },
+  "Abdullah-drinks-water": [
+    { text: "Abdullah", bn: "রাফি" },
     { text: "drinks", bn: "পান করে" },
     { text: "water", bn: "পানি" },
   ],

@@ -40,7 +40,7 @@ export const NUMBER_PERSON_PLAYGROUND_ID = "level-1-playground-decode";
  */
 export const LEVEL_1: ChatLessonLevel = {
   id: "level-1",
-  label: "Level 1 · Mission 1",
+  label: "Level 1 · Sentence Machine",
   title: { en: "How English sentences work", bn: "ইংরেজি বাক্য কীভাবে তৈরি হয়" },
   nodes: [
     { id: "welcome", icon: "welcome", stepId: INTRO_STEP.id, title: INTRO_STEP.title },
@@ -64,7 +64,7 @@ export const LEVEL_1: ChatLessonLevel = {
     {
       id: FINAL_TEST_NODE_ID,
       icon: "test",
-      title: { en: "Mission 1 Final Test", bn: "মিশন 1 ফাইনাল টেস্ট" },
+      title: { en: "Level 1 Final Test", bn: "লেভেল 1 ফাইনাল টেস্ট" },
     },
   ],
 };

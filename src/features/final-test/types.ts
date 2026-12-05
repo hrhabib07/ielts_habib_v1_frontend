@@ -107,6 +107,11 @@ export type FinalTest = {
    * Defaults to 1. Level 1 uses 3 with a soft unlock after the first submit.
    */
   maxOfficialAttempts?: number;
+  /**
+   * Level 10 graduation: ~70% questions from sourceLevel 5-9 (tenses),
+   * ~30% from sourceLevel 1-4 (basics).
+   */
+  drawProfile?: "tense-graduation";
   sections: readonly FinalTestSection[];
   /** Full question pool. Each attempt may use a subset via `questionsPerAttempt`. */
   questions: readonly FinalTestQuestion[];

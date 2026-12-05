@@ -37,15 +37,15 @@ function pastPick({ id, before, answer, wrong, after, kind, bn }: PastRow): Name
 }
 
 const PAST_ROWS: readonly PastRow[] = [
-  { id: "rafi-play", before: "Rafi", answer: "played", wrong: ["play", "plays"], after: "cricket yesterday.", kind: "regular", bn: "রাফি গতকাল ক্রিকেট খেলেছিল।" },
-  { id: "mina-watch", before: "Mina", answer: "watched", wrong: ["watch", "watches"], after: "TV last night.", kind: "regular", bn: "মিনা গত রাতে টিভি দেখেছিল।" },
+  { id: "Abdullah-play", before: "Abdullah", answer: "played", wrong: ["play", "plays"], after: "cricket yesterday.", kind: "regular", bn: "আবদুল্লাহ গতকাল ক্রিকেট খেলেছিল।" },
+  { id: "Aisha-watch", before: "Aisha", answer: "watched", wrong: ["watch", "watches"], after: "TV last night.", kind: "regular", bn: "আয়শা গত রাতে টিভি দেখেছিল।" },
   { id: "we-go", before: "We", answer: "went", wrong: ["go", "goed"], after: "to the bazar yesterday.", kind: "irregular", bn: "আমরা গতকাল বাজারে গিয়েছিলাম।" },
-  { id: "rafi-eat", before: "Rafi", answer: "ate", wrong: ["eats", "eated"], after: "rice at noon yesterday.", kind: "irregular", bn: "রাফি গতকাল দুপুরে ভাত খেয়েছিল।" },
+  { id: "Abdullah-eat", before: "Abdullah", answer: "ate", wrong: ["eats", "eated"], after: "rice at noon yesterday.", kind: "irregular", bn: "আবদুল্লাহ গতকাল দুপুরে ভাত খেয়েছিল।" },
   { id: "i-see", before: "I", answer: "saw", wrong: ["see", "seen"], after: "a cricket match last Friday.", kind: "irregular", bn: "আমি গত শুক্রবার একটি ক্রিকেট ম্যাচ দেখেছিলাম।" },
   { id: "they-have", before: "They", answer: "had", wrong: ["have", "haved"], after: "tea after class.", kind: "irregular", bn: "তারা ক্লাসের পর চা খেয়েছিল।" },
-  { id: "mina-was", before: "Mina", answer: "was", wrong: ["is", "were"], after: "at home last night.", kind: "be", bn: "মিনা গত রাতে বাসায় ছিল।" },
+  { id: "Aisha-was", before: "Aisha", answer: "was", wrong: ["is", "were"], after: "at home last night.", kind: "be", bn: "আয়শা গত রাতে বাসায় ছিল।" },
   { id: "we-were", before: "We", answer: "were", wrong: ["was", "are"], after: "at school yesterday.", kind: "be", bn: "আমরা গতকাল স্কুলে ছিলাম।" },
-  { id: "rafi-study", before: "Rafi", answer: "studied", wrong: ["studyed", "studies"], after: "English last night.", kind: "regular", bn: "রাফি গত রাতে ইংরেজি পড়েছিল।" },
+  { id: "Abdullah-study", before: "Abdullah", answer: "studied", wrong: ["studyed", "studies"], after: "English last night.", kind: "regular", bn: "আবদুল্লাহ গত রাতে ইংরেজি পড়েছিল।" },
   { id: "father-walk", before: "My father", answer: "walked", wrong: ["walk", "walks"], after: "to the bazar yesterday.", kind: "regular", bn: "আমার বাবা গতকাল হেঁটে বাজারে গিয়েছিলেন।" },
   { id: "they-live", before: "They", answer: "lived", wrong: ["live", "lives"], after: "in Sylhet last year.", kind: "regular", bn: "তারা গত বছর সিলেটে থাকত।" },
   { id: "you-were", before: "You", answer: "were", wrong: ["was", "are"], after: "late yesterday.", kind: "be", bn: "তুমি গতকাল দেরি করেছিলে।" },
@@ -59,10 +59,10 @@ const PAST_FIX: DoctorItem[] = [
     "Yesterday I goed to school.",
     "Yesterday I goes to school.",
   ], { en: "Yesterday is finished. The Past of go is went.", bn: "Yesterday শেষ হয়ে গেছে। go-এর Past হলো went।" }),
-  doctor("mina-goed", "মিনা গতকাল বাজারে গিয়েছিল।", "Mina goed to the bazar yesterday.", [
-    "Mina went to the bazar yesterday.",
-    "Mina goes to the bazar yesterday.",
-    "Mina gone to the bazar yesterday.",
+  doctor("Aisha-goed", "আয়শা গতকাল বাজারে গিয়েছিল।", "Aisha goed to the bazar yesterday.", [
+    "Aisha went to the bazar yesterday.",
+    "Aisha goes to the bazar yesterday.",
+    "Aisha gone to the bazar yesterday.",
   ], { en: "Go is irregular. Never goed: went.", bn: "Go অনিয়মিত। goed নয়: went।" }),
   doctor("we-eated", "আমরা গত রাতে ভাত খেয়েছিলাম।", "We eated rice last night.", [
     "We ate rice last night.",
@@ -74,15 +74,15 @@ const PAST_FIX: DoctorItem[] = [
     "They are at home yesterday.",
     "They be at home yesterday.",
   ], { en: "They takes were in the Past.", bn: "They-এর Past-এ were।" }),
-  doctor("rafi-plays", "রাফি গতকাল ক্রিকেট খেলেছিল।", "Rafi plays cricket yesterday.", [
-    "Rafi played cricket yesterday.",
-    "Rafi play cricket yesterday.",
-    "Rafi playing cricket yesterday.",
+  doctor("Abdullah-plays", "আবদুল্লাহ গতকাল ক্রিকেট খেলেছিল।", "Abdullah plays cricket yesterday.", [
+    "Abdullah played cricket yesterday.",
+    "Abdullah play cricket yesterday.",
+    "Abdullah playing cricket yesterday.",
   ], { en: "Yesterday is finished: played.", bn: "Yesterday শেষ হয়ে গেছে: played।" }),
-  doctor("mina-watch", "মিনা গত রাতে টিভি দেখেছিল।", "Mina watch TV last night.", [
-    "Mina watched TV last night.",
-    "Mina watches TV last night.",
-    "Mina watchd TV last night.",
+  doctor("Aisha-watch", "আয়শা গত রাতে টিভি দেখেছিল।", "Aisha watch TV last night.", [
+    "Aisha watched TV last night.",
+    "Aisha watches TV last night.",
+    "Aisha watchd TV last night.",
   ], { en: "Last night is finished. Regular Verbs add -ed: watched.", bn: "Last night শেষ হয়ে গেছে। নিয়মিত Verb-এ -ed: watched।" }),
   doctor("i-studyed", "আমি গত রাতে ইংরেজি পড়েছিলাম।", "I studyed English last night.", [
     "I studied English last night.",
@@ -94,15 +94,15 @@ const PAST_FIX: DoctorItem[] = [
     "We are happy yesterday.",
     "We is happy yesterday.",
   ], { en: "We takes were in the Past.", bn: "We-এর Past-এ were।" }),
-  doctor("rafi-go", "রাফি গত সপ্তাহে সিলেটে গিয়েছিল।", "Rafi go to Sylhet last week.", [
-    "Rafi went to Sylhet last week.",
-    "Rafi goes to Sylhet last week.",
-    "Rafi goed to Sylhet last week.",
+  doctor("Abdullah-go", "আবদুল্লাহ গত সপ্তাহে সিলেটে গিয়েছিল।", "Abdullah go to Sylhet last week.", [
+    "Abdullah went to Sylhet last week.",
+    "Abdullah goes to Sylhet last week.",
+    "Abdullah goed to Sylhet last week.",
   ], { en: "Last week is finished. The Past of go is went.", bn: "Last week শেষ হয়ে গেছে। go-এর Past হলো went।" }),
-  doctor("i-seen", "আমি গতকাল বাজারে মিনাকে দেখেছিলাম।", "I seen Mina at the bazar yesterday.", [
-    "I saw Mina at the bazar yesterday.",
-    "I see Mina at the bazar yesterday.",
-    "I sawed Mina at the bazar yesterday.",
+  doctor("i-seen", "আমি গতকাল বাজারে আয়েশাকে দেখেছিলাম।", "I seen Aisha at the bazar yesterday.", [
+    "I saw Aisha at the bazar yesterday.",
+    "I see Aisha at the bazar yesterday.",
+    "I sawed Aisha at the bazar yesterday.",
   ], { en: "The Past of see is saw.", bn: "see-এর Past হলো saw।" }),
   doctor("she-haved", "সে গতকাল রিকশায় ঘুরেছিল।", "She haved a rickshaw ride yesterday.", [
     "She had a rickshaw ride yesterday.",
@@ -166,7 +166,7 @@ const PAST_TALK: TalkItem[] = [
     "went-bazar",
     { en: "Where did you go yesterday? Type I / We + went.", bn: "গতকাল আপনি কোথায় গিয়েছিলেন? I / We + went লিখুন।" },
     "to the bazar yesterday.",
-    ["I", "We", "Rafi", "Mina"],
+    ["I", "We", "Abdullah", "Aisha"],
     "went",
     [
       { forms: ["go", "goes"], hint: NOW_SLIP },
@@ -177,7 +177,7 @@ const PAST_TALK: TalkItem[] = [
     "ate-rice",
     { en: "What did you eat last night? Type I / We + ate.", bn: "গত রাতে আপনি কী খেয়েছিলেন? I / We + ate লিখুন।" },
     "rice and fish last night.",
-    ["I", "We", "Rafi", "Mina"],
+    ["I", "We", "Abdullah", "Aisha"],
     "ate",
     [
       { forms: ["eat", "eats"], hint: NOW_SLIP },
@@ -186,9 +186,9 @@ const PAST_TALK: TalkItem[] = [
   ),
   pastTalk(
     "played-cricket",
-    { en: "What did Rafi do yesterday? Type Rafi / He / We + played.", bn: "রাফি গতকাল কী করেছিল? Rafi / He / We + played লিখুন।" },
+    { en: "What did Abdullah do yesterday? Type Abdullah / He / We + played.", bn: "আবদুল্লাহ গতকাল কী করেছিল? Abdullah / He / We + played লিখুন।" },
     "cricket yesterday.",
-    ["Rafi", "He", "We", "They"],
+    ["Abdullah", "He", "We", "They"],
     "played",
     [
       { forms: ["play", "plays"], hint: NOW_SLIP },
@@ -199,7 +199,7 @@ const PAST_TALK: TalkItem[] = [
     "saw-match",
     { en: "What did you see last Friday? Type I / We + saw.", bn: "গত শুক্রবার আপনি কী দেখেছিলেন? I / We + saw লিখুন।" },
     "a cricket match last Friday.",
-    ["I", "We", "Rafi", "Mina"],
+    ["I", "We", "Abdullah", "Aisha"],
     "saw",
     [
       { forms: ["see", "sees"], hint: NOW_SLIP },
@@ -208,15 +208,15 @@ const PAST_TALK: TalkItem[] = [
   ),
   pastTalk(
     "was-home",
-    { en: "Where was Mina last Friday? Type She / Mina + was.", bn: "গত শুক্রবার মিনা কোথায় ছিল? She / Mina + was লিখুন।" },
+    { en: "Where was Aisha last Friday? Type She / Aisha + was.", bn: "গত শুক্রবার আয়শা কোথায় ছিল? She / Aisha + was লিখুন।" },
     "at home last Friday.",
-    ["She", "Mina", "Rafi", "I"],
+    ["She", "Aisha", "Abdullah", "I"],
     "was",
     [{ forms: ["were", "is"], hint: BE_SLIP }],
   ),
   pastTalk(
     "were-bazar",
-    { en: "Where were you and Rafi last night? Type We / They + were.", bn: "গত রাতে তুমি আর রাফি কোথায় ছিলে? We / They + were লিখুন।" },
+    { en: "Where were you and Abdullah last night? Type We / They + were.", bn: "গত রাতে তুমি আর আবদুল্লাহ কোথায় ছিলে? We / They + were লিখুন।" },
     "at the bazar last night.",
     ["We", "They", "You"],
     "were",
@@ -224,9 +224,9 @@ const PAST_TALK: TalkItem[] = [
   ),
   pastTalk(
     "studied-english",
-    { en: "What did Mina study last night? Type She / Mina + studied.", bn: "গত রাতে মিনা কী পড়েছিল? She / Mina + studied লিখুন।" },
+    { en: "What did Aisha study last night? Type She / Aisha + studied.", bn: "গত রাতে আয়শা কী পড়েছিল? She / Aisha + studied লিখুন।" },
     "English last night.",
-    ["She", "Mina", "I", "We"],
+    ["She", "Aisha", "I", "We"],
     "studied",
     [
       { forms: ["study", "studies"], hint: NOW_SLIP },
@@ -237,7 +237,7 @@ const PAST_TALK: TalkItem[] = [
     "had-dinner",
     { en: "What did your family have for dinner? Type We / I + had.", bn: "আপনার পরিবার রাতের খাবারে কী খেয়েছিল? We / I + had লিখুন।" },
     "rice and chicken for dinner.",
-    ["We", "I", "Rafi"],
+    ["We", "I", "Abdullah"],
     "had",
     [
       { forms: ["have", "has"], hint: NOW_SLIP },
@@ -320,8 +320,8 @@ export const PAST_PLAYGROUND: Playground = {
     { en: "The Past Verb is the same for every Subject. No -s.", bn: "Past Verb সব Subject-এর জন্য একই। -s নেই।" },
   ],
   realLifeTip: {
-    en: "{name}, tell a friend about yesterday: I went to the bazar. We ate rice and fish. Rafi played cricket.",
-    bn: "{name}, বন্ধুকে গতকালের কথা বলুন: I went to the bazar. We ate rice and fish. Rafi played cricket।",
+    en: "{name}, tell a friend about yesterday: I went to the bazar. We ate rice and fish. Abdullah played cricket.",
+    bn: "{name}, বন্ধুকে গতকালের কথা বলুন: I went to the bazar. We ate rice and fish. Abdullah played cricket।",
   },
   passMark: 0.8,
   collection: {

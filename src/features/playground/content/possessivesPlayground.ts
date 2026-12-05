@@ -35,11 +35,11 @@ function owner(
 }
 
 const POSS_PICK: NameSwapItem[] = [
-  owner("rafi-mother", "Rafi loves", "his", ["her", "their", "my"], "mother.", "রাফি তার মাকে ভালোবাসে।", {
-    en: "Rafi is one boy: his mother.",
-    bn: "রাফি একটি ছেলে: his mother।",
+  owner("Abdullah-mother", "Abdullah loves", "his", ["her", "their", "my"], "mother.", "আবদুল্লাহ তার মাকে ভালোবাসে।", {
+    en: "Abdullah is one boy: his mother.",
+    bn: "আবদুল্লাহ একটি ছেলে: his mother।",
   }),
-  owner("teacher-both", "Mina and Rafi love", "their", ["his", "her", "our"], "teacher.", "মিনা আর রাফি তাদের শিক্ষককে ভালোবাসে।", {
+  owner("teacher-both", "Aisha and Abdullah love", "their", ["his", "her", "our"], "teacher.", "আয়শা আর আবদুল্লাহ তাদের শিক্ষককে ভালোবাসে।", {
     en: "Two owners: their teacher.",
     bn: "দুজন মালিক: their teacher।",
   }),
@@ -47,33 +47,33 @@ const POSS_PICK: NameSwapItem[] = [
     en: "The owner is me: my hands.",
     bn: "মালিক আমি: my hands।",
   }),
-  owner("mina-bag", "Mina packs", "her", ["his", "their", "my"], "school bag.", "মিনা তার স্কুল ব্যাগ গুছিয়ে নেয়।", {
-    en: "Mina is one girl: her school bag.",
-    bn: "মিনা একটি মেয়ে: her school bag।",
+  owner("Aisha-bag", "Aisha packs", "her", ["his", "their", "my"], "school bag.", "আয়শা তার স্কুল ব্যাগ গুছিয়ে নেয়।", {
+    en: "Aisha is one girl: her school bag.",
+    bn: "আয়শা একটি মেয়ে: her school bag।",
   }),
-  owner("play-cousins", "Rafi and I play with", "our", ["their", "my", "his"], "cousins.", "রাফি আর আমি আমাদের কাজিনদের সঙ্গে খেলি।", {
-    en: "Rafi and I are we: our cousins.",
-    bn: "Rafi আর আমি মানে we: our cousins।",
+  owner("play-cousins", "Abdullah and I play with", "our", ["their", "my", "his"], "cousins.", "আবদুল্লাহ আর আমি আমাদের কাজিনদের সঙ্গে খেলি।", {
+    en: "Abdullah and I are we: our cousins.",
+    bn: "Abdullah আর আমি মানে we: our cousins।",
   }),
   owner("bus-engine", "The bus is old.", "its", ["his", "her", "their"], "engine is very noisy.", "বাসটি পুরনো। এর ইঞ্জিন খুব শব্দ করে।", {
     en: "A bus is a thing: its engine.",
     bn: "বাস একটি জিনিস: its engine।",
   }),
-  owner("show-notebook", "Mina, please show me", "your", ["my", "her", "their"], "notebook.", "মিনা, দয়া করে আমাকে তোমার খাতাটি দেখাও।", {
-    en: "The owner is Mina, the listener: your notebook.",
-    bn: "মালিক মিনা, যাকে বলা হচ্ছে: your notebook।",
+  owner("show-notebook", "Aisha, please show me", "your", ["my", "her", "their"], "notebook.", "আয়শা, দয়া করে আমাকে তোমার খাতাটি দেখাও।", {
+    en: "The owner is Aisha, the listener: your notebook.",
+    bn: "মালিক আয়শা, যাকে বলা হচ্ছে: your notebook।",
   }),
-  owner("karim-rickshaw", "Karim drives", "his", ["her", "its", "our"], "rickshaw to the bazar.", "করিম তার রিকশা চালিয়ে বাজারে যায়।", {
-    en: "Karim is one boy: his rickshaw.",
-    bn: "করিম একটি ছেলে: his rickshaw।",
+  owner("karim-rickshaw", "Yusuf drives", "his", ["her", "its", "our"], "rickshaw to the bazar.", "ইউসুফ তার রিকশা চালিয়ে বাজারে যায়।", {
+    en: "Yusuf is one boy: his rickshaw.",
+    bn: "ইউসুফ একটি ছেলে: his rickshaw।",
   }),
   owner("sisters-room", "My sisters study in", "their", ["her", "our", "my"], "room.", "আমার বোনেরা তাদের ঘরে পড়ে।", {
     en: "More than one sister: their room.",
     bn: "একাধিক বোন: their room।",
   }),
-  owner("sadia-dish", "Sadia cooks", "her", ["his", "our", "their"], "favourite dish.", "সাদিয়া তার প্রিয় খাবার রান্না করে।", {
-    en: "Sadia is one girl: her favourite dish.",
-    bn: "সাদিয়া একটি মেয়ে: her favourite dish।",
+  owner("sadia-dish", "Maryam cooks", "her", ["his", "our", "their"], "favourite dish.", "মারিয়াম তার প্রিয় খাবার রান্না করে।", {
+    en: "Maryam is one girl: her favourite dish.",
+    bn: "মারিয়াম একটি মেয়ে: her favourite dish।",
   }),
   owner("clean-classroom", "We clean", "our", ["my", "their", "your"], "classroom every Thursday.", "আমরা প্রতি বৃহস্পতিবার আমাদের শ্রেণিকক্ষ পরিষ্কার করি।", {
     en: "The owner is we: our classroom.",
@@ -109,12 +109,12 @@ const POSS_TRAP: DoctorItem[] = [
     "Mine book is new.",
     "My book are new.",
   ]),
-  doctor("phone-new", "তার (রাফির) ফোনটি নতুন।", "He phone is new.", [
+  doctor("phone-new", "তার (আবদুল্লাহর) ফোনটি নতুন।", "He phone is new.", [
     "His phone is new.",
     "Him phone is new.",
     "His phone are new.",
   ]),
-  doctor("bag-heavy", "তার (মিনার) ব্যাগটি ভারী।", "She bag is heavy.", [
+  doctor("bag-heavy", "তার (আয়েশার) ব্যাগটি ভারী।", "She bag is heavy.", [
     "Her bag is heavy.",
     "She's bag is heavy.",
     "Her bag are heavy.",
@@ -139,15 +139,15 @@ const POSS_TRAP: DoctorItem[] = [
     "I love mine mother.",
     "I loves my mother.",
   ]),
-  doctor("helps-sister", "রাফি তার বোনকে সাহায্য করে।", "Rafi helps he sister.", [
-    "Rafi helps his sister.",
-    "Rafi helps him sister.",
-    "Rafi help his sister.",
+  doctor("helps-sister", "আবদুল্লাহ তার বোনকে সাহায্য করে।", "Abdullah helps he sister.", [
+    "Abdullah helps his sister.",
+    "Abdullah helps him sister.",
+    "Abdullah help his sister.",
   ]),
-  doctor("homework-done", "মিনা তার হোমওয়ার্ক শেষ করেছে।", "Mina finished she homework.", [
-    "Mina finished her homework.",
-    "Mina finished hers homework.",
-    "Mina finish her homework.",
+  doctor("homework-done", "আয়শা তার হোমওয়ার্ক শেষ করেছে।", "Aisha finished she homework.", [
+    "Aisha finished her homework.",
+    "Aisha finished hers homework.",
+    "Aisha finish her homework.",
   ]),
   doctor("colour-red", "এটির রং লাল।", "It colour is red.", [
     "Its colour is red.",
@@ -223,16 +223,16 @@ const POSS_TALK: TalkItem[] = [
     ["My teacher", "My tutor", "My sister", "My uncle"],
   ),
   talk(
-    "rafi-bike",
-    { en: "Rafi has a bike. Tell us about it: type his + bike.", bn: "Rafi-র একটি বাইক আছে। এটি নিয়ে বলুন: his + bike লিখুন।" },
+    "Abdullah-bike",
+    { en: "Abdullah has a bike. Tell us about it: type his + bike.", bn: "Abdullah-র একটি বাইক আছে। এটি নিয়ে বলুন: his + bike লিখুন।" },
     "his",
     IS_ARE,
     "very fast.",
     ["His bike", "His new bike", "His red bike", "His old bike"],
   ),
   talk(
-    "mina-bag",
-    { en: "Mina has a bag. Tell us about it: type her + bag.", bn: "মিনার একটি ব্যাগ আছে। এটি নিয়ে বলুন: her + bag লিখুন।" },
+    "Aisha-bag",
+    { en: "Aisha has a bag. Tell us about it: type her + bag.", bn: "আয়েশার একটি ব্যাগ আছে। এটি নিয়ে বলুন: her + bag লিখুন।" },
     "her",
     IS_ARE,
     "full of books.",
@@ -240,7 +240,7 @@ const POSS_TALK: TalkItem[] = [
   ),
   talk(
     "our-room",
-    { en: "You and Rafi share a room at school. Type our + room.", bn: "স্কুলে আপনি আর Rafi একটি ঘর ভাগ করেন। our + ঘরটি লিখুন।" },
+    { en: "You and Abdullah share a room at school. Type our + room.", bn: "স্কুলে আপনি আর Abdullah একটি ঘর ভাগ করেন। our + ঘরটি লিখুন।" },
     "our",
     IS_ARE,
     "on the second floor.",
@@ -248,7 +248,7 @@ const POSS_TALK: TalkItem[] = [
   ),
   talk(
     "their-pet",
-    { en: "Mina and Rafi have a pet. Type their + pet.", bn: "মিনা আর Rafi-র একটি পোষা প্রাণী আছে। their + প্রাণীটি লিখুন।" },
+    { en: "Aisha and Abdullah have a pet. Type their + pet.", bn: "আয়শা আর Abdullah-র একটি পোষা প্রাণী আছে। their + প্রাণীটি লিখুন।" },
     "their",
     IS_ARE,
     "very cute.",
@@ -264,7 +264,7 @@ const POSS_TALK: TalkItem[] = [
   ),
   talk(
     "your-phone",
-    { en: "Rafi talks to Mina about her new phone. Type your + phone.", bn: "Rafi মিনার নতুন ফোন নিয়ে তার সঙ্গে কথা বলছে। your + phone লিখুন।" },
+    { en: "Abdullah talks to Aisha about her new phone. Type your + phone.", bn: "Abdullah আয়েশার নতুন ফোন নিয়ে তার সঙ্গে কথা বলছে। your + phone লিখুন।" },
     "your",
     IS_ARE,
     "really cool!",
@@ -289,7 +289,7 @@ export const POSSESSIVES_PLAYGROUND: Playground = {
       instruction: { en: "Pick the owner word.", bn: "মালিকানার শব্দটি বেছে নিন।" },
       rule: {
         text: { en: "I: my. You: your. He: his. She: her. It: its. We: our. They: their.", bn: "I: my। You: your। He: his। She: her। It: its। We: our। They: their।" },
-        example: "Rafi loves his mother.",
+        example: "Abdullah loves his mother.",
         mark: "his",
       },
       pick: 6,
