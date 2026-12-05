@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -1055,7 +1055,7 @@ function LevelMapScreen({
             </p>
             <p className={cn(face, "mt-1 text-xs font-semibold text-emerald-900/80")}>
               {lang === "bn"
-                ? "ছোট টেস্ট দাও। পাস করলে স্কিপ করতে পারবে। ফেল করলে কোনো সমস্যা নেই · নোট ও গেম দিয়ে শিখবে।"
+                ? "ছোট টেস্ট দাও। পাস করলে স্কিপ করতে পারবে। ফেল করলে কোনো সমস্যা নেই · নোট ও গেইম দিয়ে শিখবে।"
                 : "Take a short test. Pass to skip. If not yet, that is fine · learn with the notes and games."}
             </p>
             <Link

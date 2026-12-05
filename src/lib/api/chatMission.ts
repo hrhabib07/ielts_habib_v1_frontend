@@ -78,7 +78,7 @@ export type ChatMissionPaymentInput =
   | { method: "bank"; proofDataUrl: string; note: string };
 
 export type ChatMissionState =
-  | { enabled: false }
+  | { enabled: false; /** True if this account already used the legacy camp. */ legacyCampAccess?: boolean }
   | {
       enabled: true;
       learner: ChatMissionLearner | null;
@@ -89,6 +89,8 @@ export type ChatMissionState =
       releaseFreeGame?: boolean;
       /** Hide Double Duration / unlock sheets for new release learners. */
       hideLegacyUnlockOffer?: boolean;
+      /** Keep camp / mission hub working for learners who already used them. */
+      legacyCampAccess?: boolean;
       earlyAdopter: boolean;
       /** Older cached states may not have it yet. */
       legacy?: { state: "permanent" | "pending" | "none"; deadline: number | null };

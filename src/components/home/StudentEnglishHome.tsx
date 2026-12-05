@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { Play, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ import { FounderVipClaimCard } from "@/src/components/home/FounderVipClaimCard";
 import { SeasonalOfferHomeCard } from "@/src/components/home/SeasonalOfferHomeCard";
 import { isFoundingMemberWindowOpen } from "@/src/lib/foundingMember";
 import { CampMapView } from "@/src/components/player/CampMapView";
+import { LevelsHomeSkeleton } from "@/src/features/learner/components/LevelsHome";
 import { usePaymentApplicationStatus } from "@/src/hooks/usePaymentApplicationStatus";
 import { cn } from "@/lib/utils";
 import { useUiLocale } from "@/src/contexts/UiLocaleContext";
@@ -31,13 +33,16 @@ import {
   PLAYER_EYEBROW_CLASS,
 } from "@/src/lib/player-brand-theme";
 import { getStudentDisplayName } from "@/src/lib/student-display-name";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 /**
  * Logged-in student home: roadmap is the product.
  * Users who have not purchased Founder see VIP claim above Camp 01
  * (even if Mission 01 / QA English access is already open).
+ * Release mode: send everyone to /player (LevelsHome). Camp stays available via legacy routes.
  */
 export function StudentEnglishHome() {
+  const router = useRouter();
   const {
     isFoundingMember,
     profile,
@@ -56,6 +61,12 @@ export function StudentEnglishHome() {
   const [founderDeadline, setFounderDeadline] = useState<string | undefined>(undefined);
 
   useEffect(() => {
+    if (!RELEASE_V2_UI_ENABLED) return;
+    router.replace("/player");
+  }, [router]);
+
+  useEffect(() => {
+    if (RELEASE_V2_UI_ENABLED) return;
     let cancelled = false;
     getPlayerCourseMap()
       .then((data) => {
@@ -74,6 +85,7 @@ export function StudentEnglishHome() {
   }, [ensure]);
 
   useEffect(() => {
+    if (RELEASE_V2_UI_ENABLED) return;
     let cancelled = false;
     const cancelIdle = runWhenIdle(() => {
       getFounderCounter()
@@ -93,6 +105,10 @@ export function StudentEnglishHome() {
       cancelIdle();
     };
   }, []);
+
+  if (RELEASE_V2_UI_ENABLED) {
+    return <LevelsHomeSkeleton />;
+  }
 
   const profilePending = profileStatus === "idle" || profileStatus === "loading";
   const paymentBusy = profilePending || payment.loading;

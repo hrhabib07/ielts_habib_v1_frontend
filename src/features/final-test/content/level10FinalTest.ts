@@ -170,6 +170,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE,
     sourceBn: "আমরা প্রতিদিন চা খাই।",
     answer: "We drink tea every day.",
+    accepted: ["We drink tea every day", "Every day we drink tea.", "Every day, we drink tea."],
     why: { en: "Subject + Verb + Object + Time.", bn: "Subject + Verb + Object + Time।" },
   }),
   t({
@@ -180,6 +181,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE,
     sourceBn: "তারা বাড়িতে আছে।",
     answer: "They are at home.",
+    accepted: ["They are at home", "They're at home.", "They're at home"],
     why: { en: "They + are + place.", bn: "They + are + স্থান।" },
   }),
   q({
@@ -591,6 +593,11 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE,
     sourceBn: "গতকাল আমি লাইব্রেরিতে গিয়েছিলাম।",
     answer: "I went to the library yesterday.",
+    accepted: [
+      "I went to the library yesterday",
+      "Yesterday I went to the library.",
+      "Yesterday, I went to the library.",
+    ],
     why: { en: "Yesterday → Past Simple: went.", bn: "Yesterday → Past Simple: went।" },
   }),
   t({
@@ -601,6 +608,12 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE,
     sourceBn: "আমি ইতিমধ্যে কাজটি শেষ করেছি।",
     answer: "I have already finished the work.",
+    accepted: [
+      "I have already finished the work",
+      "I have finished the work already.",
+      "I've already finished the work.",
+      "I've already finished the work",
+    ],
     why: { en: "Result now: have finished.", bn: "এখন ফলাফল: have finished।" },
   }),
   t({
@@ -611,6 +624,11 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE,
     sourceBn: "সে তিন বছর ধরে এখানে কাজ করছে।",
     answer: "He has been working here for three years.",
+    accepted: [
+      "He has been working here for three years",
+      "He's been working here for three years.",
+      "He's been working here for three years",
+    ],
     why: { en: "Duration: has been working + for.", bn: "কতক্ষণ: has been working + for।" },
   }),
   t({
@@ -621,6 +639,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE,
     sourceBn: "আমি আগামীকাল তোমাকে সাহায্য করব।",
     answer: "I will help you tomorrow.",
+    accepted: ["I will help you tomorrow", "I'll help you tomorrow.", "I'll help you tomorrow"],
     why: { en: "Future help: will help.", bn: "ভবিষ্যতে সাহায্য: will help।" },
   }),
   q({
@@ -730,6 +749,11 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE,
     sourceBn: "সে গতকাল স্কুলে যায়নি।",
     answer: "He did not go to school yesterday.",
+    accepted: [
+      "He did not go to school yesterday",
+      "He didn't go to school yesterday.",
+      "He didn't go to school yesterday",
+    ],
     why: { en: "didn't + go + yesterday.", bn: "didn't + go + yesterday।" },
   }),
   t({
@@ -740,6 +764,11 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: TYPE,
     sourceBn: "আমরা আগামীকাল ম্যাচ দেখতে যাচ্ছি।",
     answer: "We are going to watch the match tomorrow.",
+    accepted: [
+      "We are going to watch the match tomorrow",
+      "We're going to watch the match tomorrow.",
+      "We're going to watch the match tomorrow",
+    ],
     why: { en: "Plan: are going to + watch.", bn: "পরিকল্পনা: are going to + watch।" },
   }),
   q({

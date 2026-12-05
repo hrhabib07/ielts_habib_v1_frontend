@@ -1,4 +1,5 @@
 import { MissionOneLab } from "@/src/components/player/MissionOneLab";
+import { ReleaseOutlierGate } from "@/src/features/learner/components/ReleaseOutlierGate";
 
 export const metadata = {
   title: "Mission 01 Curriculum Lab · Gamlish",
@@ -6,5 +7,9 @@ export const metadata = {
 };
 
 export default function MissionOneLabPage() {
-  return <MissionOneLab />;
+  return (
+    <ReleaseOutlierGate>
+      <MissionOneLab />
+    </ReleaseOutlierGate>
+  );
 }

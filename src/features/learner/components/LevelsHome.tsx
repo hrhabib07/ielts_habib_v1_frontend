@@ -442,6 +442,21 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
 
         <HabitHomePanel enabled={releaseOn} />
 
+        {state.legacyCampAccess ? (
+          <motion.div className="mt-4" {...enter(0.035)}>
+            <Link
+              href="/player/missions/mission-01-word-order"
+              className={cn(
+                face,
+                "flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 shadow-sm",
+              )}
+            >
+              <span>{lang === "bn" ? "আগের ক্যাম্প ম্যাপ খুলো" : "Open your previous camp map"}</span>
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </motion.div>
+        ) : null}
+
         {releaseOn && !release?.path.placement ? (
           <motion.div className="mt-4" {...enter(0.04)}>
             <Link

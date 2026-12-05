@@ -20,6 +20,10 @@ import { getDecodedTokenClient, hydrateAccessTokenFromCookie } from "@/src/lib/a
 import { useStudentSession, runWhenIdle } from "@/src/contexts/StudentSessionContext";
 import { usePaymentApplicationStatus } from "@/src/hooks/usePaymentApplicationStatus";
 import { USERNAME_CLAIM_HREF } from "@/src/lib/auth-redirects";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
+import { GAME_PRIMARY_BTN, GAME_SECONDARY_BTN } from "@/src/lib/game-chrome";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const CampMapView = dynamic(
   () =>
@@ -124,6 +128,14 @@ export default function PlayerPageClient() {
       return;
     }
     setChatHome(null);
+
+    /** Release mode: LevelsHome is the only /player home. Never fall through to CampMap. */
+    if (RELEASE_V2_UI_ENABLED) {
+      setMap(null);
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -210,6 +222,27 @@ export default function PlayerPageClient() {
 
   if (chatHome) return <LevelsHome state={chatHome} />;
   if (loading) return <LevelsHomeSkeleton />;
+
+  if (RELEASE_V2_UI_ENABLED) {
+    return (
+      <div className="mx-auto flex max-w-md flex-col items-center px-4 py-16 text-center">
+        <p className="text-base font-extrabold text-slate-900">Levels home is loading</p>
+        <p className="mt-2 text-sm font-semibold text-slate-600">
+          Your map could not open yet. Retry, or open the free play path.
+        </p>
+        <button
+          type="button"
+          className={cn(GAME_PRIMARY_BTN, "mt-6 max-w-xs")}
+          onClick={() => setRetryKey((k) => k + 1)}
+        >
+          Retry
+        </button>
+        <Link href="/play" className={cn(GAME_SECONDARY_BTN, "mt-3 max-w-xs")}>
+          Play a little
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div>

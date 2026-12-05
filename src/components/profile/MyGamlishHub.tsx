@@ -24,7 +24,8 @@ import { getLearnerFeedbackInvite } from "@/src/lib/api/learnerFeedback";
 import { useStudentSession } from "@/src/contexts/StudentSessionContext";
 import { CampGraduationsSection } from "@/src/components/profile/CampGraduationsSection";
 import { LEARNER_FEEDBACK_REWARD_XP } from "@/src/lib/learner-feedback";
-import { SHOW_XP_LEADERBOARD } from "@/src/lib/platform-config";
+import { RELEASE_V2_UI_ENABLED, SHOW_XP_LEADERBOARD } from "@/src/lib/platform-config";
+import { getChatMissionState } from "@/src/lib/api/chatMission";
 
 function MissionMini({ card }: { card: MissionCard }) {
   const n = String(card.order).padStart(2, "0");
@@ -62,6 +63,7 @@ export function MyGamlishHub() {
   const [data, setData] = useState<GamlishPublicProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [showStoryInvite, setShowStoryInvite] = useState(false);
+  const [showVerbBag, setShowVerbBag] = useState(!RELEASE_V2_UI_ENABLED);
 
   const handle =
     profile?.publicHandle ?? profile?.username ?? profile?.publicId ?? null;
@@ -77,16 +79,23 @@ export function MyGamlishHub() {
     Promise.all([
       getGamlishProfile(handle),
       getLearnerFeedbackInvite().catch(() => null),
+      RELEASE_V2_UI_ENABLED
+        ? getChatMissionState().catch(() => null)
+        : Promise.resolve(null),
     ])
-      .then(([p, invite]) => {
+      .then(([p, invite, chat]) => {
         if (cancelled) return;
         setData(p);
         setShowStoryInvite(Boolean(invite?.eligible));
+        if (RELEASE_V2_UI_ENABLED) {
+          setShowVerbBag(Boolean(chat?.legacyCampAccess));
+        }
       })
       .catch(() => {
         if (!cancelled) {
           setData(null);
           setShowStoryInvite(false);
+          if (RELEASE_V2_UI_ENABLED) setShowVerbBag(false);
         }
       })
       .finally(() => {
@@ -183,21 +192,23 @@ export function MyGamlishHub() {
         />
       </div>
 
-      <Link
-        href="/player/verb-bag"
-        className="flex items-center gap-3 rounded-2xl border border-sky-400/25 bg-gradient-to-r from-sky-500/10 via-card to-blue-500/10 px-4 py-3 transition hover:border-sky-400/45"
-      >
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500 text-white shadow-md shadow-sky-500/25">
-          <BookOpen className="h-5 w-5" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-bold text-foreground">Verb Bag</span>
-          <span className="block text-xs text-muted-foreground">
-            Your unlocked verb cards · practice weak spots anytime
+      {showVerbBag ? (
+        <Link
+          href="/player/verb-bag"
+          className="flex items-center gap-3 rounded-2xl border border-sky-400/25 bg-gradient-to-r from-sky-500/10 via-card to-blue-500/10 px-4 py-3 transition hover:border-sky-400/45"
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500 text-white shadow-md shadow-sky-500/25">
+            <BookOpen className="h-5 w-5" />
           </span>
-        </span>
-        <span className="text-xs font-bold text-sky-700 dark:text-sky-300">Open</span>
-      </Link>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold text-foreground">Verb Bag</span>
+            <span className="block text-xs text-muted-foreground">
+              Your unlocked verb cards · practice weak spots anytime
+            </span>
+          </span>
+          <span className="text-xs font-bold text-sky-700 dark:text-sky-300">Open</span>
+        </Link>
+      ) : null}
 
       {showStoryInvite ? (
         <Link

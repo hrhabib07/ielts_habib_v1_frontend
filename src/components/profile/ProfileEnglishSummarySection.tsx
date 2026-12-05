@@ -6,6 +6,7 @@ import { ArrowRight, Gamepad2, Map, Star, Trophy, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getPlayerCourseMap, type PlayerCourseMap } from "@/src/lib/api/player";
 import { useGuestLandingLocaleState } from "@/src/hooks/useGuestLandingLocaleState";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 const PROGRESS_COPY = {
   en: {
@@ -61,8 +62,21 @@ export function ProfileEnglishSummarySection() {
       c.missions.some((m) => m.status !== "locked"),
     ).length ?? 0;
     const pct = missions.length > 0 ? Math.round((completed / missions.length) * 100) : 0;
-    return { completed, total: missions.length, nextMission, campsStarted, pct };
+    const usedCamp =
+      completed > 0 ||
+      Boolean(inProgress) ||
+      missions.some((m) => (m.completedStageOrders?.length ?? 0) > 0);
+    return { completed, total: missions.length, nextMission, campsStarted, pct, usedCamp };
   }, [map]);
+
+  const continueHref =
+    RELEASE_V2_UI_ENABLED && !stats.usedCamp
+      ? "/player"
+      : stats.nextMission?.slug
+        ? `/player/missions/${stats.nextMission.slug}`
+        : "/player/missions/mission-01-word-order";
+
+  const startHref = RELEASE_V2_UI_ENABLED && !stats.usedCamp ? "/player" : "/player/missions/mission-01-word-order";
 
   if (loading) {
     return (
@@ -92,15 +106,11 @@ export function ProfileEnglishSummarySection() {
               asChild
               className="rounded-full bg-white font-semibold text-slate-950 hover:bg-indigo-50"
             >
-              <Link
-                href={
-                  stats.nextMission?.slug
-                    ? `/player/missions/${stats.nextMission.slug}`
-                    : "/player/missions/mission-01-word-order"
-                }
-              >
+              <Link href={continueHref}>
                 <Zap className="mr-2 h-4 w-4" />
-                {stats.nextMission ? copy.resume : copy.start}
+                {stats.nextMission && !(RELEASE_V2_UI_ENABLED && !stats.usedCamp)
+                  ? copy.resume
+                  : copy.start}
               </Link>
             </Button>
             <Button
@@ -137,7 +147,7 @@ export function ProfileEnglishSummarySection() {
         <div className="rounded-2xl border border-dashed border-border bg-muted/20 p-8 text-center">
           <p className="text-muted-foreground">{copy.empty}</p>
           <Button asChild className="mt-4 gap-2">
-            <Link href="/player/missions/mission-01-word-order">
+            <Link href={startHref}>
               {copy.start}
               <ArrowRight className="h-4 w-4" />
             </Link>

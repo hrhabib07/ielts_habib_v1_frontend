@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { listWeaknesses, type WeaknessItem } from "@/src/lib/player-weakness";
+import { ReleaseOutlierGate } from "@/src/features/learner/components/ReleaseOutlierGate";
 
-export default function WeaknessPage() {
+function WeaknessPageBody() {
   const [items, setItems] = useState<WeaknessItem[]>([]);
 
   useEffect(() => {
@@ -44,5 +45,13 @@ export default function WeaknessPage() {
         লেভেল ম্যাপে ফিরে যাও
       </Link>
     </main>
+  );
+}
+
+export default function WeaknessPage() {
+  return (
+    <ReleaseOutlierGate>
+      <WeaknessPageBody />
+    </ReleaseOutlierGate>
   );
 }

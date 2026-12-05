@@ -82,20 +82,20 @@ export const UI = {
   partDone: (n: number): Bilingual => ({ en: `Part ${n} done`, bn: `পার্ট ${n} শেষ` }),
   readNoteAgain: { en: "Read note again", bn: "নোট আবার পড়ুন" },
   hideNote: { en: "Hide note", bn: "নোট লুকান" },
-  playGameAgain: { en: "Play this game again", bn: "এই গেম আবার খেলুন" },
+  playGameAgain: { en: "Play this game again", bn: "এই গেইম আবার খেলুন" },
   /** Teaser when a paired practice game is close (0 = after this note's quiz). */
   gameAfterThisNote: {
     en: "Practice game right after this quiz",
-    bn: "এই কুইজের ঠিক পরেই প্র্যাকটিস গেম",
+    bn: "এই কুইজের ঠিক পরেই প্র্যাকটিস গেইম",
   },
-  gameInOneNote: { en: "Practice game in 1 note", bn: "আর 1 নোট · তারপর প্র্যাকটিস গেম" },
+  gameInOneNote: { en: "Practice game in 1 note", bn: "আর 1 নোট · তারপর প্র্যাকটিস গেইম" },
   gameInNotes: (n: number): Bilingual => ({
     en: `Practice game in ${n} notes`,
-    bn: `আর ${n} নোট · তারপর প্র্যাকটিস গেম`,
+    bn: `আর ${n} নোট · তারপর প্র্যাকটিস গেইম`,
   }),
   quizNotGame: {
     en: "Quiz · checks the note (not the game)",
-    bn: "কুইজ · নোট যাচাই (গেম নয়)",
+    bn: "কুইজ · নোট যাচাই (গেইম নয়)",
   },
   tapWordsForBangla: {
     en: "Tap a word for Bangla",
@@ -163,11 +163,11 @@ export const UI = {
   trayPlayAgain: { en: "Play again", bn: "আবার খেলুন" },
   noteReading: {
     en: "Read the note. Next comes a short quiz (not the game yet).",
-    bn: "নোট পড়ুন। এরপর ছোট কুইজ আসবে (এখনো গেম নয়)।",
+    bn: "নোট পড়ুন। এরপর ছোট কুইজ আসবে (এখনো গেইম নয়)।",
   },
   noteReady: {
     en: "Quiz next · not the practice game. The note hides while you answer.",
-    bn: "এবার কুইজ · প্র্যাকটিস গেম নয়। উত্তর দেওয়ার সময় নোট লুকানো থাকবে।",
+    bn: "এবার কুইজ · প্র্যাকটিস গেইম নয়। উত্তর দেওয়ার সময় নোট লুকানো থাকবে।",
   },
   headline: {
     3: { en: "Excellent!", bn: "অসাধারণ!" },
@@ -218,7 +218,7 @@ export const UI = {
   partLearnFirst: { en: "Learn first (recommended)", bn: "আগে শিখুন (আমাদের পরামর্শ)" },
   learnThenPlay: {
     en: "Quiz done · now the practice game!",
-    bn: "কুইজ শেষ · এবার প্র্যাকটিস গেম!",
+    bn: "কুইজ শেষ · এবার প্র্যাকটিস গেইম!",
   },
   inFullGame: { en: "In the full game", bn: "পুরো গেইমে আছে" },
   unlock: { en: "Unlock", bn: "আনলক করুন" },

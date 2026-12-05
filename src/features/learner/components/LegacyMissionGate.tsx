@@ -4,12 +4,14 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { getChatMissionState } from "@/src/lib/api/chatMission";
 import { getDecodedTokenClient, hydrateAccessTokenFromCookie } from "@/src/lib/auth";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 type Gate = "checking" | "legacy" | "moved";
 
 /**
- * Old mission routes. While the new chat Mission 1 is live for this account, everyone goes to
- * /player instead (paid or not). If the rollout is off, or the check fails, the old page shows.
+ * Old mission / camp routes.
+ * Release mode: only accounts that already used the camp keep access; new learners go to /player.
+ * Outside release: chat Mission 1 live → /player; otherwise the old page shows.
  */
 export function LegacyMissionGate({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -21,6 +23,9 @@ export function LegacyMissionGate({ children }: { children: ReactNode }) {
       if (!getDecodedTokenClient()) await hydrateAccessTokenFromCookie();
       if (!getDecodedTokenClient()) return "legacy" as const;
       const state = await getChatMissionState();
+      if (RELEASE_V2_UI_ENABLED) {
+        return state.legacyCampAccess ? ("legacy" as const) : ("moved" as const);
+      }
       return state.enabled ? ("moved" as const) : ("legacy" as const);
     })()
       .catch(() => "legacy" as const)
