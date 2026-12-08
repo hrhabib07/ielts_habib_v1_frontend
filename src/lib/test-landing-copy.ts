@@ -95,6 +95,10 @@ export interface TestLandingCopy {
   readonly levelPathEndTitle: string;
   readonly levelPathEndSub: string;
   readonly levelPathNote: string;
+  readonly levelPathHint: string;
+  readonly levelPathFreeBadge: string;
+  readonly levelPathPaidBadge: string;
+  readonly levelPathLevelWord: string;
   readonly compareEyebrow: string;
   readonly compareTitle: string;
   readonly compareSub: string;
@@ -170,16 +174,16 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     accentWords: ["গ্রামার"],
     tagline: "গেইম খেলুন, ইংরেজি শিখুন!",
     subheadline:
-      "গেইম খেলুন, ইংরেজি শিখুন! মাত্র 45 দিনে ইংরেজির বেসিক শিখুন গেইম খেলার মতো সহজ করে।",
+      "গেইম খেলুন, ইংরেজি শিখুন! লেভেল 1-10 আপনার জন্য ফ্রি। শুরু করে দেখুন, তারপর চাইলে Advanced এ যান।",
     chips: [
+      { strong: "লেভেল 1-10", text: " ফ্রি" },
       { strong: "21", text: "টি সাজানো লেভেল" },
-      { strong: "45", text: " দিনের যাত্রা" },
       { text: "সহজ বাংলায় ব্যাখ্যা" },
     ],
     ctaPrimary: "নিজের লেভেল জানুন",
-    ctaGhost: "অ্যাকাউন্ট খুলে খেলুন",
+    ctaGhost: "একটু খেলে দেখুন",
     ctaBuy: "এখনই কিনুন",
-    ctaTrust: "লেভেল টেস্টে লগইন লাগবে না · খেলতে অ্যাকাউন্ট লাগবে",
+    ctaTrust: "লেভেল 1-10 ফ্রি · লেভেল টেস্টে লগইন লাগবে না",
     heroCompareAlt:
       "Gamlish ছাড়া ইংরেজি দুর্বল ভিত্তির উপর দাঁড়ায়। Gamlish-এর সাথে একই ইংরেজি শক্ত ভিত্তির উপর মজবুত হয়।",
     heroFoundationLabel: "এখানে Gamlish কাজ করে",
@@ -192,7 +196,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     howEyebrow: "কীভাবে কাজ করে",
     howTitle: "প্রতিটি টপিক, তিনটি সহজ ধাপে",
     howSub:
-      "Level-গুলো একদম সহজ থেকে কঠিনে ধাপে ধাপে সাজানো। আপনি কখনো হারিয়ে যাবেন না।",
+      "Level-গুলো একদম সহজ থেকে কঠিনে ধাপে ধাপে সাজানো। লেভেল 1-10 ফ্রি, তারপর Advanced।",
     howSteps: [
       {
         title: "লেসন পড়ুন",
@@ -204,16 +208,20 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
       },
       {
         title: "টেস্ট দিয়ে পরের লেভেলে",
-        body: "টেস্ট দিয়ে পরের ধাপ আনলক করুন। শেষে পরীক্ষা আর সার্টিফিকেট।",
+        body: "টেস্ট দিয়ে পরের ধাপ আনলক করুন। Level 10-এ Tense Graduation, তারপর চাইলে Advanced।",
       },
     ],
     levelPathLabel: "21টি লেভেলের রোডম্যাপ",
     levelPathStartTitle: "Level 1",
-    levelPathStartSub: "Subject থেকে শুরু",
+    levelPathStartSub: "ফ্রি · Sentence Machine",
     levelPathEndTitle: "Level 21",
-    levelPathEndSub: "Voice আর Narration পর্যন্ত",
+    levelPathEndSub: "Advanced · IELTS Final Pitch",
     levelPathNote:
-      "নতুন ভার্সনে এখন Level 1 খোলা আছে, বাকি Level তৈরি হলেই একে একে যোগ হচ্ছে।",
+      "লেভেল 1-10 আপনার জন্য ফ্রি। একটু খেলে দেখুন। লেভেল 11-21 হলো পেইড Advanced পথ।",
+    levelPathHint: "প্রতিটি ডটে হোভার বা ট্যাপ করুন · নাম ও কী শেখাবে দেখুন",
+    levelPathFreeBadge: "ফ্রি",
+    levelPathPaidBadge: "Advanced",
+    levelPathLevelWord: "লেভেল",
     compareEyebrow: "কেন Gamlish",
     compareTitle: "গতানুগতিক ইংরেজি শেখা vs Gamlish",
     compareSub:
@@ -228,15 +236,15 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
       },
       {
         old: "এলোমেলো কনটেন্ট, কোনো রোডম্যাপ নেই",
-        neu: "21টি সাজানো Level",
+        neu: "21টি সাজানো Level · 1-10 ফ্রি",
       },
       {
         old: "হাজার হাজার টাকার কোচিং",
-        neu: `একবার পেমেন্ট, ${TEST_LANDING_OFFER_PRICE}`,
+        neu: `লেভেল 1-10 ফ্রি · Advanced ${TEST_LANDING_OFFER_PRICE}`,
       },
       {
         old: "কোর্সের কোনো পরিষ্কার শেষ নেই",
-        neu: "45 দিনের পরিষ্কার যাত্রা",
+        neu: "Level 10-এ Tense Graduation",
       },
       {
         old: "শুধু দেখা বা মুখস্থ করা",
@@ -280,7 +288,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     playingNowSub: "যারা এখন লেভেল খেলছে, তাদের আসল ফিডব্যাক।",
     playingNowMissions: "লেভেল",
     graduatesEyebrow: "গ্র্যাজুয়েট",
-    graduatesTitle: "তারা Fundamental English শেষ করেছে",
+    graduatesTitle: "তারা Gamlish শেষ করেছে",
     graduatesSub:
       "আসল শিক্ষার্থী। তাদের অভিনন্দন কার্ড, নাম, আর অন্য লার্নারদের জন্য ছোট বার্তা।",
     graduatesSeeMore: "পুরো গল্প",
@@ -288,18 +296,18 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     graduatesBefore: "আগে",
     graduatesJourney: "কীভাবে শিখেছেন",
     graduatesAfter: "এখন",
-    graduatesProgram: "Fundamental English",
+    graduatesProgram: "Gamlish · Tense Graduation",
     graduatesCertificate: "সার্টিফিকেট যাচাই করুন",
     graduatesVerified: "যাচাইকৃত গ্র্যাজুয়েট",
     graduatesYourTurn: "এবার আপনার পালা",
     graduatesYourTurnBody:
-      "21টি লেভেল। মজবুত ইংরেজি ভিত্তি। একই গেইম। 45 দিনে শেষ করতে পারেন।",
+      "লেভেল 1-10 আপনার জন্য ফ্রি। মজবুত ইংরেজি ভিত্তি। একটু খেলে দেখুন, তারপর চাইলে Advanced এ যান।",
     graduatesPrev: "আগের গল্প",
     graduatesNext: "পরের গল্প",
     pricingEyebrow: "মূল্য",
-    pricingTitle: "একবার পেমেন্ট, পুরো জার্নি",
+    pricingTitle: "লেভেল 1-10 ফ্রি, Advanced আলাদা",
     pricingSub:
-      "মাসে মাসে টাকা কাটার সাবস্ক্রিপশন নয়। কোনো লুকানো চার্জ নেই।",
+      "প্রথমে ফ্রি পথে শুরু করুন। Level 10-এর পর সার্টিফিকেট ও Advanced founding দাম। কোনো লুকানো চার্জ নেই।",
     whoTitle: "Gamlish কাদের জন্য?",
     whoItems: [
       "যাদের ইংরেজি একদম দুর্বল, গ্রামার ভয় পান",
@@ -309,50 +317,74 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     ],
     whoNote:
       "এটি সরাসরি কোনো Spoken English বা IELTS কোর্স নয়। এখানে কোনো লাইভ ক্লাস বা স্পিকিং প্র্যাকটিস নেই।",
-    priceLabel: "GAMLISH · ফুল অ্যাক্সেস",
+    priceLabel: "GAMLISH · Advanced founding",
     priceOnce: "একবার",
-    priceSub: "অ্যাক্টিভ হওয়ার পর 45 দিনের ফুল অ্যাক্সেস",
+    priceSub: "লেভেল 1-10 ফ্রি · Level 11-21 founding দাম",
     priceItems: [
-      "সব 21টি লেভেল",
+      "লেভেল 1-10 সম্পূর্ণ ফ্রি",
+      "Level 10-এ Tense Graduation সার্টিফিকেট পথ",
+      "Level 11-21 Advanced (Band 7 বাক্য পথ)",
       "গেইম, প্র্যাকটিস, সাথে সাথে শুধরে নেওয়া",
-      "পরীক্ষা + সার্টিফিকেট",
-      "XP, কয়েন ও লাইভ র‍্যাঙ্কিং",
       "পেমেন্ট bKash বা ব্যাংক ট্রান্সফারে (NPSB)",
     ],
-    priceFine: "45 দিনের অ্যাক্সেস, আজীবন নয়।",
+    priceFine: "ফ্রি লেভেল দিয়েই শুরু করুন। Advanced আলাদা।",
     pricePlayFirst: "আগে একটু খেলে দেখুন",
     faqEyebrow: "প্রশ্ন ও উত্তর",
     faqTitle: "প্রায়শই জিজ্ঞাসিত প্রশ্ন",
     faq: [
       {
-        q: "Gamlish করে আমার আসলে কী লাভ হবে? আমি ঠিক কী শিখব এখানে?",
-        a: "এখানে আপনি Fundamental English শিখবেন, যা সঠিক ইংরেজি লেখার মূল ভিত্তি। Subject থেকে শুরু করে Voice আর Narration পর্যন্ত দরকারি সব গ্রামার টপিক 21টি Level-এ সহজ থেকে কঠিন করে সাজানো হচ্ছে। নতুন ভার্সনে এখন Level 1 খোলা আছে, বাকি Level তৈরি হলেই একে একে যোগ হচ্ছে।",
+        q: "Gamlish খেলে আমি কী শিখব?",
+        a: "ইংরেজির শক্ত ভিত্তি। মোট ২১টি লেভেল। লেভেল ১-১০-এ বেসিক ইংরেজি আর পুরো tense system, শেষে Tense Graduation। লেভেল ১১-২১ Advanced, যেখানে Band 7 মানের বাক্য গঠন শিখবেন। প্রতিটি লেভেলে ছোট নোট, তারপর প্র্যাকটিস গেইম।",
       },
       {
-        q: "আমার ইংরেজি একদম দুর্বল, গ্রামার ভয় পাই। আমি কি পারব?",
-        a: "অবশ্যই পারবেন। গেইমটি একদম বেসিক থেকেই শুরু হয়েছে, তাই ভয় পাওয়ার কিছু নেই। Level 1-এ Subject, Number, Person এবং Word Order-এর মতো সহজ বিষয়গুলো সহজ বাংলায় বোঝানো হয়। প্রতিটি লেসনের পর গেইম খেলে প্র্যাকটিস করবেন এবং ভুল হলে সাথে সাথে কারণ জানতে পারবেন।",
+        q: "কী ফ্রি, কী পেইড?",
+        a: "লেভেল ১-১০ সম্পূর্ণ ফ্রি, কোনো টাকা লাগবে না। লেভেল ১০ শেষ করার পর চাইলে Certificate + Advanced (লেভেল ১১-২১) নিতে পারেন। অ্যাকাউন্ট খোলার প্রথম ৭ দিনে দাম ৳৫৯০, তারপর ৳৬৯০। শুধু সার্টিফিকেট নিলে ৳৫০০।",
       },
       {
-        q: "ইউটিউব ভিডিও বা ChatGPT তো আছেই, তাহলে Gamlish কেন আলাদা?",
-        a: "ইউটিউবে হাজারো ভিডিও বা ChatGPT-তে সব উত্তর থাকলেও, কোথা থেকে শেখা শুরু করবেন তা বোঝা কঠিন। Gamlish-এ আপনি হারিয়ে যাবেন না। এখানে Level-গুলো একদম সহজ থেকে কঠিনে ধাপে ধাপে সাজানো। প্রতিটি টপিকে আপনি লেসন পড়বেন, গেইমে প্র্যাকটিস করবেন এবং টেস্ট দিয়ে পরের ধাপে যাবেন।",
+        q: "টাকা দেওয়ার আগে দেখে নেওয়া যাবে?",
+        a: "হ্যাঁ। পুরো ১০টি লেভেল ফ্রিতে খেলে দেখুন। ভালো লাগলে তবেই টাকা দেবেন।",
+      },
+      {
+        q: "আমার ইংরেজি একদম দুর্বল, গ্রামারে ভয় পাই। আমি কি পারব?",
+        a: "পারবেন। লেভেল 1 একদম শুরু থেকে, ছোট ছোট ধাপে। সব ব্যাখ্যা বাংলা ও ইংরেজিতে। নারায়ণগঞ্জের এক কওমি মাদ্রাসার ছাত্র আগে tense বুঝতেন না; প্রতিদিন খেলে এখন তিনি complex sentence পারেন।",
+      },
+      {
+        q: "আমি কিছুটা পারি। শুরু থেকে করতে হবে?",
+        a: "না। শুরুতে placement test দিন, আপনার জন্য আলাদা পথ তৈরি হবে। কোনো লেভেল আগেই জানলে ১০ প্রশ্নের test-out দিন, ৮টি ঠিক হলে লেভেলটি স্কিপ।",
+      },
+      {
+        q: "YouTube ভিডিও বা ChatGPT তো আছেই। Gamlish কেন আলাদা?",
+        a: "ভিডিও বোঝায়, কিন্তু অনুশীলন করায় না। Gamlish-এ নির্দিষ্ট পথ আছে, প্রতিটি নিয়ম গেইম খেলে অনুশীলন করতে হয়। ভুলগুলো আবার রিভিউতে ফিরে আসে, যাতে একই ভুল বারবার না হয়।",
       },
       {
         q: "এটা কি Spoken English বা IELTS কোর্স?",
-        a: "না, এটি সরাসরি কোনো Spoken English বা IELTS কোর্স নয়। এখানে কোনো লাইভ ক্লাস বা স্পিকিং প্র্যাকটিস নেই। তবে স্পিকিং বা IELTS শুরু করার আগে নির্ভুল বাক্য তৈরির যে শক্ত গ্রামার ভিত্তি আপনার দরকার, Gamlish ঠিক সেটাই তৈরি করে দেবে।",
+        a: "এটা IELTS-এর আগের গ্রামার ভিত্তি, পূর্ণ IELTS কোর্স না। Reading, Listening বা Speaking কৌশল এখানে নেই, আর কোনো ব্যান্ড স্কোরের গ্যারান্টিও নেই। ওয়ান-টু-ওয়ান IELTS কোচিং চাইলে দেখুন ieltshabib.com।",
       },
       {
-        q: "প্রতিদিন কত সময় দিতে হবে? অ্যাক্সেস কতদিনের?",
-        a: "কোনো নির্দিষ্ট ক্লাসের সময় নেই। মোবাইল বা কম্পিউটার থেকে নিজের সুবিধামতো শিখবেন, প্রতিদিন 45 থেকে 60 মিনিট দিলে ভালোভাবে এগোবেন। সাধারণ অ্যাক্সেস 45 দিনের।",
+        q: "প্রতিদিন কতক্ষণ খেলতে হবে?",
+        a: "মাত্র ৫ মিনিটের ডেইলি মিশন দিলেই streak চালু থাকে, আর সপ্তাহে ১ দিন মিস করলেও freeze দিয়ে বাঁচানো যায়। সময় থাকলে দিনে ২০-৩০ মিনিট খেলুন।",
       },
       {
-        q: "টাকা দেওয়ার আগে দেখে নেওয়া যাবে? খরচ কত?",
-        a: `হ্যাঁ। সাইন-আপ ছাড়াই একটি ছোট Subject নোট, 1-2টি প্রশ্ন আর একটি গেইম খেলে দেখতে পারবেন। পুরো গেইমের দাম ${TEST_LANDING_OFFER_PRICE}, bKash বা ব্যাংক ট্রান্সফারে (NPSB) দিতে পারবেন।`,
+        q: "সার্টিফিকেট পাব?",
+        a: "হ্যাঁ। লেভেল ১০-এর Tense Graduation পাস করলে আপনার নামে সার্টিফিকেট তৈরি হয়। পেমেন্টের পর অফিশিয়াল PDF আনলক হয়, আর প্রতিটি সার্টিফিকেট gamlish.com/verify-এ যাচাই করা যায়।",
+      },
+      {
+        q: "টাকা কীভাবে দেব?",
+        a: "bKash-এ 01612098484 নম্বরে পাঠিয়ে TrxID দিন। অ্যাডমিন যাচাই করে আপনার অ্যাকাউন্ট আনলক করবেন।",
+      },
+      {
+        q: "Advanced লেভেল কি এখনই খেলা যাবে?",
+        a: "এখন এটা ফাউন্ডিং প্রি-অর্ডার। লেভেল ১১-২১ আসবে ৩১ মার্চ ২০২৭-এর মধ্যে। দেরি হলে পুরো টাকা ফেরত।",
+      },
+      {
+        q: "ফোনে চলবে? অ্যাপ নামাতে হবে?",
+        a: "কোনো অ্যাপ লাগবে না, ব্রাউজারেই চলে। চাইলে হোম স্ক্রিনে যোগ করুন (gamlish.com/download)। রিমাইন্ডার আসে আপনার পছন্দের সময়ে, কিন্তু রাতে আর জুম্মার সময় (শুক্রবার ১২-২টা) বন্ধ থাকে।",
       },
     ],
     faqHelp: "আরও প্রশ্ন আছে?",
     faqHelpLink: "WhatsApp-এ লিখুন: 01612098484",
     footerCtaTitle:
-      "খেলার ছলেই ইংরেজি শিখি! IELTS-এর আগে ইংরেজির শক্ত ভিত্তি, সহজ বাংলায়।",
+      "লেভেল 1-10 ফ্রি · গেইম খেলুন, ইংরেজি শিখুন! IELTS-এর আগে শক্ত ভিত্তি, সহজ বাংলায়।",
     footerProduct: "প্রোডাক্ট",
     footerSupport: "সহায়তা",
     footerFollow: "Gamlish-কে ফলো করুন",
@@ -378,16 +410,16 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     accentWords: ["grammar"],
     tagline: "Play games, learn English!",
     subheadline:
-      "Play games, learn English! Learn basic English in just 45 days, made as easy as playing a game.",
+      "Play games, learn English! Levels 1-10 are free for you. Start playing, then continue to Advanced if you want.",
     chips: [
+      { strong: "Levels 1-10", text: " free" },
       { strong: "21", text: " organized levels" },
-      { strong: "45", text: "-day journey" },
       { text: "Explained in simple Bangla" },
     ],
     ctaPrimary: "Find your level",
-    ctaGhost: "Create account to play",
+    ctaGhost: "Play a little",
     ctaBuy: "Buy now",
-    ctaTrust: "Placement needs no login · playing needs an account",
+    ctaTrust: "Levels 1-10 free · placement needs no login",
     heroCompareAlt:
       "Your English without Gamlish stands on a weak foundation. With Gamlish, the same English stands on a strong foundation.",
     heroFoundationLabel: "Gamlish works here",
@@ -400,7 +432,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     howEyebrow: "How it works",
     howTitle: "Every topic, in three simple steps",
     howSub:
-      "Levels are arranged step by step from easy to hard. You will never feel lost.",
+      "Levels go from easy to hard. Levels 1-10 are free, then Advanced.",
     howSteps: [
       {
         title: "Read the lesson",
@@ -412,16 +444,20 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
       },
       {
         title: "Take the test, move to the next level",
-        body: "Pass the test to unlock the next step. At the end, an exam and a certificate.",
+        body: "Pass the test to unlock the next step. At Level 10, Tense Graduation, then Advanced if you want.",
       },
     ],
     levelPathLabel: "Roadmap of 21 levels",
     levelPathStartTitle: "Level 1",
-    levelPathStartSub: "Starts with Subject",
+    levelPathStartSub: "Free · Sentence Machine",
     levelPathEndTitle: "Level 21",
-    levelPathEndSub: "Up to Voice and Narration",
+    levelPathEndSub: "Advanced · IELTS Final Pitch",
     levelPathNote:
-      "In the new version, Level 1 is open now. The remaining levels are added one by one as they are built.",
+      "Levels 1-10 are free for you. Play a little. Levels 11-21 are the paid Advanced path.",
+    levelPathHint: "Hover or tap each dot · see the level name and what you will learn",
+    levelPathFreeBadge: "Free",
+    levelPathPaidBadge: "Advanced",
+    levelPathLevelWord: "Level",
     compareEyebrow: "Why Gamlish",
     compareTitle: "Traditional English learning vs Gamlish",
     compareSub:
@@ -436,15 +472,15 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
       },
       {
         old: "Random content with no roadmap",
-        neu: "21 organized levels",
+        neu: "21 organized levels · 1-10 free",
       },
       {
         old: "Coaching that costs thousands",
-        neu: `One payment, ${TEST_LANDING_OFFER_PRICE}`,
+        neu: `Levels 1-10 free · Advanced ${TEST_LANDING_OFFER_PRICE}`,
       },
       {
         old: "No clear ending",
-        neu: "A clear 45-day journey",
+        neu: "Tense Graduation at Level 10",
       },
       {
         old: "Watching or memorizing only",
@@ -488,7 +524,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     playingNowSub: "Real feedback from learners who are playing the levels now.",
     playingNowMissions: "levels",
     graduatesEyebrow: "Graduates",
-    graduatesTitle: "They finished Fundamental English",
+    graduatesTitle: "They finished Gamlish",
     graduatesSub:
       "Real learners. Their graduation cards, full names, and a short message to the next student.",
     graduatesSeeMore: "Read the story",
@@ -496,18 +532,18 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     graduatesBefore: "Before",
     graduatesJourney: "How they learned",
     graduatesAfter: "Now",
-    graduatesProgram: "Fundamental English",
+    graduatesProgram: "Gamlish · Tense Graduation",
     graduatesCertificate: "Verify certificate",
     graduatesVerified: "Verified graduate",
     graduatesYourTurn: "Now it is your turn",
     graduatesYourTurnBody:
-      "21 levels. A strong English foundation. The same game. You can finish in 45 days.",
+      "Levels 1-10 are free for you. A strong English foundation. Play a little, then continue to Advanced if you want.",
     graduatesPrev: "Previous story",
     graduatesNext: "Next story",
     pricingEyebrow: "Pricing",
-    pricingTitle: "One payment, the whole journey",
+    pricingTitle: "Levels 1-10 free, Advanced separate",
     pricingSub:
-      "Not a monthly subscription that keeps charging you. No hidden charges.",
+      "Start on the free path. After Level 10, certificate and Advanced founding prices. No hidden charges.",
     whoTitle: "Who is Gamlish for?",
     whoItems: [
       "Learners whose English is very weak and who are scared of grammar",
@@ -517,50 +553,74 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     ],
     whoNote:
       "This is not a direct Spoken English or IELTS course. There are no live classes or speaking practice here.",
-    priceLabel: "GAMLISH · Full access",
+    priceLabel: "GAMLISH · Advanced founding",
     priceOnce: "one time",
-    priceSub: "45 days of full access after activation",
+    priceSub: "Levels 1-10 free · Levels 11-21 at founding prices",
     priceItems: [
-      "All 21 levels",
+      "Levels 1-10 completely free",
+      "Tense Graduation certificate path at Level 10",
+      "Levels 11-21 Advanced (Band 7 sentence path)",
       "Games, practice, instant correction",
-      "Exam + certificate",
-      "XP, coins and live ranking",
       "Pay by bKash or bank transfer (NPSB)",
     ],
-    priceFine: "45 days of access, not lifetime.",
+    priceFine: "Start with the free levels. Advanced is separate.",
     pricePlayFirst: "Play a little first",
     faqEyebrow: "Questions and answers",
     faqTitle: "Frequently asked questions",
     faq: [
       {
-        q: "What will I actually gain from Gamlish? What exactly will I learn?",
-        a: "You learn Fundamental English, the core foundation of writing correct English. All the important grammar topics, from Subject to Voice and Narration, are being arranged from easy to hard across 21 levels. In the new version, Level 1 is open now. The remaining levels are added one by one as they are built.",
+        q: "What will I learn by playing Gamlish?",
+        a: "A strong English foundation. 21 levels in total. Levels 1-10 cover basic English and the full tense system, ending with Tense Graduation. Levels 11-21 are Advanced, where you learn Band 7 style sentence building. Every level has a short note, then a practice game.",
+      },
+      {
+        q: "What is free and what is paid?",
+        a: "Levels 1-10 are completely free. No payment needed. After Level 10, you can take Certificate + Advanced (Levels 11-21). Within the first 7 days of opening an account the price is ৳590, then ৳690. Certificate only is ৳500.",
+      },
+      {
+        q: "Can I try before I pay?",
+        a: "Yes. Play all 10 free levels first. Pay only if you like it.",
       },
       {
         q: "My English is very weak and grammar scares me. Can I do this?",
-        a: "Absolutely. The game starts from the absolute basics, so there is nothing to fear. In Level 1, simple topics like Subject, Number, Person and Word Order are explained in easy Bangla. After each lesson, you practise by playing a game and instantly see the reason for any mistake.",
+        a: "Yes. Level 1 starts from the very beginning, in small steps. Every explanation is in Bangla and English. A Quomi madrasa student from Narayanganj could not understand tense before. He played every day and can now make complex sentences.",
       },
       {
-        q: "There are YouTube videos and ChatGPT, so why is Gamlish different?",
-        a: "YouTube has thousands of videos and ChatGPT can answer anything, but it is hard to know where to start. On Gamlish, you will not get lost. The levels are arranged step by step from easy to hard. In every topic you read a lesson, practise in a game, and take a test to move to the next step.",
+        q: "I already know some English. Do I have to start from Level 1?",
+        a: "No. Take the placement test first and we build a path for you. If you already know a level, take the 10-question test-out. Get 8 correct and you skip that level.",
+      },
+      {
+        q: "YouTube and ChatGPT already exist. Why is Gamlish different?",
+        a: "Videos explain, but they do not make you practise. Gamlish has a clear path. You practise every rule in a game. Mistakes come back in review so you do not repeat the same ones.",
       },
       {
         q: "Is this a Spoken English or IELTS course?",
-        a: "No, this is not a direct Spoken English or IELTS course. There are no live classes or speaking practice here. But before you start speaking or IELTS, Gamlish builds exactly the strong grammar foundation you need to make correct sentences.",
+        a: "This is the grammar foundation before IELTS, not a full IELTS course. There is no Reading, Listening, or Speaking strategy here, and no band-score guarantee. For one-to-one IELTS coaching, see ieltshabib.com.",
       },
       {
-        q: "How much time do I need each day? How long is the access?",
-        a: "There is no fixed class time. Learn on your phone or computer whenever it suits you. Giving 45 to 60 minutes a day keeps you moving well. Standard access is 45 days.",
+        q: "How long should I play each day?",
+        a: "A 5-minute daily mission keeps your streak alive, and one miss a week can be saved with a freeze. If you have time, play 20-30 minutes a day.",
       },
       {
-        q: "Can I look before I pay? What does it cost?",
-        a: `Yes. Without signing up, you can read one short Subject note, answer 1-2 questions and play one game. The full game costs ${TEST_LANDING_OFFER_PRICE}, payable by bKash or bank transfer (NPSB).`,
+        q: "Will I get a certificate?",
+        a: "Yes. Pass Tense Graduation at Level 10 and a certificate is created in your name. After payment the official PDF unlocks, and every certificate can be checked at gamlish.com/verify.",
+      },
+      {
+        q: "How do I pay?",
+        a: "Send money to bKash 01612098484 and submit your TrxID. An admin verifies it and unlocks your account.",
+      },
+      {
+        q: "Can I play Advanced levels now?",
+        a: "This is a founding pre-order right now. Levels 11-21 ship by 31 March 2027. If late, you get a full refund.",
+      },
+      {
+        q: "Does it work on phone? Do I need an app?",
+        a: "No app needed. It runs in the browser. You can add it to your home screen (gamlish.com/download). Reminders arrive at your preferred time, but stay off at night and during Jummah (Friday 12-2).",
       },
     ],
     faqHelp: "Have more questions?",
     faqHelpLink: "Message us on WhatsApp: 01612098484",
     footerCtaTitle:
-      "Learn English the playful way! A strong English foundation before IELTS, in simple Bangla.",
+      "Levels 1-10 free · Play games, learn English! A strong foundation before IELTS, in simple Bangla.",
     footerProduct: "Product",
     footerSupport: "Support",
     footerFollow: "Follow Gamlish",
