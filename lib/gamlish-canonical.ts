@@ -1,8 +1,10 @@
 /**
- * Production hostname for programmatic SEO canonicals, JSON-LD, and robots sitemap.
- * App-relative links in UI still use path-only hrefs.
+ * Production hostname for canonicals, Open Graph, sitemap, robots, llms.txt, and JSON-LD.
+ * Apex gamlish.com redirects to www. App-relative links in UI still use path-only hrefs.
  */
-export const GAMLISH_CANONICAL_ORIGIN = "https://gamlish.com" as const;
+export const SITE_URL = "https://www.gamlish.com" as const;
+
+export const GAMLISH_CANONICAL_ORIGIN = SITE_URL;
 
 export function gamlishCanonicalUrlForSlug(slug: string): string {
   const trimmed = slug.replace(/^\/+|\/+$/g, "");

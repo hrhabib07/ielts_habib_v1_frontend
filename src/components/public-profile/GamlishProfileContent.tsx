@@ -142,7 +142,7 @@ export function GamlishProfileContent({
     if (typeof window !== "undefined") {
       return `${window.location.origin}/u/${profile.canonicalHandle}`;
     }
-    return `https://gamlish.com/u/${profile.canonicalHandle}`;
+    return `https://www.gamlish.com/u/${profile.canonicalHandle}`;
   }, [profile.canonicalHandle]);
 
   // Record unique profile view (guests + logged-in). Backend dedupes reloads.

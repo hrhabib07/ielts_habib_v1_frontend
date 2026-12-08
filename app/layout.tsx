@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import "./self-hosted-fonts.css";
 import "./globals.css";
-import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
-import { getAppOrigin } from "@/src/lib/api-base-url";
+import { SITE_URL } from "@/lib/gamlish-canonical";
 import { GAMLISH_BRAND } from "@/src/lib/gamlish-brand";
 import { GAMLISH_PUBLIC_FACTS } from "@/src/lib/seo/gamlish-public-facts";
 import { ThemeProvider } from "@/src/components/shared/ThemeProvider";
@@ -21,10 +20,8 @@ import {
 } from "@/src/components/analytics/MetaPixel";
 import { LANDING_FONT_VARIABLES } from "@/src/components/home/test-landing/landing-fonts";
 
-const siteOrigin = getAppOrigin();
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteOrigin),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: GAMLISH_BRAND.metaTitle,
     template: "%s | Gamlish",
@@ -41,13 +38,13 @@ export const metadata: Metadata = {
   publisher: GAMLISH_BRAND.name,
   category: "education",
   alternates: {
-    canonical: GAMLISH_CANONICAL_ORIGIN,
+    canonical: SITE_URL,
   },
   openGraph: {
     type: "website",
     locale: "bn_BD",
     alternateLocale: ["en_US"],
-    url: GAMLISH_CANONICAL_ORIGIN,
+    url: SITE_URL,
     siteName: GAMLISH_BRAND.name,
     title: GAMLISH_BRAND.metaTitle,
     description: GAMLISH_BRAND.metaDescription,

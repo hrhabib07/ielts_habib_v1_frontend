@@ -3,7 +3,7 @@
 export const STORAGE_KEY = "gamlish.ls.v1";
 export const STORAGE_VERSION = 1;
 
-export const GAMLISH_URL = "https://gamlish.com";
+export const GAMLISH_URL = "https://www.gamlish.com";
 
 export const PRACTICE_HOLD_SECONDS = 0;
 export const EXAM_HOLD_SECONDS = 3;
