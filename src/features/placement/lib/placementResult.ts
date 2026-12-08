@@ -67,15 +67,24 @@ export function scorePlacementResult(test: FinalTest, result: FinalTestResult): 
   const weakLevels = byLevel.filter((row) => row.status === "weak").map((row) => row.level);
   const pathCount = weakLevels.length + 1;
 
+  const skippedCount = strongLevels.length;
+  const startLevel = weakLevels[0] ?? 10;
+
   return {
     byLevel,
     strongLevels,
     weakLevels,
     pathLevels: weakLevels,
     pathCount,
-    skippedCount: strongLevels.length,
-    summaryEn: `Your path: ${pathCount} levels instead of 10.`,
-    summaryBn: `তোমার পথ: 10-এর বদলে ${pathCount} লেভেল।`,
+    skippedCount,
+    summaryEn:
+      weakLevels.length === 0
+        ? "Basics look strong. You can skip Levels 1-9."
+        : `Start at Level ${startLevel}. Skip ${skippedCount} levels · practice ${weakLevels.length}, then Level 10.`,
+    summaryBn:
+      weakLevels.length === 0
+        ? "বেসিক শক্ত দেখাচ্ছে। Level 1-9 স্কিপ করা যায়।"
+        : `Level ${startLevel} থেকে শুরু। ${skippedCount} লেভেল স্কিপ · ${weakLevels.length}টিতে প্র্যাকটিস, তারপর Level 10।`,
   };
 }
 

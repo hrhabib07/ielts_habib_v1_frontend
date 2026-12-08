@@ -29,6 +29,216 @@ import { cn } from "@/lib/utils";
 
 type Screen = "intro" | "test" | "result";
 
+function PlacementResultView({
+  path,
+  lang,
+  face,
+  showAllLevels,
+  onToggleLevels,
+  isLoading,
+  isAuthenticated,
+  saving,
+  saved,
+  saveError,
+  onSave,
+}: {
+  path: PlacementPathResult;
+  lang: "bn" | "en";
+  face: string;
+  showAllLevels: boolean;
+  onToggleLevels: () => void;
+  isLoading: boolean;
+  isAuthenticated: boolean;
+  saving: boolean;
+  saved: boolean;
+  saveError: string | null;
+  onSave: () => void;
+}) {
+  const advancedOk = qualifiesForAdvancedDiagnostic(path);
+  const weakRows = path.byLevel.filter((row) => row.status === "weak");
+  const startLevel = path.weakLevels[0] ?? 10;
+  const googleHref = getGoogleOAuthStartUrl({
+    returnTo: advancedOk ? "/placement/advanced" : "/player",
+  });
+
+  return (
+    <section className={cn(GAME_CARD, "space-y-5 p-5 sm:p-6")}>
+      <header className="space-y-2 text-center sm:text-left">
+        <p className={cn(face, GAME_EYEBROW)}>
+          {lang === "bn" ? "তোমার রেজাল্ট" : "Your result"}
+        </p>
+        <h1 className={cn(face, "text-2xl font-black leading-snug text-slate-900 sm:text-3xl")}>
+          {lang === "bn" ? path.summaryBn : path.summaryEn}
+        </h1>
+        <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+          <span className={cn(face, "rounded-full bg-sky-100 px-3 py-1 text-xs font-black text-sky-900")}>
+            {lang === "bn" ? `স্কিপ ${path.skippedCount}` : `Skip ${path.skippedCount}`}
+          </span>
+          <span className={cn(face, "rounded-full bg-amber-100 px-3 py-1 text-xs font-black text-amber-900")}>
+            {lang === "bn"
+              ? `প্র্যাকটিস ${path.weakLevels.length}`
+              : `Practice ${path.weakLevels.length}`}
+          </span>
+          <span className={cn(face, "rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700")}>
+            {lang === "bn" ? `শুরু Level ${startLevel}` : `Start Level ${startLevel}`}
+          </span>
+        </div>
+      </header>
+
+      <div className="rounded-2xl border-2 border-b-4 border-amber-200/80 bg-amber-50/80 p-4">
+        <p className={cn(face, "text-sm font-black text-slate-900")}>
+          {weakRows.length === 0
+            ? lang === "bn"
+              ? "প্র্যাকটিস লাগবে না · বেসিক ক্লিয়ার"
+              : "No weak basics · you are clear"
+            : lang === "bn"
+              ? "এগুলোতে একটু প্র্যাকটিস লাগবে"
+              : "Practice these first"}
+        </p>
+        {weakRows.length > 0 ? (
+          <ul className="mt-3 space-y-2">
+            {weakRows.map((row) => (
+              <li
+                key={row.level}
+                className="flex items-center justify-between rounded-xl border border-amber-200 bg-white px-3 py-2 text-sm font-semibold"
+              >
+                <span className={face}>
+                  Level {row.level} · {row.title}
+                </span>
+                <span className={cn(face, "font-black tabular-nums text-amber-800")}>
+                  {row.score}/{row.max}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={cn(face, "mt-2 text-sm font-semibold text-slate-600")}>
+            {lang === "bn"
+              ? "Level 1-9 শক্ত। চাইলে Advanced চেক দিতে পারো।"
+              : "Levels 1-9 look strong. You can take the optional Advanced check."}
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={onToggleLevels}
+          className={cn(face, "mt-3 text-xs font-bold text-sky-800 underline-offset-2 hover:underline")}
+        >
+          {showAllLevels
+            ? lang === "bn"
+              ? "সব লেভেল লুকাও"
+              : "Hide all levels"
+            : lang === "bn"
+              ? "9টি লেভেলের স্কোর দেখো"
+              : "See all 9 level scores"}
+        </button>
+        {showAllLevels ? (
+          <ul className="mt-3 space-y-1.5">
+            {path.byLevel.map((row) => (
+              <li
+                key={row.level}
+                className="flex items-center justify-between rounded-lg px-2 py-1.5 text-sm font-semibold text-slate-700"
+              >
+                <span className={face}>
+                  L{row.level} · {row.title}
+                </span>
+                <span
+                  className={cn(
+                    face,
+                    "font-black tabular-nums",
+                    row.status === "strong" ? "text-emerald-700" : "text-amber-700",
+                  )}
+                >
+                  {row.score}/{row.max}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+
+      {advancedOk ? (
+        <div className="rounded-2xl border-2 border-b-4 border-sky-200 bg-sky-50 p-4">
+          <p className={cn(face, "text-sm font-black text-slate-900")}>
+            {lang === "bn" ? "ঐচ্ছিক পরবর্তী ধাপ" : "Optional next step"}
+          </p>
+          <p className={cn(face, "mt-1 text-sm font-semibold leading-relaxed text-slate-600")}>
+            {lang === "bn"
+              ? "বেসিক ভালো গেছে। চাইলে Advanced চেক দাও (10টি প্রশ্ন)। বাধ্যতামূলক নয়।"
+              : "Basics look good. Take an optional Advanced check (10 questions) if you want."}
+          </p>
+          <Link href="/placement/advanced" className={cn(GAME_PRIMARY_BTN, "mt-4")}>
+            {lang === "bn" ? "Advanced চেক শুরু করো" : "Start Advanced check"}
+          </Link>
+          <p className={cn(face, "mt-2 text-center text-xs font-semibold text-slate-500")}>
+            {lang === "bn"
+              ? "পাস → GAMLISH নাও লাগতে পারে · না পাস → Advanced প্রি-অর্ডার ৳590"
+              : "Pass → you may not need GAMLISH · Miss → Advanced pre-order ৳590"}
+          </p>
+        </div>
+      ) : null}
+
+      <div className="rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-4">
+        <p className={cn(face, "text-sm font-black text-slate-900")}>
+          {lang === "bn" ? "পথ সেভ করে ফ্রি লেভেল খেলো" : "Save your path and play free levels"}
+        </p>
+        <p className={cn(face, "mt-1 text-sm font-semibold leading-relaxed text-slate-600")}>
+          {lang === "bn"
+            ? "লগইন শুধু পথ রাখতে। আগ্রহ না থাকলে স্কিপ করতে পারো।"
+            : "Login only keeps this path. Skip it if you are not interested."}
+        </p>
+
+        {isLoading ? (
+          <p className={cn(face, "mt-3 text-sm font-semibold text-slate-500")}>…</p>
+        ) : isAuthenticated ? (
+          <div className="mt-4 space-y-2">
+            <button
+              type="button"
+              disabled={saving || saved}
+              onClick={onSave}
+              className={cn(advancedOk ? GAME_SECONDARY_BTN : GAME_PRIMARY_BTN)}
+            >
+              {saved
+                ? lang === "bn"
+                  ? "পথ সেভ হয়েছে"
+                  : "Path saved"
+                : saving
+                  ? "…"
+                  : lang === "bn"
+                    ? "অ্যাকাউন্টে সেভ করো"
+                    : "Save to my account"}
+            </button>
+            <Link
+              href="/player"
+              className={cn(advancedOk || !saved ? GAME_SECONDARY_BTN : GAME_PRIMARY_BTN)}
+            >
+              {lang === "bn" ? `Level ${startLevel} এ যাও` : `Go to Level ${startLevel}`}
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-4 space-y-2">
+            <a
+              href={googleHref}
+              className={cn(advancedOk ? GAME_SECONDARY_BTN : GAME_PRIMARY_BTN)}
+            >
+              {lang === "bn" ? "Google দিয়ে সেভ করে শুরু" : "Save with Google and start"}
+            </a>
+            <Link href="/player" className={GAME_SECONDARY_BTN}>
+              {lang === "bn" ? "লগইন ছাড়াই দেখে নাও" : "Preview levels without login"}
+            </Link>
+          </div>
+        )}
+        {saveError ? (
+          <p className={cn(face, "mt-2 text-sm font-bold text-red-700")}>{saveError}</p>
+        ) : null}
+      </div>
+
+      <Link href="/" className={cn(face, "block text-center text-sm font-bold text-slate-500 hover:text-slate-700")}>
+        {lang === "bn" ? "হোমে ফিরুন" : "Back home"}
+      </Link>
+    </section>
+  );
+}
+
 export function PlacementClient() {
   const lang = useLessonLanguage();
   const face = LANG_FACE[lang];
@@ -40,6 +250,7 @@ export function PlacementClient() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [showAllLevels, setShowAllLevels] = useState(false);
 
   useEffect(() => {
     if (!RELEASE_V2_UI_ENABLED || isLoading || !isAuthenticated || path) return;
@@ -158,115 +369,19 @@ export function PlacementClient() {
         ) : null}
 
         {screen === "result" && path ? (
-          <section className={cn(GAME_CARD, "space-y-5 p-5 sm:p-6")}>
-            <h1 className={cn(face, "text-2xl font-black text-slate-900")}>
-              {lang === "bn" ? path.summaryBn : path.summaryEn}
-            </h1>
-            <p className={cn(face, "text-sm font-semibold text-slate-600")}>
-              {lang === "bn"
-                ? `শক্তিশালী: ${path.skippedCount} লেভেল · অনুশীলন দরকার: ${path.weakLevels.length} লেভেল`
-                : `Strong: ${path.skippedCount} levels · Need practice: ${path.weakLevels.length} levels`}
-            </p>
-            <ul className="space-y-2">
-              {path.byLevel.map((row) => (
-                <li
-                  key={row.level}
-                  className="flex items-center justify-between rounded-2xl border-2 border-b-4 border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold"
-                >
-                  <span className={face}>
-                    L{row.level} · {row.title}
-                  </span>
-                  <span
-                    className={cn(
-                      face,
-                      "font-black",
-                      row.status === "strong" ? "text-emerald-700" : "text-amber-700",
-                    )}
-                  >
-                    {row.score}/{row.max} · {row.status === "strong" ? (lang === "bn" ? "শক্ত" : "strong") : lang === "bn" ? "প্র্যাকটিস" : "practice"}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            {qualifiesForAdvancedDiagnostic(path) ? (
-              <div className="rounded-2xl border-2 border-b-4 border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-700">
-                <p className={cn(face, "font-black text-slate-900")}>
-                  {lang === "bn"
-                    ? "বেসিক শক্ত দেখাচ্ছে · Advanced চেক চালু"
-                    : "Basics look strong · Advanced check unlocked"}
-                </p>
-                <p className={cn(face, "mt-1 font-semibold")}>
-                  {lang === "bn"
-                    ? "Level 11-21 টপিক থেকে ছোট টেস্ট। পাস করলে বলব GAMLISH এখন দরকার নাও হতে পারে। না পাস করলে Advanced গেইম প্রি-অর্ডার (৳590) দেখাব। এটা বাধ্যতামূলক নয়।"
-                    : "A short test from Levels 11-21 topics. Pass and we may say you do not need GAMLISH right now. Miss it and we show Advanced pre-order (৳590). Optional."}
-                </p>
-                <Link href="/placement/advanced" className={cn(GAME_PRIMARY_BTN, "mt-3")}>
-                  {lang === "bn" ? "Advanced টেস্ট দিন" : "Take Advanced test"}
-                </Link>
-              </div>
-            ) : (
-              <div className="rounded-2xl border-2 border-b-4 border-amber-200 bg-amber-50 p-4 text-sm text-slate-700">
-                <p className={cn(face, "font-black text-slate-900")}>
-                  {lang === "bn" ? "তোমার শুরুর পয়েন্ট তৈরি" : "Your start point is ready"}
-                </p>
-                <p className={cn(face, "mt-1 font-semibold")}>
-                  {lang === "bn"
-                    ? "দুর্বল জায়গাগুলোতে ফ্রি Level 1-10 খেলে শক্ত করো। শেষে Tense Graduation সার্টিফিকেট।"
-                    : "Play free Levels 1-10 on the weak spots. Finish with the Tense Graduation certificate."}
-                </p>
-              </div>
-            )}
-
-            <div className="rounded-2xl border-2 border-b-4 border-sky-200 bg-sky-50 p-4 text-sm text-slate-700">
-              <p className={cn(face, "font-black text-slate-900")}>
-                {lang === "bn" ? "পথ সেভ করতে চাইলে লগইন" : "Login only if you want to save the path"}
-              </p>
-              <p className={cn(face, "mt-1 font-semibold")}>
-                {lang === "bn"
-                  ? "আগ্রহ না থাকলে লগইন লাগবে না। সেভ করলে পথ হারাবে না। Founding clock অ্যাকাউন্ট তৈরির সময় শুরু হয়।"
-                  : "No login if you are not interested. Save only to keep the path. Your founding clock starts when you create an account."}
-              </p>
-              {isLoading ? (
-                <p className={cn(face, "mt-3 text-sm font-semibold text-slate-500")}>Checking account…</p>
-              ) : isAuthenticated ? (
-                <button
-                  type="button"
-                  disabled={saving || saved}
-                  onClick={() => void persistPath(path)}
-                  className={cn(GAME_PRIMARY_BTN, "mt-3")}
-                >
-                  {saved
-                    ? lang === "bn"
-                      ? "সেভ হয়েছে"
-                      : "Saved"
-                    : saving
-                      ? "…"
-                      : lang === "bn"
-                        ? "অ্যাকাউন্টে সেভ করো"
-                        : "Save to my account"}
-                </button>
-              ) : (
-                <a
-                  href={getGoogleOAuthStartUrl({ returnTo: "/placement" })}
-                  className={cn(GAME_PRIMARY_BTN, "mt-3")}
-                >
-                  {lang === "bn" ? "Google দিয়ে সেভ করো" : "Save with Google"}
-                </a>
-              )}
-              {saveError ? (
-                <p className={cn(face, "mt-2 text-sm font-bold text-red-700")}>{saveError}</p>
-              ) : null}
-              {saved ? (
-                <Link href="/player" className={cn(GAME_SECONDARY_BTN, "mt-3")}>
-                  {lang === "bn" ? "লেভেল ম্যাপে যাও" : "Go to your level map"}
-                </Link>
-              ) : null}
-            </div>
-            <Link href="/" className={cn(GAME_SECONDARY_BTN)}>
-              {lang === "bn" ? "হোমে ফিরুন" : "Back home"}
-            </Link>
-          </section>
+          <PlacementResultView
+            path={path}
+            lang={lang}
+            face={face}
+            showAllLevels={showAllLevels}
+            onToggleLevels={() => setShowAllLevels((v) => !v)}
+            isLoading={isLoading}
+            isAuthenticated={isAuthenticated}
+            saving={saving}
+            saved={saved}
+            saveError={saveError}
+            onSave={() => void persistPath(path)}
+          />
         ) : null}
       </div>
     </main>
