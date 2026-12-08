@@ -121,7 +121,7 @@ function BlogArticle({ post }: Readonly<{ post: BlogPost }>) {
       <footer className="mt-12 border-t border-border pt-8 text-sm text-muted-foreground">
         <p>
           Start free Levels 1-10 on{" "}
-          <Link href="/play" className="text-primary underline-offset-4 hover:underline">
+          <Link href="/register?next=/player" className="text-primary underline-offset-4 hover:underline">
             Gamlish Play
           </Link>
           {" · "}

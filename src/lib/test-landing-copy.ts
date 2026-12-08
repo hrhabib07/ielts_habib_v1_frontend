@@ -3,9 +3,12 @@ import {
   JOURNEY_LIST_PRICE_BDT,
   JOURNEY_OFFER_PRICE_BDT,
 } from "@/src/lib/journey-prices";
-/** One door: find your level first (placement). Login is offered after the result. */
+
+/** Homepage primary: find your level (no login). Play requires register. */
 export const TEST_LANDING_PRIMARY_HREF = "/placement";
-export const TEST_LANDING_SECONDARY_HREF = "/placement";
+export const TEST_LANDING_SECONDARY_HREF = "/register?next=/player";
+export const TEST_LANDING_REGISTER_HREF = "/register?next=/player";
+export const TEST_LANDING_BUY_HREF = "/pricing";
 
 export function formatTestLandingPrice(amount: number): string {
   return `৳${amount.toLocaleString("en-BD")}`;
@@ -29,27 +32,50 @@ export const TEST_LANDING_OFF_PERCENT = Math.round(
 export interface TestLandingFaqItem {
   readonly q: string;
   readonly a: string;
-  /** Offer sentence appended to the answer only until `endsAt` (ms). */
-  readonly timed?: { readonly text: string; readonly endsAt: number };
+}
+
+export interface TestLandingChip {
+  readonly strong?: string;
+  readonly text: string;
+}
+
+export interface TestLandingStep {
+  readonly title: string;
+  readonly body: string;
+}
+
+export type TestLandingFeatureIcon =
+  | "game"
+  | "feedback"
+  | "bangla"
+  | "rank"
+  | "certificate"
+  | "device";
+
+export interface TestLandingFeature {
+  readonly icon: TestLandingFeatureIcon;
+  readonly title: string;
+  readonly body: string;
 }
 
 export interface TestLandingCopy {
-  readonly testBanner: string;
-  readonly navPrimary: string;
-  readonly navDemo: string;
+  readonly navHow: string;
+  readonly navGraduates: string;
+  readonly navPricing: string;
   readonly navFaq: string;
+  readonly navLogin: string;
+  readonly navPrimary: string;
+  readonly navMenuOpen: string;
+  readonly navMenuClose: string;
   readonly eyebrow: string;
   readonly headlineLine1: string;
-  readonly headlineLine2: string;
   readonly accentWords: readonly string[];
+  readonly tagline: string;
   readonly subheadline: string;
-  readonly proofLine: string;
-  readonly priceWas: string;
-  readonly priceNow: string;
-  readonly priceSave: string;
-  readonly priceOff: string;
-  readonly priceMeta: string;
+  readonly chips: readonly TestLandingChip[];
   readonly ctaPrimary: string;
+  readonly ctaGhost: string;
+  readonly ctaBuy: string;
   readonly ctaTrust: string;
   readonly heroCompareAlt: string;
   readonly heroFoundationLabel: string;
@@ -58,28 +84,32 @@ export interface TestLandingCopy {
   readonly heroCompareWithTitle: string;
   readonly heroCompareWithSub: string;
   readonly stickyPrimary: string;
-  readonly stickySecondary: string;
+  readonly stickyBuySuffix: string;
+  readonly howEyebrow: string;
+  readonly howTitle: string;
+  readonly howSub: string;
+  readonly howSteps: readonly TestLandingStep[];
+  readonly levelPathLabel: string;
+  readonly levelPathStartTitle: string;
+  readonly levelPathStartSub: string;
+  readonly levelPathEndTitle: string;
+  readonly levelPathEndSub: string;
+  readonly levelPathNote: string;
   readonly compareEyebrow: string;
   readonly compareTitle: string;
+  readonly compareSub: string;
   readonly compareOld: string;
   readonly compareNew: string;
+  readonly compareLabel: string;
   readonly compareRows: readonly {
     readonly old: string;
     readonly neu: string;
   }[];
-  readonly storiesEyebrow: string;
-  readonly storiesTitle: string;
-  readonly storiesSub: string;
+  readonly features: readonly TestLandingFeature[];
   readonly playingNowEyebrow: string;
   readonly playingNowTitle: string;
   readonly playingNowSub: string;
-  readonly playingNowLive: string;
-  readonly playingNowHook: string;
-  readonly playingNowPrev: string;
-  readonly playingNowNext: string;
   readonly playingNowMissions: string;
-  readonly playingNowReadMore: string;
-  readonly playingNowReadLess: string;
   readonly graduatesEyebrow: string;
   readonly graduatesTitle: string;
   readonly graduatesSub: string;
@@ -95,52 +125,102 @@ export interface TestLandingCopy {
   readonly graduatesYourTurnBody: string;
   readonly graduatesPrev: string;
   readonly graduatesNext: string;
-  readonly offerEyebrow: string;
-  readonly offerTitle: string;
-  readonly offerRegular: string;
-  readonly offerNow: string;
-  readonly offerItems: readonly string[];
-  readonly offerProof: string;
-  readonly offerRisk: string;
-  readonly offerCta: string;
-  readonly footerCtaTitle: string;
+  readonly pricingEyebrow: string;
+  readonly pricingTitle: string;
+  readonly pricingSub: string;
+  readonly whoTitle: string;
+  readonly whoItems: readonly string[];
+  readonly whoNote: string;
+  readonly priceLabel: string;
+  readonly priceOnce: string;
+  readonly priceSub: string;
+  readonly priceItems: readonly string[];
+  readonly priceFine: string;
+  readonly pricePlayFirst: string;
+  readonly faqEyebrow: string;
   readonly faqTitle: string;
   readonly faq: readonly TestLandingFaqItem[];
+  readonly faqHelp: string;
+  readonly faqHelpLink: string;
+  readonly footerCtaTitle: string;
+  readonly footerProduct: string;
+  readonly footerSupport: string;
+  readonly footerFollow: string;
+  readonly footerPlans: string;
+  readonly footerAbout: string;
+  readonly footerLogin: string;
+  readonly footerTerms: string;
+  readonly footerPrivacy: string;
+  readonly footerRights: string;
+  readonly footerDomain: string;
 }
 
 export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
   bn: {
-    testBanner: "",
-    navPrimary: "নিজের লেভেল জানুন",
-    navDemo: "নিজের লেভেল জানুন",
-    navFaq: "প্রশ্ন ও উত্তর",
+    navHow: "কীভাবে কাজ করে",
+    navGraduates: "গ্র্যাজুয়েট",
+    navPricing: "মূল্য",
+    navFaq: "প্রশ্ন",
+    navLogin: "লগইন",
+    navPrimary: "একটু খেলে দেখুন",
+    navMenuOpen: "মেনু খুলুন",
+    navMenuClose: "মেনু বন্ধ করুন",
     eyebrow: "GAMLISH - The Game of English",
     headlineLine1: "IELTS-এর আগে গ্রামার ঠিক করুন",
-    headlineLine2: "গেইম খেলুন, ইংরেজি শিখুন!",
-    accentWords: ["গেইম", "ইংরেজি"],
-    subheadline: "লেভেল 1-10 সম্পূর্ণ ফ্রি। আগে ছোট টেস্ট, তারপর আপনার পথ।",
-    proofLine:
-      "শিক্ষার্থীরা ইতিমধ্যে এই গেইম খেলা শুরু করেছে। আপনিও এখনই শুরু করুন।",
-    priceWas: "ফ্রি",
-    priceNow: "পেইড",
-    priceSave: "লেভেল 1-10 ফ্রি",
-    priceOff: "FREE",
-    priceMeta: "21টি লেভেল · 1-10 ফ্রি · 11-21 পেইড",
+    accentWords: ["গ্রামার"],
+    tagline: "গেইম খেলুন, ইংরেজি শিখুন!",
+    subheadline:
+      "গেইম খেলুন, ইংরেজি শিখুন! মাত্র 45 দিনে ইংরেজির বেসিক শিখুন গেইম খেলার মতো সহজ করে।",
+    chips: [
+      { strong: "21", text: "টি সাজানো লেভেল" },
+      { strong: "45", text: " দিনের যাত্রা" },
+      { text: "সহজ বাংলায় ব্যাখ্যা" },
+    ],
     ctaPrimary: "নিজের লেভেল জানুন",
-    ctaTrust: "লগইন লাগবে না · ~5 মিনিট · পরে পথ সেভ করুন",
+    ctaGhost: "অ্যাকাউন্ট খুলে খেলুন",
+    ctaBuy: "এখনই কিনুন",
+    ctaTrust: "লেভেল টেস্টে লগইন লাগবে না · খেলতে অ্যাকাউন্ট লাগবে",
     heroCompareAlt:
-      "GAMLISH ছাড়া ইংরেজি দুর্বল ভিত্তির উপর দাঁড়ায়। GAMLISH-এর সাথে একই ইংরেজি শক্ত ভিত্তির উপর মজবুত হয়।",
-    heroFoundationLabel: "এখানে GAMLISH কাজ করে",
-    heroCompareWithoutTitle: "GAMLISH ছাড়া",
+      "Gamlish ছাড়া ইংরেজি দুর্বল ভিত্তির উপর দাঁড়ায়। Gamlish-এর সাথে একই ইংরেজি শক্ত ভিত্তির উপর মজবুত হয়।",
+    heroFoundationLabel: "এখানে Gamlish কাজ করে",
+    heroCompareWithoutTitle: "Gamlish ছাড়া",
     heroCompareWithoutSub: "দুর্বল ভিত্তি",
-    heroCompareWithTitle: "GAMLISH নিয়ে",
+    heroCompareWithTitle: "Gamlish নিয়ে",
     heroCompareWithSub: "শক্ত ভিত্তি",
     stickyPrimary: "নিজের লেভেল জানুন",
-    stickySecondary: "পরে খেলব",
-    compareEyebrow: "কেন GAMLISH",
-    compareTitle: "গতানুগতিক ইংরেজি শেখা vs GAMLISH",
+    stickyBuySuffix: "কিনুন",
+    howEyebrow: "কীভাবে কাজ করে",
+    howTitle: "প্রতিটি টপিক, তিনটি সহজ ধাপে",
+    howSub:
+      "Level-গুলো একদম সহজ থেকে কঠিনে ধাপে ধাপে সাজানো। আপনি কখনো হারিয়ে যাবেন না।",
+    howSteps: [
+      {
+        title: "লেসন পড়ুন",
+        body: "ছোট নোটে সহজ বাংলায় টপিকটা বুঝে নিন। Level 1 শুরু হয় Subject, Number, Person আর Word Order দিয়ে।",
+      },
+      {
+        title: "গেইমে প্র্যাকটিস করুন",
+        body: "লেসনের পর গেইম খেলে প্র্যাকটিস। ভুল হলে সাথে সাথে কারণ জানতে পারবেন।",
+      },
+      {
+        title: "টেস্ট দিয়ে পরের লেভেলে",
+        body: "টেস্ট দিয়ে পরের ধাপ আনলক করুন। শেষে পরীক্ষা আর সার্টিফিকেট।",
+      },
+    ],
+    levelPathLabel: "21টি লেভেলের রোডম্যাপ",
+    levelPathStartTitle: "Level 1",
+    levelPathStartSub: "Subject থেকে শুরু",
+    levelPathEndTitle: "Level 21",
+    levelPathEndSub: "Voice আর Narration পর্যন্ত",
+    levelPathNote:
+      "নতুন ভার্সনে এখন Level 1 খোলা আছে, বাকি Level তৈরি হলেই একে একে যোগ হচ্ছে।",
+    compareEyebrow: "কেন Gamlish",
+    compareTitle: "গতানুগতিক ইংরেজি শেখা vs Gamlish",
+    compareSub:
+      "IELTS বা স্পিকিং শুরু করার আগে নির্ভুল বাক্য তৈরির শক্ত গ্রামার ভিত্তি।",
     compareOld: "পুরনো নিয়ম",
-    compareNew: "GAMLISH",
+    compareNew: "Gamlish",
+    compareLabel: "পুরনো নিয়ম বনাম Gamlish",
     compareRows: [
       {
         old: "বোরিং বই আর লম্বা লেকচার",
@@ -148,38 +228,59 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
       },
       {
         old: "এলোমেলো কনটেন্ট, কোনো রোডম্যাপ নেই",
-        neu: "21টি সাজানো লেভেল, একটার পর একটা",
+        neu: "21টি সাজানো Level",
       },
       {
-        old: "শুরুর আগেই বড় খরচ",
-        neu: "লেভেল 1-10 সম্পূর্ণ ফ্রি, লেভেল 11-21 পেইড",
+        old: "হাজার হাজার টাকার কোচিং",
+        neu: `একবার পেমেন্ট, ${TEST_LANDING_OFFER_PRICE}`,
       },
       {
         old: "কোর্সের কোনো পরিষ্কার শেষ নেই",
-        neu: "লেভেল 1 থেকে 21 পর্যন্ত পরিষ্কার যাত্রা",
+        neu: "45 দিনের পরিষ্কার যাত্রা",
       },
       {
         old: "শুধু দেখা বা মুখস্থ করা",
         neu: "লিখা, সাথে সাথে শুধরে নেওয়া, পরীক্ষা আর সার্টিফিকেট",
       },
     ],
-    storiesEyebrow: "শিক্ষার্থীদের গল্প",
-    storiesTitle: "তারা শেষ করেছে। এবার আপনার পালা।",
-    storiesSub:
-      "নিচে আসল গ্র্যাজুয়েটদের কথা আছে। GAMLISH শেষ করে তারা কী শিখেছে, সেটা পড়ুন।",
+    features: [
+      {
+        icon: "game",
+        title: "গেইম খেলে শেখা",
+        body: "প্রতিটি লেসনের পর গেইমে প্র্যাকটিস, তাই শেখাটা বোরিং লাগে না।",
+      },
+      {
+        icon: "feedback",
+        title: "সাথে সাথে শুধরে নেওয়া",
+        body: "ভুল হলে তখনই কারণ দেখবেন, একই ভুল বারবার হবে না।",
+      },
+      {
+        icon: "bangla",
+        title: "সহজ বাংলায় ব্যাখ্যা",
+        body: "গ্রামারের নিয়মগুলো সহজ বাংলায়, একদম বেসিক থেকে।",
+      },
+      {
+        icon: "rank",
+        title: "XP, কয়েন ও লাইভ র‍্যাঙ্কিং",
+        body: "অগ্রগতি চোখে দেখা যায়, তাই প্রতিদিন খেলতে ইচ্ছা করে।",
+      },
+      {
+        icon: "certificate",
+        title: "পরীক্ষা ও সার্টিফিকেট",
+        body: "শেষে পরীক্ষা দিয়ে যাচাইযোগ্য সার্টিফিকেট।",
+      },
+      {
+        icon: "device",
+        title: "মোবাইল বা কম্পিউটারে",
+        body: "কোনো নির্দিষ্ট ক্লাসের সময় নেই। প্রতিদিন 45 থেকে 60 মিনিট দিলেই ভালোভাবে এগোবেন।",
+      },
+    ],
     playingNowEyebrow: "এখন খেলছে",
     playingNowTitle: "জার্নির ভিতর থেকে কয়েকটি কথা",
-    playingNowSub:
-      "Habib, Salman, Abbas আর Ambia উপরে গ্র্যাজুয়েট। এরা এখনো লেভেল খেলছে। সিলেক্টেড আসল ফিডব্যাক।",
-    playingNowLive: "লাইভ",
-    playingNowHook: "এরা এখন খেলছে। লেভেল 1-10 ফ্রি, আজই শুরু করুন।",
-    playingNowPrev: "আগের কথা",
-    playingNowNext: "পরের কথা",
+    playingNowSub: "যারা এখন লেভেল খেলছে, তাদের আসল ফিডব্যাক।",
     playingNowMissions: "লেভেল",
-    playingNowReadMore: "আরও পড়ুন",
-    playingNowReadLess: "কম দেখুন",
     graduatesEyebrow: "গ্র্যাজুয়েট",
-    graduatesTitle: "তারা GAMLISH শেষ করেছে",
+    graduatesTitle: "তারা Fundamental English শেষ করেছে",
     graduatesSub:
       "আসল শিক্ষার্থী। তাদের অভিনন্দন কার্ড, নাম, আর অন্য লার্নারদের জন্য ছোট বার্তা।",
     graduatesSeeMore: "পুরো গল্প",
@@ -187,90 +288,147 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     graduatesBefore: "আগে",
     graduatesJourney: "কীভাবে শিখেছেন",
     graduatesAfter: "এখন",
-    graduatesProgram: "GAMLISH",
+    graduatesProgram: "Fundamental English",
     graduatesCertificate: "সার্টিফিকেট যাচাই করুন",
     graduatesVerified: "যাচাইকৃত গ্র্যাজুয়েট",
     graduatesYourTurn: "এবার আপনার পালা",
     graduatesYourTurnBody:
-      "21টি লেভেল। মজবুত ইংরেজি ভিত্তি। একই গেইম। লেভেল 1-10 ফ্রি খেলে শুরু করুন।",
+      "21টি লেভেল। মজবুত ইংরেজি ভিত্তি। একই গেইম। 45 দিনে শেষ করতে পারেন।",
     graduatesPrev: "আগের গল্প",
     graduatesNext: "পরের গল্প",
-    offerEyebrow: "ফ্রি শুরু",
-    offerTitle: "GAMLISH - The Game of English",
-    offerRegular: "লেভেল 1-10 সম্পূর্ণ ফ্রি",
-    offerNow: "লেভেল 11-21 পেইড",
-    offerItems: [
-      "21টি লেভেল, একটার পর একটা",
-      "লেভেল 1-10 সম্পূর্ণ ফ্রি",
-      "লেভেল 11-21 পেইড, bKash-এ পেমেন্ট",
-      "গেইম, প্র্যাকটিস, সাথে সাথে শুধরে নেওয়া",
-      "বাংলা ও ইংরেজিতে শেখা",
+    pricingEyebrow: "মূল্য",
+    pricingTitle: "একবার পেমেন্ট, পুরো জার্নি",
+    pricingSub:
+      "মাসে মাসে টাকা কাটার সাবস্ক্রিপশন নয়। কোনো লুকানো চার্জ নেই।",
+    whoTitle: "Gamlish কাদের জন্য?",
+    whoItems: [
+      "যাদের ইংরেজি একদম দুর্বল, গ্রামার ভয় পান",
+      "যারা IELTS বা স্পিকিং শুরুর আগে শক্ত গ্রামার ভিত্তি চান",
+      "বাংলা মিডিয়ামের শিক্ষার্থী, যারা সহজ বাংলায় শিখতে চান",
+      "যারা নিজের সময়ে, মোবাইল থেকেই শিখতে চান",
     ],
-    offerProof:
-      "শিক্ষার্থীরা ইতিমধ্যে এই গেইম খেলা শুরু করেছে। আপনিও এখনই শুরু করুন।",
-    offerRisk:
-      "হিডেন চার্জ নেই। পেইড লেভেলের পেমেন্ট bKash-এ: 01612098484।",
-    offerCta: "নিজের লেভেল জানুন",
-    footerCtaTitle: "নিজের লেভেল জানুন",
+    whoNote:
+      "এটি সরাসরি কোনো Spoken English বা IELTS কোর্স নয়। এখানে কোনো লাইভ ক্লাস বা স্পিকিং প্র্যাকটিস নেই।",
+    priceLabel: "GAMLISH · ফুল অ্যাক্সেস",
+    priceOnce: "একবার",
+    priceSub: "অ্যাক্টিভ হওয়ার পর 45 দিনের ফুল অ্যাক্সেস",
+    priceItems: [
+      "সব 21টি লেভেল",
+      "গেইম, প্র্যাকটিস, সাথে সাথে শুধরে নেওয়া",
+      "পরীক্ষা + সার্টিফিকেট",
+      "XP, কয়েন ও লাইভ র‍্যাঙ্কিং",
+      "পেমেন্ট bKash বা ব্যাংক ট্রান্সফারে (NPSB)",
+    ],
+    priceFine: "45 দিনের অ্যাক্সেস, আজীবন নয়।",
+    pricePlayFirst: "আগে একটু খেলে দেখুন",
+    faqEyebrow: "প্রশ্ন ও উত্তর",
     faqTitle: "প্রায়শই জিজ্ঞাসিত প্রশ্ন",
     faq: [
       {
-        q: "GAMLISH করে আমার আসলে কী লাভ হবে? আমি ঠিক কী শিখব এখানে?",
-        a: "এখানে আপনি ইংরেজি গ্রামারের মূল ভিত্তি শিখবেন, যা সঠিক ইংরেজি লেখা এবং কথা বলার জন্য দরকার। Subject থেকে শুরু করে Voice আর Narration পর্যন্ত দরকারি সব গ্রামার টপিক 21টি লেভেলে সহজ থেকে কঠিন করে সাজানো। লেভেল 1-10 সম্পূর্ণ ফ্রি, লেভেল 11-21 পেইড। বাংলা ও ইংরেজিতে গেইম খেলে শেখা যায়।",
+        q: "Gamlish করে আমার আসলে কী লাভ হবে? আমি ঠিক কী শিখব এখানে?",
+        a: "এখানে আপনি Fundamental English শিখবেন, যা সঠিক ইংরেজি লেখার মূল ভিত্তি। Subject থেকে শুরু করে Voice আর Narration পর্যন্ত দরকারি সব গ্রামার টপিক 21টি Level-এ সহজ থেকে কঠিন করে সাজানো হচ্ছে। নতুন ভার্সনে এখন Level 1 খোলা আছে, বাকি Level তৈরি হলেই একে একে যোগ হচ্ছে।",
       },
       {
         q: "আমার ইংরেজি একদম দুর্বল, গ্রামার ভয় পাই। আমি কি পারব?",
-        a: "অবশ্যই পারবেন। গেইমটি একদম বেসিক থেকেই শুরু হয়েছে, তাই ভয় পাওয়ার কিছু নেই। শুরুর লেভেলগুলোতে Subject, Number, Person এবং Word Order-এর মতো সহজ বিষয়গুলো সহজ বাংলায় বোঝানো হয়। প্রতিটি লেসনের পর গেইম খেলে প্র্যাকটিস করবেন এবং ভুল হলে সাথে সাথে কারণ জানতে পারবেন।",
+        a: "অবশ্যই পারবেন। গেইমটি একদম বেসিক থেকেই শুরু হয়েছে, তাই ভয় পাওয়ার কিছু নেই। Level 1-এ Subject, Number, Person এবং Word Order-এর মতো সহজ বিষয়গুলো সহজ বাংলায় বোঝানো হয়। প্রতিটি লেসনের পর গেইম খেলে প্র্যাকটিস করবেন এবং ভুল হলে সাথে সাথে কারণ জানতে পারবেন।",
       },
       {
-        q: "ইউটিউবে ফ্রি ভিডিও বা ChatGPT তো আছেই, তাহলে GAMLISH কেন আলাদা?",
-        a: "ইউটিউবে হাজারো ভিডিও বা ChatGPT-তে সব উত্তর থাকলেও, কোথা থেকে শেখা শুরু করবেন তা বোঝা কঠিন। GAMLISH-এ আপনি হারিয়ে যাবেন না। এখানে লেভেলগুলো একদম সহজ থেকে কঠিনে ধাপে ধাপে সাজানো। প্রতিটি টপিকে আপনি লেসন পড়বেন, গেইমে প্র্যাকটিস করবেন এবং টেস্ট দিয়ে পরের ধাপে যাবেন।",
+        q: "ইউটিউব ভিডিও বা ChatGPT তো আছেই, তাহলে Gamlish কেন আলাদা?",
+        a: "ইউটিউবে হাজারো ভিডিও বা ChatGPT-তে সব উত্তর থাকলেও, কোথা থেকে শেখা শুরু করবেন তা বোঝা কঠিন। Gamlish-এ আপনি হারিয়ে যাবেন না। এখানে Level-গুলো একদম সহজ থেকে কঠিনে ধাপে ধাপে সাজানো। প্রতিটি টপিকে আপনি লেসন পড়বেন, গেইমে প্র্যাকটিস করবেন এবং টেস্ট দিয়ে পরের ধাপে যাবেন।",
       },
       {
         q: "এটা কি Spoken English বা IELTS কোর্স?",
-        a: "না, এটি সরাসরি কোনো Spoken English বা IELTS কোর্স নয়। এখানে কোনো লাইভ ক্লাস বা স্পিকিং প্র্যাকটিস নেই। তবে স্পিকিং বা IELTS শুরু করার আগে নির্ভুল বাক্য তৈরির যে শক্ত গ্রামার ভিত্তি আপনার দরকার, GAMLISH ঠিক সেটাই তৈরি করে দেবে।",
+        a: "না, এটি সরাসরি কোনো Spoken English বা IELTS কোর্স নয়। এখানে কোনো লাইভ ক্লাস বা স্পিকিং প্র্যাকটিস নেই। তবে স্পিকিং বা IELTS শুরু করার আগে নির্ভুল বাক্য তৈরির যে শক্ত গ্রামার ভিত্তি আপনার দরকার, Gamlish ঠিক সেটাই তৈরি করে দেবে।",
       },
       {
-        q: "প্রতিদিন কত সময় দিতে হবে?",
-        a: "কোনো নির্দিষ্ট ক্লাসের সময় নেই। মোবাইল বা কম্পিউটার থেকে নিজের সুবিধামতো শিখবেন। প্রতিদিন অল্প সময় দিয়ে একটি করে লেভেল খেললেও ভালোভাবে এগোতে পারবেন।",
+        q: "প্রতিদিন কত সময় দিতে হবে? অ্যাক্সেস কতদিনের?",
+        a: "কোনো নির্দিষ্ট ক্লাসের সময় নেই। মোবাইল বা কম্পিউটার থেকে নিজের সুবিধামতো শিখবেন, প্রতিদিন 45 থেকে 60 মিনিট দিলে ভালোভাবে এগোবেন। সাধারণ অ্যাক্সেস 45 দিনের।",
       },
       {
-        q: "টাকা দেওয়ার আগে ফ্রিতে দেখা যাবে? কোন লেভেল ফ্রি, কোনটা পেইড?",
-        a: "হ্যাঁ। লেভেল 1 থেকে 10 সম্পূর্ণ ফ্রি। এগুলো খেলতে কোনো টাকা লাগবে না। লেভেল 11 থেকে 21 পেইড। পেইড লেভেলের পেমেন্ট bKash-এ করতে হয়: 01612098484।",
+        q: "টাকা দেওয়ার আগে দেখে নেওয়া যাবে? খরচ কত?",
+        a: `হ্যাঁ। সাইন-আপ ছাড়াই একটি ছোট Subject নোট, 1-2টি প্রশ্ন আর একটি গেইম খেলে দেখতে পারবেন। পুরো গেইমের দাম ${TEST_LANDING_OFFER_PRICE}, bKash বা ব্যাংক ট্রান্সফারে (NPSB) দিতে পারবেন।`,
       },
     ],
+    faqHelp: "আরও প্রশ্ন আছে?",
+    faqHelpLink: "WhatsApp-এ লিখুন: 01612098484",
+    footerCtaTitle:
+      "খেলার ছলেই ইংরেজি শিখি! IELTS-এর আগে ইংরেজির শক্ত ভিত্তি, সহজ বাংলায়।",
+    footerProduct: "প্রোডাক্ট",
+    footerSupport: "সহায়তা",
+    footerFollow: "Gamlish-কে ফলো করুন",
+    footerPlans: "প্ল্যান ও মূল্য",
+    footerAbout: "আমাদের সম্পর্কে",
+    footerLogin: "লগইন",
+    footerTerms: "শর্তাবলি",
+    footerPrivacy: "গোপনীয়তা",
+    footerRights: "সকল অধিকার সংরক্ষিত।",
+    footerDomain: "GAMLISH - The Game of English · www.gamlish.com",
   },
   en: {
-    testBanner: "",
-    navPrimary: "Find your level",
-    navDemo: "Find your level",
+    navHow: "How it works",
+    navGraduates: "Graduates",
+    navPricing: "Pricing",
     navFaq: "FAQ",
+    navLogin: "Log in",
+    navPrimary: "Play a little",
+    navMenuOpen: "Open menu",
+    navMenuClose: "Close menu",
     eyebrow: "GAMLISH - The Game of English",
-    headlineLine1: "Fix grammar before IELTS",
-    headlineLine2: "Play games, learn English!",
-    accentWords: ["Play games", "English"],
-    subheadline: "Levels 1-10 free. Short test first, then your path.",
-    proofLine: "Students have already started playing this game. Start now.",
-    priceWas: "Free",
-    priceNow: "Paid",
-    priceSave: "Levels 1-10 free",
-    priceOff: "FREE",
-    priceMeta: "21 levels · 1-10 free · 11-21 paid",
+    headlineLine1: "Fix your grammar before IELTS",
+    accentWords: ["grammar"],
+    tagline: "Play games, learn English!",
+    subheadline:
+      "Play games, learn English! Learn basic English in just 45 days, made as easy as playing a game.",
+    chips: [
+      { strong: "21", text: " organized levels" },
+      { strong: "45", text: "-day journey" },
+      { text: "Explained in simple Bangla" },
+    ],
     ctaPrimary: "Find your level",
-    ctaTrust: "No login needed · ~5 minutes · save your path after",
+    ctaGhost: "Create account to play",
+    ctaBuy: "Buy now",
+    ctaTrust: "Placement needs no login · playing needs an account",
     heroCompareAlt:
-      "Your English without GAMLISH stands on a weak foundation. With GAMLISH, the same English stands on a strong foundation.",
-    heroFoundationLabel: "GAMLISH works here",
-    heroCompareWithoutTitle: "Without GAMLISH",
+      "Your English without Gamlish stands on a weak foundation. With Gamlish, the same English stands on a strong foundation.",
+    heroFoundationLabel: "Gamlish works here",
+    heroCompareWithoutTitle: "Without Gamlish",
     heroCompareWithoutSub: "Weak foundation",
-    heroCompareWithTitle: "With GAMLISH",
+    heroCompareWithTitle: "With Gamlish",
     heroCompareWithSub: "Strong foundation",
     stickyPrimary: "Find your level",
-    stickySecondary: "Maybe later",
-    compareEyebrow: "Why GAMLISH",
-    compareTitle: "Traditional English learning vs GAMLISH",
+    stickyBuySuffix: "Buy",
+    howEyebrow: "How it works",
+    howTitle: "Every topic, in three simple steps",
+    howSub:
+      "Levels are arranged step by step from easy to hard. You will never feel lost.",
+    howSteps: [
+      {
+        title: "Read the lesson",
+        body: "Understand the topic in a short note, in simple Bangla. Level 1 starts with Subject, Number, Person and Word Order.",
+      },
+      {
+        title: "Practise in the game",
+        body: "After the lesson, practise by playing a game. If you make a mistake, you instantly see why.",
+      },
+      {
+        title: "Take the test, move to the next level",
+        body: "Pass the test to unlock the next step. At the end, an exam and a certificate.",
+      },
+    ],
+    levelPathLabel: "Roadmap of 21 levels",
+    levelPathStartTitle: "Level 1",
+    levelPathStartSub: "Starts with Subject",
+    levelPathEndTitle: "Level 21",
+    levelPathEndSub: "Up to Voice and Narration",
+    levelPathNote:
+      "In the new version, Level 1 is open now. The remaining levels are added one by one as they are built.",
+    compareEyebrow: "Why Gamlish",
+    compareTitle: "Traditional English learning vs Gamlish",
+    compareSub:
+      "A strong grammar foundation for building correct sentences before you start IELTS or speaking.",
     compareOld: "Old way",
-    compareNew: "GAMLISH",
+    compareNew: "Gamlish",
+    compareLabel: "Old way versus Gamlish",
     compareRows: [
       {
         old: "Boring books and long lectures",
@@ -278,38 +436,59 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
       },
       {
         old: "Random content with no roadmap",
-        neu: "21 organized levels, one after another",
+        neu: "21 organized levels",
       },
       {
-        old: "Big costs before you even start",
-        neu: "Levels 1-10 completely free, levels 11-21 paid",
+        old: "Coaching that costs thousands",
+        neu: `One payment, ${TEST_LANDING_OFFER_PRICE}`,
       },
       {
         old: "No clear ending",
-        neu: "A clear journey from level 1 to level 21",
+        neu: "A clear 45-day journey",
       },
       {
         old: "Watching or memorizing only",
         neu: "Write, get instant correction, take exams, earn a certificate",
       },
     ],
-    storiesEyebrow: "Learner stories",
-    storiesTitle: "They finished. Your turn is next.",
-    storiesSub:
-      "These are real graduates. Read what they learned from GAMLISH.",
+    features: [
+      {
+        icon: "game",
+        title: "Learn by playing",
+        body: "After every lesson you practise in a game, so learning never feels boring.",
+      },
+      {
+        icon: "feedback",
+        title: "Instant correction",
+        body: "When you slip, you see the reason right away, so the same mistake does not repeat.",
+      },
+      {
+        icon: "bangla",
+        title: "Simple Bangla explanations",
+        body: "Grammar rules in simple Bangla, starting from the very basics.",
+      },
+      {
+        icon: "rank",
+        title: "XP, coins and live ranking",
+        body: "Progress is visible, so you want to play every day.",
+      },
+      {
+        icon: "certificate",
+        title: "Exam and certificate",
+        body: "Finish with an exam and a verifiable certificate.",
+      },
+      {
+        icon: "device",
+        title: "On mobile or computer",
+        body: "No fixed class time. 45 to 60 minutes a day is enough to move ahead well.",
+      },
+    ],
     playingNowEyebrow: "Playing now",
     playingNowTitle: "A few voices from inside the journey",
-    playingNowSub:
-      "Habib, Salman, Abbas and Ambia are the graduates above. These learners are still in the levels. Selected real feedback.",
-    playingNowLive: "Live",
-    playingNowHook: "They are playing now. Levels 1-10 are free, start today.",
-    playingNowPrev: "Previous voice",
-    playingNowNext: "Next voice",
+    playingNowSub: "Real feedback from learners who are playing the levels now.",
     playingNowMissions: "levels",
-    playingNowReadMore: "Read more",
-    playingNowReadLess: "Show less",
     graduatesEyebrow: "Graduates",
-    graduatesTitle: "They finished GAMLISH",
+    graduatesTitle: "They finished Fundamental English",
     graduatesSub:
       "Real learners. Their graduation cards, full names, and a short message to the next student.",
     graduatesSeeMore: "Read the story",
@@ -317,55 +496,80 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     graduatesBefore: "Before",
     graduatesJourney: "How they learned",
     graduatesAfter: "Now",
-    graduatesProgram: "GAMLISH",
+    graduatesProgram: "Fundamental English",
     graduatesCertificate: "Verify certificate",
     graduatesVerified: "Verified graduate",
     graduatesYourTurn: "Now it is your turn",
     graduatesYourTurnBody:
-      "21 levels. A strong English foundation. The same game. Start by playing levels 1-10 free.",
+      "21 levels. A strong English foundation. The same game. You can finish in 45 days.",
     graduatesPrev: "Previous story",
     graduatesNext: "Next story",
-    offerEyebrow: "Free to start",
-    offerTitle: "GAMLISH - The Game of English",
-    offerRegular: "Levels 1-10 completely free",
-    offerNow: "Levels 11-21 paid",
-    offerItems: [
-      "21 levels, one after another",
-      "Levels 1-10 completely free",
-      "Levels 11-21 paid, pay with bKash",
-      "Games, practice, instant correction",
-      "Learn in Bangla and English",
+    pricingEyebrow: "Pricing",
+    pricingTitle: "One payment, the whole journey",
+    pricingSub:
+      "Not a monthly subscription that keeps charging you. No hidden charges.",
+    whoTitle: "Who is Gamlish for?",
+    whoItems: [
+      "Learners whose English is very weak and who are scared of grammar",
+      "Learners who want a strong grammar base before IELTS or speaking",
+      "Bangla medium students who want to learn in simple Bangla",
+      "Learners who want to study on their own time, from a phone",
     ],
-    offerProof: "Students have already started playing this game. Start now.",
-    offerRisk: "No hidden fee. Pay for paid levels with bKash: 01612098484.",
-    offerCta: "Find your level",
-    footerCtaTitle: "Find your level",
+    whoNote:
+      "This is not a direct Spoken English or IELTS course. There are no live classes or speaking practice here.",
+    priceLabel: "GAMLISH · Full access",
+    priceOnce: "one time",
+    priceSub: "45 days of full access after activation",
+    priceItems: [
+      "All 21 levels",
+      "Games, practice, instant correction",
+      "Exam + certificate",
+      "XP, coins and live ranking",
+      "Pay by bKash or bank transfer (NPSB)",
+    ],
+    priceFine: "45 days of access, not lifetime.",
+    pricePlayFirst: "Play a little first",
+    faqEyebrow: "Questions and answers",
     faqTitle: "Frequently asked questions",
     faq: [
       {
-        q: "What will I actually gain from GAMLISH? What exactly will I learn?",
-        a: "You learn the grammar foundation for writing and speaking English correctly. All the important grammar topics, from Subject to Voice and Narration, are arranged from easy to hard across 21 levels. Levels 1-10 are completely free and levels 11-21 are paid. You learn by playing games, in Bangla and English.",
+        q: "What will I actually gain from Gamlish? What exactly will I learn?",
+        a: "You learn Fundamental English, the core foundation of writing correct English. All the important grammar topics, from Subject to Voice and Narration, are being arranged from easy to hard across 21 levels. In the new version, Level 1 is open now. The remaining levels are added one by one as they are built.",
       },
       {
         q: "My English is very weak and grammar scares me. Can I do this?",
-        a: "Absolutely. The game starts from the absolute basics, so there is nothing to fear. In the early levels, we explain simple topics like Subject, Number, Person, and Word Order in easy Bangla. After each lesson, you practise by playing a game and instantly see the reason for any mistake.",
+        a: "Absolutely. The game starts from the absolute basics, so there is nothing to fear. In Level 1, simple topics like Subject, Number, Person and Word Order are explained in easy Bangla. After each lesson, you practise by playing a game and instantly see the reason for any mistake.",
       },
       {
-        q: "There are free YouTube videos and ChatGPT, so why is GAMLISH different?",
-        a: "YouTube has lots of videos and ChatGPT can give answers, but finding a proper step-by-step learning path is hard. On GAMLISH, you will never feel lost. The levels are arranged step by step from easy to hard. You read a lesson, practise in a game, and take a test to unlock the next step.",
+        q: "There are YouTube videos and ChatGPT, so why is Gamlish different?",
+        a: "YouTube has thousands of videos and ChatGPT can answer anything, but it is hard to know where to start. On Gamlish, you will not get lost. The levels are arranged step by step from easy to hard. In every topic you read a lesson, practise in a game, and take a test to move to the next step.",
       },
       {
-        q: "Is this a spoken English or IELTS course?",
-        a: "No, this is not a direct spoken English or IELTS course. There are no live classes or speaking practice sessions. But GAMLISH builds the strong grammar foundation you need to make correct sentences before you start speaking practice or IELTS preparation.",
+        q: "Is this a Spoken English or IELTS course?",
+        a: "No, this is not a direct Spoken English or IELTS course. There are no live classes or speaking practice here. But before you start speaking or IELTS, Gamlish builds exactly the strong grammar foundation you need to make correct sentences.",
       },
       {
-        q: "How much time do I need each day?",
-        a: "There is no fixed class time. Learn on your phone or computer whenever it suits you. Playing one level a day, even for a short time, keeps you moving well.",
+        q: "How much time do I need each day? How long is the access?",
+        a: "There is no fixed class time. Learn on your phone or computer whenever it suits you. Giving 45 to 60 minutes a day keeps you moving well. Standard access is 45 days.",
       },
       {
-        q: "Can I try it free before paying? Which levels are free and which are paid?",
-        a: "Yes. Levels 1 to 10 are completely free, with no payment needed. Levels 11 to 21 are paid. Payment for the paid levels is made by bKash: 01612098484.",
+        q: "Can I look before I pay? What does it cost?",
+        a: `Yes. Without signing up, you can read one short Subject note, answer 1-2 questions and play one game. The full game costs ${TEST_LANDING_OFFER_PRICE}, payable by bKash or bank transfer (NPSB).`,
       },
     ],
+    faqHelp: "Have more questions?",
+    faqHelpLink: "Message us on WhatsApp: 01612098484",
+    footerCtaTitle:
+      "Learn English the playful way! A strong English foundation before IELTS, in simple Bangla.",
+    footerProduct: "Product",
+    footerSupport: "Support",
+    footerFollow: "Follow Gamlish",
+    footerPlans: "Plans and pricing",
+    footerAbout: "About us",
+    footerLogin: "Log in",
+    footerTerms: "Terms",
+    footerPrivacy: "Privacy",
+    footerRights: "All rights reserved.",
+    footerDomain: "GAMLISH - The Game of English · www.gamlish.com",
   },
 };

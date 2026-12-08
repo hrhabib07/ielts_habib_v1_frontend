@@ -16,8 +16,11 @@ export const PRIMARY_STUDENT_HREF = ENABLE_READING ? "/profile/reading" : "/play
 
 export const PRIMARY_STUDENT_LABEL = ENABLE_READING ? "Reading" : "খেলা";
 
-/** The free guest playground (Subject games). Signed-in learners are sent on to Mission 1 from there. */
-export const FREE_PLAY_HREF = "/play";
+/** Play requires an account. Guests register first, then land in the player. */
+export const FREE_PLAY_HREF = "/register?next=/player";
+
+/** Public placement screener (no login required). */
+export const PLACEMENT_HREF = "/placement";
 
 export const ENGLISH_COURSE_SLUG = "english-foundations";
 

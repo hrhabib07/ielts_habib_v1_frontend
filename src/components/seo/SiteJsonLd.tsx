@@ -99,7 +99,7 @@ export function SiteJsonLd() {
           name: "Levels 1-10 free",
           price: "0",
           priceCurrency: "BDT",
-          url: `${origin}/play`,
+          url: `${origin}/placement`,
           availability: "https://schema.org/InStock",
         },
         {

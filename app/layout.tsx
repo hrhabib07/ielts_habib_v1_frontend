@@ -19,6 +19,7 @@ import {
   MetaPixelBody,
   MetaPixelHead,
 } from "@/src/components/analytics/MetaPixel";
+import { LANDING_FONT_VARIABLES } from "@/src/components/home/test-landing/landing-fonts";
 
 const siteOrigin = getAppOrigin();
 
@@ -93,7 +94,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bn" suppressHydrationWarning>
+    <html lang="bn" className={LANDING_FONT_VARIABLES} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

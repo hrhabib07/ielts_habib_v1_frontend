@@ -3,19 +3,13 @@
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
 import { GuestLandingLocaleProvider } from "@/src/components/home/guest/GuestLandingLocale";
-import { BanglaAnswerLinks } from "@/src/components/home/test-landing/BanglaAnswerLinks";
+import { LANDING_FONT_VARIABLES } from "@/src/components/home/test-landing/landing-fonts";
 import { TestLandingHero } from "@/src/components/home/test-landing/TestLandingHero";
+import { TestLandingHowItWorks } from "@/src/components/home/test-landing/TestLandingHowItWorks";
+import { TestLandingPricing } from "@/src/components/home/test-landing/TestLandingPricing";
 import { TestLandingStickyCta } from "@/src/components/home/test-landing/TestLandingStickyCta";
-import { TestLandingCtas } from "@/src/components/home/test-landing/TestLandingCtas";
+import { TestLandingWhy } from "@/src/components/home/test-landing/TestLandingWhy";
 import { useTestLandingCopy } from "@/src/components/home/test-landing/useTestLandingCopy";
-
-const GuestLandingAmbient = dynamic(
-  () =>
-    import("@/src/components/home/guest/GuestLandingAmbient").then(
-      (m) => m.GuestLandingAmbient,
-    ),
-  { ssr: false },
-);
 
 const TestLandingGraduates = dynamic(() =>
   import("@/src/components/home/test-landing/TestLandingGraduates").then(
@@ -23,9 +17,9 @@ const TestLandingGraduates = dynamic(() =>
   ),
 );
 
-const TestLandingPlayingNow = dynamic(() =>
-  import("@/src/components/home/test-landing/TestLandingPlayingNow").then(
-    (m) => m.TestLandingPlayingNow,
+const TestLandingLearnerFeedback = dynamic(() =>
+  import("@/src/components/home/test-landing/TestLandingLearnerFeedback").then(
+    (m) => m.TestLandingLearnerFeedback,
   ),
 );
 
@@ -35,41 +29,38 @@ const TestLandingFaq = dynamic(() =>
   ),
 );
 
-const GuestLandingFooter = dynamic(
-  () =>
-    import("@/src/components/home/guest/GuestLandingFooter").then(
-      (m) => m.GuestLandingFooter,
-    ),
+const TestLandingFinalCta = dynamic(() =>
+  import("@/src/components/home/test-landing/TestLandingFinalCta").then(
+    (m) => m.TestLandingFinalCta,
+  ),
+);
+
+const TestLandingFooter = dynamic(() =>
+  import("@/src/components/home/test-landing/TestLandingFooter").then(
+    (m) => m.TestLandingFooter,
+  ),
 );
 
 function TestLandingSurface() {
-  const { copy, locale } = useTestLandingCopy();
+  const { locale } = useTestLandingCopy();
 
   return (
     <div
       className={cn(
-        "guest-landing-surface relative isolate overflow-x-hidden bg-background pb-24 text-foreground sm:pb-0",
-        locale === "bn" && "font-bengali",
+        LANDING_FONT_VARIABLES,
+        "landing-v2 relative isolate overflow-x-clip bg-white",
       )}
       lang={locale === "bn" ? "bn" : "en"}
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-        <GuestLandingAmbient />
-      </div>
-      <div className="relative">
-        <TestLandingHero />
-        <TestLandingGraduates />
-        <TestLandingPlayingNow />
-        <TestLandingFaq />
-        <GuestLandingFooter
-          closing={{
-            title: copy.footerCtaTitle,
-            action: <TestLandingCtas copy={copy} size="block" source="footer" />,
-          }}
-        >
-          <BanglaAnswerLinks />
-        </GuestLandingFooter>
-      </div>
+      <TestLandingHero />
+      <TestLandingHowItWorks />
+      <TestLandingWhy />
+      <TestLandingGraduates />
+      <TestLandingLearnerFeedback />
+      <TestLandingPricing />
+      <TestLandingFaq />
+      <TestLandingFinalCta />
+      <TestLandingFooter />
       <TestLandingStickyCta />
     </div>
   );

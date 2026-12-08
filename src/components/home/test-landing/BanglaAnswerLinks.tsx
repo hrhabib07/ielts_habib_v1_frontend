@@ -10,12 +10,12 @@ export function BanglaAnswerLinks() {
   return (
     <nav
       lang="bn"
-      className="mt-8 font-bengali"
+      className="mt-8"
       aria-labelledby="bangla-answer-links-title"
     >
       <h2
         id="bangla-answer-links-title"
-        className="text-sm font-bold text-foreground"
+        className="text-base font-bold text-white"
       >
         বাংলায় সংক্ষিপ্ত উত্তর
       </h2>
@@ -25,7 +25,7 @@ export function BanglaAnswerLinks() {
             <Link
               href={`/${page.slug}`}
               title={page.description}
-              className="inline-flex rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-sm text-foreground/80 transition-colors hover:border-sky-500/40 hover:text-foreground"
+              className="inline-flex rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-[#C9D6EA] transition-colors hover:border-lv2-cyan/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lv2-cyan"
             >
               {page.h1}
             </Link>

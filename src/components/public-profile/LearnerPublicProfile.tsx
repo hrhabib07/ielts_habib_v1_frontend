@@ -349,7 +349,7 @@ export function LearnerPublicProfile({ initialProfile, handle }: { initialProfil
             <p className={cn(face, "text-lg font-black text-slate-900")}>{pick(PUBLIC_UI.playCta, lang)}</p>
             <p className={cn(face, "mt-1 text-sm font-semibold text-slate-500")}>{pick(PUBLIC_UI.playCtaSub, lang)}</p>
             <Link
-              href="/play"
+              href="/register?next=/player"
               className={cn(
                 face,
                 "group mt-4 flex h-12 items-center justify-center gap-2 rounded-2xl border-b-4 border-primary bg-accent text-base font-extrabold text-white transition-all hover:bg-accent/90 active:translate-y-0.5 active:border-b-2",

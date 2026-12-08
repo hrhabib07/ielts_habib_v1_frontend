@@ -320,7 +320,7 @@ export function PricingContent({
                     {bn ? "এখনই কিনুন" : "Buy now"}
                   </button>
                   <Link
-                    href="/play"
+                    href="/register?next=/player"
                     className="group inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-6 text-base font-bold text-slate-800 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
                   >
                     <PlayALittleCtaContent
@@ -436,7 +436,7 @@ export function PricingContent({
             <DoubleDurationUrgency variant="sticky" showBuy={false} />
             <div className="flex gap-2">
               <Link
-                href="/play"
+                href="/register?next=/player"
                 className="group inline-flex h-12 flex-1 items-center justify-center rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
               >
                 <PlayALittleCtaContent

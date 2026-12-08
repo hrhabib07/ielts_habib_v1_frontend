@@ -153,7 +153,7 @@ export default function GrammarBeforeIeltsPage() {
 
       <div className="mt-10 flex flex-wrap gap-3">
         <Link
-          href="/play"
+          href="/register?next=/player"
           className="inline-flex rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white"
         >
           Play the free levels on Gamlish

@@ -58,14 +58,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Retired test/demo funnels → live guest play / checkout.
-      { source: "/demo", destination: "/play", permanent: false },
-      { source: "/demo/:path*", destination: "/play", permanent: false },
+      { source: "/demo", destination: "/register?next=/player", permanent: false },
+      { source: "/demo/:path*", destination: "/register?next=/player", permanent: false },
       { source: "/pricing/demo", destination: "/pricing", permanent: false },
       { source: "/pricing/demo/:path*", destination: "/pricing", permanent: false },
       { source: "/checkout/demo", destination: "/checkout", permanent: false },
       { source: "/checkout/demo/:path*", destination: "/checkout", permanent: false },
-      { source: "/player/mission-zero", destination: "/play", permanent: false },
-      { source: "/player/mission-zero-test", destination: "/play", permanent: false },
+      { source: "/player/mission-zero", destination: "/register?next=/player", permanent: false },
+      { source: "/player/mission-zero-test", destination: "/register?next=/player", permanent: false },
       {
         source: "/dashboard/admin/demo-feedback",
         destination: "/dashboard/admin/conversion-funnel",

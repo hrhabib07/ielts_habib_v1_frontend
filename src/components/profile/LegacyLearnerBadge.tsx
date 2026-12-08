@@ -66,7 +66,7 @@ function LegacySheet({ view, onClose }: { view: LegacyBadgeView; onClose: () => 
         : view.viewer === "member" && offerOpen
           ? { label: LEGACY_UI.getToo, href: UNLOCK_HREF }
           : view.viewer === "visitor"
-            ? { label: LEGACY_UI.startFree, href: "/play" }
+            ? { label: LEGACY_UI.startFree, href: "/register?next=/player" }
             : null;
 
   return (

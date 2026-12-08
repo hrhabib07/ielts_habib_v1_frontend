@@ -62,7 +62,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       },
       {
         heading: "What GAMLISH is (and is not)",
-        body: "<p>GAMLISH builds the sentence skills you need before spoken fluency or exam prep feels fair. It is not a direct IELTS Reading course and not a speaking-only class. When you are ready for IELTS later, a strong grammar foundation makes that work easier. <a href=\"/play\">Play the free levels</a> to see how it works.</p>",
+        body: "<p>GAMLISH builds the sentence skills you need before spoken fluency or exam prep feels fair. It is not a direct IELTS Reading course and not a speaking-only class. When you are ready for IELTS later, a strong grammar foundation makes that work easier. <a href=\"/register?next=/player\">Play the free levels</a> to see how it works.</p>",
       },
     ],
     faq: [
@@ -79,7 +79,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       {
         question: "Which levels are free?",
         answer:
-          "<p>Levels 1-10 are completely free. Levels 11-21 are paid. <a href=\"/play\">Start with the free levels</a>.</p>",
+          "<p>Levels 1-10 are completely free. Levels 11-21 are paid. <a href=\"/register?next=/player\">Start with the free levels</a>.</p>",
       },
       {
         question: "Does GAMLISH teach IELTS Reading right now?",
@@ -129,7 +129,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       {
         question: "Where do I start?",
         answer:
-          "<p><a href=\"/play\">Play the free levels</a> first. Levels 1-10 are free. Review <a href=\"/about\">About</a> for the method and <a href=\"/pricing\">Pricing</a> for levels 11-21.</p>",
+          "<p><a href=\"/register?next=/player\">Play the free levels</a> first. Levels 1-10 are free. Review <a href=\"/about\">About</a> for the method and <a href=\"/pricing\">Pricing</a> for levels 11-21.</p>",
       },
     ],
     lastModified: "2026-12-08",
@@ -156,7 +156,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       },
       {
         heading: "Grammar first, advanced goals later",
-        body: "<p>Confident emails, workplace writing, spoken fluency, and exam prep all depend on accurate sentences. GAMLISH focuses on that grammar foundation now so later goals rest on something solid. <a href=\"/play\">Play the free levels</a> to start.</p>",
+        body: "<p>Confident emails, workplace writing, spoken fluency, and exam prep all depend on accurate sentences. GAMLISH focuses on that grammar foundation now so later goals rest on something solid. <a href=\"/register?next=/player\">Play the free levels</a> to start.</p>",
       },
     ],
     faq: [
@@ -201,7 +201,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       },
       {
         heading: "A path you can follow every day",
-        body: "<p>Open the roadmap, pick the next level, complete stages, and move on. That reduces decision fatigue and replaces \"what should I study today?\" with a clear next action. <a href=\"/play\">Play the free levels</a> to begin.</p>",
+        body: "<p>Open the roadmap, pick the next level, complete stages, and move on. That reduces decision fatigue and replaces \"what should I study today?\" with a clear next action. <a href=\"/register?next=/player\">Play the free levels</a> to begin.</p>",
       },
     ],
     faq: [
@@ -237,7 +237,7 @@ const PROGRAM_SEO_PAGES_CONST = [
     ],
     h1: "AI English Speaking Practice for Bangladesh Learners (Coming Soon)",
     intro:
-      "<p><strong>Coming soon on GAMLISH:</strong> AI-assisted speaking practice designed for Bangla-speaking learners in Bangladesh. Squads will also support speaking practice with <strong>real humans</strong>. Speaking tools are not live yet.</p><p>Today you can <a href=\"/play\">play the free levels</a> (levels 1-10) so your sentences are ready when speaking practice launches.</p>",
+      "<p><strong>Coming soon on GAMLISH:</strong> AI-assisted speaking practice designed for Bangla-speaking learners in Bangladesh. Squads will also support speaking practice with <strong>real humans</strong>. Speaking tools are not live yet.</p><p>Today you can <a href=\"/register?next=/player\">play the free levels</a> (levels 1-10) so your sentences are ready when speaking practice launches.</p>",
     sections: [
       {
         heading: "Human speaking + AI speaking (roadmap)",
@@ -284,7 +284,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       },
       {
         heading: "Start with the levels",
-        body: "<p>If writing still feels scary, the bottleneck is often weak sentence structure. <a href=\"/play\">Play the free levels</a> (1-10) first, then layer writing practice when it launches. See <a href=\"/pricing\">Pricing</a> for levels 11-21.</p>",
+        body: "<p>If writing still feels scary, the bottleneck is often weak sentence structure. <a href=\"/register?next=/player\">Play the free levels</a> (1-10) first, then layer writing practice when it launches. See <a href=\"/pricing\">Pricing</a> for levels 11-21.</p>",
       },
     ],
     faq: [
@@ -322,7 +322,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       },
       {
         heading: "What to do while you wait",
-        body: "<p>Keep playing the levels. Strong sentence control helps listening and speaking later. <a href=\"/play\">Play the free levels</a> and read updates on the <a href=\"/blog\">GAMLISH blog</a>.</p>",
+        body: "<p>Keep playing the levels. Strong sentence control helps listening and speaking later. <a href=\"/register?next=/player\">Play the free levels</a> and read updates on the <a href=\"/blog\">GAMLISH blog</a>.</p>",
       },
     ],
     faq: [
@@ -361,7 +361,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       },
       {
         heading: "Why this matters for Bangladesh learners",
-        body: "<p>Many learners only get passive video content. GAMLISH is built for active practice: <a href=\"/play\">play levels 1-10 free</a> now, then grow into speaking, writing, and listening with both people and AI when those tools launch.</p>",
+        body: "<p>Many learners only get passive video content. GAMLISH is built for active practice: <a href=\"/register?next=/player\">play levels 1-10 free</a> now, then grow into speaking, writing, and listening with both people and AI when those tools launch.</p>",
       },
     ],
     faq: [
@@ -396,7 +396,7 @@ const PROGRAM_SEO_PAGES_CONST = [
     sections: [
       {
         heading: "এই অ্যাপে কী আছে, কী নেই",
-        body: "<p>GAMLISH <strong>IELTS কোর্স নয়</strong> এবং <strong>Spoken English ক্লাসও নয়</strong>। লাইভ শিক্ষক, ভয়েস কল বা স্পিকিং প্র্যাকটিস এখানে নেই। যা আছে: বাংলা চিন্তা থেকে সঠিক ইংরেজি বাক্য লেখা, word order, tense, article, preposition, তারপর Voice, Narration ও বড় বাক্য। পুরো পথ <strong>21টি লেভেল</strong>, একটার পর একটা।</p><p><strong>লেভেল 1-10 সম্পূর্ণ ফ্রি</strong>, লেভেল 11-21 পেইড। পেইড লেভেলের পেমেন্ট bKash-এ। বিস্তারিত <a href=\"/pricing\">প্রাইসিং</a> পেজে। <a href=\"/play\">ফ্রি লেভেল খেলুন</a>।</p>",
+        body: "<p>GAMLISH <strong>IELTS কোর্স নয়</strong> এবং <strong>Spoken English ক্লাসও নয়</strong>। লাইভ শিক্ষক, ভয়েস কল বা স্পিকিং প্র্যাকটিস এখানে নেই। যা আছে: বাংলা চিন্তা থেকে সঠিক ইংরেজি বাক্য লেখা, word order, tense, article, preposition, তারপর Voice, Narration ও বড় বাক্য। পুরো পথ <strong>21টি লেভেল</strong>, একটার পর একটা।</p><p><strong>লেভেল 1-10 সম্পূর্ণ ফ্রি</strong>, লেভেল 11-21 পেইড। পেইড লেভেলের পেমেন্ট bKash-এ। বিস্তারিত <a href=\"/pricing\">প্রাইসিং</a> পেজে। <a href=\"/register?next=/player\">ফ্রি লেভেল খেলুন</a>।</p>",
       },
       {
         heading: "কার জন্য",
@@ -417,7 +417,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       {
         question: "শুরু করতে কী করতে হবে?",
         answer:
-          "<p><a href=\"/play\">ফ্রি লেভেল খেলুন</a>। লেভেল 1-10 সম্পূর্ণ ফ্রি। লেভেল 11-21 পেইড।</p>",
+          "<p><a href=\"/register?next=/player\">ফ্রি লেভেল খেলুন</a>। লেভেল 1-10 সম্পূর্ণ ফ্রি। লেভেল 11-21 পেইড।</p>",
       },
     ],
     lastModified: "2026-12-08",
@@ -445,7 +445,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       },
       {
         heading: "এটা ব্যাকরণের বই নয়",
-        body: "<p>সিলেবাস মুখস্থ করানো হয় না। লক্ষ্য একটা: নিজে সঠিক ইংরেজি বাক্য লিখতে পারা। IELTS গ্রামার বই বা Spoken ক্লাসের বিকল্প এটি নয়। <a href=\"/ingreji-shekhar-app-bangla\">ইংরেজি শেখার অ্যাপ</a> হিসেবে কী পাবেন, আর <a href=\"/khelar-chhole-ingreji-shekha\">খেলার ছলে কীভাবে এগোয়</a>, সেটা আলাদা পাতায়। <a href=\"/play\">ফ্রি লেভেল খেলুন</a>।</p>",
+        body: "<p>সিলেবাস মুখস্থ করানো হয় না। লক্ষ্য একটা: নিজে সঠিক ইংরেজি বাক্য লিখতে পারা। IELTS গ্রামার বই বা Spoken ক্লাসের বিকল্প এটি নয়। <a href=\"/ingreji-shekhar-app-bangla\">ইংরেজি শেখার অ্যাপ</a> হিসেবে কী পাবেন, আর <a href=\"/khelar-chhole-ingreji-shekha\">খেলার ছলে কীভাবে এগোয়</a>, সেটা আলাদা পাতায়। <a href=\"/register?next=/player\">ফ্রি লেভেল খেলুন</a>।</p>",
       },
     ],
     faq: [
@@ -489,7 +489,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       },
       {
         heading: "খেলা শেষে কী থাকে",
-        body: "<p>21টি লেভেল শেষ করলে সার্টিফিকেটের জন্য আবেদন করা যায়। সার্টিফিকেট বোনাস। আসল পরীক্ষা হলো আপনি নিজে সঠিক বাক্য লিখতে পারছেন কি না। শুরু <a href=\"/play\">ফ্রি লেভেল</a> দিয়ে। পণ্যটা কী, তা <a href=\"/gamlish-ki\">GAMLISH কী</a> পাতায়।</p>",
+        body: "<p>21টি লেভেল শেষ করলে সার্টিফিকেটের জন্য আবেদন করা যায়। সার্টিফিকেট বোনাস। আসল পরীক্ষা হলো আপনি নিজে সঠিক বাক্য লিখতে পারছেন কি না। শুরু <a href=\"/register?next=/player\">ফ্রি লেভেল</a> দিয়ে। পণ্যটা কী, তা <a href=\"/gamlish-ki\">GAMLISH কী</a> পাতায়।</p>",
       },
     ],
     faq: [
@@ -534,7 +534,7 @@ const PROGRAM_SEO_PAGES_CONST = [
       },
       {
         heading: "কীভাবে শুরু",
-        body: "<p><a href=\"/play\">ফ্রি লেভেল খেলুন</a>। লেভেল 1-10 সম্পূর্ণ ফ্রি, লেভেল 11-21 পেইড। পেইড লেভেলের পেমেন্ট bKash-এ, বিস্তারিত <a href=\"/pricing\">প্রাইসিং</a> পেজে। আরও উত্তর: <a href=\"/ingreji-shekhar-app-bangla\">ইংরেজি শেখার অ্যাপ</a>, <a href=\"/bangla-medium-ingreji-grammar\">গ্রামার চর্চা</a>, <a href=\"/khelar-chhole-ingreji-shekha\">খেলার ছলে শেখা</a>।</p>",
+        body: "<p><a href=\"/register?next=/player\">ফ্রি লেভেল খেলুন</a>। লেভেল 1-10 সম্পূর্ণ ফ্রি, লেভেল 11-21 পেইড। পেইড লেভেলের পেমেন্ট bKash-এ, বিস্তারিত <a href=\"/pricing\">প্রাইসিং</a> পেজে। আরও উত্তর: <a href=\"/ingreji-shekhar-app-bangla\">ইংরেজি শেখার অ্যাপ</a>, <a href=\"/bangla-medium-ingreji-grammar\">গ্রামার চর্চা</a>, <a href=\"/khelar-chhole-ingreji-shekha\">খেলার ছলে শেখা</a>।</p>",
       },
     ],
     faq: [

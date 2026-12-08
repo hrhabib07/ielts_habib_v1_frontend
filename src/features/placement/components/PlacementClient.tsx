@@ -222,8 +222,8 @@ function PlacementResultView({
             >
               {lang === "bn" ? "Google দিয়ে সেভ করে শুরু" : "Save with Google and start"}
             </a>
-            <Link href="/player" className={GAME_SECONDARY_BTN}>
-              {lang === "bn" ? "লগইন ছাড়াই দেখে নাও" : "Preview levels without login"}
+            <Link href="/register?next=/player" className={GAME_SECONDARY_BTN}>
+              {lang === "bn" ? "অ্যাকাউন্ট খুলে খেলো" : "Create account to play"}
             </Link>
           </div>
         )}

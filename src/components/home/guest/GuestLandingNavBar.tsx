@@ -9,13 +9,10 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { GamlishNavBrand } from "@/src/components/shared/GamlishNavBrand";
 import { PlayALittleCtaContent } from "@/src/components/shared/PlayALittleCtaContent";
 import { UiLanguageToggle } from "@/src/components/shared/UiLanguageToggle";
+import { TestLandingNav } from "@/src/components/home/test-landing/TestLandingNav";
 import { useGuestLandingLocaleState } from "@/src/hooks/useGuestLandingLocaleState";
 import { useSiteShellCopy } from "@/src/hooks/useLocalizedCopy";
-import {
-  LANDING_CTA_CLASS,
-  LANDING_NAV_SECONDARY_CTA_CLASS,
-} from "@/src/components/home/guest/guest-landing-theme";
-import { logLandingCtaClick } from "@/src/lib/micro-telemetry";
+import { LANDING_CTA_CLASS } from "@/src/components/home/guest/guest-landing-theme";
 import {
   TEST_LANDING_COPY,
   TEST_LANDING_PRIMARY_HREF,
@@ -27,6 +24,7 @@ import { cn } from "@/lib/utils";
 
 type NavUser = CurrentUser | { role: UserRole; userId: string } | null;
 
+/** Home and /test-landing get the navy landing bar. Other guest pages keep the light bar. */
 export function GuestLandingNavBar({
   className,
   user = null,
@@ -35,20 +33,24 @@ export function GuestLandingNavBar({
   user?: NavUser;
 }) {
   const pathname = usePathname() ?? "";
+  if (pathname === "/" || pathname === "/test-landing") {
+    return <TestLandingNav className={className} isLoggedIn={Boolean(user)} />;
+  }
+  return <GuestMarketingNavBar className={className} user={user} />;
+}
+
+function GuestMarketingNavBar({
+  className,
+  user = null,
+}: {
+  className?: string;
+  user?: NavUser;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { copy, locale } = useGuestLandingLocaleState();
   const shell = useSiteShellCopy();
-  const isHome = pathname === "/";
-  const isConversionLanding = isHome || pathname === "/test-landing";
   const testCopy = TEST_LANDING_COPY[locale];
   const isLoggedIn = Boolean(user);
-
-  const scrollToFaq = () => {
-    setMenuOpen(false);
-    document
-      .getElementById("faq")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   const linkClass =
     "rounded-lg px-3 py-2.5 text-left text-base font-medium text-foreground hover:bg-muted/60";
@@ -71,7 +73,6 @@ export function GuestLandingNavBar({
           className="flex h-9 min-w-0 shrink items-center transition-opacity hover:opacity-85"
           aria-label="Gamlish home"
         >
-          {/* Brand lives in nav only  -  hero leads with the headline. */}
           <GamlishNavBrand showTagline={false} />
         </Link>
 
@@ -85,14 +86,9 @@ export function GuestLandingNavBar({
           </Link>
           <Link
             href={isLoggedIn ? PRIMARY_STUDENT_HREF : TEST_LANDING_PRIMARY_HREF}
-            onClick={
-              isConversionLanding ? () => logLandingCtaClick("nav") : undefined
-            }
             className={cn(
-              "rounded-lg px-3.5 py-2 text-sm font-bold",
-              isConversionLanding
-                ? LANDING_NAV_SECONDARY_CTA_CLASS
-                : cn("text-white", LANDING_CTA_CLASS),
+              "rounded-lg px-3.5 py-2 text-sm font-bold text-white",
+              LANDING_CTA_CLASS,
             )}
           >
             <span className="group inline-flex items-center">
@@ -133,23 +129,13 @@ export function GuestLandingNavBar({
                       <PlayALittleCtaContent label={testCopy.navPrimary} size="sm" badge={false} />
                     </span>
                   </Link>
-                  {isConversionLanding ? (
-                    <button
-                      type="button"
-                      onClick={scrollToFaq}
-                      className={linkClass}
-                    >
-                      {testCopy.navFaq}
-                    </button>
-                  ) : (
-                    <Link
-                      href="/#faq"
-                      onClick={() => setMenuOpen(false)}
-                      className={linkClass}
-                    >
-                      {testCopy.navFaq}
-                    </Link>
-                  )}
+                  <Link
+                    href="/#faq"
+                    onClick={() => setMenuOpen(false)}
+                    className={linkClass}
+                  >
+                    {testCopy.navFaq}
+                  </Link>
                   <Link
                     href={accountHref}
                     onClick={() => setMenuOpen(false)}

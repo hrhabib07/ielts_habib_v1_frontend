@@ -78,7 +78,7 @@ export default function BlogIndexPage() {
         <footer className="mt-12 text-sm text-muted-foreground">
           <p>
             Also explore{" "}
-            <Link href="/play" className="text-primary underline-offset-4 hover:underline">
+            <Link href="/register?next=/player" className="text-primary underline-offset-4 hover:underline">
               Play free
             </Link>
             {" · "}

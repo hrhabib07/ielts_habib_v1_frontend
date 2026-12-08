@@ -237,7 +237,7 @@ export default function PlayerPageClient() {
         >
           Retry
         </button>
-        <Link href="/play" className={cn(GAME_SECONDARY_BTN, "mt-3 max-w-xs")}>
+        <Link href="/register?next=/player" className={cn(GAME_SECONDARY_BTN, "mt-3 max-w-xs")}>
           Play a little
         </Link>
       </div>

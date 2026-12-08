@@ -21,13 +21,11 @@ export function GuestLandingHero() {
   const reduceMotion = useReducedMotion();
   const { copy, locale } = useGuestLandingLocale();
   const releaseLive = RELEASE_V2_UI_ENABLED;
-  const primaryHref = releaseLive
-    ? `/register?next=${encodeURIComponent("/placement")}`
-    : FREE_PLAY_HREF;
+  const primaryHref = releaseLive ? "/placement" : FREE_PLAY_HREF;
   const primaryLabel = releaseLive
     ? locale === "bn"
-      ? "ফ্রি শুরু · নিজের লেভেল খুঁজে নাও"
-      : "Start free · find your level"
+      ? "নিজের লেভেল জানুন"
+      : "Find your level"
     : copy.ctaPrimary;
   const primarySub = releaseLive
     ? locale === "bn"
