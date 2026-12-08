@@ -66,66 +66,61 @@ export interface AboutPageCopy {
 }
 
 export const ABOUT_SEO = {
-  title: "Why We Built Gamlish | Master English Without Fear",
+  title: "About GAMLISH: Why IELTS Instructor Md Habibur Rahman Built It",
   description:
-    "Learn how Gamlish is changing English education. We turn complex grammar rules and vocabulary into gamified daily missions for guaranteed writing confidence.",
-  h1: "Why We Built Gamlish",
+    "GAMLISH - The Game of English was built by IELTS instructor Md Habibur Rahman to fix basic grammar before IELTS. 21 game levels in Bangla and English. Levels 1-10 are free.",
+  h1: "Why I built GAMLISH",
 } as const;
 
 export const ABOUT_PAGE_COPY: Record<UiLocale, AboutPageCopy> = {
   en: {
     back: "Back to home",
-    h1: "Why We Built Gamlish",
+    h1: "Why I built GAMLISH",
     lead: "Learning English shouldn't be hard, so why do we still freeze when writing a simple sentence?",
     story: [
-      "After years of traditional classes, memorizing grammar rules, and watching countless YouTube tutorials, most people still lack the confidence to write a correct English sentence.",
+      "I'm Md Habibur Rahman (Habib), an IELTS instructor from Sylhet. I have taught IELTS one-to-one at IELTS HABIB since May 2022, and my English is C1 Advanced.",
+      "In those years I kept seeing the same problem. Many of my students were smart and hardworking. They had the potential for a good band score, but they could not reach it, because their basic English was weak: tenses, sentence structure, articles. IELTS does not teach these basics, but it tests them every time.",
+      "It was the biggest problem I found. Grammar books feel boring, so most students give up before the basics become natural.",
+      "So I built GAMLISH - The Game of English. You read a short note in Bangla and English, play practice games, and move to the next level. 21 levels, step by step.",
+      "Levels 1-10 are completely free: basic English and the full tense system, ending with Tense Graduation. Levels 11-21 are the paid Advanced path, built for Band 7 sentence structure.",
+      "One of our graduates, a Qawmi madrasa student from Narayanganj, could not understand tenses before. He played GAMLISH daily like a racing game, and now he handles tenses, reported speech and complex sentences.",
+      "GAMLISH does not promise a band score. It gives you a strong base, so your IELTS preparation finally works. My goal is bigger than one app: to change how Bangladesh learns English.",
     ],
     hesitationPrompt: "Imagine you want to write:",
     hesitationBangla: "আমি গতকাল স্কুলে গিয়েছিলাম।",
     hesitationOptions: "I went? Did I went? Did I go?",
-    storyClose:
-      "Those few seconds of doubt prove that the problem is not your intelligence. The real problem is our traditional teaching system. You were taught rules and memorization, but you were never guided through real, practical application. We believe that when taught correctly, learning English can be as engaging and rewarding as playing a game. That exact belief is how Gamlish was born.",
-    whatTitle: "What is Gamlish?",
+    storyClose: "গেইম খেলুন, ইংরেজি শিখুন!",
+    whatTitle: "What is GAMLISH?",
     whatBody: [
-      "Gamlish is not just another typical English learning website or passive video course. It is a Structured English Foundation Program designed for learners in Bangladesh and beyond. We combine structured ESL learning with powerful Gamification to make building your core English skills effective, daily, and fun.",
-      "Our goal is not to force you to memorize thousands of random vocabulary words. Our mission is to build such a strong English foundation that you can catch your own mistakes, stop translating from Bengali in your head, and start writing correct English with complete confidence.",
+      "GAMLISH is not another passive video course. It is a game-based English grammar platform for learners in Bangladesh and beyond. Each level is a short note, then a game, with instant correction so you understand why an answer is right.",
+      "The goal is not to memorize thousands of random words. The goal is a base strong enough that you catch your own mistakes, stop translating from Bangla in your head, and write correct English with confidence.",
     ],
-    methodTitle: "The Gamlish Method: 4 Camps and 21 Missions",
+    methodTitle: "How GAMLISH works: 21 levels, 1-10 free",
     methodIntro:
-      "Say goodbye to random learning where you study grammar one day and vocabulary the next. Gamlish follows a clear, step-by-step Learning Roadmap. Our complete curriculum is divided into 4 Camps and 21 Missions:",
+      "No random learning where you study grammar one day and vocabulary the next. GAMLISH follows one clear path of 21 linear levels:",
     methodExperienceNote:
-      "This entire 21-mission curriculum is built from over 4 years of practical classroom experience and IELTS instruction since May 2022, designed specifically to solve the most common sentence-building struggles of Bengali speakers.",
+      "The levels are built from over 4 years of classroom experience and IELTS instruction since May 2022, designed to solve the most common sentence-building struggles of Bangla speakers. There is no band score guarantee. A strong base is what makes IELTS preparation work.",
     camps: [
       {
-        title: "Camp 01: The Foundation",
+        title: "Levels 1-10: Free",
         href: FREE_PLAY_HREF,
-        body: "Master sentence structure, English word order vs. Bengali, subject-verb agreement, Be verbs, articles, and essential prepositions.",
+        body: "Basic English and the full tense system: word order, subject-verb agreement, Be verbs, articles, prepositions, action words, questions, negatives, and every tense through Tense Graduation at Level 10.",
       },
       {
-        title: "Camp 02: Action Kingdom",
-        href: "/register",
-        body: "Understand regular and irregular verbs, simple tenses, and the mechanics of building negative sentences and questions for real-life conversations.",
-      },
-      {
-        title: "Camp 03: Time Travel",
-        href: "/register",
-        body: "Dive into continuous and perfect tenses. Instead of memorizing formulas, you will learn how to choose the correct tense based on real-world situations.",
-      },
-      {
-        title: "Camp 04: Real English",
-        href: "/register",
-        body: "Master advanced structures like passive voice, indirect speech, and complex sentences. Finally, pass the Final Inspection, where you will prove your practical writing skills through paragraph writing.",
+        title: "Levels 11-21: Paid Advanced",
+        href: "/pricing",
+        body: "Advanced structures such as passive voice, narration, and longer complex sentences, with a certificate path. Founding prices apply for early learners.",
       },
     ],
-    methodDiffTitle: "Why Our Teaching Methodology is Different",
+    methodDiffTitle: "Why this method is different",
     methodDiffBody:
-      "You cannot master a language just by knowing the rules; you have to practice using them. That is why Gamlish goes beyond traditional academic methods by combining Structured ESL Learning with Gamification.",
-    comparisonTitle: "How Gamlish compares",
+      "You cannot master a language just by knowing the rules; you have to practice using them. GAMLISH combines short notes with game practice so you apply each rule straight away.",
+    comparisonTitle: "How GAMLISH compares",
     comparisonHeaders: {
       feature: "Features",
       traditional: "Traditional Learning",
       apps: "General Gamified Apps",
-      gamlish: "The Gamlish Method",
+      gamlish: "GAMLISH",
     },
     comparisonRows: [
       {
@@ -138,13 +133,13 @@ export const ABOUT_PAGE_COPY: Record<UiLocale, AboutPageCopy> = {
         feature: "Learning Format",
         traditional: "Long lectures and heavy textbooks",
         apps: "Short, random quizzes without context",
-        gamlish: "Step-by-step Missions and guided exercises",
+        gamlish: "Short note, then a game, level by level",
       },
       {
         feature: "Structure",
         traditional: "Rigid academic syllabus",
         apps: "No clear learning roadmap or foundation",
-        gamlish: "4 structured Camps and 21 sequential Missions",
+        gamlish: "21 linear levels, Levels 1-10 free",
       },
       {
         feature: "Final Result",
@@ -153,17 +148,17 @@ export const ABOUT_PAGE_COPY: Record<UiLocale, AboutPageCopy> = {
         gamlish: "You gain a solid foundation and confidence in writing",
       },
     ],
-    missionCycleTitle: "How Every Mission Works",
+    missionCycleTitle: "How every level works",
     missionCycleIntro:
-      "Every Mission in Gamlish is a complete learning experience. We follow a proven Interactive Learning Cycle to ensure steady progress:",
+      "Every level in GAMLISH follows the same short cycle to keep progress steady:",
     missionSteps: [
       {
         title: "Simple Concepts",
-        body: "Learn a new grammar concept in simple language through bite-sized videos and clear text explanations.",
+        body: "Learn one grammar idea in simple language through a short note.",
       },
       {
         title: "Interactive Practice",
-        body: "Actively apply what you learned through sentence rearrangement, error identification, fill-in-the-blanks, and translation challenges.",
+        body: "Apply it at once through sentence rearrangement, error spotting, fill-in-the-blanks, and translation challenges.",
       },
       {
         title: "Instant Feedback",
@@ -171,232 +166,227 @@ export const ABOUT_PAGE_COPY: Record<UiLocale, AboutPageCopy> = {
       },
       {
         title: "Rewarding Progress",
-        body: "Earn XP, unlock new levels, and progress alongside your learning Squad with every challenge you complete.",
+        body: "Earn XP and unlock the next level with every challenge you complete.",
       },
     ],
-    audienceTitle: "Who is Gamlish For?",
+    audienceTitle: "Who is GAMLISH for?",
     audience: [
       {
         title: "School, College, and Madrasa Students",
-        body: "Anyone looking for a clear roadmap to build a rock-solid English foundation from scratch.",
+        body: "Anyone looking for a clear path to build a rock-solid English foundation from scratch.",
       },
       {
         title: "IELTS Candidates and Job Seekers",
-        body: "Professionals and test-takers who realize their main obstacle in advanced writing or speaking is a weak sentence structure.",
+        body: "Test-takers and professionals who realize their main obstacle in writing or speaking is weak sentence structure.",
       },
       {
         title: "Daily English Users",
-        body: "Anyone who wants to write professional emails, social media posts, or workplace communications confidently without second-guessing themselves.",
+        body: "Anyone who wants to write professional emails, social media posts, or workplace messages confidently without second-guessing.",
       },
     ],
     visionTitle: "Our Vision",
     visionBody: [
-      'We dream of a future where learning English is no longer a source of fear or anxiety. To us, true success is when you write a new English sentence and no longer wonder, "Is this correct?" Instead, you know with full confidence that it is right.',
-      "You do not need to wait for the perfect time to start learning English. You just need to take the first step. Complete one Mission today, another tomorrow, and watch your confidence grow daily.",
+      'We dream of a future where learning English is no longer a source of fear. True success is when you write a new English sentence and no longer wonder, "Is this correct?" You simply know it is.',
+      "You do not need to wait for the perfect time. Play one level today, another tomorrow, and watch your confidence grow daily.",
     ],
     founderTitle: "A note from the founder",
     founderQuote: [
-      "Since May 2022, I have worked as an IELTS instructor with hundreds of learners. One pattern became impossible to ignore: most students do not struggle because of intelligence or motivation  -  they struggle because their foundation is weak.",
-      "When someone still hesitates on a basic sentence after years of study, the gap is in the method, not the learner. Gamlish’s 4 Camps and 21 Missions were built from that classroom experience and from C1 Advanced English proficiency  -  to make English learning easy, practical, and fear-free for Bangla speakers.",
+      "Since May 2022 I have taught IELTS one-to-one at IELTS HABIB (ieltshabib.com). My English is C1 Advanced. Capable students still get stuck on weak basics.",
+      "So I built GAMLISH - The Game of English: 21 linear levels, Levels 1-10 free, a short note and then a game. Watch on YouTube: @gamlish. I do not promise a band score. A strong base is what makes IELTS preparation work.",
     ],
-    founderName: "MD Habibur Rahman",
-    founderRole: "Founder & Instructor, Gamlish",
+    founderName: "Md Habibur Rahman",
+    founderRole: "IELTS Instructor and Founder, GAMLISH",
     founderLocation: "Sylhet, Bangladesh",
-    ctaTitle: "Start Your First Mission Today",
-    ctaBody: "Level 1 is free. Start playing in 60 seconds.",
+    ctaTitle: "Play your first level today",
+    ctaBody: "Levels 1-10 are free. Start playing in 60 seconds.",
     ctaPrimary: PLAY_A_LITTLE.en,
     faqTitle: "Frequently Asked Questions",
     faq: [
       {
-        question: "What is Gamlish and how does it work?",
+        question: "What is GAMLISH and how does it work?",
         answer:
-          "Gamlish is a gamified, structured English learning platform. By completing 4 Camps and 21 bite-sized Missions, you build a strong foundation in English grammar, sentence structure, and writing skills through daily interactive practice.",
+          "GAMLISH - The Game of English is a game-based English grammar platform. You move through 21 linear levels, each a short note followed by a game. Levels 1-10 are free and Levels 11-21 are the paid Advanced levels.",
       },
       {
-        question: "Is Gamlish suitable for complete beginners?",
+        question: "Is GAMLISH suitable for complete beginners?",
         answer:
-          "Yes, absolutely. Gamlish starts from the absolute basics, covering word order, subjects, and Be verbs, before guiding you step-by-step toward advanced English sentence structures.",
+          "Yes. GAMLISH starts from the basics, covering word order, subjects, and Be verbs, before guiding you step by step to the full tense system and beyond.",
       },
       {
-        question: "Does Gamlish teach IELTS or Spoken English?",
+        question: "Does GAMLISH teach IELTS or Spoken English?",
         answer:
-          "Gamlish is not a direct IELTS preparation course or a spoken English class. However, before you can succeed in Spoken English or IELTS writing, you need a strong grammar foundation and accurate sentence structure. Gamlish builds that exact foundation.",
+          "GAMLISH is not a direct IELTS preparation course or a spoken English class. It fixes the grammar base you need before IELTS, with no band score guarantee.",
       },
       {
         question: "How much time do I need to spend every day?",
         answer:
-          "It depends on your goal. If you want to complete the foundation in about one month, plan for 45 to 60 minutes a day. If you prefer a 3 to 4 month pace, you can practice less each day and still finish strong. Missions stay focused either way.",
+          "It depends on your goal. Short daily sessions are enough, and levels stay focused whatever your pace.",
       },
       {
-        question: "Can I use Gamlish on my smartphone?",
+        question: "Can I use GAMLISH on my smartphone?",
         answer:
-          "Yes. Gamlish is fully responsive and works smoothly on smartphones, tablets, and computers, allowing you to learn English anywhere and anytime.",
+          "Yes. GAMLISH is fully responsive and works on smartphones, tablets, and computers.",
       },
     ],
     disclaimer:
-      "Gamlish is not affiliated with IDP, British Council, or Cambridge Assessment English. IELTS® is a registered trademark of its respective owners.",
+      "GAMLISH is not affiliated with IDP, British Council, or Cambridge Assessment English. IELTS® is a registered trademark of its respective owners.",
   },
   bn: {
     back: "হোমে ফিরুন",
-    h1: "কেন আমরা Gamlish তৈরি করেছি",
+    h1: "কেন আমি GAMLISH বানিয়েছি",
     lead: "ইংরেজি শেখা কঠিন হওয়ার কথা নয়, তবুও কেন আমরা একটি বাক্য লিখতে ভয় পাই?",
     story: [
-      "বছরের পর বছর স্কুলে পড়া, Grammar Rule মুখস্থ করা, এবং অসংখ্য ইউটিউব ভিডিও দেখার পরও বেশিরভাগ মানুষ আত্মবিশ্বাসের সঙ্গে একটি সঠিক ইংরেজি বাক্য লিখতে পারেন না।",
+      "আমি মো. হাবিবুর রহমান (হাবিব), সিলেটের একজন IELTS ইন্সট্রাক্টর। মে ২০২২ থেকে IELTS HABIB-এ ওয়ান-টু-ওয়ান IELTS পড়াচ্ছি, আমার ইংরেজি C1 Advanced লেভেলের।",
+      "এই সময়ে একই সমস্যা বারবার দেখেছি। আমার অনেক স্টুডেন্ট মেধাবী ও পরিশ্রমী ছিল, ভালো ব্যান্ড পাওয়ার যোগ্যতাও ছিল। কিন্তু বেসিক ইংরেজি দুর্বল হওয়ায় তারা সেই স্কোরে পৌঁছাতে পারেনি। Tense, sentence structure, article: এই বেসিকগুলো IELTS শেখায় না, কিন্তু প্রতিবার যাচাই করে।",
+      "এটাই ছিল আমার দেখা সবচেয়ে বড় সমস্যা। গ্রামার বই একঘেয়ে লাগে, তাই বেশিরভাগ স্টুডেন্ট বেসিক শক্ত হওয়ার আগেই ছেড়ে দেয়।",
+      "তাই বানিয়েছি GAMLISH - The Game of English। বাংলা ও ইংরেজিতে ছোট নোট পড়ুন, প্র্যাকটিস গেইম খেলুন, তারপর পরের লেভেলে যান। মোট ২১টি লেভেল, ধাপে ধাপে।",
+      "লেভেল ১-১০ সম্পূর্ণ ফ্রি: পুরো বেসিক ইংরেজি ও tense system, শেষে Tense Graduation। লেভেল ১১-২১ পেইড Advanced পথ, Band 7 মানের বাক্য গঠনের জন্য।",
+      "আমাদের একজন গ্র্যাজুয়েট, নারায়ণগঞ্জের এক কওমি মাদ্রাসার ছাত্র, আগে tense বুঝতেই পারত না। রেসিং গেইমের মতো প্রতিদিন GAMLISH খেলে এখন সে tense, reported speech আর complex sentence পারে।",
+      "GAMLISH কোনো ব্যান্ড স্কোরের গ্যারান্টি দেয় না। এটা আপনাকে একটা শক্ত ভিত্তি দেয়, যাতে আপনার IELTS প্রস্তুতি আসলেই কাজ করে। আমার লক্ষ্য শুধু একটা অ্যাপ না: বাংলাদেশে ইংরেজি শেখার ধরন বদলে দেওয়া।",
     ],
     hesitationPrompt: "ধরুন আপনি লিখতে চান:",
     hesitationBangla: "আমি গতকাল স্কুলে গিয়েছিলাম।",
     hesitationOptions: "I went? Did I went? Did I go?",
-    storyClose:
-      "এই কয়েক সেকেন্ডের দ্বিধাই বলে দেয়, সমস্যাটা আপনার মেধার নয়, সমস্যাটা আমাদের গতানুগতিক শেখানোর পদ্ধতির। আপনাকে শেখানো হয়েছে নিয়ম এবং মুখস্থ, কিন্তু করানো হয়নি বাস্তব অনুশীলন। আমরা বিশ্বাস করি, সঠিকভাবে শেখানো হলে ইংরেজি শেখাও গেম খেলার মতো আনন্দদায়ক এবং ফলপ্রসূ হতে পারে। সেই বিশ্বাস থেকেই Gamlish এর যাত্রা শুরু।",
-    whatTitle: "Gamlish কী?",
+    storyClose: "গেইম খেলুন, ইংরেজি শিখুন!",
+    whatTitle: "GAMLISH কী?",
     whatBody: [
-      "Gamlish শুধুই একটি সাধারণ English Learning Website বা কোনো ভিডিও কোর্স নয়, এটি একটি Structured English Foundation Program। আমরা শেখাকে আরও কার্যকর, নিয়মিত এবং আনন্দদায়ক করতে Gamification ব্যবহার করেছি।",
-      "আমাদের লক্ষ্য হাজার হাজার শব্দ মুখস্থ করানো নয়। আমাদের লক্ষ্য এমন একটি শক্ত ভিত্তি (Foundation) তৈরি করে দেওয়া, যার ওপর দাঁড়িয়ে আপনি নিজের ভুল নিজেই ধরতে পারবেন, অনুবাদের ওপর নির্ভর না করে সরাসরি ইংরেজিতে ভাবতে পারবেন এবং আত্মবিশ্বাসের সঙ্গে সঠিক ইংরেজি লিখতে পারবেন।",
+      "GAMLISH কোনো ভিডিও কোর্স নয়। এটি বাংলাদেশি শিক্ষার্থীদের জন্য গেইমভিত্তিক ইংরেজি গ্রামার প্ল্যাটফর্ম। প্রতিটি লেভেলে ছোট নোট, তারপর গেইম, আর সাথে সাথে শুধরে নেওয়া, যাতে উত্তর কেন ঠিক বা ভুল তা বোঝা যায়।",
+      "লক্ষ্য হাজার হাজার শব্দ মুখস্থ করা নয়। লক্ষ্য এমন শক্ত ভিত্তি, যাতে আপনি নিজের ভুল নিজেই ধরতে পারেন, মনে মনে বাংলা থেকে অনুবাদ করা ছেড়ে দেন এবং আত্মবিশ্বাসের সঙ্গে সঠিক ইংরেজি লেখেন।",
     ],
-    methodTitle: "The Gamlish Method: 4টি Camp এবং 21টি Mission",
+    methodTitle: "GAMLISH কীভাবে কাজ করে: ২১টি লেভেল, ১-১০ ফ্রি",
     methodIntro:
-      "এলোমেলোভাবে আজ একটু Grammar আর কাল কিছু Vocabulary শেখার দিন শেষ। Gamlish একটি নির্দিষ্ট Learning Roadmap অনুসরণ করে। পুরো Curriculum কে ভাগ করা হয়েছে 4টি Camp এবং 21টি Mission এ:",
+      "এলোমেলোভাবে আজ একটু গ্রামার আর কাল কিছু ভোকাবুলারি শেখার দিন শেষ। GAMLISH একটি পরিষ্কার পথ অনুসরণ করে: ২১টি লিনিয়ার লেভেল।",
     methodExperienceNote:
-      "এই সম্পূর্ণ 21-মিশন কারিকুলাম তৈরি হয়েছে 4 বছরেরও বেশি ব্যবহারিক ক্লাসরুম অভিজ্ঞতা এবং মে 2022 থেকে IELTS ইন্সট্রাকশনের ভিত্তিতে  -  বাংলাভাষীদের সবচেয়ে সাধারণ বাক্য-গঠনের দ্বিধা দূর করার জন্য।",
+      "লেভেলগুলো তৈরি হয়েছে ৪ বছরেরও বেশি ক্লাসরুম অভিজ্ঞতা এবং মে ২০২২ থেকে IELTS পড়ানোর ভিত্তিতে, বাংলাভাষীদের সবচেয়ে সাধারণ বাক্য-গঠনের দ্বিধা দূর করার জন্য। ব্যান্ড স্কোরের গ্যারান্টি নেই। ভিত্তি শক্ত হলে IELTS প্রস্তুতি কাজ করে।",
     camps: [
       {
-        title: "Camp 01: The Foundation",
+        title: "লেভেল ১-১০: ফ্রি",
         href: FREE_PLAY_HREF,
-        body: "বাংলা ও ইংরেজি বাক্যের Word Order, Subject-Verb Agreement, Be Verb, Articles এবং Prepositions এর সঠিক ব্যবহার।",
+        body: "বেসিক ইংরেজি ও পুরো tense system: word order, subject-verb agreement, Be verb, article, preposition, action word, প্রশ্ন, না-বোধক বাক্য এবং লেভেল ১০-এর Tense Graduation পর্যন্ত সব tense।",
       },
       {
-        title: "Camp 02: Action Kingdom",
-        href: "/register",
-        body: "Regular ও Irregular Verbs, Simple Tense, এবং বাস্তব কথোপকথনে প্রশ্ন ও নেগেটিভ বাক্য তৈরির কৌশল।",
-      },
-      {
-        title: "Camp 03: Time Travel",
-        href: "/register",
-        body: "Continuous ও Perfect Tenses; এখানে মুখস্থ ফর্মুলা নয়, শেখানো হয় পরিস্থিতি বুঝে সঠিক Tense নির্বাচনের দক্ষতা।",
-      },
-      {
-        title: "Camp 04: Real English",
-        href: "/register",
-        body: "Passive Voice, Indirect Speech, Complex Sentence এবং সবশেষে Final Inspection, যেখানে আপনি Paragraph Writing এর মাধ্যমে নিজের বাস্তব দক্ষতা প্রমাণ করবেন।",
+        title: "লেভেল ১১-২১: পেইড Advanced",
+        href: "/pricing",
+        body: "Passive voice, narration ও বড় জটিল বাক্যের মতো Advanced বিষয়, সার্টিফিকেট পথসহ। শুরুর শিক্ষার্থীদের জন্য Founding মূল্য চালু।",
       },
     ],
-    methodDiffTitle: "কেন আমাদের শেখানোর পদ্ধতি আলাদা?",
+    methodDiffTitle: "কেন এই পদ্ধতি আলাদা?",
     methodDiffBody:
-      "শুধু Rule জানলেই ইংরেজি শেখা হয় না, ভাষা শিখতে হয় ব্যবহারের মাধ্যমে। এই কারণে Gamlish প্রচলিত পদ্ধতির বাইরে গিয়ে Structured ESL Learning এর সঙ্গে Gamification যুক্ত করেছে।",
-    comparisonTitle: "তুলনায় Gamlish",
+      "শুধু নিয়ম জানলেই ইংরেজি শেখা হয় না, ভাষা শিখতে হয় ব্যবহারের মাধ্যমে। GAMLISH ছোট নোটের সঙ্গে গেইম প্র্যাকটিস যুক্ত করেছে, যাতে প্রতিটি নিয়ম সঙ্গে সঙ্গে প্রয়োগ করা যায়।",
+    comparisonTitle: "তুলনায় GAMLISH",
     comparisonHeaders: {
       feature: "বৈশিষ্ট্য",
       traditional: "প্রচলিত পদ্ধতি",
       apps: "সাধারণ ল্যাঙ্গুয়েজ অ্যাপ",
-      gamlish: "Gamlish Method",
+      gamlish: "GAMLISH",
     },
     comparisonRows: [
       {
         feature: "মূল ফোকাস",
-        traditional: "Grammar Rule ও সংজ্ঞা মুখস্থ করা",
-        apps: "বিচ্ছিন্ন শব্দ (Vocabulary) ও সাধারণ অনুবাদ মুখস্থ করা",
-        gamlish: "Rule বুঝে প্রতিদিন বাস্তব অনুশীলন করা",
+        traditional: "গ্রামার রুল ও সংজ্ঞা মুখস্থ করা",
+        apps: "বিচ্ছিন্ন শব্দ ও সাধারণ অনুবাদ মুখস্থ করা",
+        gamlish: "রুল বুঝে প্রতিদিন বাস্তব অনুশীলন করা",
       },
       {
         feature: "শেখার মাধ্যম",
         traditional: "দীর্ঘ লেকচার ও বই",
-        apps: "ছোট কিন্তু এলোমেলো কুইজ বা গেম",
-        gamlish: "ধাপে ধাপে সাজানো Mission ও Interactive Practice",
+        apps: "ছোট কিন্তু এলোমেলো কুইজ বা গেইম",
+        gamlish: "ছোট নোট, তারপর গেইম, ধাপে ধাপে",
       },
       {
         feature: "শেখার কাঠামো",
         traditional: "কোর্স বা সিলেবাস অনুযায়ী",
-        apps: "নির্দিষ্ট কোনো Foundation বা Roadmap ছাড়া",
-        gamlish: "4টি Camp এবং 21টি নির্দিষ্ট Mission",
+        apps: "নির্দিষ্ট কোনো ভিত্তি বা রোডম্যাপ ছাড়া",
+        gamlish: "২১টি লিনিয়ার লেভেল, ১-১০ ফ্রি",
       },
       {
         feature: "ফলাফল",
-        traditional: "Rule মনে থাকে, কিন্তু লিখতে দ্বিধা হয়",
+        traditional: "রুল মনে থাকে, কিন্তু লিখতে দ্বিধা হয়",
         apps: "কিছু শব্দ জানা যায়, কিন্তু নিজে সঠিক বাক্য লেখা যায় না",
-        gamlish: "দ্রুত শক্ত ভিত্তি ও নির্ভুল লেখার আত্মবিশ্বাস তৈরি",
+        gamlish: "শক্ত ভিত্তি ও নির্ভুল লেখার আত্মবিশ্বাস",
       },
     ],
-    missionCycleTitle: "প্রতিটি Mission কীভাবে কাজ করে?",
+    missionCycleTitle: "প্রতিটি লেভেল কীভাবে কাজ করে?",
     missionCycleIntro:
-      "Gamlish এর প্রতিটি Mission একটি সম্পূর্ণ Learning Experience। আমরা একই Interactive Learning Cycle অনুসরণ করি:",
+      "GAMLISH-এর প্রতিটি লেভেল একই ছোট চক্র অনুসরণ করে, যাতে অগ্রগতি ধারাবাহিক থাকে:",
     missionSteps: [
       {
         title: "সহজ কনসেপ্ট",
-        body: "সহজ ভাষায় ভিডিও ও টেক্সটের মাধ্যমে নতুন Grammar Concept শেখা।",
+        body: "সহজ ভাষায় ছোট নোটের মাধ্যমে একটি গ্রামার আইডিয়া শেখা।",
       },
       {
         title: "বাস্তব অনুশীলন",
-        body: "Sentence Rearrangement, Error Identification, Fill in the Blanks, এবং Translation Challenge এর মাধ্যমে সক্রিয় অনুশীলন।",
+        body: "Sentence rearrangement, error spotting, fill in the blanks এবং translation challenge দিয়ে সঙ্গে সঙ্গে প্রয়োগ।",
       },
       {
         title: "তাৎক্ষণিক Feedback",
-        body: "শুধু সঠিক বা ভুল জানা নয়, বরং কেন উত্তরটি সঠিক বা ভুল, তা গভীরভাবে বোঝা।",
+        body: "শুধু সঠিক বা ভুল জানা নয়, বরং কেন উত্তরটি সঠিক বা ভুল, তা বোঝা।",
       },
       {
         title: "অর্জনের আনন্দ",
-        body: "প্রতিটি সঠিক উত্তরের জন্য XP অর্জন, নতুন Level Unlock, এবং Squad এর সঙ্গে এগিয়ে যাওয়া।",
+        body: "প্রতিটি সঠিক উত্তরের জন্য XP অর্জন এবং পরের লেভেল আনলক।",
       },
     ],
-    audienceTitle: "Gamlish কার জন্য?",
+    audienceTitle: "GAMLISH কার জন্য?",
     audience: [
       {
         title: "স্কুল, কলেজ ও মাদ্রাসা শিক্ষার্থী",
-        body: "যারা শুরু থেকেই ইংরেজিতে একটি শক্ত ভিত্তি ও স্পষ্ট গাইডলাইন চান।",
+        body: "যারা শুরু থেকেই ইংরেজিতে শক্ত ভিত্তি ও স্পষ্ট পথ চান।",
       },
       {
         title: "IELTS ও চাকরিপ্রার্থী",
-        body: "যারা বুঝতে পেরেছেন যে Advanced Writing বা Speaking এর মূল বাধা তাদের দুর্বল Foundation এবং Sentence Structure।",
+        body: "যারা বুঝতে পেরেছেন যে Writing বা Speaking-এর মূল বাধা দুর্বল Sentence Structure।",
       },
       {
         title: "দৈনন্দিন ব্যবহারকারী",
-        body: "যারা Email, Social Media বা কর্মক্ষেত্রে কোনো রকম দ্বিধা ছাড়া আত্মবিশ্বাসের সঙ্গে সঠিক ইংরেজি লিখতে চান।",
+        body: "যারা ইমেইল, সোশ্যাল মিডিয়া বা কর্মক্ষেত্রে দ্বিধা ছাড়া আত্মবিশ্বাসের সঙ্গে সঠিক ইংরেজি লিখতে চান।",
       },
     ],
     visionTitle: "আমাদের ভিশন",
     visionBody: [
-      'আমরা এমন একটি ভবিষ্যতের স্বপ্ন দেখি, যেখানে ইংরেজি শেখা আর ভয়ের বিষয় হবে না। আমাদের কাছে সাফল্যের সংজ্ঞা হলো: যখন আপনি একটি নতুন ইংরেজি বাক্য লিখে আর ভাববেন না, "এটা ঠিক হয়েছে তো?" বরং আত্মবিশ্বাসের সঙ্গে জানবেন যে সেটি সঠিক।',
-      "ইংরেজি শেখার জন্য নিখুঁত সময়ের অপেক্ষা করার প্রয়োজন নেই, প্রয়োজন শুধু শুরু করার। আজ একটি Mission, আগামীকাল আরেকটি; এভাবেই গড়ে উঠবে আপনার আত্মবিশ্বাস।",
+      'আমরা এমন ভবিষ্যতের স্বপ্ন দেখি, যেখানে ইংরেজি শেখা আর ভয়ের বিষয় হবে না। সাফল্য হলো: নতুন একটি ইংরেজি বাক্য লিখে আর ভাববেন না, "এটা ঠিক হয়েছে তো?" বরং জানবেন যে সেটি ঠিক।',
+      "নিখুঁত সময়ের অপেক্ষা করার প্রয়োজন নেই। আজ একটি লেভেল, আগামীকাল আরেকটি; এভাবেই গড়ে উঠবে আপনার আত্মবিশ্বাস।",
     ],
     founderTitle: "ফাউন্ডারের কথা",
     founderQuote: [
-      "2022 সালের মে মাস থেকে একজন IELTS ইনস্ট্রাক্টর হিসেবে শত শত শিক্ষার্থীর সঙ্গে কাজ করার অভিজ্ঞতা আমার হয়েছে। আমি একটি বিষয় খুব কাছ থেকে দেখেছি: বেশিরভাগ শিক্ষার্থীর সমস্যা মেধা বা ইচ্ছাশক্তিতে নয়, সমস্যা হলো তাদের বেসিক Foundation এ। বছরের পর বছর পড়ার পরও যখন একজন শিক্ষার্থী সাধারণ বাক্য লিখতে গিয়ে দ্বিধায় পড়ে, তখন বোঝা যায় প্রচলিত পদ্ধতিতে কোথাও বড় একটি ফাঁক রয়েছে।",
-      "আমার নিজস্ব দীর্ঘদিনের টিচিং অভিজ্ঞতা এবং C1 Advanced English দক্ষতার ওপর ভিত্তি করেই Gamlish এর 4টি Camp এবং 21টি Mission তৈরি করা হয়েছে। আমাদের উদ্দেশ্য একটাই: বাংলাভাষী প্রতিটি মানুষের জন্য ইংরেজি শেখাকে সহজ, বাস্তবমুখী এবং ভয়হীন করে তোলা।",
+      "মে ২০২২ থেকে IELTS HABIB-এ (ieltshabib.com) ওয়ান-টু-ওয়ান IELTS পড়াচ্ছি। আমার ইংরেজি C1 Advanced। মেধাবী স্টুডেন্টও বেসিক দুর্বলতায় আটকে যায়।",
+      "তাই বানিয়েছি GAMLISH - The Game of English: ২১টি লিনিয়ার লেভেল, ১-১০ ফ্রি, ছোট নোট তারপর গেইম। YouTube: youtube.com/@gamlish। ব্যান্ড স্কোরের গ্যারান্টি নেই। ভিত্তি শক্ত হলে IELTS প্রস্তুতি কাজ করে।",
     ],
     founderName: "মো. হাবিবুর রহমান",
-    founderRole: "Founder & Instructor, Gamlish",
+    founderRole: "IELTS Instructor এবং Founder, GAMLISH",
     founderLocation: "Sylhet, Bangladesh",
-    ctaTitle: "আপনার প্রথম Mission আজই শুরু করুন",
-    ctaBody: "লেভেল 1 ফ্রি · 60 সেকেন্ডেই খেলা শুরু করুন",
+    ctaTitle: "আজই আপনার প্রথম লেভেল খেলুন",
+    ctaBody: "লেভেল ১-১০ ফ্রি · ৬০ সেকেন্ডেই খেলা শুরু করুন",
     ctaPrimary: PLAY_A_LITTLE.bn,
-    faqTitle: "Frequently Asked Questions (FAQ)",
+    faqTitle: "সচরাচর জিজ্ঞাসা (FAQ)",
     faq: [
       {
-        question: "Gamlish কী এবং এটি কীভাবে কাজ করে?",
+        question: "GAMLISH কী এবং এটি কীভাবে কাজ করে?",
         answer:
-          "Gamlish একটি গেমভিত্তিক Structured English Learning প্ল্যাটফর্ম। এখানে আপনি 4টি Camp এবং 21টি ছোট ছোট Mission সম্পন্ন করার মাধ্যমে ইংরেজি গ্রামার, বাক্য গঠন এবং লেখার একটি শক্ত ভিত্তি তৈরি করতে পারবেন।",
+          "GAMLISH - The Game of English একটি গেইমভিত্তিক ইংরেজি গ্রামার প্ল্যাটফর্ম। ২১টি লিনিয়ার লেভেল, প্রতিটিতে ছোট নোট তারপর গেইম। লেভেল ১-১০ ফ্রি, লেভেল ১১-২১ পেইড Advanced।",
       },
       {
-        question: "Gamlish কি নতুনদের (Beginners) জন্য উপযুক্ত?",
+        question: "GAMLISH কি নতুনদের (Beginners) জন্য উপযুক্ত?",
         answer:
-          "হ্যাঁ, সম্পূর্ণভাবে। Gamlish একদম বেসিক (Word Order, Subject, Be Verb) থেকে শুরু করে ধাপে ধাপে Advanced Structure পর্যন্ত শেখায়, তাই যেকোনো শিক্ষার্থী শূন্য থেকে শুরু করতে পারেন।",
+          "হ্যাঁ। GAMLISH একদম বেসিক (word order, subject, Be verb) থেকে শুরু করে ধাপে ধাপে পুরো tense system ও তার পরের বিষয় পর্যন্ত শেখায়।",
       },
       {
-        question: "Gamlish কি IELTS বা Spoken English শেখায়?",
+        question: "GAMLISH কি IELTS বা Spoken English শেখায়?",
         answer:
-          "Gamlish সরাসরি কোনো IELTS বা Spoken Course নয়। তবে IELTS বা Spoken English শুরু করার আগে যে শক্ত Grammar Foundation এবং নির্ভুল Sentence Structure প্রয়োজন, Gamlish ঠিক সেই ভিত্তিটিই তৈরি করে দেয়।",
+          "GAMLISH সরাসরি কোনো IELTS বা Spoken কোর্স নয়। IELTS শুরুর আগে যে শক্ত গ্রামার ভিত্তি লাগে, GAMLISH সেটিই তৈরি করে। ব্যান্ড স্কোরের গ্যারান্টি নেই।",
       },
       {
         question: "প্রতিদিন কতটুকু সময় দিতে হবে?",
         answer:
-          "এটা আপনার লক্ষ্যের ওপর নির্ভর করে। এক মাসে ফাউন্ডেশন শেষ করতে চাইলে প্রতিদিন 45 থেকে 60 মিনিট অনুশীলন করুন। 3 থেকে 4 মাসে শিখতে চাইলে প্রতিদিন কম সময় দিয়েও ধারাবাহিকভাবে এগোতে পারবেন। Mission গুলো যেকোনো গতিতেই ফোকাসড রাখা হয়েছে।",
+          "এটা আপনার লক্ষ্যের ওপর নির্ভর করে। প্রতিদিন অল্প সময় দিলেই চলে, লেভেলগুলো যেকোনো গতিতে ফোকাসড রাখা হয়েছে।",
       },
       {
-        question: "মোবাইল দিয়ে কি Gamlish ব্যবহার করা যাবে?",
+        question: "মোবাইল দিয়ে কি GAMLISH ব্যবহার করা যাবে?",
         answer:
-          "হ্যাঁ। Gamlish মোবাইল, ট্যাবলেট এবং কম্পিউটারসহ যেকোনো ডিভাইস থেকে আপনার সুবিধামতো ব্যবহার করা যাবে।",
+          "হ্যাঁ। GAMLISH মোবাইল, ট্যাবলেট এবং কম্পিউটারসহ যেকোনো ডিভাইস থেকে ব্যবহার করা যায়।",
       },
     ],
     disclaimer:
-      "Gamlish IDP, British Council বা Cambridge Assessment English এর সাথে সংযুক্ত নয়। IELTS® সংশ্লিষ্ট মালিকদের নিবন্ধিত ট্রেডমার্ক।",
+      "GAMLISH IDP, British Council বা Cambridge Assessment English এর সাথে সংযুক্ত নয়। IELTS® সংশ্লিষ্ট মালিকদের নিবন্ধিত ট্রেডমার্ক।",
   },
 };

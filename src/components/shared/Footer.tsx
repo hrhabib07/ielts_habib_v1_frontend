@@ -129,6 +129,14 @@ export function Footer({ initialUser = null }: FooterProps) {
                   Blog
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/grammar-before-ielts"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Grammar before IELTS
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -6,6 +6,7 @@ const DISALLOW_SENSITIVE = [
   "/api/",
   "/admin/",
   "/dashboard/",
+  "/lab/",
   "/profile/",
   "/onboarding",
   "/onboarding/",

@@ -188,8 +188,8 @@ export function PricingContent({
             </h1>
             <p className="mt-3 text-sm font-semibold leading-relaxed text-sky-900/80">
               {bn
-                ? "প্রথমে খেলো। Tense Graduation পাস করলে সার্টিফিকেট + Advanced Founding (৳590 early / ৳690 later, list ৳1,590) বা শুধু সার্টিফিকেট ৳500।"
-                : "Play first. After Tense Graduation you can unlock Certificate + Advanced Founding (৳590 early / ৳690 later, list ৳1,590) or certificate only ৳500."}
+                ? "Levels 1-10 ফ্রি। Tense Graduation পাস করার পর 7 দিনের মধ্যে Certificate + Advanced ৳590, তারপর ৳690। শুধু সার্টিফিকেট ৳500। bKash 01612098484। 31 March 2027-এর মধ্যে Advanced না পেলে পূর্ণ রিফান্ড।"
+                : "Levels 1-10 are free. After the Tense Graduation Certificate, Advanced is ৳590 within 7 days, then ৳690. Certificate only ৳500. Pay by bKash 01612098484. If Advanced is late past 31 March 2027, you get a full refund."}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild className={cn("rounded-xl", LANDING_CTA_CLASS)}>
@@ -225,8 +225,8 @@ export function PricingContent({
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               {bn
-                ? "সব ক্যাম্প ও লেভেল উপভোগ করতে প্লেয়ারে ফিরে যান।"
-                : "Head back to the player to enjoy every camp and level."}
+                ? "সব লেভেল উপভোগ করতে প্লেয়ারে ফিরে যান।"
+                : "Head back to the player to enjoy every level."}
             </p>
             <Button asChild className="mt-4 rounded-xl">
               <Link href="/player">{bn ? "খেলা চালিয়ে যান" : "Continue playing"}</Link>
@@ -257,7 +257,7 @@ export function PricingContent({
               </h1>
               <p className="mx-auto mt-3 max-w-md text-pretty text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
                 {bn
-                  ? "হাজার বইয়ের বদলে একটা গেম। প্রতিদিন ছোট প্র্যাকটিস। বাস্তব শিক্ষার্থীদের ফলাফল নিচে।"
+                  ? "হাজার বইয়ের বদলে একটা গেইম। প্রতিদিন ছোট প্র্যাকটিস। বাস্তব শিক্ষার্থীদের ফলাফল নিচে।"
                   : "One game instead of stacks of books. Small daily practice. Real learner results below."}
               </p>
             </section>

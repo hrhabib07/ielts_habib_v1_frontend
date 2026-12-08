@@ -21,11 +21,11 @@ export function AboutJsonLd() {
     {
       "@type": "EducationalOrganization",
       "@id": `${origin}/#organization`,
-      name: "Gamlish",
+      name: "GAMLISH - The Game of English",
       url: origin,
       logo: logoUrl,
       description:
-        "A structured gamified English foundation platform making English learning easy for everyone who understands the Bangla language.",
+        "Gamified English grammar for Bangla speakers. Levels 1-10 free. Built by IELTS instructor Md Habibur Rahman.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Sylhet",
@@ -35,21 +35,26 @@ export function AboutJsonLd() {
         "@type": "Person",
         "@id": `${origin}/#founder`,
         name: FOUNDER_PROFILE.nameEn,
-        jobTitle: "Founder & ESL Instructor",
+        jobTitle: "IELTS Instructor and Founder",
         url: FOUNDER_SITE_URL,
         image: FOUNDER_PROFILE.imageUrl,
-        sameAs: [FOUNDER_SITE_URL],
+        sameAs: [FOUNDER_SITE_URL, "https://habib.gamlish.com"],
+        worksFor: [
+          { "@type": "Organization", name: "IELTS HABIB", url: FOUNDER_SITE_URL },
+          { "@type": "Organization", name: "GAMLISH - The Game of English", url: origin },
+        ],
         knowsAbout: [
-          "English as a Second Language",
-          "IELTS Preparation",
+          "IELTS Instruction",
           "English Grammar",
           "Gamified Learning",
+          "English for Bangla speakers",
         ],
         description:
-          "Professional IELTS and ESL instructor since May 2022 with a C1 Advanced English proficiency level, dedicated to helping Bengali speakers build an unbreakable English foundation.",
+          "IELTS instructor since May 2022 with C1 Advanced English. Founder of GAMLISH - The Game of English and IELTS HABIB one-to-one coaching.",
       },
       sameAs: [
         ...GAMLISH_SOCIAL_LINKS.map((link) => link.href),
+        "https://www.linkedin.com/company/gamlish",
         FOUNDER_SITE_URL,
       ],
     },
@@ -64,7 +69,7 @@ export function AboutJsonLd() {
       isPartOf: {
         "@type": "WebSite",
         "@id": `${origin}/#website`,
-        name: "Gamlish",
+        name: "GAMLISH - The Game of English",
         url: origin,
       },
     },

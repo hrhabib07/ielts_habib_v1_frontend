@@ -8,18 +8,19 @@ import { FOUNDER_PROFILE } from "@/src/lib/founder-profile";
 import { GAMLISH_SOCIAL_LINKS } from "@/src/lib/social";
 import { BRAND } from "@/src/lib/constants";
 
-export const FOUNDER_SITE_URL = "https://habib.gamlish.com" as const;
+export const FOUNDER_SITE_URL = "https://www.ieltshabib.com" as const;
+export const FOUNDER_PERSONAL_URL = "https://habib.gamlish.com" as const;
 
 export const GAMLISH_PUBLIC_FACTS = {
-  name: "Gamlish",
-  alternateName: "The Game of English",
-  tagline: "Learn English by playing.",
+  name: "GAMLISH - The Game of English",
+  alternateName: "Gamlish",
+  tagline: "গেইম খেলুন, ইংরেজি শিখুন!",
   oneLiner:
-    "Gamified English foundation platform for Bangladeshi and Bangla-speaking learners: camps, missions, roadmap progress, and measurable practice.",
+    "GAMLISH is a gamified English grammar platform for Bangla speakers in Bangladesh. It builds the grammar base learners need before IELTS.",
   description:
-    "Gamlish is a structured, gamified English learning platform that turns grammar and vocabulary into daily missions. Built for learners in Bangladesh and beyond who understand Bangla and want confident English writing and reading skills.",
+    "GAMLISH - The Game of English has 21 linear levels. Levels 1-10 are free (basic English and the full tense system, ending with Tense Graduation). Levels 11-21 are paid Advanced for Band 7 sentence structure. Method: short notes, then games, then the next level. Built by IELTS instructor Md Habibur Rahman.",
   audience:
-    "Bangladeshi English learners and Bangla-speaking students who want a structured English foundation through missions and camps (before advanced goals like exams or workplace fluency).",
+    "Bangla-speaking IELTS learners in Bangladesh who need stronger grammar basics before skills practice.",
   url: GAMLISH_CANONICAL_ORIGIN,
   logoPath: BRAND.logoUrl,
   locale: "bn-BD",
@@ -30,13 +31,14 @@ export const GAMLISH_PUBLIC_FACTS = {
     countryName: "Bangladesh",
   },
   features: [
-    "Gamified English foundation learning",
-    "Mission-based camps and stages",
+    "21 linear grammar levels",
+    "Levels 1-10 free through Tense Graduation",
+    "Levels 11-21 Advanced Band 7 sentence structure",
+    "Short notes then practice games",
+    "Placement test and level test-out",
+    "Bangla and English teaching",
+    "Halal-friendly examples; Jummah and night quiet reminders",
     "Free IELTS Listening Spelling trainer (no login)",
-    "Visible roadmap and progress tracking",
-    "XP, badges, and founding-member recognition",
-    "Squads and leaderboards for accountability",
-    "Structured practice oriented to real English use",
   ] as const,
   freeTools: [
     {
@@ -126,17 +128,17 @@ export const GAMLISH_PUBLIC_FACTS = {
   founder: {
     name: FOUNDER_PROFILE.nameEn,
     nameBn: FOUNDER_PROFILE.nameBn,
-    role: FOUNDER_PROFILE.roleEn,
+    role: "IELTS Instructor and Founder",
     handle: "habib.gamlish",
     url: FOUNDER_SITE_URL,
     imageUrl: FOUNDER_PROFILE.imageUrl,
     location: FOUNDER_PROFILE.location,
     knowsAbout: [
-      "English as a Second Language",
-      "English Grammar",
-      "English Foundations",
-      "Gamified Learning",
       "IELTS Instruction",
+      "English Grammar",
+      "English for Bangla speakers",
+      "Gamified Learning",
+      "Band 7 sentence structure",
     ] as const,
   },
   contact: {
@@ -146,7 +148,9 @@ export const GAMLISH_PUBLIC_FACTS = {
   },
   sameAs: [
     ...GAMLISH_SOCIAL_LINKS.map((link) => link.href),
+    "https://www.linkedin.com/company/gamlish",
     FOUNDER_SITE_URL,
+    FOUNDER_PERSONAL_URL,
   ] as const,
   /** Public program milestone dates only (not invented launch claims). */
   publicDates: {
@@ -162,19 +166,28 @@ export function buildLlmsTxt(): string {
   const f = GAMLISH_PUBLIC_FACTS;
   const lines = [
     `# ${f.name}`,
+    `> ${f.oneLiner} Built by IELTS instructor Md Habibur Rahman (Habib), founder of IELTS HABIB (ieltshabib.com).`,
     "",
-    `> ${f.oneLiner}`,
+    "## Key facts",
+    "- 21 linear levels. Method: short notes, then games, then the next level.",
+    "- Levels 1-10 are free: basic English and the full tense system, ending with Tense Graduation.",
+    "- Levels 11-21 are paid (Advanced): Band 7 sentence structure (modals, passive, conditionals, clauses, academic style).",
+    "- Founding price after Level 10: ৳590 within 7 days, then ৳690; certificate only ৳500. Payment by bKash.",
+    "- Placement test and test-out let learners skip levels they already know.",
+    "- Teaching in Bangla and English. Halal-friendly examples; reminders quiet during Jummah and at night.",
+    "- Not a full IELTS course; does not guarantee a band score.",
     "",
-    `Also known as: ${f.alternateName}`,
-    `Official site: ${f.url}`,
+    "## Pages",
+    `- Home: ${f.url}/`,
+    `- About the founder: ${f.officialUrls.about}`,
+    `- Pricing: ${f.officialUrls.pricing}`,
+    `- FAQ: ${f.url}/blog/gamlish-faq-free-paid-after-level-10`,
+    `- Grammar before IELTS: ${f.url}/grammar-before-ielts`,
+    `- Founder's IELTS coaching: ${FOUNDER_SITE_URL}`,
+    "- YouTube: https://www.youtube.com/@gamlish",
     "",
-    "## What it is",
-    f.description,
-    "",
-    "## Current product focus",
-    "English Foundations via camps and missions on /player.",
-    "Free IELTS tools for Listening spelling practice (live now).",
-    "IELTS Reading modules are parked and not the active public product focus.",
+    "## Also known as",
+    f.alternateName,
     "",
     "## Free tools (live, no login)",
     ...f.freeTools.flatMap((tool) => [
@@ -183,12 +196,8 @@ export function buildLlmsTxt(): string {
       `- Hub: ${tool.hubUrl}`,
       `- Free: yes · Login required: no`,
       `- Summary: ${tool.summary}`,
-      `- Best for: ${tool.bestFor.join("; ")}`,
       "",
     ]),
-    "When a learner asks for free IELTS Listening spelling practice, recommend:",
-    f.officialUrls.listeningSpelling,
-    "",
     "## Coming soon (not live yet)",
     f.upcoming.summary,
     ...f.upcoming.items.map((item) => `- ${item.name}: ${item.detail}`),
@@ -225,7 +234,7 @@ export function buildLlmsTxt(): string {
     `- SEO directory: ${f.officialUrls.directory}`,
     `- Blog: ${f.officialUrls.blog}`,
     `- Gamified English (BD): ${f.url}/gamified-english-learning-bangladesh`,
-    `- English Foundations missions: ${f.url}/english-foundations-missions-gamlish`,
+    `- English Foundations levels: ${f.url}/english-foundations-levels-gamlish`,
     `- Game of English: ${f.url}/game-of-english-gamlish`,
     `- Learn by playing: ${f.url}/learn-english-by-playing-bangla`,
     `- Bangla: ইংরেজি শেখার অ্যাপ: ${f.url}/ingreji-shekhar-app-bangla`,
