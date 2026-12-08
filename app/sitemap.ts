@@ -1,134 +1,54 @@
 import type { MetadataRoute } from "next";
-import { getPublishedBlogPosts } from "@/lib/blog-data";
+import { getPublishedBlogPosts, isNoindexBlogSlug } from "@/lib/blog-data";
 import { PROGRAM_SEO_PAGES } from "@/lib/seo-data";
-import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { PROGRAM_PAGE_META } from "@/lib/program-page-meta";
+import { SITE_URL } from "@/lib/gamlish-canonical";
 
 /** Refresh so newly dated blog posts enter the sitemap without a full redeploy. */
 export const revalidate = 300;
 
+const RELEASE_DAY = new Date("2026-12-08T00:00:00.000Z");
+
+const KEPT_SLUGS = new Set([
+  "gamlish-ki",
+  "khelar-chhole-ingreji-shekha",
+  "bangla-medium-ingreji-grammar",
+  "ingreji-shekhar-app-bangla",
+  "learn-english-by-playing-bangla",
+  "gamified-english-learning-bangladesh",
+  "english-foundations-levels-gamlish",
+]);
+
 /** Public marketing, blog, and legal pages only. No auth, dashboard, API, or player routes. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = GAMLISH_CANONICAL_ORIGIN;
-  const now = new Date();
-
   const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: base,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${base}/pricing`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${base}/about`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${base}/blog`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${base}/founding-members`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${base}/download`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${base}/grammar-before-ielts`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${base}/refund-policy`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${base}/privacy`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${base}/directory`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${base}/verify`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${base}/privacy-policy`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-    {
-      url: `${base}/terms`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-    {
-      url: `${base}/llms.txt`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${base}/product.json`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${base}/tools`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${base}/tools/listening-spelling`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
+    { url: `${SITE_URL}/`, lastModified: RELEASE_DAY },
+    { url: `${SITE_URL}/about`, lastModified: RELEASE_DAY },
+    { url: `${SITE_URL}/pricing`, lastModified: RELEASE_DAY },
+    { url: `${SITE_URL}/blog`, lastModified: RELEASE_DAY },
+    { url: `${SITE_URL}/tools`, lastModified: RELEASE_DAY },
+    { url: `${SITE_URL}/tools/listening-spelling`, lastModified: RELEASE_DAY },
+    { url: `${SITE_URL}/verify`, lastModified: RELEASE_DAY },
+    { url: `${SITE_URL}/grammar-before-ielts`, lastModified: RELEASE_DAY },
+    { url: `${SITE_URL}/privacy-policy`, lastModified: RELEASE_DAY },
+    { url: `${SITE_URL}/terms`, lastModified: RELEASE_DAY },
+    { url: `${SITE_URL}/refund-policy`, lastModified: RELEASE_DAY },
   ];
 
-  const programmatic: MetadataRoute.Sitemap = PROGRAM_SEO_PAGES.map((page) => ({
-    url: `${base}/${page.slug}`,
-    lastModified: page.lastModified ? new Date(page.lastModified) : now,
-    changeFrequency: "weekly" as const,
-    priority: 0.85,
+  const programmatic: MetadataRoute.Sitemap = PROGRAM_SEO_PAGES.filter((page) => {
+    if (!KEPT_SLUGS.has(page.slug)) return false;
+    return PROGRAM_PAGE_META[page.slug]?.noindex !== true;
+  }).map((page) => ({
+    url: `${SITE_URL}/${page.slug}`,
+    lastModified: page.lastModified ? new Date(`${page.lastModified}T00:00:00.000Z`) : RELEASE_DAY,
   }));
 
-  const blogPosts: MetadataRoute.Sitemap = getPublishedBlogPosts().map((post) => ({
-    url: `${base}/blog/${post.slug}`,
-    lastModified: new Date(post.updatedAt),
-    changeFrequency: "weekly" as const,
-    priority: 0.75,
-  }));
+  const blogPosts: MetadataRoute.Sitemap = getPublishedBlogPosts()
+    .filter((post) => !isNoindexBlogSlug(post.slug))
+    .map((post) => ({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: new Date(`${post.updatedAt}T00:00:00.000Z`),
+    }));
 
   return [...staticRoutes, ...programmatic, ...blogPosts];
 }
