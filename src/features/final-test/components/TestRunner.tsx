@@ -49,15 +49,15 @@ function ChoiceInput({
             className={cn(
               "flex w-full items-center gap-3 rounded-2xl border-2 px-3 py-3 text-left transition-all active:translate-y-0.5",
               selected
-                ? "border-indigo-500 bg-indigo-50 shadow-[0_3px_0_0_#6366f1]"
-                : "border-slate-200 bg-white shadow-[0_3px_0_0_#e2e8f0] hover:border-indigo-300",
+                ? "border-accent bg-accent/10 shadow-[0_3px_0_0_hsl(var(--accent))]"
+                : "border-slate-200 bg-white shadow-[0_3px_0_0_#e2e8f0] hover:border-sky-400/70",
             )}
           >
             <span
               className={cn(
                 EN_FACE,
                 "flex size-9 shrink-0 items-center justify-center rounded-xl text-sm font-black",
-                selected ? "bg-indigo-500 text-white" : "bg-slate-100 text-slate-600",
+                selected ? "bg-accent text-accent-foreground" : "bg-slate-100 text-slate-600",
               )}
             >
               {LETTERS[i] ?? i + 1}
@@ -107,7 +107,7 @@ function ArrangeInput({
 
   return (
     <div>
-      <div className="flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50/60 p-2.5">
+      <div className="flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-sky-300/70 bg-sky-50/70 p-2.5">
         {placed.length === 0 ? (
           <span className={cn(LANG_FACE[lang], "px-1 text-sm font-semibold text-slate-400")}>{pick(FT_UI.arrangeEmpty, lang)}</span>
         ) : (
@@ -116,7 +116,7 @@ function ArrangeInput({
               key={`${tileIndex}-${position}`}
               type="button"
               onClick={() => update(placed.filter((_, p) => p !== position))}
-              className={cn(EN_FACE, "rounded-xl border-2 border-indigo-400 bg-white px-3 py-2 text-[15px] font-semibold text-slate-900 shadow-[0_3px_0_0_#a5b4fc]")}
+              className={cn(EN_FACE, "rounded-xl border-2 border-accent/40 bg-white px-3 py-2 text-[15px] font-semibold text-slate-900 shadow-[0_3px_0_0_hsl(var(--accent)/0.35)]")}
             >
               {tiles[tileIndex]}
             </button>
@@ -137,7 +137,7 @@ function ArrangeInput({
                 "rounded-xl border-2 px-3 py-2 text-[15px] font-semibold transition-all",
                 used
                   ? "cursor-default border-slate-200 bg-slate-100 text-transparent"
-                  : "border-slate-200 bg-white text-slate-800 shadow-[0_3px_0_0_#e2e8f0] hover:border-indigo-300",
+                  : "border-slate-200 bg-white text-slate-800 shadow-[0_3px_0_0_#e2e8f0] hover:border-sky-400/70",
               )}
             >
               {tile}
@@ -163,7 +163,7 @@ function TypeInput({ value, lang, onChange }: { value: string | undefined; lang:
         spellCheck={false}
         className={cn(
           EN_FACE,
-          "w-full rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/60 px-4 py-3 text-lg font-semibold text-slate-900 outline-none placeholder:font-medium placeholder:text-indigo-300 focus:border-solid focus:border-indigo-500 focus:bg-white",
+          "w-full rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/70 px-4 py-3 text-lg font-semibold text-slate-900 outline-none placeholder:font-medium placeholder:text-sky-400/80 focus:border-solid focus:border-accent focus:bg-white",
         )}
       />
       <p className={cn(LANG_FACE[lang], "mt-1.5 px-1 text-xs font-semibold text-slate-500")}>{pick(FT_UI.typeNote, lang)}</p>
@@ -188,13 +188,13 @@ function QuestionBody({
     <div className="space-y-4">
       <h2 className={cn(LANG_FACE[lang], "text-lg font-bold leading-snug text-slate-900 sm:text-xl")}>{pick(question.prompt, lang)}</h2>
       {question.sentence ? (
-        <p className={cn(EN_FACE, "rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50 px-4 py-3 text-center text-lg font-bold text-slate-900")}>
+        <p className={cn(EN_FACE, "rounded-2xl border-2 border-dashed border-sky-300/80 bg-sky-50 px-4 py-3 text-center text-lg font-bold text-slate-900")}>
           {question.sentence}
         </p>
       ) : null}
       {question.sourceBn ? (
-        <div className="rounded-2xl bg-emerald-50 px-4 py-3 ring-1 ring-emerald-200">
-          <p className={cn(LANG_FACE[lang], "text-[10.5px] font-black uppercase tracking-[0.14em] text-emerald-700")}>{pick(FT_UI.inBangla, lang)}</p>
+        <div className="rounded-2xl bg-sky-50 px-4 py-3 ring-1 ring-sky-200">
+          <p className={cn(LANG_FACE[lang], "text-[10.5px] font-black uppercase tracking-[0.14em] text-sky-800")}>{pick(FT_UI.inBangla, lang)}</p>
           <p className={cn(BN_FACE, "mt-0.5 text-[18px] font-bold leading-[1.6] text-slate-900")}>{question.sourceBn}</p>
         </div>
       ) : null}
@@ -282,8 +282,10 @@ export function TestRunner({
         <span
           className={cn(
             LANG_FACE[lang],
-            "rounded-full px-3 py-1 text-xs font-black",
-            official ? "bg-indigo-100 text-indigo-700" : "bg-amber-100 text-amber-800",
+            "rounded-full border px-3 py-1 text-xs font-black",
+            official
+              ? "border-accent/30 bg-accent/10 text-accent"
+              : "border-sky-500/35 bg-sky-500/15 text-sky-900 dark:text-sky-100",
           )}
         >
           {pick(official ? FT_UI.officialMode : FT_UI.practiceMode, lang)}
@@ -294,7 +296,7 @@ export function TestRunner({
           className={cn(
             EN_FACE,
             "flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-black tabular-nums",
-            lowTime ? "bg-rose-100 text-rose-700" : "bg-slate-800 text-white",
+            lowTime ? "bg-rose-100 text-rose-700" : "bg-primary text-primary-foreground",
           )}
         >
           <Timer className="size-4" aria-hidden />
@@ -315,9 +317,9 @@ export function TestRunner({
                 EN_FACE,
                 "flex size-8 items-center justify-center rounded-lg text-xs font-black transition-colors",
                 i === index
-                  ? "bg-indigo-600 text-white ring-2 ring-indigo-200"
+                  ? "bg-accent text-accent-foreground ring-2 ring-sky-300/70"
                   : done
-                    ? "bg-indigo-100 text-indigo-700"
+                    ? "bg-sky-100 text-sky-800"
                     : "bg-white text-slate-400 ring-1 ring-slate-200",
               )}
             >
@@ -329,12 +331,12 @@ export function TestRunner({
       <p className={cn(LANG_FACE[lang], "text-xs font-bold text-slate-500")}>{pick(FT_UI.answered(answeredCount, questions.length), lang)}</p>
 
       {question ? (
-        <section className="rounded-3xl border-2 border-b-[5px] border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <section className="rounded-[1.75rem] border-2 border-b-[5px] border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <span className={cn(LANG_FACE[lang], "text-[11px] font-black uppercase tracking-[0.14em] text-indigo-600")}>
+            <span className={cn(LANG_FACE[lang], "text-[11px] font-black uppercase tracking-[0.14em] text-accent")}>
               {section ? pick(section.title, lang) : null}
             </span>
-            <span className={cn(EN_FACE, "text-xs font-bold text-slate-400")}>
+            <span className={cn(EN_FACE, "text-xs font-bold tabular-nums text-slate-400")}>
               {pick(FT_UI.questionOf(index + 1, questions.length), lang)}
             </span>
           </div>
@@ -347,7 +349,10 @@ export function TestRunner({
           type="button"
           disabled={index === 0}
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
-          className={cn(LANG_FACE[lang], "flex h-11 items-center gap-1 rounded-2xl bg-white px-4 text-sm font-bold text-slate-700 ring-1 ring-slate-200 disabled:opacity-40")}
+          className={cn(
+            LANG_FACE[lang],
+            "flex h-11 items-center gap-1 rounded-2xl border-2 border-b-4 border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 transition-all hover:bg-slate-50 active:translate-y-0.5 active:border-b-2 disabled:opacity-40",
+          )}
         >
           <ChevronLeft className="size-4" aria-hidden />
           {pick(FT_UI.previous, lang)}
@@ -356,7 +361,10 @@ export function TestRunner({
           <button
             type="button"
             onClick={() => setIndex((i) => Math.min(questions.length - 1, i + 1))}
-            className={cn(LANG_FACE[lang], "flex h-11 items-center gap-1 rounded-2xl border-b-4 border-indigo-700 bg-indigo-500 px-5 text-sm font-extrabold text-white active:translate-y-0.5 active:border-b-2")}
+            className={cn(
+              LANG_FACE[lang],
+              "flex h-11 items-center gap-1 rounded-2xl border-b-4 border-primary bg-accent px-5 text-sm font-extrabold text-accent-foreground transition-all hover:bg-accent/90 active:translate-y-0.5 active:border-b-2",
+            )}
           >
             {pick(FT_UI.next, lang)}
             <ChevronRight className="size-4" aria-hidden />
@@ -365,7 +373,10 @@ export function TestRunner({
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className={cn(LANG_FACE[lang], "flex h-11 items-center rounded-2xl border-b-4 border-emerald-700 bg-emerald-500 px-5 text-sm font-extrabold text-white active:translate-y-0.5 active:border-b-2")}
+            className={cn(
+              LANG_FACE[lang],
+              "flex h-11 items-center rounded-2xl border-b-4 border-primary bg-accent px-5 text-sm font-extrabold text-accent-foreground transition-all hover:bg-accent/90 active:translate-y-0.5 active:border-b-2",
+            )}
           >
             {pick(FT_UI.submit, lang)}
           </button>
@@ -377,7 +388,10 @@ export function TestRunner({
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className={cn(LANG_FACE[lang], "rounded-full px-3 py-1.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50")}
+            className={cn(
+              LANG_FACE[lang],
+              "rounded-full border border-sky-500/35 bg-sky-500/10 px-3 py-1.5 text-xs font-bold text-sky-900 hover:bg-sky-500/15 dark:text-sky-100",
+            )}
           >
             {pick(FT_UI.submit, lang)}
           </button>
@@ -386,7 +400,7 @@ export function TestRunner({
 
       {confirming ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 p-4 sm:items-center" role="dialog" aria-modal="true">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-2xl">
+          <div className="w-full max-w-sm rounded-[1.75rem] border-2 border-b-[5px] border-slate-200 bg-white p-5 shadow-2xl">
             <p className={cn(LANG_FACE[lang], "text-base font-bold text-slate-900")}>
               {pick(FT_UI.submitConfirm(questions.length - answeredCount), lang)}
             </p>
@@ -394,14 +408,20 @@ export function TestRunner({
               <button
                 type="button"
                 onClick={() => setConfirming(false)}
-                className={cn(LANG_FACE[lang], "h-11 rounded-2xl bg-slate-100 text-sm font-bold text-slate-700")}
+                className={cn(
+                  LANG_FACE[lang],
+                  "h-11 rounded-2xl border-2 border-b-4 border-slate-200 bg-white text-sm font-bold text-slate-700",
+                )}
               >
                 {pick(FT_UI.submitNo, lang)}
               </button>
               <button
                 type="button"
                 onClick={submit}
-                className={cn(LANG_FACE[lang], "h-11 rounded-2xl border-b-4 border-emerald-700 bg-emerald-500 text-sm font-extrabold text-white")}
+                className={cn(
+                  LANG_FACE[lang],
+                  "h-11 rounded-2xl border-b-4 border-primary bg-accent text-sm font-extrabold text-accent-foreground",
+                )}
               >
                 {pick(FT_UI.submitYes, lang)}
               </button>

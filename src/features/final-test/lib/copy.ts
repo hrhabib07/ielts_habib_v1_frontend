@@ -49,7 +49,7 @@ export const FT_UI = {
     en: `Best practice score: ${best} / ${max}`,
     bn: `অনুশীলনে সেরা স্কোর: ${best} / ${max}`,
   }),
-  practiceMode: { en: "Practice attempt · does not change your official score", bn: "অনুশীলন · অফিশিয়াল স্কোর বদলাবে না" },
+  practiceMode: { en: "Placement check · find your path", bn: "লেভেল চেক · নিজের পথ খুঁজুন" },
   officialMode: { en: "Official attempt", bn: "অফিশিয়াল চেষ্টা" },
   questionOf: (n: number, total: number): Bilingual => ({ en: `Question ${n} of ${total}`, bn: `প্রশ্ন ${n} / ${total}` }),
   answered: (n: number, total: number): Bilingual => ({ en: `${n} / ${total} answered`, bn: `${n} / ${total} উত্তর দেওয়া হয়েছে` }),
