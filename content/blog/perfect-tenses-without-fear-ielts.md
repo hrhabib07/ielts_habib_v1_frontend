@@ -20,7 +20,7 @@ takeaways:
 
 Ask ten IELTS students which tense scares them most and many will say "perfect". The name sounds difficult, but the idea is simple: perfect tenses link two moments in time. Once you see the link, the rules stop feeling random.
 
-Gamlish · The Game of English trains this link through short, focused practice. It is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 7 is the Perfect Engine. Levels 11-21 are paid and focus on Band 7 sentence structure. Start free at [/play](/play).
+GAMLISH - The Game of English trains this link through short, focused practice. It is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 7 is the Perfect Engine. Levels 11-21 are paid and focus on Band 7 sentence structure. Start free at [/play](/play).
 
 ## What is the core idea of perfect tenses?
 

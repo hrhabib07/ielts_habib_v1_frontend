@@ -20,7 +20,7 @@ takeaways:
 
 Compare two Task 2 sentences. "Government must ban all cars." "Governments should consider limiting cars in city centres." Both state an opinion, but the second sounds more precise, more academic and easier to defend. The difference is mostly the modal verb and how it is used.
 
-Gamlish · The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Level 11 starts the paid Band 7 sentence structure path with modals. Warm up on the free levels at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Level 11 starts the paid Band 7 sentence structure path with modals. Warm up on the free levels at [/play](/play).
 
 ## Why do modals matter in Task 2?
 

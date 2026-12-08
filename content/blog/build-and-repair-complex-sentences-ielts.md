@@ -20,7 +20,7 @@ takeaways:
 
 Band 7 Writing asks for a "variety of complex structures" used with "frequent error-free sentences". Many candidates read that and write very long sentences. The result is often a run-on, a fragment or a comma splice. Complexity is not length. It is the controlled combination of ideas.
 
-This article covers Level 16 of **Gamlish · The Game of English**, the Sentence Building level. Gamlish Levels 1-10 are free and give you a base. Levels 11-21 are paid and focus on Band 7 sentence structure, with repeated build and repair practice. Gamlish is not a full IELTS course and cannot guarantee a band score. It is a focused tool for one skill: building accurate sentences. Try it at [/play](/play).
+This article covers Level 16 of **GAMLISH - The Game of English**, the Sentence Building level. Gamlish Levels 1-10 are free and give you a base. Levels 11-21 are paid and focus on Band 7 sentence structure, with repeated build and repair practice. Gamlish is not a full IELTS course and cannot guarantee a band score. It is a focused tool for one skill: building accurate sentences. Try it at [/play](/play).
 
 ## What is a complex sentence?
 

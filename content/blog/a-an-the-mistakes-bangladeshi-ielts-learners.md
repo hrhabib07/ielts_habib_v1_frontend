@@ -22,7 +22,7 @@ You write "I have book" or "She is engineer", and your teacher circles the sente
 
 This is one of the most common problems for Bangla speakers, because Bangla does not use articles the way English does. The fix is a short set of rules plus daily noticing.
 
-Gamlish · The Game of English teaches this in **Level 3: Articles & Determiners**. It covers a/an, the, this/that/these/those, and my/his/their. Levels 1-10 are free.
+GAMLISH - The Game of English teaches this in **Level 3: Articles & Determiners**. It covers a/an, the, this/that/these/those, and my/his/their. Levels 1-10 are free.
 
 ## What is the rule for a, an and the?
 
@@ -147,7 +147,7 @@ Yes. Levels 1-10 are free. The paywall comes after Level 10 graduation.
 
 Articles are a habit, not a secret. You build the habit with short notes and quick practice. Try Levels 1-10 free on Gamlish at [gamlish.com/play](/play).
 
-Gamlish · The Game of English
+GAMLISH - The Game of English
 Free IELTS grammar path for beginners.
 Levels 1-10 free (through Tense).
 Levels 11-21 paid (Band 7 sentence structure).

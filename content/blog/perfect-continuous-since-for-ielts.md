@@ -20,7 +20,7 @@ takeaways:
 
 "I am learning English since 2020." Almost every Bangla-speaking IELTS candidate has said a sentence like this. It is understandable, but an examiner will count it as a tense error. The correct form is "I have been learning English since 2020", and this guide explains why.
 
-Gamlish · The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 8 covers perfect continuous with since and for. Levels 11-21 are paid and build Band 7 sentence structure. Try the free path at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 8 covers perfect continuous with since and for. Levels 11-21 are paid and build Band 7 sentence structure. Try the free path at [/play](/play).
 
 ## What is the perfect continuous tense?
 

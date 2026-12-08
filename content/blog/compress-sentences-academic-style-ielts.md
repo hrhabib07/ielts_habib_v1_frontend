@@ -24,7 +24,7 @@ By the time you reach advanced IELTS preparation, your sentences are usually cor
 
 *Widespread use of public transport in cities has helped reduce pollution.*
 
-Same idea, fewer words, more academic. That change is called **compression**, and it is the focus of Levels 19 and 20 of **Gamlish · The Game of English**: Advanced Compression and Academic Style. Gamlish Levels 1-10 are free and build your base. Levels 11-21 are paid and train Band 7 sentence structure through repeated build and repair practice. Gamlish is not a full IELTS course and cannot guarantee a score. It focuses on sentence control, one important part of Writing. Start at [/play](/play).
+Same idea, fewer words, more academic. That change is called **compression**, and it is the focus of Levels 19 and 20 of **GAMLISH - The Game of English**: Advanced Compression and Academic Style. Gamlish Levels 1-10 are free and build your base. Levels 11-21 are paid and train Band 7 sentence structure through repeated build and repair practice. Gamlish is not a full IELTS course and cannot guarantee a score. It focuses on sentence control, one important part of Writing. Start at [/play](/play).
 
 ## What does compression mean in practice?
 

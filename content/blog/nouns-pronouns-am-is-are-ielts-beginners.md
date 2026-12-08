@@ -22,7 +22,7 @@ You write "My friends is helpful" or "I student", and you are not sure why it lo
 
 The fix has three parts. Know your nouns. Know your pronouns. Match the right form of "be" (am, is, are) to the subject.
 
-Gamlish · The Game of English calls this **Level 2: Meet the Words**. You fill the sentence machine from Level 1 with real words. Levels 1-10 are free.
+GAMLISH - The Game of English calls this **Level 2: Meet the Words**. You fill the sentence machine from Level 1 with real words. Levels 1-10 are free.
 
 ## What are nouns, and why do they matter in IELTS?
 
@@ -155,7 +155,7 @@ Yes. Levels 1-10 are free. The paywall comes after Level 10 graduation.
 
 Small words carry big weight. Fix these basics once, and your sentences stop breaking in the middle. Try Levels 1-10 free on Gamlish at [gamlish.com/play](/play).
 
-Gamlish · The Game of English
+GAMLISH - The Game of English
 Free IELTS grammar path for beginners.
 Levels 1-10 free (through Tense).
 Levels 11-21 paid (Band 7 sentence structure).

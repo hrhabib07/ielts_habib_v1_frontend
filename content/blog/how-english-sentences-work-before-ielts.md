@@ -20,7 +20,7 @@ takeaways:
 ---
 You know many English words. But when you write a sentence, the words come out in the wrong order and it feels like a puzzle. You are not alone. This is the first problem for most IELTS beginners.
 
-The good news is that English sentences follow one simple machine. Learn it once, and every IELTS Writing and Speaking answer becomes easier to build. Gamlish · The Game of English teaches this machine in Level 1.
+The good news is that English sentences follow one simple machine. Learn it once, and every IELTS Writing and Speaking answer becomes easier to build. GAMLISH - The Game of English teaches this machine in Level 1.
 
 ## What is the basic structure of an English sentence?
 
@@ -140,7 +140,7 @@ No one can promise that. Level 1 builds the sentence base that IELTS Writing and
 
 Your sentences do not need to be fancy yet. They need to be in the right order. Start Level 1 free on Gamlish at [gamlish.com/play](/play).
 
-Gamlish · The Game of English
+GAMLISH - The Game of English
 Free IELTS grammar path for beginners.
 Levels 1-10 free (through Tense).
 Levels 11-21 paid (Band 7 sentence structure).

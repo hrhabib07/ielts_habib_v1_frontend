@@ -20,7 +20,7 @@ takeaways:
 
 "I look forward to meet you." "She suggested to go by train." "He avoids to speak in public." These sentences are easy to understand, but each one carries a verb pattern error. In IELTS, repeated small errors like these can hold back your Grammatical Range and Accuracy score, even when your ideas are strong.
 
-This article covers Level 14 of **Gamlish · The Game of English**, the Verb Patterns level. Gamlish Levels 1-10 are free and build your foundations. Levels 11-21 are paid and train Band 7 sentence structure through repeated sentence-building tasks. Gamlish is not a complete IELTS course and cannot promise a particular band, but focused practice on patterns like these can make your accuracy more consistent. Start at [/play](/play).
+This article covers Level 14 of **GAMLISH - The Game of English**, the Verb Patterns level. Gamlish Levels 1-10 are free and build your foundations. Levels 11-21 are paid and train Band 7 sentence structure through repeated sentence-building tasks. Gamlish is not a complete IELTS course and cannot promise a particular band, but focused practice on patterns like these can make your accuracy more consistent. Start at [/play](/play).
 
 ## What is the difference between a gerund and an infinitive?
 

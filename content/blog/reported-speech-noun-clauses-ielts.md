@@ -20,7 +20,7 @@ takeaways:
 
 Reported speech and noun clauses help you do two important IELTS tasks: describe what people say or believe, and use a full idea as part of a bigger sentence. In Writing, they appear in phrases like *Some experts argue that...* and *What matters most is whether...*. In Speaking, they appear when you retell a conversation or answer a question such as "Do you think people will read less in the future?"
 
-This article covers Level 18 of **Gamlish · The Game of English**. Levels 1-10 are free and build your grammar base. Levels 11-21 are paid and train Band 7 sentence structure with repeated build and repair tasks. Gamlish is not a full IELTS course and cannot promise a band score, but the patterns below are teachable and testable. Start practice at [/play](/play).
+This article covers Level 18 of **GAMLISH - The Game of English**. Levels 1-10 are free and build your grammar base. Levels 11-21 are paid and train Band 7 sentence structure with repeated build and repair tasks. Gamlish is not a full IELTS course and cannot promise a band score, but the patterns below are teachable and testable. Start practice at [/play](/play).
 
 ## What is reported speech?
 

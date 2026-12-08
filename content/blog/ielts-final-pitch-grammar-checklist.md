@@ -20,7 +20,7 @@ takeaways:
 
 The last week before IELTS is not the time to learn new structures. It is the time to lock in what you know, remove the errors you keep repeating, and enter the exam with a routine. This article gives you a practical grammar checklist for that final stretch.
 
-It matches Level 21 of **Gamlish · The Game of English**, called the IELTS Final Pitch. Gamlish Levels 1-10 are free and build your grammar base. Levels 11-21 are paid and train Band 7 sentence structure through repeated sentence-building and repair practice, and Level 21 brings it together. Gamlish is not a full IELTS course, and it cannot guarantee any band. It is a focused practice tool for sentence accuracy. You can start at [/play](/play).
+It matches Level 21 of **GAMLISH - The Game of English**, called the IELTS Final Pitch. Gamlish Levels 1-10 are free and build your grammar base. Levels 11-21 are paid and train Band 7 sentence structure through repeated sentence-building and repair practice, and Level 21 brings it together. Gamlish is not a full IELTS course, and it cannot guarantee any band. It is a focused practice tool for sentence accuracy. You can start at [/play](/play).
 
 ## What should I do in the last seven days?
 

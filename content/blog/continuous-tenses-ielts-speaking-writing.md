@@ -20,7 +20,7 @@ takeaways:
 
 Many IELTS candidates know the word "continuous" but still write "I studying English since morning" or "People is using phones more and more". The grammar rule is small. The habit is hard to build. This guide shows you the exact patterns examiners notice, so you can fix them quickly.
 
-Gamlish · The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 6 is the Continuous Engine. Levels 11-21 are paid and cover Band 7 sentence structure. You can try the free levels any time at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 6 is the Continuous Engine. Levels 11-21 are paid and cover Band 7 sentence structure. You can try the free levels any time at [/play](/play).
 
 ## What do continuous tenses actually do in IELTS?
 

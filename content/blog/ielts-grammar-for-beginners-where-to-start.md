@@ -28,7 +28,7 @@ Start with how a sentence works. Then learn the small words, then the tenses. On
 
 In short, the order is: sentence order, word types, articles, prepositions, tenses, then advanced structures. Skipping a step is the main reason beginners stay stuck.
 
-Gamlish · The Game of English follows this exact order in 21 linear levels. Levels 1-10 are free and cover the tense foundation. Levels 11-21 are paid and cover Band 7 sentence structure. Gamlish builds the grammar engine that IELTS Writing and Speaking need. It is not a full IELTS course.
+GAMLISH - The Game of English follows this exact order in 21 linear levels. Levels 1-10 are free and cover the tense foundation. Levels 11-21 are paid and cover Band 7 sentence structure. Gamlish builds the grammar engine that IELTS Writing and Speaking need. It is not a full IELTS course.
 
 ## Why do IELTS beginners feel lost with grammar?
 
@@ -204,7 +204,7 @@ Do not try to learn all of IELTS grammar at once. Learn a little, play, then mov
 
 Try Levels 1-10 free: start Level 1 on Gamlish at [gamlish.com/play](/play).
 
-Gamlish · The Game of English
+GAMLISH - The Game of English
 Free IELTS grammar path for beginners.
 Levels 1-10 free (through Tense).
 Levels 11-21 paid (Band 7 sentence structure).

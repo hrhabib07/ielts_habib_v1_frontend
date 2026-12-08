@@ -20,7 +20,7 @@ takeaways:
 
 You know the rules in class. Then the exam starts, the timer runs, and a sentence like "Yesterday I go to the market and I have bought vegetables" appears on your paper. Under pressure, your brain stops tracking time. The fix is not more rules. It is a short, repeatable process.
 
-Gamlish · The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 9 is the Mixed Tense Boss. Levels 11-21 are paid and focus on Band 7 sentence structure. You can test yourself at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 9 is the Mixed Tense Boss. Levels 11-21 are paid and focus on Band 7 sentence structure. You can test yourself at [/play](/play).
 
 ## Is mixing tenses a mistake?
 

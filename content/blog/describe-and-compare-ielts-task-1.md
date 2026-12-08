@@ -20,7 +20,7 @@ takeaways:
 
 Task 1 is not a vocabulary contest. It is a precision task. Examiners want to see that you can pick out key features and compare them clearly and accurately. Many candidates lose marks not because they misread the chart, but because they write "more higher than" or "the most highest".
 
-Gamlish · The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Levels 11-21 are paid and cover Band 7 sentence structure, with Level 12 focused on describing and comparing. Warm up with free levels at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Levels 11-21 are paid and cover Band 7 sentence structure, with Level 12 focused on describing and comparing. Warm up with free levels at [/play](/play).
 
 ## What does comparison mean in Task 1?
 

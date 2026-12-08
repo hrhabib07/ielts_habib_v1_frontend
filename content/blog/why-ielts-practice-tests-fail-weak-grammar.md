@@ -93,7 +93,7 @@ Most students jump to step 4. That is why tests feel like a wall.
 
 ## How Gamlish handles the base
 
-Gamlish · The Game of English is a grammar practice platform built around this order. It has **21 linear levels**. You move in sequence, not by picking random topics.
+GAMLISH - The Game of English is a grammar practice platform built around this order. It has **21 linear levels**. You move in sequence, not by picking random topics.
 
 - **Levels 1-10 are free.** They cover the tense system and end with Tense Graduation.
 - **Levels 11-21 are paid.** They focus on Band 7 sentence structure.

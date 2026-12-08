@@ -61,9 +61,9 @@ export const SITE_SHELL_COPY: Record<UiLocale, SiteShellCopy> = {
     foundersWall: "Founders' Wall",
     termsPolicies: "শর্তাবলি ও নীতিমালা",
     footerBlurb:
-      "Gamlish · গ্যামিফাইড English Foundations। ক্যাম্প, মিশন আর দেখা যায় এমন অগ্রগতি।",
-    footerTagline: "খেলার ছলেই ইংরেজি শিখি!",
-    footerRights: (year) => `© ${year} Gamlish. সকল অধিকার সংরক্ষিত।`,
+      "GAMLISH - The Game of English · বাংলা ও ইংরেজিতে ২১টি গেইম লেভেল। লেভেল ১-১০ ফ্রি।",
+    footerTagline: "গেইম খেলুন, ইংরেজি শিখুন!",
+    footerRights: (year) => `© ${year} GAMLISH. সকল অধিকার সংরক্ষিত।`,
     footerSupport:
       "অ্যাক্সেস, পেমেন্ট বা Gamlish নিয়ে প্রশ্ন? WhatsApp এ লিখুন।",
     footerSupportReading:
@@ -98,9 +98,9 @@ export const SITE_SHELL_COPY: Record<UiLocale, SiteShellCopy> = {
     foundersWall: "Founders' Wall",
     termsPolicies: "Terms & policies",
     footerBlurb:
-      "Gamlish · gamified English Foundations. Camps, missions, and progress you can actually see.",
-    footerTagline: "Learn English by playing.",
-    footerRights: (year) => `© ${year} Gamlish. All rights reserved.`,
+      "GAMLISH - The Game of English · 21 game levels in Bangla and English. Levels 1-10 free.",
+    footerTagline: "Play the game, learn English.",
+    footerRights: (year) => `© ${year} GAMLISH. All rights reserved.`,
     footerSupport:
       "Questions about access, payments, or Gamlish? Message us on WhatsApp.",
     footerSupportReading:

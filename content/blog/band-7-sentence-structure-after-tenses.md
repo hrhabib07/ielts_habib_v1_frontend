@@ -20,7 +20,7 @@ takeaways:
 
 You have fixed your tenses, but your essay still feels basic. Sentences are correct, but short and repetitive: "Pollution is bad. It harms health. Governments should act." This is the point where many learners stall. The next skill is not more tenses. It is sentence structure.
 
-Gamlish · The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Levels 11-21 are the paid Band 7 sentence structure path. Start with the free levels at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Levels 11-21 are the paid Band 7 sentence structure path. Start with the free levels at [/play](/play).
 
 ## What does Band 7 grammar actually require?
 

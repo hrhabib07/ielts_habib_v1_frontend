@@ -6,7 +6,7 @@ import { TrialFeedbackPageClient } from "@/src/components/reading/TrialFeedbackP
 
 export const metadata: Metadata = {
   title: "Trial feedback | GAMLISH",
-  description: "Share feedback after your free trial.",
+  description: "Share feedback after trying GAMLISH free levels.",
   robots: { index: false, follow: false },
 };
 

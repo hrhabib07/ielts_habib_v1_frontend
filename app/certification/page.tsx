@@ -2,8 +2,9 @@ import { CertificationApplicationClient } from "@/src/components/certification/C
 import { ReleaseOutlierGate } from "@/src/features/learner/components/ReleaseOutlierGate";
 
 export const metadata = {
-  title: "Certification · Gamlish",
-  description: "Apply for your Fundamental English certificate after completing Level 21.",
+  title: "Certification · GAMLISH",
+  description: "Apply for your Tense Graduation or Advanced certificate on GAMLISH.",
+  robots: { index: false, follow: false },
 };
 
 /** Legacy Level 21 cert apply. Hidden from new release learners; camp users keep access. */

@@ -20,7 +20,7 @@ takeaways:
 
 Conditional sentences appear in almost every strong IELTS answer, because they let you express cause, result, possibility and advice in one structure. They are also a classic source of errors. A single wrong tense in an if-clause can turn a Band 7 sentence into a Band 5 one.
 
-This article covers Level 15 of **Gamlish · The Game of English**. Levels 1-10 of Gamlish are free and build your grammar base. Levels 11-21 are paid and train Band 7 sentence structure with repeated sentence-building practice. Gamlish is not a full IELTS course and cannot guarantee any band score, but accurate control of conditionals is a realistic, learnable target. Begin at [/play](/play).
+This article covers Level 15 of **GAMLISH - The Game of English**. Levels 1-10 of Gamlish are free and build your grammar base. Levels 11-21 are paid and train Band 7 sentence structure with repeated sentence-building practice. Gamlish is not a full IELTS course and cannot guarantee any band score, but accurate control of conditionals is a realistic, learnable target. Begin at [/play](/play).
 
 ## What are the four main conditionals?
 

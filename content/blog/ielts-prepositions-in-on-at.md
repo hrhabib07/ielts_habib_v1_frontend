@@ -22,7 +22,7 @@ takeaways:
 
 You can stop guessing. In, on and at follow clear patterns for time and place. Learn the pattern, then practise it until it feels natural.
 
-Gamlish · The Game of English covers the core place and time prepositions in **Level 4: Prepositions**. Levels 1-10 are free.
+GAMLISH - The Game of English covers the core place and time prepositions in **Level 4: Prepositions**. Levels 1-10 are free.
 
 ## What is the simple rule for in, on and at?
 
@@ -143,7 +143,7 @@ Yes. Levels 1-10 are free. The paywall comes after Level 10 graduation.
 
 You do not need to memorize a hundred rules. You need the in, on, at pattern and a few fixed pairs. Try Levels 1-10 free on Gamlish at [gamlish.com/play](/play).
 
-Gamlish · The Game of English
+GAMLISH - The Game of English
 Free IELTS grammar path for beginners.
 Levels 1-10 free (through Tense).
 Levels 11-21 paid (Band 7 sentence structure).

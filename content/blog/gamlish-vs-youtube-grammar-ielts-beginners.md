@@ -26,7 +26,7 @@ takeaways:
 
 If you are a beginner preparing for IELTS, YouTube is probably your first stop for grammar. It is free, it has thousands of teachers, and the videos are easy to start. So why would anyone use something else?
 
-This is an honest comparison of YouTube grammar learning and Gamlish · The Game of English, written for beginners. Both have real strengths. The right choice depends on what is stopping your progress.
+This is an honest comparison of YouTube grammar learning and GAMLISH - The Game of English, written for beginners. Both have real strengths. The right choice depends on what is stopping your progress.
 
 ## What YouTube does well
 

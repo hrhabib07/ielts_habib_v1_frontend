@@ -92,7 +92,7 @@ function SeoArticleBody({ page }: Readonly<{ page: ProgramSeoPage }>) {
       </nav>
       <header className="mb-10 border-b border-border pb-8">
         <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          {isBangla ? "Gamlish · ইংরেজির ভিত্তি" : "Gamlish · English Foundations"}
+          {isBangla ? "GAMLISH · ইংরেজির ভিত্তি" : "GAMLISH · English Foundations"}
         </p>
         <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           {page.h1}

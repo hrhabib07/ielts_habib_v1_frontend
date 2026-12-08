@@ -20,7 +20,7 @@ takeaways:
 
 Passive voice is one of the quickest ways to change the tone of an IELTS answer from conversational to academic. It is also one of the easiest ways to create a confusing sentence. Many candidates either avoid it completely or pile it into every line, and both choices cost marks in Grammatical Range and Accuracy and in Coherence and Cohesion.
 
-This guide covers Level 13 of **Gamlish · The Game of English**, where passive voice is trained as a sentence-building skill, not as a rule list to memorise. Gamlish Levels 1-10 are free and build your base. Levels 11-21 are paid and focus on Band 7 style sentence structure. Gamlish is not a full IELTS course, and no tool can guarantee a band score, but structured practice on the exact patterns examiners reward can make your writing cleaner and more controlled. You can start playing at [/play](/play).
+This guide covers Level 13 of **GAMLISH - The Game of English**, where passive voice is trained as a sentence-building skill, not as a rule list to memorise. Gamlish Levels 1-10 are free and build your base. Levels 11-21 are paid and focus on Band 7 style sentence structure. Gamlish is not a full IELTS course, and no tool can guarantee a band score, but structured practice on the exact patterns examiners reward can make your writing cleaner and more controlled. You can start playing at [/play](/play).
 
 ## What is passive voice, in one clear picture?
 

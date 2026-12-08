@@ -22,7 +22,7 @@ You look at the list of twelve English tenses and feel scared. Which ones do you
 
 Start with the three simple tenses: Present Simple, Past Simple and Future Simple. They cover habits and facts, finished events, and future plans. Most of your first IELTS sentences use these three.
 
-Gamlish · The Game of English teaches them as a working system in **Level 5: Simple Tense Engine**. Levels 1-10 are free.
+GAMLISH - The Game of English teaches them as a working system in **Level 5: Simple Tense Engine**. Levels 1-10 are free.
 
 ## What are the simple tenses in English?
 
@@ -168,7 +168,7 @@ Yes. Levels 1-10 are free. The paywall comes after Level 10 graduation.
 
 Three simple tenses will carry you further than you expect. Build them first, then add the rest. Try Levels 1-10 free on Gamlish at [gamlish.com/play](/play).
 
-Gamlish · The Game of English
+GAMLISH - The Game of English
 Free IELTS grammar path for beginners.
 Levels 1-10 free (through Tense).
 Levels 11-21 paid (Band 7 sentence structure).

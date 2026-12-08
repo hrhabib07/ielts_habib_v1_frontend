@@ -30,7 +30,7 @@ Choose the 14-day plan if you can study daily and you already know some basics. 
 
 These timings are a suggested pace, not a promise. Everyone learns at a different speed, and the plan does not guarantee a band score.
 
-Gamlish · The Game of English has 21 levels. Levels 1-10 are free and cover the tense foundation. This plan uses only the free levels.
+GAMLISH - The Game of English has 21 levels. Levels 1-10 are free and cover the tense foundation. This plan uses only the free levels.
 
 ## What is the 14-day plan?
 
@@ -134,7 +134,7 @@ No. Levels 1-10 are free. Payment starts at Level 11.
 **Should I do two levels in one day?**
 You can, but short daily sessions usually work better. Do not rush levels you have not understood.
 
-Gamlish · The Game of English
+GAMLISH - The Game of English
 Free IELTS grammar path for beginners.
 Levels 1-10 free (through Tense).
 Levels 11-21 paid (Band 7 sentence structure).

@@ -20,7 +20,7 @@ takeaways:
 
 Relative clauses let you add detail to a noun without starting a new sentence. They are among the most useful tools for Band 7 Writing, because they produce natural complex sentences: *Cities that invest in public transport often have cleaner air.* They are also a classic source of small errors with pronouns, commas and repeated words.
 
-This article covers Level 17 of **Gamlish · The Game of English**. Levels 1-10 are free and give you a grammar base. Levels 11-21 are paid and train Band 7 sentence structure with repeated build and repair tasks. Gamlish is not a full IELTS course and does not promise a band score, but it gives focused practice on patterns like this one. Start at [/play](/play).
+This article covers Level 17 of **GAMLISH - The Game of English**. Levels 1-10 are free and give you a grammar base. Levels 11-21 are paid and train Band 7 sentence structure with repeated build and repair tasks. Gamlish is not a full IELTS course and does not promise a band score, but it gives focused practice on patterns like this one. Start at [/play](/play).
 
 ## What is a relative clause?
 

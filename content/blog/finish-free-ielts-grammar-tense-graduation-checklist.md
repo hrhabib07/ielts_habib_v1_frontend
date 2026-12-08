@@ -20,7 +20,7 @@ takeaways:
 
 Clearing a level feels good. But the real question is simple: can you now write and speak with clean tenses when nobody is helping you? This checklist helps you answer honestly before you move on.
 
-Gamlish · The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Levels 11-21 are paid and focus on Band 7 sentence structure. You can reach Level 10 for free at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Levels 11-21 are paid and focus on Band 7 sentence structure. You can reach Level 10 for free at [/play](/play).
 
 ## What does "finishing the free levels" actually mean?
 
