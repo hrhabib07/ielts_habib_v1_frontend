@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { buildMetadata } from "@/src/lib/seo/build-metadata";
+import { HomeFaqJsonLd } from "@/src/components/seo/HomeFaqJsonLd";
+import { JsonLdScript } from "@/src/components/seo/JsonLdScript";
+import { courseFreeNode } from "@/src/lib/seo/schema-nodes";
 import { HomeHero } from "@/src/components/home/HomeHero";
 import {
   getBearerTokenFromCookie,
@@ -33,5 +36,11 @@ export default async function HomePage() {
     if (destination) redirect(destination);
   }
 
-  return <HomeHero />;
+  return (
+    <>
+      <HomeFaqJsonLd />
+      <JsonLdScript nodes={[courseFreeNode()]} />
+      <HomeHero />
+    </>
+  );
 }

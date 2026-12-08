@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
+import { JsonLdScript } from "@/src/components/seo/JsonLdScript";
+import { courseAdvancedNode, courseFreeNode } from "@/src/lib/seo/schema-nodes";
 import {
   GAMLISH_CANONICAL_ORIGIN,
   gamlishCanonicalUrlForSlug,
@@ -81,7 +83,7 @@ function SeoArticleBody({ page }: Readonly<{ page: ProgramSeoPage }>) {
       </nav>
       <header className="mb-10 border-b border-border pb-8">
         <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          {isBangla ? "GAMLISH · ইংরেজির ভিত্তি" : "GAMLISH · English Foundations"}
+          {isBangla ? "GAMLISH: ইংরেজির ভিত্তি" : "GAMLISH: English Foundations"}
         </p>
         <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           {page.h1}
@@ -92,15 +94,7 @@ function SeoArticleBody({ page }: Readonly<{ page: ProgramSeoPage }>) {
           dangerouslySetInnerHTML={{ __html: page.intro }}
         />
       </header>
-      {isBangla ? null : (
-        <div className="prose prose-neutral dark:prose-invert max-w-none">
-          <h2 className="text-xl font-semibold text-foreground">Keywords we optimize for</h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {page.keywords.join(" · ")}
-          </p>
-        </div>
-      )}
-      <div className={`${isBangla ? "" : "mt-10 "}space-y-10`}>
+      <div className="space-y-10">
         {page.sections.map((section, index) => {
           const sectionHeadingId = `seo-section-h-${index}`;
           return (
@@ -220,6 +214,9 @@ export default async function ProgrammaticSeoPage({
 
   return (
     <>
+      {page.slug === "english-foundations-levels-gamlish" ? (
+        <JsonLdScript nodes={[courseFreeNode(), courseAdvancedNode()]} />
+      ) : null}
       <SchemaMarkup
         site={{ name: "Gamlish", url: GAMLISH_CANONICAL_ORIGIN }}
         webpage={{

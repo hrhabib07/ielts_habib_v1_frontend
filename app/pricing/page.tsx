@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { getCurrentUser } from "@/src/lib/auth-server";
 import { getPublicPricing, type PublicPricing } from "@/src/lib/api/pricing";
 import { PricingContent } from "./PricingContent";
+import { JsonLdScript } from "@/src/components/seo/JsonLdScript";
 import { buildMetadata } from "@/src/lib/seo/build-metadata";
+import { courseAdvancedNode } from "@/src/lib/seo/schema-nodes";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +25,9 @@ export default async function PricingPage() {
   }
 
   return (
-    <PricingContent initialUser={initialUser} initialPricing={initialPricing} />
+    <>
+      <JsonLdScript nodes={[courseAdvancedNode()]} />
+      <PricingContent initialUser={initialUser} initialPricing={initialPricing} />
+    </>
   );
 }

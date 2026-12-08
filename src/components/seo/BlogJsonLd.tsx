@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/lib/blog-data";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
 import { GAMLISH_PUBLIC_FACTS } from "@/src/lib/seo/gamlish-public-facts";
+import { FOUNDER_ID, ORG_ID } from "@/src/lib/seo/schema-nodes";
 
 type JsonLdRecord = { [key: string]: unknown };
 
@@ -36,7 +37,6 @@ export function BlogIndexJsonLd() {
 
 export function BlogPostJsonLd({ post }: Readonly<{ post: BlogPost }>) {
   const url = `${GAMLISH_CANONICAL_ORIGIN}/blog/${post.slug}`;
-  const f = GAMLISH_PUBLIC_FACTS;
 
   const graph: JsonLdRecord[] = [
     {
@@ -46,20 +46,8 @@ export function BlogPostJsonLd({ post }: Readonly<{ post: BlogPost }>) {
       description: post.description,
       datePublished: post.publishedAt,
       dateModified: post.updatedAt,
-      author: {
-        "@type": "Person",
-        name: f.founder.name,
-        url: f.founder.url,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: f.name,
-        url: f.url,
-        logo: {
-          "@type": "ImageObject",
-          url: `${f.url}${f.logoPath}`,
-        },
-      },
+      author: { "@id": FOUNDER_ID },
+      publisher: { "@id": ORG_ID },
       mainEntityOfPage: url,
       url,
       keywords: post.keywords.join(", "),
@@ -99,6 +87,23 @@ export function BlogPostJsonLd({ post }: Readonly<{ post: BlogPost }>) {
       ],
     },
   ];
+
+  if (post.slug === "gamlish-faq-free-paid-after-level-10") {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: post.sections
+        .filter((section) => section.heading.trim().endsWith("?"))
+        .map((section) => ({
+          "@type": "Question",
+          name: section.heading,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: stripTags(section.bodyHtml),
+          },
+        })),
+    });
+  }
 
   return (
     <script
