@@ -61,7 +61,7 @@ export const SITE_SHELL_COPY: Record<UiLocale, SiteShellCopy> = {
     foundersWall: "Founders' Wall",
     termsPolicies: "শর্তাবলি ও নীতিমালা",
     footerBlurb:
-      "GAMLISH - The Game of English · বাংলা ও ইংরেজিতে ২১টি গেইম লেভেল। লেভেল ১-১০ ফ্রি।",
+      "GAMLISH - The Game of English · বাংলা ও ইংরেজিতে 21টি গেইম লেভেল। লেভেল 1-10 ফ্রি।",
     footerTagline: "গেইম খেলুন, ইংরেজি শিখুন!",
     footerRights: (year) => `© ${year} GAMLISH. সকল অধিকার সংরক্ষিত।`,
     footerSupport:

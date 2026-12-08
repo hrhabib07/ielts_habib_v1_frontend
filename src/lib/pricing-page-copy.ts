@@ -35,10 +35,10 @@ export const PRICING_PAGE_COPY: Record<
   }
 > = {
   bn: {
-    eyebrow: "GAMLISH · লেভেল ১-১০ ফ্রি",
-    headline: "লেভেল ১-১০ ফ্রি,",
-    headlineAccent: "Advanced ১১-২১ Founding মূল্যে",
-    sub: "IELTS-এর আগে গ্রামার ঠিক করুন। Tense Graduation Certificate + Advanced ৭ দিনের মধ্যে ৳৫৯০, তারপর ৳৬৯০। শুধু সার্টিফিকেট ৳৫০০।",
+    eyebrow: "GAMLISH · লেভেল 1-10 ফ্রি",
+    headline: "লেভেল 1-10 ফ্রি,",
+    headlineAccent: "Advanced 11-21 Founding মূল্যে",
+    sub: "IELTS-এর আগে গ্রামার ঠিক করুন। Tense Graduation Certificate + Advanced 7 দিনের মধ্যে ৳590, তারপর ৳690। শুধু সার্টিফিকেট ৳500।",
     stats: [
       { value: "21", label: "লেভেল" },
       { value: "10", label: "ফ্রি লেভেল" },
@@ -47,16 +47,16 @@ export const PRICING_PAGE_COPY: Record<
     priceWas: "আগে",
     priceNow: "এখন",
     priceSave: (saveLabel) => `${saveLabel} সাশ্রয়`,
-    priceMeta: "লেভেল ১১-২১ · Advanced · Founding মূল্য",
+    priceMeta: "লেভেল 11-21 · Advanced · Founding মূল্য",
     cta: "Advanced আনলক করুন",
     ctaDemo: PLAY_A_LITTLE.bn,
-    legal: "হিডেন চার্জ নেই। পেমেন্ট bKash 01612098484-এ। Advanced ৩১ March 2027-এর মধ্যে না পেলে পূর্ণ রিফান্ড।",
+    legal: "হিডেন চার্জ নেই। পেমেন্ট bKash 01612098484-এ। Advanced 31 March 2027-এর মধ্যে না পেলে পূর্ণ রিফান্ড।",
     includesTitle: "এই পেমেন্টে যা খুলবে",
     includes: [
-      "Advanced লেভেল ১১-২১",
+      "Advanced লেভেল 11-21",
       "গেইম খেলে প্র্যাকটিস, সাথে সাথে শুধরে নেওয়া",
       "Tense Graduation Certificate",
-      "লেভেল ১-১০ ফ্রি, সাইন-আপ ছাড়াই শুরু করা যায়",
+      "লেভেল 1-10 ফ্রি, সাইন-আপ ছাড়াই শুরু করা যায়",
     ],
     stepsTitle: "পেমেন্ট 4 ধাপে",
     steps: [
@@ -90,7 +90,7 @@ export const PRICING_PAGE_COPY: Record<
     compareRows: [
       { old: "হাজার হাজার টাকার কোচিং", neu: "একবারের পেমেন্ট, কোচিংয়ের চেয়ে অনেক কম" },
       { old: "বোরিং বই আর লম্বা লেকচার", neu: "গেইম খেলে শেখা" },
-      { old: "কোনো পরিষ্কার শেষ নেই", neu: "২১টি লেভেল, ১-১০ ফ্রি" },
+      { old: "কোনো পরিষ্কার শেষ নেই", neu: "21টি লেভেল, 1-10 ফ্রি" },
     ],
     proofTitle: "তারা GAMLISH শেষ করেছে",
     proofSub: "তিনজন আসল গ্র্যাজুয়েট। তাদের কথা পড়ুন, তারপর নিজে শুরু করুন।",
