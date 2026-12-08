@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PlacementClient } from "@/src/features/placement/components/PlacementClient";
 
 export const metadata: Metadata = {
-  title: "Find your English level · Gamlish",
+  title: "Find your English level · GAMLISH",
   robots: { index: false, follow: false },
 };
 

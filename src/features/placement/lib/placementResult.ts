@@ -78,3 +78,11 @@ export function scorePlacementResult(test: FinalTest, result: FinalTestResult): 
     summaryBn: `তোমার পথ: 10-এর বদলে ${pathCount} লেভেল।`,
   };
 }
+
+/** Strong enough on basics to unlock the optional Advanced diagnostic. */
+export function qualifiesForAdvancedDiagnostic(path: PlacementPathResult): boolean {
+  const levelsChecked = path.byLevel.length;
+  if (levelsChecked === 0) return false;
+  if (path.weakLevels.length === 0) return true;
+  return path.strongLevels.length / levelsChecked >= 0.8;
+}

@@ -3,11 +3,9 @@ import {
   JOURNEY_LIST_PRICE_BDT,
   JOURNEY_OFFER_PRICE_BDT,
 } from "@/src/lib/journey-prices";
-import { PLAY_A_LITTLE } from "@/src/lib/play-cta";
-
-/** One door: play the free levels right away as a guest; saving with Google comes after the first games. */
-export const TEST_LANDING_PRIMARY_HREF = "/play";
-export const TEST_LANDING_SECONDARY_HREF = "/play";
+/** One door: find your level first (placement). Login is offered after the result. */
+export const TEST_LANDING_PRIMARY_HREF = "/placement";
+export const TEST_LANDING_SECONDARY_HREF = "/placement";
 
 export function formatTestLandingPrice(amount: number): string {
   return `৳${amount.toLocaleString("en-BD")}`;
@@ -113,14 +111,14 @@ export interface TestLandingCopy {
 export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
   bn: {
     testBanner: "",
-    navPrimary: PLAY_A_LITTLE.bn,
-    navDemo: PLAY_A_LITTLE.bn,
+    navPrimary: "নিজের লেভেল জানুন",
+    navDemo: "নিজের লেভেল জানুন",
     navFaq: "প্রশ্ন ও উত্তর",
     eyebrow: "GAMLISH - The Game of English",
     headlineLine1: "IELTS-এর আগে গ্রামার ঠিক করুন",
     headlineLine2: "গেইম খেলুন, ইংরেজি শিখুন!",
     accentWords: ["গেইম", "ইংরেজি"],
-    subheadline: "লেভেল 1-10 সম্পূর্ণ ফ্রি। বাংলা ও ইংরেজিতে।",
+    subheadline: "লেভেল 1-10 সম্পূর্ণ ফ্রি। আগে ছোট টেস্ট, তারপর আপনার পথ।",
     proofLine:
       "শিক্ষার্থীরা ইতিমধ্যে এই গেইম খেলা শুরু করেছে। আপনিও এখনই শুরু করুন।",
     priceWas: "ফ্রি",
@@ -128,8 +126,8 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     priceSave: "লেভেল 1-10 ফ্রি",
     priceOff: "FREE",
     priceMeta: "21টি লেভেল · 1-10 ফ্রি · 11-21 পেইড",
-    ctaPrimary: "GAMLISH-এ ফ্রি লেভেল খেলুন",
-    ctaTrust: "1 মিনিটে শুরু · লেভেল 1-10 ফ্রি · সাইন আপ লাগবে না",
+    ctaPrimary: "নিজের লেভেল জানুন",
+    ctaTrust: "লগইন লাগবে না · ~5 মিনিট · পরে পথ সেভ করুন",
     heroCompareAlt:
       "GAMLISH ছাড়া ইংরেজি দুর্বল ভিত্তির উপর দাঁড়ায়। GAMLISH-এর সাথে একই ইংরেজি শক্ত ভিত্তির উপর মজবুত হয়।",
     heroFoundationLabel: "এখানে GAMLISH কাজ করে",
@@ -137,8 +135,8 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     heroCompareWithoutSub: "দুর্বল ভিত্তি",
     heroCompareWithTitle: "GAMLISH নিয়ে",
     heroCompareWithSub: "শক্ত ভিত্তি",
-    stickyPrimary: "GAMLISH-এ ফ্রি লেভেল খেলুন",
-    stickySecondary: PLAY_A_LITTLE.bn,
+    stickyPrimary: "নিজের লেভেল জানুন",
+    stickySecondary: "পরে খেলব",
     compareEyebrow: "কেন GAMLISH",
     compareTitle: "গতানুগতিক ইংরেজি শেখা vs GAMLISH",
     compareOld: "পুরনো নিয়ম",
@@ -212,8 +210,8 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
       "শিক্ষার্থীরা ইতিমধ্যে এই গেইম খেলা শুরু করেছে। আপনিও এখনই শুরু করুন।",
     offerRisk:
       "হিডেন চার্জ নেই। পেইড লেভেলের পেমেন্ট bKash-এ: 01612098484।",
-    offerCta: "GAMLISH-এ ফ্রি লেভেল খেলুন",
-    footerCtaTitle: "GAMLISH-এ ফ্রি লেভেল খেলুন",
+    offerCta: "নিজের লেভেল জানুন",
+    footerCtaTitle: "নিজের লেভেল জানুন",
     faqTitle: "প্রায়শই জিজ্ঞাসিত প্রশ্ন",
     faq: [
       {
@@ -244,22 +242,22 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
   },
   en: {
     testBanner: "",
-    navPrimary: PLAY_A_LITTLE.en,
-    navDemo: PLAY_A_LITTLE.en,
+    navPrimary: "Find your level",
+    navDemo: "Find your level",
     navFaq: "FAQ",
     eyebrow: "GAMLISH - The Game of English",
     headlineLine1: "Fix grammar before IELTS",
     headlineLine2: "Play games, learn English!",
     accentWords: ["Play games", "English"],
-    subheadline: "Levels 1-10 free. In Bangla and English.",
+    subheadline: "Levels 1-10 free. Short test first, then your path.",
     proofLine: "Students have already started playing this game. Start now.",
     priceWas: "Free",
     priceNow: "Paid",
     priceSave: "Levels 1-10 free",
     priceOff: "FREE",
     priceMeta: "21 levels · 1-10 free · 11-21 paid",
-    ctaPrimary: "Play the free levels on Gamlish",
-    ctaTrust: "Start in 1 minute · levels 1-10 free · no signup needed",
+    ctaPrimary: "Find your level",
+    ctaTrust: "No login needed · ~5 minutes · save your path after",
     heroCompareAlt:
       "Your English without GAMLISH stands on a weak foundation. With GAMLISH, the same English stands on a strong foundation.",
     heroFoundationLabel: "GAMLISH works here",
@@ -267,8 +265,8 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     heroCompareWithoutSub: "Weak foundation",
     heroCompareWithTitle: "With GAMLISH",
     heroCompareWithSub: "Strong foundation",
-    stickyPrimary: "Play the free levels on Gamlish",
-    stickySecondary: PLAY_A_LITTLE.en,
+    stickyPrimary: "Find your level",
+    stickySecondary: "Maybe later",
     compareEyebrow: "Why GAMLISH",
     compareTitle: "Traditional English learning vs GAMLISH",
     compareOld: "Old way",
@@ -340,8 +338,8 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     ],
     offerProof: "Students have already started playing this game. Start now.",
     offerRisk: "No hidden fee. Pay for paid levels with bKash: 01612098484.",
-    offerCta: "Play the free levels on Gamlish",
-    footerCtaTitle: "Play the free levels on Gamlish",
+    offerCta: "Find your level",
+    footerCtaTitle: "Find your level",
     faqTitle: "Frequently asked questions",
     faq: [
       {

@@ -9,6 +9,7 @@ import { newAttempt, scoreAttempt } from "@/src/features/final-test/lib/scoring"
 import type { FinalTestAttempt, FinalTestResult } from "@/src/features/final-test/types";
 import { buildPlacementScreener } from "@/src/features/placement/lib/testBanks";
 import {
+  qualifiesForAdvancedDiagnostic,
   scorePlacementResult,
   type PlacementPathResult,
 } from "@/src/features/placement/lib/placementResult";
@@ -181,19 +182,49 @@ export function PlacementClient() {
                       row.status === "strong" ? "text-emerald-700" : "text-amber-700",
                     )}
                   >
-                    {row.score}/{row.max} · {row.status}
+                    {row.score}/{row.max} · {row.status === "strong" ? (lang === "bn" ? "শক্ত" : "strong") : lang === "bn" ? "প্র্যাকটিস" : "practice"}
                   </span>
                 </li>
               ))}
             </ul>
+
+            {qualifiesForAdvancedDiagnostic(path) ? (
+              <div className="rounded-2xl border-2 border-b-4 border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-700">
+                <p className={cn(face, "font-black text-slate-900")}>
+                  {lang === "bn"
+                    ? "বেসিক শক্ত দেখাচ্ছে · Advanced চেক চালু"
+                    : "Basics look strong · Advanced check unlocked"}
+                </p>
+                <p className={cn(face, "mt-1 font-semibold")}>
+                  {lang === "bn"
+                    ? "Level 11-21 টপিক থেকে ছোট টেস্ট। পাস করলে বলব GAMLISH এখন দরকার নাও হতে পারে। না পাস করলে Advanced গেইম প্রি-অর্ডার (৳590) দেখাব। এটা বাধ্যতামূলক নয়।"
+                    : "A short test from Levels 11-21 topics. Pass and we may say you do not need GAMLISH right now. Miss it and we show Advanced pre-order (৳590). Optional."}
+                </p>
+                <Link href="/placement/advanced" className={cn(GAME_PRIMARY_BTN, "mt-3")}>
+                  {lang === "bn" ? "Advanced টেস্ট দিন" : "Take Advanced test"}
+                </Link>
+              </div>
+            ) : (
+              <div className="rounded-2xl border-2 border-b-4 border-amber-200 bg-amber-50 p-4 text-sm text-slate-700">
+                <p className={cn(face, "font-black text-slate-900")}>
+                  {lang === "bn" ? "তোমার শুরুর পয়েন্ট তৈরি" : "Your start point is ready"}
+                </p>
+                <p className={cn(face, "mt-1 font-semibold")}>
+                  {lang === "bn"
+                    ? "দুর্বল জায়গাগুলোতে ফ্রি Level 1-10 খেলে শক্ত করো। শেষে Tense Graduation সার্টিফিকেট।"
+                    : "Play free Levels 1-10 on the weak spots. Finish with the Tense Graduation certificate."}
+                </p>
+              </div>
+            )}
+
             <div className="rounded-2xl border-2 border-b-4 border-sky-200 bg-sky-50 p-4 text-sm text-slate-700">
               <p className={cn(face, "font-black text-slate-900")}>
-                {lang === "bn" ? "তোমার পথ সেভ করো" : "Save your path"}
+                {lang === "bn" ? "পথ সেভ করতে চাইলে লগইন" : "Login only if you want to save the path"}
               </p>
               <p className={cn(face, "mt-1 font-semibold")}>
                 {lang === "bn"
-                  ? "অ্যাকাউন্টে সেভ করলে পথ হারাবে না। Founding clock অ্যাকাউন্ট তৈরির সময় শুরু হয়।"
-                  : "Save to your account so the path stays with you. Your founding clock starts when you create your account."}
+                  ? "আগ্রহ না থাকলে লগইন লাগবে না। সেভ করলে পথ হারাবে না। Founding clock অ্যাকাউন্ট তৈরির সময় শুরু হয়।"
+                  : "No login if you are not interested. Save only to keep the path. Your founding clock starts when you create an account."}
               </p>
               {isLoading ? (
                 <p className={cn(face, "mt-3 text-sm font-semibold text-slate-500")}>Checking account…</p>
@@ -231,8 +262,8 @@ export function PlacementClient() {
                 </Link>
               ) : null}
             </div>
-            <Link href="/player" className={cn(GAME_SECONDARY_BTN)}>
-              {lang === "bn" ? "লেভেল ম্যাপে যাও" : "Go to level map"}
+            <Link href="/" className={cn(GAME_SECONDARY_BTN)}>
+              {lang === "bn" ? "হোমে ফিরুন" : "Back home"}
             </Link>
           </section>
         ) : null}
