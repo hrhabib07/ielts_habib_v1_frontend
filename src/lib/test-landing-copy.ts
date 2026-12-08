@@ -75,6 +75,8 @@ export interface TestLandingCopy {
   readonly chips: readonly TestLandingChip[];
   readonly ctaPrimary: string;
   readonly ctaGhost: string;
+  readonly heroPlay: string;
+  readonly heroLevel: string;
   readonly ctaBuy: string;
   readonly ctaTrust: string;
   readonly heroCompareAlt: string;
@@ -182,6 +184,8 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     ],
     ctaPrimary: "GAMLISH-এ ফ্রি লেভেল খেলুন",
     ctaGhost: "একটু খেলে দেখুন",
+    heroPlay: "GAMLISH-এ ফ্রি লেভেল খেলুন",
+    heroLevel: "আপনার লেভেল দেখুন",
     ctaBuy: "এখনই কিনুন",
     ctaTrust: "লেভেল 1-10 ফ্রি। Google দিয়ে সাইন ইন করে শুরু করুন।",
     heroCompareAlt:
@@ -418,6 +422,8 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     ],
     ctaPrimary: "Find your level",
     ctaGhost: "Play a little",
+    heroPlay: "Play the free levels on GAMLISH",
+    heroLevel: "Test your level",
     ctaBuy: "Buy now",
     ctaTrust: "Levels 1-10 free. Google sign-in, then placement.",
     heroCompareAlt:

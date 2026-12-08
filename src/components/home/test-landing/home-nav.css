@@ -1,0 +1,16 @@
+/* Beats unlayered .landing-v2 { background: #fff; color: navy } on the home header. */
+.home-nav {
+  background-color: #0b1a31 !important;
+  color: #ffffff !important;
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.home-nav .home-nav-links a,
+.home-nav a.home-nav-link {
+  color: #dce6f5 !important;
+}
+
+.home-nav .home-nav-links a:hover,
+.home-nav a.home-nav-link:hover {
+  color: #ffffff !important;
+}

@@ -15,7 +15,7 @@ import {
 import { useRegisteredPlayerCount } from "@/src/components/home/test-landing/useRegisteredPlayerCount";
 import { useTestLandingCopy } from "@/src/components/home/test-landing/useTestLandingCopy";
 import { playersPlayingProofParts } from "@/src/lib/monthly-offer-copy";
-import { TEST_LANDING_REGISTER_HREF } from "@/src/lib/test-landing-copy";
+import { TEST_LANDING_PRIMARY_HREF } from "@/src/lib/test-landing-copy";
 import { TEST_LANDING_PLAYING_NOW_FALLBACK } from "@/src/lib/test-landing-playing-now";
 
 const AVATAR_TONES = [
@@ -89,17 +89,17 @@ export function TestLandingHero() {
               source="hero_button"
               className="w-full sm:w-auto"
             >
-              {copy.ctaPrimary}
+              {copy.heroPlay}
               <TestLandingArrow />
             </TestLandingLink>
             <TestLandingLink
-              href={TEST_LANDING_REGISTER_HREF}
+              href={TEST_LANDING_PRIMARY_HREF}
               variant="ghost"
               size="lg"
               source="hero_button"
               className="w-full sm:w-auto"
             >
-              {copy.ctaGhost}
+              {copy.heroLevel}
             </TestLandingLink>
           </div>
           <p className="mt-3.5 text-[15px] text-[#9FB3CF]">{copy.ctaTrust}</p>

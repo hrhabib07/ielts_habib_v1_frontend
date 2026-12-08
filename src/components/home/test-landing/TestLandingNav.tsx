@@ -1,5 +1,6 @@
 "use client";
 
+import "./home-nav.css";
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -50,14 +51,14 @@ export function TestLandingNav({
     <header
       className={cn(
         LANDING_FONT_VARIABLES,
-        "landing-v2 w-full border-b border-white/[0.08] bg-lv2-navy-deep text-white backdrop-blur-[10px]",
+        "home-nav landing-v2 w-full border-b border-white/15 text-white",
         className,
       )}
     >
       <div className="mx-auto flex h-[70px] w-full max-w-[1180px] items-center justify-between gap-4 px-5">
         <TestLandingBrand />
 
-        <nav aria-label="Primary" className="hidden min-[861px]:block">
+        <nav aria-label="Primary" className="home-nav-links hidden min-[861px]:block">
           <ul className="flex gap-7">
             {anchors.map((anchor) => (
               <li key={anchor.href}>
@@ -77,7 +78,7 @@ export function TestLandingNav({
           />
           <Link
             href={accountHref}
-            className={cn(NAV_LINK_CLASS, "hidden min-[861px]:block")}
+            className={cn(NAV_LINK_CLASS, "home-nav-link hidden min-[861px]:block")}
           >
             {accountLabel}
           </Link>
