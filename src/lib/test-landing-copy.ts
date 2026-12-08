@@ -296,7 +296,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     graduatesBefore: "আগে",
     graduatesJourney: "কীভাবে শিখেছেন",
     graduatesAfter: "এখন",
-    graduatesProgram: "Gamlish · Tense Graduation",
+    graduatesProgram: "GAMLISH: Tense Graduation",
     graduatesCertificate: "সার্টিফিকেট যাচাই করুন",
     graduatesVerified: "যাচাইকৃত গ্র্যাজুয়েট",
     graduatesYourTurn: "এবার আপনার পালা",
@@ -307,7 +307,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     pricingEyebrow: "মূল্য",
     pricingTitle: "লেভেল 1-10 ফ্রি, Advanced আলাদা",
     pricingSub:
-      "প্রথমে ফ্রি পথে শুরু করুন। Level 10-এর পর সার্টিফিকেট ও Advanced founding দাম। কোনো লুকানো চার্জ নেই।",
+      "প্রথমে ফ্রি পথে শুরু করুন। Level 10-এর পর Advanced প্রি-অর্ডার, ৩১ মার্চ ২০২৭-এর মধ্যে ডেলিভারি, দেরি হলে পুরো টাকা ফেরত।",
     whoTitle: "Gamlish কাদের জন্য?",
     whoItems: [
       "যাদের ইংরেজি একদম দুর্বল, গ্রামার ভয় পান",
@@ -317,13 +317,13 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     ],
     whoNote:
       "এটি সরাসরি কোনো Spoken English বা IELTS কোর্স নয়। এখানে কোনো লাইভ ক্লাস বা স্পিকিং প্র্যাকটিস নেই।",
-    priceLabel: "GAMLISH · Advanced founding",
+    priceLabel: "GAMLISH: Advanced pre-order",
     priceOnce: "একবার",
-    priceSub: "লেভেল 1-10 ফ্রি · Level 11-21 founding দাম",
+    priceSub: "লেভেল 1-10 ফ্রি. লেভেল 11-21 প্রি-অর্ডার",
     priceItems: [
       "লেভেল 1-10 সম্পূর্ণ ফ্রি",
       "Level 10-এ Tense Graduation সার্টিফিকেট পথ",
-      "Level 11-21 Advanced (Band 7 বাক্য পথ)",
+      "লেভেল 11-21 Advanced (Band 7 বাক্য পথ): প্রি-অর্ডার, ৩১ মার্চ ২০২৭-এর মধ্যে ডেলিভারি, দেরি হলে পুরো টাকা ফেরত",
       "গেইম, প্র্যাকটিস, সাথে সাথে শুধরে নেওয়া",
       "পেমেন্ট bKash বা ব্যাংক ট্রান্সফারে (NPSB)",
     ],
@@ -384,7 +384,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     faqHelp: "আরও প্রশ্ন আছে?",
     faqHelpLink: "WhatsApp-এ লিখুন: 01612098484",
     footerCtaTitle:
-      "লেভেল 1-10 ফ্রি · গেইম খেলুন, ইংরেজি শিখুন! IELTS-এর আগে শক্ত ভিত্তি, সহজ বাংলায়।",
+      "লেভেল 1-10 ফ্রি. গেইম খেলুন, ইংরেজি শিখুন! IELTS-এর আগে শক্ত ভিত্তি, সহজ বাংলায়।",
     footerProduct: "প্রোডাক্ট",
     footerSupport: "সহায়তা",
     footerFollow: "Gamlish-কে ফলো করুন",
@@ -394,7 +394,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     footerTerms: "শর্তাবলি",
     footerPrivacy: "গোপনীয়তা",
     footerRights: "সকল অধিকার সংরক্ষিত।",
-    footerDomain: "GAMLISH - The Game of English · www.gamlish.com",
+    footerDomain: "GAMLISH - The Game of English. www.gamlish.com",
   },
   en: {
     navHow: "How it works",
@@ -419,7 +419,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     ctaPrimary: "Find your level",
     ctaGhost: "Play a little",
     ctaBuy: "Buy now",
-    ctaTrust: "Levels 1-10 free · placement needs no login",
+    ctaTrust: "Levels 1-10 free. Google sign-in, then placement.",
     heroCompareAlt:
       "Your English without Gamlish stands on a weak foundation. With Gamlish, the same English stands on a strong foundation.",
     heroFoundationLabel: "Gamlish works here",
@@ -532,7 +532,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     graduatesBefore: "Before",
     graduatesJourney: "How they learned",
     graduatesAfter: "Now",
-    graduatesProgram: "Gamlish · Tense Graduation",
+    graduatesProgram: "GAMLISH: Tense Graduation",
     graduatesCertificate: "Verify certificate",
     graduatesVerified: "Verified graduate",
     graduatesYourTurn: "Now it is your turn",
@@ -543,7 +543,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     pricingEyebrow: "Pricing",
     pricingTitle: "Levels 1-10 free, Advanced separate",
     pricingSub:
-      "Start on the free path. After Level 10, certificate and Advanced founding prices. No hidden charges.",
+      "Start on the free path. After Level 10, Advanced is a pre-order, delivery by 31 March 2027, full refund if late.",
     whoTitle: "Who is Gamlish for?",
     whoItems: [
       "Learners whose English is very weak and who are scared of grammar",
@@ -553,13 +553,13 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     ],
     whoNote:
       "This is not a direct Spoken English or IELTS course. There are no live classes or speaking practice here.",
-    priceLabel: "GAMLISH · Advanced founding",
+    priceLabel: "GAMLISH: Advanced pre-order",
     priceOnce: "one time",
-    priceSub: "Levels 1-10 free · Levels 11-21 at founding prices",
+    priceSub: "Levels 1-10 free. Levels 11-21 pre-order",
     priceItems: [
       "Levels 1-10 completely free",
       "Tense Graduation certificate path at Level 10",
-      "Levels 11-21 Advanced (Band 7 sentence path)",
+      "Levels 11-21 Advanced (Band 7 sentence path): pre-order, delivery by 31 March 2027, full refund if late",
       "Games, practice, instant correction",
       "Pay by bKash or bank transfer (NPSB)",
     ],
@@ -610,7 +610,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
       },
       {
         q: "Can I play Advanced levels now?",
-        a: "This is a founding pre-order right now. Levels 11-21 ship by 31 March 2027. If late, you get a full refund.",
+        a: "Levels 11-21 are a pre-order, delivery by 31 March 2027, full refund if late.",
       },
       {
         q: "Does it work on phone? Do I need an app?",
@@ -620,7 +620,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     faqHelp: "Have more questions?",
     faqHelpLink: "Message us on WhatsApp: 01612098484",
     footerCtaTitle:
-      "Levels 1-10 free · Play games, learn English! A strong foundation before IELTS, in simple Bangla.",
+      "Levels 1-10 free. Play games, learn English. A strong foundation before IELTS, in simple Bangla.",
     footerProduct: "Product",
     footerSupport: "Support",
     footerFollow: "Follow Gamlish",
@@ -630,6 +630,6 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     footerTerms: "Terms",
     footerPrivacy: "Privacy",
     footerRights: "All rights reserved.",
-    footerDomain: "GAMLISH - The Game of English · www.gamlish.com",
+    footerDomain: "GAMLISH - The Game of English. www.gamlish.com",
   },
 };

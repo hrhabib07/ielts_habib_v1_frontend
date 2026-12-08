@@ -24,7 +24,7 @@ export default function BlogIndexPage() {
       <main className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <header className="mb-10 border-b border-border pb-8">
           <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            GAMLISH · Blog
+            GAMLISH: Blog
           </p>
           <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             English learning guides for Bangladesh
