@@ -34,7 +34,7 @@ export function AboutNav() {
     <header
       className={cn(
         LANDING_FONT_VARIABLES,
-        "landing-v2 sticky top-0 z-50 w-full border-b border-white/[0.08] bg-lv2-navy-deep/92 text-white backdrop-blur-[10px]",
+        "landing-v2 sticky top-0 z-50 w-full border-b border-white/[0.08] bg-lv2-navy-deep text-white backdrop-blur-[10px]",
       )}
     >
       <div className="mx-auto flex h-[70px] w-full max-w-[1080px] items-center justify-between gap-4 px-5">
@@ -81,7 +81,7 @@ export function AboutNav() {
         id={MENU_ID}
         aria-label="Mobile"
         hidden={!open}
-        className="border-t border-white/[0.08] bg-lv2-navy-deep px-5 pb-5 pt-3 min-[861px]:hidden"
+        className="border-t border-white/10 bg-[#0B1A31] px-5 pb-5 pt-3 min-[861px]:hidden"
       >
         <ul className="flex flex-col">
           {anchors.map((anchor) => (

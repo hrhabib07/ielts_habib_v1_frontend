@@ -51,19 +51,22 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  /* Guest landing v2 tokens. Values live under .landing-v2 so nothing app-wide changes. */
-  --color-lv2-navy: var(--lv2-navy);
-  --color-lv2-navy-deep: var(--lv2-navy-deep);
-  --color-lv2-navy-card: var(--lv2-navy-card);
-  --color-lv2-navy-mid: var(--lv2-navy-mid);
-  --color-lv2-cyan: var(--lv2-cyan);
-  --color-lv2-cyan-light: var(--lv2-cyan-light);
-  --color-lv2-cyan-50: var(--lv2-cyan-50);
-  --color-lv2-cyan-ink: var(--lv2-cyan-ink);
-  --color-lv2-gold: var(--lv2-gold);
-  --color-lv2-muted: var(--lv2-muted);
-  --color-lv2-border: var(--lv2-border);
-  --color-lv2-soft: var(--lv2-soft);
+  /*
+   * Guest landing v2 tokens. Use concrete hex here so Tailwind utilities
+   * (bg-lv2-*, text-lv2-*) resolve even when --lv2-* is only set under .landing-v2.
+   */
+  --color-lv2-navy: #0f182e;
+  --color-lv2-navy-deep: #0b1a31;
+  --color-lv2-navy-card: #16264a;
+  --color-lv2-navy-mid: #1e3360;
+  --color-lv2-cyan: #45c2e7;
+  --color-lv2-cyan-light: #80c8f2;
+  --color-lv2-cyan-50: #eaf7fd;
+  --color-lv2-cyan-ink: #1677a6;
+  --color-lv2-gold: #f2b53a;
+  --color-lv2-muted: #334155;
+  --color-lv2-border: #e3eaf3;
+  --color-lv2-soft: #f4f8fc;
   --shadow-lv2-card: 0 10px 30px -14px rgba(15, 24, 46, 0.25);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -1817,12 +1820,6 @@
   color: var(--lv2-navy);
   background-color: #fff;
   -webkit-text-size-adjust: 100%;
-}
-
-.landing-v2 h1,
-.landing-v2 h2,
-.landing-v2 h3 {
-  color: inherit;
 }
 
 @media (min-width: 640px) {

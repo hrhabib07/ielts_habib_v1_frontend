@@ -50,7 +50,7 @@ export function TestLandingNav({
     <header
       className={cn(
         LANDING_FONT_VARIABLES,
-        "landing-v2 w-full border-b border-white/[0.08] bg-lv2-navy-deep/92 text-white backdrop-blur-[10px]",
+        "landing-v2 w-full border-b border-white/[0.08] bg-lv2-navy-deep text-white backdrop-blur-[10px]",
         className,
       )}
     >
