@@ -169,6 +169,7 @@ export function AdvancedDiagnosticClient() {
             test={test}
             attempt={attempt}
             official={false}
+            mode="placement"
             lang={lang}
             onAnswersChange={(answers) => setAttempt({ ...attempt, answers })}
             onSubmit={(answers, timedOut) => finish(answers, timedOut)}

@@ -219,6 +219,7 @@ export function TestRunner({
   attempt,
   official,
   lang,
+  mode = "default",
   onAnswersChange,
   onSubmit,
 }: {
@@ -226,6 +227,8 @@ export function TestRunner({
   attempt: FinalTestAttempt;
   official: boolean;
   lang: LessonLanguage;
+  /** Placement uses a softer badge label than level Final Test practice. */
+  mode?: "default" | "placement";
   onAnswersChange: (answers: Record<string, string>) => void;
   onSubmit: (answers: Record<string, string>, timedOut: boolean) => void;
 }) {
@@ -288,7 +291,14 @@ export function TestRunner({
               : "border-sky-500/35 bg-sky-500/15 text-sky-900 dark:text-sky-100",
           )}
         >
-          {pick(official ? FT_UI.officialMode : FT_UI.practiceMode, lang)}
+          {pick(
+            official
+              ? FT_UI.officialMode
+              : mode === "placement"
+                ? FT_UI.placementMode
+                : FT_UI.practiceMode,
+            lang,
+          )}
         </span>
         <span
           role="timer"
