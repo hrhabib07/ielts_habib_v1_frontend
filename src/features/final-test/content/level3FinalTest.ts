@@ -270,9 +270,14 @@ const QUESTIONS: FinalTestQuestion[] = [
     section: "possessives",
     kind: "choice",
     prompt: WHICH_CORRECT,
-    options: ["Dhaka is famous for it's traffic.", "Dhaka is famous for its traffic.", "Dhaka is famous for it traffic."],
-    answer: "Dhaka is famous for its traffic.",
-    why: { en: "Its shows the traffic belongs to Dhaka. No apostrophe.", bn: "Its দেখায় যানজট ঢাকার। apostrophe নেই।" },
+    options: [
+      "Cox's Bazar is famous for it's beach.",
+      "Cox's Bazar is famous for its beach.",
+      "Cox's Bazar is famous for its' beach.",
+      "Cox's Bazar is famous for it beach.",
+    ],
+    answer: "Cox's Bazar is famous for its beach.",
+    why: { en: "its = belonging to it (no apostrophe).", bn: "its = তার (অ্যাপস্ট্রফি নেই)।" },
   },
   {
     id: "ps7",

@@ -124,7 +124,7 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-sp-1",
-          prompt: { en: "Aisha ___ TV in the evening.", bn: "আয়শা সন্ধ্যায় টিভি দেখে: Aisha ___ TV." },
+          prompt: { en: "Aisha ___ the newspaper in the evening.", bn: "আয়শা সন্ধ্যায় খবরের কাগজ পড়ে: Aisha ___ the newspaper." },
           options: options(["watchs"], ["watches"], ["watchies"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -166,8 +166,8 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "He plays cricket.\nShe goes to school.\nMina watches TV.\nMy father has a rickshaw.",
-          bn: "সে ক্রিকেট খেলে।\nসে স্কুলে যায়।\nআয়শা টিভি দেখে।\nআমার বাবার একটি রিকশা আছে।",
+          en: "He plays cricket.\nShe goes to school.\nMina reads the newspaper.\nMy father has a rickshaw.",
+          bn: "সে ক্রিকেট খেলে।\nসে স্কুলে যায়।\nআয়শা খবরের কাগজ পড়ে।\nআমার বাবার একটি রিকশা আছে।",
           glosses: [
             { text: "plays", bn: "খেলে", focus: true },
             { text: "goes", bn: "যায়", focus: true },
@@ -240,7 +240,7 @@ export const HE_SHE_S_STEP: ChatLessonStep = {
         {
           id: "q-hsr-1",
           prompt: { en: "Which sentence is correct?", bn: "কোন বাক্যটি সঠিক?" },
-          options: options(["He watch TV at night."], ["He watchs TV at night."], ["He watches TV at night."]),
+          options: options(["He read the newspaper at night."], ["He watchs the newspaper at night."], ["He reads the newspaper at night."]),
           englishOptions: true,
           correctOptionId: "c",
           hint: {

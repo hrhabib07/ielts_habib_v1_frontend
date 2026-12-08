@@ -20,7 +20,7 @@ export const PRESENT_CONT_STEP: ChatLessonStep = {
       title: { en: "What is Present Continuous?", bn: "Present Continuous কী?" },
       messages: [
         {
-          en: "Aisha calls Abdullah: “What are you doing?” Abdullah: “I am studying English.” It is happening **right now**.",
+          en: "Yusuf calls Abdullah: “What are you doing?” Abdullah: “I am studying English.” It is happening **right now**.",
           bn: "আয়শা আবদুল্লাহকে ফোন করল: “কী করছ?” Abdullah: “I am studying English।” কাজটি **ঠিক এখন** চলছে।",
         },
         {

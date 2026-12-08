@@ -131,9 +131,9 @@ export const STORY_MIX_STEP: ChatLessonStep = {
           id: "q-pt-1",
           prompt: bi("Which story line keeps the past thread?", "কোন লাইনটি অতীতের সুতো ধরে রেখেছে?"),
           choices: [
-            ["Then Aisha gave me a cold drink."],
-            ["Then Aisha gives me a cold drink."],
-            ["Then Aisha has given me a cold drink."],
+            ["Then Aisha gave me a glass of water."],
+            ["Then Aisha gives me a glass of water."],
+            ["Then Aisha has given me a glass of water."],
           ],
           english: true,
           answer: "a",

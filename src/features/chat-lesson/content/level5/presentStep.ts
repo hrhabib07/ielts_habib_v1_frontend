@@ -20,7 +20,7 @@ export const PRESENT_STEP: ChatLessonStep = {
       title: { en: "What is Present Simple?", bn: "Present Simple কী?" },
       messages: [
         {
-          en: "Abdullah texts Aisha: “I play cricket every Friday.” Aisha: “Every Friday? So it is your habit! 😄”",
+          en: "Abdullah texts Yusuf: “I play cricket every Friday.” Aisha: “Every Friday? So it is your habit! 😄”",
           bn: "Abdullah আয়েশাকে লিখল: “I play cricket every Friday।” আয়শা: “প্রতি শুক্রবার? তাহলে এটা তোমার অভ্যাস! 😄”",
         },
         {
@@ -113,7 +113,7 @@ export const PRESENT_STEP: ChatLessonStep = {
               ["every day", { en: "each day", bn: "প্রতিদিন" }, "We eat rice every day."],
               ["always", { en: "100 percent", bn: "সবসময়" }, "I always drink tea."],
               ["usually", { en: "most days", bn: "সাধারণত" }, "They usually walk to school."],
-              ["never", { en: "0 percent", bn: "কখনো না" }, "We never eat fish on Friday."],
+              ["never", { en: "0 percent", bn: "কখনো না" }, "We never eat fish for breakfast."],
             ],
           ),
         },

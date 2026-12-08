@@ -14,7 +14,7 @@ import { useFinalTestStore } from "@/src/features/final-test/hooks/useFinalTestS
 import { FT_UI } from "@/src/features/final-test/lib/copy";
 import { useLearner } from "@/src/features/learner/LearnerContext";
 import { NextLevelSoon } from "@/src/features/learner/components/NextLevelSoon";
-import { addressed, personalizeText } from "@/src/features/learner/lib/personalize";
+import { addressed, personalizeDeep, personalizeText } from "@/src/features/learner/lib/personalize";
 import {
   attemptQuestionCount,
   canStartOfficialAttempt,
@@ -58,31 +58,34 @@ function rulesOf(test: FinalTest) {
 
 export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
   const lang = useLessonLanguage();
+  const learner = useLearner();
   const say = useSay(lang);
-  const store = useFinalTestStore(test.id);
+  /** Names lean to Bhaiya/Apu gender; answers stay in sync with options. */
+  const liveTest = useMemo(() => personalizeDeep(test, learner), [test, learner]);
+  const store = useFinalTestStore(liveTest.id);
   const { record } = store;
   const [screen, setScreen] = useState<Screen>({ name: "intro" });
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
-  const rules = useMemo(() => rulesOf(test), [test]);
-  const canOfficial = canStartOfficialAttempt(record, test);
-  const passed = hasPassedFinal(record.official, test.passMark);
+  const rules = useMemo(() => rulesOf(liveTest), [liveTest]);
+  const canOfficial = canStartOfficialAttempt(record, liveTest);
+  const passed = hasPassedFinal(record.official, liveTest.passMark);
   const attemptsLeft = Math.max(0, rules.maxAttempts - record.officialAttemptCount);
 
   const expired = record.inProgress && Date.now() >= record.inProgress.deadline ? record.inProgress : null;
   useEffect(() => {
     if (screen.name !== "intro" || !expired) return;
     void store
-      .submitOfficial(scoreAttempt(test, expired.answers, expired.deadline, true, expired.order), rules)
+      .submitOfficial(scoreAttempt(liveTest, expired.answers, expired.deadline, true, expired.order), rules)
       .catch(() => undefined);
-  }, [screen.name, expired, store, test, rules.passMark, rules.maxAttempts]);
+  }, [screen.name, expired, store, liveTest, rules.passMark, rules.maxAttempts]);
 
   const startOfficial = async () => {
     if (busy || !canOfficial) return;
     setBusy(true);
     setConfirming(false);
     try {
-      const attempt = await store.startOfficial(newAttempt(test, Date.now(), record.officialAttemptCount), rules);
+      const attempt = await store.startOfficial(newAttempt(liveTest, Date.now(), record.officialAttemptCount), rules);
       setScreen({ name: "test", official: true, attempt });
     } finally {
       setBusy(false);
@@ -94,35 +97,35 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
   };
 
   const startPractice = () =>
-    setScreen({ name: "test", official: false, attempt: newAttempt(test, Date.now(), 1000 + (Date.now() % 9000)) });
+    setScreen({ name: "test", official: false, attempt: newAttempt(liveTest, Date.now(), 1000 + (Date.now() % 9000)) });
 
   const finish = async (official: boolean, attempt: FinalTestAttempt, answers: Record<string, string>, timedOut: boolean) => {
-    const result = scoreAttempt(test, answers, Date.now(), timedOut, attempt.order);
+    const result = scoreAttempt(liveTest, answers, Date.now(), timedOut, attempt.order);
     let saved = result;
     if (official) {
       saved = await store.submitOfficial(result, rules).catch(() => result);
     } else {
       store.recordPractice(result);
     }
-    if (saved.score / saved.max >= test.passMark) void playCelebrateSfx();
+    if (saved.score / saved.max >= liveTest.passMark) void playCelebrateSfx();
     else void playThinkAgainEvalSfx();
 
     const attemptIds = new Set(saved.order ?? Object.keys(saved.answers));
-    const levelMatch = /level-(\d+)/i.exec(test.id);
-    for (const question of test.questions) {
+    const levelMatch = /level-(\d+)/i.exec(liveTest.id);
+    for (const question of liveTest.questions) {
       if (!attemptIds.has(question.id)) continue;
       if (isAnswerCorrect(question, saved.answers[question.id] ?? "")) continue;
       const why = question.why;
       recordPlayMistake({
         level: levelMatch ? Number(levelMatch[1]) : question.sourceLevel ?? 1,
-        topic: question.section || test.id,
+        topic: question.section || liveTest.id,
         promptEn: typeof question.prompt === "string" ? question.prompt : question.prompt.en,
         promptBn: typeof question.prompt === "string" ? "" : question.prompt.bn,
         wrongAnswer: saved.answers[question.id] ?? "",
         correctAnswer: question.answer,
         whyEn: typeof why === "string" ? why : why?.en ?? "",
         whyBn: typeof why === "string" ? "" : why?.bn ?? "",
-        itemKey: `${test.id}:${question.id}`,
+        itemKey: `${liveTest.id}:${question.id}`,
       });
     }
 
@@ -140,7 +143,7 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
           >
             <X className="size-5" aria-hidden />
           </Link>
-          <p className={cn(LANG_FACE[lang], "min-w-0 flex-1 truncate text-base font-black text-slate-900")}>{pick(test.title, lang)}</p>
+          <p className={cn(LANG_FACE[lang], "min-w-0 flex-1 truncate text-base font-black text-slate-900")}>{pick(liveTest.title, lang)}</p>
           <LanguageSwitch lang={lang} onChange={setLessonLanguage} />
         </div>
       </header>
@@ -148,7 +151,7 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
       <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         {screen.name === "intro" ? (
           <Intro
-            test={test}
+            test={liveTest}
             lang={lang}
             official={record.official}
             officialAttemptCount={record.officialAttemptCount}
@@ -170,7 +173,7 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
         {screen.name === "test" ? (
           <TestRunner
             key={screen.attempt.startedAt}
-            test={test}
+            test={liveTest}
             attempt={screen.attempt}
             official={screen.official}
             lang={lang}
@@ -183,11 +186,11 @@ export function FinalTestPlayer({ test, backHref, practiceHref }: Props) {
 
         {screen.name === "result" ? (
           <ResultView
-            test={test}
+            test={liveTest}
             result={screen.result}
             official={screen.official}
             officialScore={record.official}
-            canRetry={canStartOfficialAttempt(record, test)}
+            canRetry={canStartOfficialAttempt(record, liveTest)}
             attemptsLeft={Math.max(0, rules.maxAttempts - record.officialAttemptCount)}
             lang={lang}
             backHref={backHref}

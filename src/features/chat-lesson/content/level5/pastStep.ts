@@ -20,7 +20,7 @@ export const PAST_STEP: ChatLessonStep = {
       title: { en: "What is Past Simple?", bn: "Past Simple কী?" },
       messages: [
         {
-          en: "Aisha asks Abdullah: “What did you do on Friday?” Abdullah: “I played cricket.” The action is **finished**.",
+          en: "Yusuf asks Abdullah: “What did you do on Friday?” Abdullah: “I played cricket.” The action is **finished**.",
           bn: "আয়শা আবদুল্লাহকে জিজ্ঞেস করল: “শুক্রবার কী করলে?” Abdullah: “I played cricket।” কাজটি **শেষ হয়ে গেছে**।",
         },
         {
@@ -29,8 +29,8 @@ export const PAST_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Abdullah played cricket yesterday.\nWe went to the bazar last night.\nMina watched TV two hours ago.",
-          bn: "আবদুল্লাহ গতকাল ক্রিকেট খেলেছিল।\nআমরা গত রাতে বাজারে গিয়েছিলাম।\nআয়শা দুই ঘণ্টা আগে টিভি দেখেছিল।",
+          en: "Abdullah played cricket yesterday.\nWe went to the bazar last night.\nMina read the newspaper two hours ago.",
+          bn: "আবদুল্লাহ গতকাল ক্রিকেট খেলেছিল।\nআমরা গত রাতে বাজারে গিয়েছিলাম।\nআয়শা দুই ঘণ্টা আগে খবরের কাগজ পড়েছিল।",
           glosses: [
             { text: "played", bn: "খেলেছিল", focus: true },
             { text: "went", bn: "গিয়েছিলাম", focus: true },
@@ -121,7 +121,7 @@ export const PAST_STEP: ChatLessonStep = {
       questions: [
         {
           id: "q-ed-1",
-          prompt: { en: "Aisha ___ TV last night.", bn: "আয়শা গত রাতে টিভি দেখেছিল: Aisha ___ TV last night." },
+          prompt: { en: "Aisha ___ the newspaper last night.", bn: "আয়শা গত রাতে খবরের কাগজ পড়েছিল: Aisha ___ the newspaper last night." },
           options: options(["watched"], ["watch"], ["watching"]),
           englishOptions: true,
           correctOptionId: "a",

@@ -1,5 +1,12 @@
 import { dropName } from "@/src/features/chat-lesson/lib/speechText";
 import type { Bilingual } from "@/src/features/chat-lesson/types";
+import {
+  alignFriendFamilyNode,
+  alignFriendFamilyText,
+  contentGenderFromAddress,
+  genderizeText,
+  isPronounGenderDrillNode,
+} from "@/src/features/learner/lib/genderizeContent";
 
 export type AddressAs = "bhaiya" | "apu";
 
@@ -53,7 +60,12 @@ const fill = (text: string, name: string) => {
 
 export function personalizeText(text: Bilingual, learner: Learner): Bilingual {
   const name = callName(learner);
-  return { ...text, en: fill(text.en, name.en), bn: fill(text.bn, name.bn) };
+  const gender = contentGenderFromAddress(learner.addressAs);
+  return {
+    ...text,
+    en: genderizeText(fill(text.en, name.en), gender),
+    bn: genderizeText(fill(text.bn, name.bn), gender),
+  };
 }
 
 function isBilingual(value: object): value is Bilingual {
@@ -66,17 +78,25 @@ function isBilingual(value: object): value is Bilingual {
  */
 export function personalizeDeep<T>(value: T, learner: Learner): T {
   const name = callName(learner);
-  const walk = (node: unknown): unknown => {
-    if (typeof node === "string") return fill(node, name.en);
-    if (Array.isArray(node)) return node.map(walk);
+  const gender = contentGenderFromAddress(learner.addressAs);
+  const paint = (raw: string, spokenName: string) => genderizeText(fill(raw, spokenName), gender);
+  /** Name fill + friend/family only. Keeps he/she drills from swapping Aisha→Yusuf. */
+  const paintDrill = (raw: string, spokenName: string) => alignFriendFamilyText(fill(raw, spokenName), gender);
+
+  const walk = (node: unknown, drill = false): unknown => {
+    if (typeof node === "string") return (drill ? paintDrill : paint)(node, name.en);
+    if (Array.isArray(node)) return node.map((child) => walk(child, drill));
     if (node && typeof node === "object") {
-      const entries = Object.entries(node).map(([key, child]) => [key, walk(child)] as const);
+      const localDrill = drill || isPronounGenderDrillNode(node);
+      const apply = localDrill ? paintDrill : paint;
+      const entries = Object.entries(node).map(([key, child]) => [key, walk(child, localDrill)] as const);
       const out = Object.fromEntries(entries) as Record<string, unknown>;
       if (isBilingual(node)) {
-        out.en = fill(node.en, name.en);
-        out.bn = fill(node.bn, name.bn);
+        out.en = apply(node.en, name.en);
+        out.bn = apply(node.bn, name.bn);
       }
-      return out;
+      // Same-gender friend/sibling mirror stays scoped to this object only.
+      return alignFriendFamilyNode(out, gender);
     }
     return node;
   };

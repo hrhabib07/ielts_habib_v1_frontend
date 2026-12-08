@@ -99,7 +99,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     id: "tm1",
     section: "time",
     kind: "choice",
-    prompt: FILL_BLANK("Abdullah's birthday is ___ 5 March."),
+    prompt: FILL_BLANK("Abdullah's exam is ___ 5 March."),
     options: ["in", "on", "at"],
     answer: "on",
     why: { en: "A date takes on: on 5 March.", bn: "তারিখের সঙ্গে on: on 5 March।" },

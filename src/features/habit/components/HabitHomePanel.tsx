@@ -6,6 +6,7 @@ import { ArrowRight, Flame, Sparkles } from "lucide-react";
 import { pick, LANG_FACE } from "@/src/features/chat-lesson/lib/uiCopy";
 import { useLessonLanguage } from "@/src/features/chat-lesson/hooks/useLessonLanguage";
 import { BANGLA_TRAPS, trapById } from "@/src/features/habit/lib/banglaTraps";
+import { ReminderHourPicker } from "@/src/features/habit/components/ReminderHourPicker";
 import {
   computeSkillChips,
   dueMistakes,
@@ -119,8 +120,23 @@ export function HabitHomePanel({ enabled }: { enabled: boolean }) {
               {bn ? `${open}টি খোলা ভুল মেমোরিতে` : `${open} open mistakes in memory`}
             </p>
           ) : null}
+          <p className={cn(face, "mt-2 text-[11px] font-medium leading-snug text-slate-500")}>
+            {bn
+              ? "ভুলের বিস্তারিত ইতিহাস এই ফোনে সেভ থাকে। নতুন ফোনে স্ট্রিক ও কাউন্ট আসে, পুরো কার্ড আসে না।"
+              : "Mistake history is saved on this phone. A new phone keeps streak and counts, not the full cards."}
+          </p>
         </div>
-      ) : null}
+      ) : (
+        <div className="rounded-2xl border border-slate-200 bg-white p-3">
+          <p className={cn(face, "text-[11px] font-medium leading-snug text-slate-500")}>
+            {bn
+              ? "ভুলের বিস্তারিত ইতিহাস এই ফোনে সেভ থাকে। নতুন ফোনে স্ট্রিক ও কাউন্ট আসে, পুরো কার্ড আসে না।"
+              : "Mistake history is saved on this phone. A new phone keeps streak and counts, not the full cards."}
+          </p>
+        </div>
+      )}
+
+      <ReminderHourPicker />
 
       <div className="rounded-2xl border border-slate-200 bg-white p-3">
         <p className={cn(face, "flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-slate-500")}>

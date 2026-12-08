@@ -20,7 +20,7 @@ export const STATIVE_STEP: ChatLessonStep = {
       title: { en: "What is a stative Verb?", bn: "Stative Verb কী?" },
       messages: [
         {
-          en: "Aisha asks Abdullah: “Do you know the answer?” Abdullah: “Yes, I know it.” Abdullah does not say “I am knowing”.",
+          en: "Yusuf asks Abdullah: “Do you know the answer?” Abdullah: “Yes, I know it.” Abdullah does not say “I am knowing”.",
           bn: "আয়শা আবদুল্লাহকে জিজ্ঞেস করল: “তুমি কি উত্তরটা জানো?” Abdullah: “Yes, I know it।” Abdullah “I am knowing” বলে না।",
         },
         {

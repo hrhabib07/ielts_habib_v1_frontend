@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLessonLanguage } from "@/src/features/chat-lesson/hooks/useLessonLanguage";
+import { ReminderHourPicker } from "@/src/features/habit/components/ReminderHourPicker";
 import {
   disableWebPushReminders,
   enableWebPushReminders,
@@ -157,6 +158,9 @@ export function DownloadClient() {
           </button>
         )}
         {notifStatus ? <p className="mt-2 text-xs text-slate-500">{notifStatus}</p> : null}
+        <div className="mt-4">
+          <ReminderHourPicker />
+        </div>
       </section>
 
       <Link href="/player" className="mt-8 inline-block text-sm font-medium underline">

@@ -10,8 +10,8 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
   intro: {
     title: { en: "Why Present Perfect?", bn: "Present Perfect কেন?" },
     text: {
-      en: "Some talk links the past to now: I have seen that film, Aisha has finished her homework, we have lived here for five years. Past Simple closes the time. Present Perfect keeps it open. Learn have, has + V3, then play the Present Perfect Playground.",
-      bn: "কিছু কথা অতীতকে এখনের সঙ্গে জোড়ে: আমি সিনেমাটি দেখেছি, আয়শা হোমওয়ার্ক শেষ করেছে, আমরা পাঁচ বছর ধরে এখানে আছি। Past Simple সময় বন্ধ করে। Present Perfect সময় খোলা রাখে। have, has + V3 শিখুন, তারপর Present Perfect Playground খেলুন।",
+      en: "Some talk links the past to now: I have seen that book, Aisha has finished her homework, we have lived here for five years. Past Simple closes the time. Present Perfect keeps it open. Learn have, has + V3, then play the Present Perfect Playground.",
+      bn: "কিছু কথা অতীতকে এখনের সঙ্গে জোড়ে: আমি লাইব্রেরিটি দেখেছি, আয়শা হোমওয়ার্ক শেষ করেছে, আমরা পাঁচ বছর ধরে এখানে আছি। Past Simple সময় বন্ধ করে। Present Perfect সময় খোলা রাখে। have, has + V3 শিখুন, তারপর Present Perfect Playground খেলুন।",
     },
   },
   chunks: [
@@ -20,8 +20,8 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
       title: { en: "What is Present Perfect?", bn: "Present Perfect কী?" },
       messages: [
         {
-          en: "Aisha asks Abdullah: “Have you seen the new film?” Abdullah: “Yes, I have seen it.” The time is not important. What matters is the **experience now**.",
-          bn: "আয়শা আবদুল্লাহকে জিজ্ঞেস করল: “নতুন সিনেমাটা দেখেছ?” Abdullah: “Yes, I have seen it।” সময় গুরুত্বপূর্ণ নয়। গুরুত্বপূর্ণ হলো **এখনকার অভিজ্ঞতা**।",
+          en: "Yusuf asks Abdullah: “Have you seen the new book?” Abdullah: “Yes, I have seen it.” The time is not important. What matters is the **experience now**.",
+          bn: "আয়শা আবদুল্লাহকে জিজ্ঞেস করল: “নতুন বইটা দেখেছ?” Abdullah: “Yes, I have seen it।” সময় গুরুত্বপূর্ণ নয়। গুরুত্বপূর্ণ হলো **এখনকার অভিজ্ঞতা**।",
         },
         {
           en: "**Present Perfect** links the past to the present: life experience, a result now, or a time that is **not finished** (today, this week, so far).",
@@ -143,7 +143,7 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
         },
         {
           id: "q-pph-2",
-          prompt: { en: "Aisha ___ seen that film.", bn: "আয়শা সিনেমাটি দেখেছে: Aisha ___ seen that film." },
+          prompt: { en: "Aisha ___ seen that book.", bn: "আয়শা লাইব্রেরিটি দেখেছে: Aisha ___ seen that book." },
           options: options(["have"], ["has"], ["had"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -333,7 +333,7 @@ export const PRESENT_PERF_STEP: ChatLessonStep = {
           id: "q-ppr-2",
           prompt: { en: "Which sentence has a mistake?", bn: "কোন বাক্যে ভুল আছে?" },
           options: options(
-            ["Abdullah has seen the film."],
+            ["Abdullah has seen the book."],
             ["I have went to the bazar."],
             ["We have eaten lunch."],
           ),

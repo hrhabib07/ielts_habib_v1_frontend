@@ -179,6 +179,7 @@ const PRONOUN_TALK: TalkItem[] = [
     cards: ["They"],
   },
   {
+    // Default Apu form; Bhaiya personalizeDeep → a boy / his / He.
     id: "best-friend-girl",
     question: { en: "Think of your best friend, a girl. Which word takes her place?", bn: "আপনার সবচেয়ে কাছের বন্ধুর কথা ভাবুন, একটি মেয়ে। তার জায়গায় কোন শব্দ বসবে?" },
     frame: { verb: IS_ARE, after: "very kind." },

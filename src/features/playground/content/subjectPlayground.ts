@@ -307,6 +307,7 @@ const STRETCH: StretchItem[] = [
     },
   },
   {
+    // Default Apu form; Bhaiya personalizeDeep → his brother (same-gender friend + sibling).
     id: "friend-sister",
     words: ["My", "best", "friend", "and", "her", "sister", "walk", "to", "school."],
     meaningBn: "আমার সবচেয়ে কাছের বন্ধু ও তার বোন হেঁটে স্কুলে যায়।",

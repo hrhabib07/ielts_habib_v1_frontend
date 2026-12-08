@@ -522,7 +522,7 @@ const QUESTIONS: FinalTestQuestion[] = [
     sourceLevel: 6,
     topic: "present-continuous",
     prompt: WRONG,
-    sentence: "He watchs TV at night.",
+    sentence: "He watchs the newspaper at night.",
     options: [
       "Spelling: watches (and prefer: watches the match).",
       "Use watching only.",

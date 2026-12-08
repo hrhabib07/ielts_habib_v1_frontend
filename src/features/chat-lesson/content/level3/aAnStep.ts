@@ -20,7 +20,7 @@ export const A_AN_STEP: ChatLessonStep = {
       title: { en: "What is an article?", bn: "Article কী?" },
       messages: [
         {
-          en: "Abdullah texts Aisha: “I have bike.” Aisha replies: “A bike? Which bike? 😄”",
+          en: "Abdullah texts Yusuf: “I have bike.” Yusuf replies: “A bike? Which bike? 😄”",
           bn: "Abdullah আয়েশাকে লিখল: “I have bike।” আয়শা উত্তর দিল: “A bike? কোন বাইক? 😄”",
         },
         {

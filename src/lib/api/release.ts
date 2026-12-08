@@ -101,10 +101,20 @@ export type ReleaseState = {
     createdAt: string | null;
     reviewWithinHours: number;
   } | null;
+  /** Asia/Dhaka hour (0-23) for soft daily reminders. */
+  reminderHourBd: number;
 };
 
 export async function getReleaseState(): Promise<ReleaseState> {
   const res = await apiClient.get<ApiResponse<ReleaseState>>(`${BASE}/me`);
+  return res.data.data;
+}
+
+export async function setReleaseReminderPrefs(reminderHourBd: number): Promise<{ reminderHourBd: number }> {
+  const res = await apiClient.patch<ApiResponse<{ reminderHourBd: number }>>(
+    `${BASE}/me/reminder-prefs`,
+    { reminderHourBd },
+  );
   return res.data.data;
 }
 

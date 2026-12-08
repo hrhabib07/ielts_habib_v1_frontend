@@ -20,7 +20,7 @@ export const PLACE_STEP: ChatLessonStep = {
       title: { en: "What is a preposition?", bn: "Preposition কী?" },
       messages: [
         {
-          en: "Abdullah texts Aisha: “I am Dhaka.” Aisha: “In Dhaka? From Dhaka? 😄”",
+          en: "Abdullah texts Yusuf: “I am Dhaka.” Aisha: “In Dhaka? From Dhaka? 😄”",
           bn: "Abdullah আয়েশাকে লিখল: “I am Dhaka।” আয়শা: “In Dhaka? From Dhaka? 😄”",
         },
         {

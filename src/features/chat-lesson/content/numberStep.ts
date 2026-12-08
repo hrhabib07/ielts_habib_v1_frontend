@@ -103,7 +103,7 @@ export const NUMBER_STEP: ChatLessonStep = {
             en: "What is the Number of the Subject?",
             bn: "Subject-এর Number কী?",
           },
-          sentence: "Two dogs play in the garden.",
+          sentence: "Two birds play in the garden.",
           sentenceGlosses: [
             { text: "Two dogs", bn: "দুটি কুকুর", focus: true },
             { text: "play", bn: "খেলে" },

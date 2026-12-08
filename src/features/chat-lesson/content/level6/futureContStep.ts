@@ -20,7 +20,7 @@ export const FUTURE_CONT_STEP: ChatLessonStep = {
       title: { en: "What is Future Continuous?", bn: "Future Continuous কী?" },
       messages: [
         {
-          en: "Aisha asks Abdullah: “What will you be doing this time tomorrow?” Abdullah: “I will be sitting in the exam hall.”",
+          en: "Yusuf asks Abdullah: “What will you be doing this time tomorrow?” Abdullah: “I will be sitting in the exam hall.”",
           bn: "আয়শা আবদুল্লাহকে জিজ্ঞেস করল: “আগামীকাল এই সময়ে কী করতে থাকবে?” Abdullah: “I will be sitting in the exam hall।”",
         },
         {

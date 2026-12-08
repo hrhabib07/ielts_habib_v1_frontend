@@ -57,7 +57,7 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
         },
         {
           id: "q-poss-2",
-          prompt: { en: "Aisha and Abdullah own the dog. “___ dog is cute.”", bn: "কুকুরটি আয়শা আর Abdullah-র। “___ dog is cute।”" },
+          prompt: { en: "Aisha and Abdullah own the bird. “___ bird is cute.”", bn: "কুকুরটি আয়শা আর Abdullah-র। “___ bird is cute।”" },
           options: options(["Their"], ["His"], ["Her"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -283,7 +283,7 @@ export const POSSESSIVES_STEP: ChatLessonStep = {
         },
         {
           id: "q-poss-rev-3",
-          prompt: { en: "Abdullah asks Aisha: “What is ___ name?”", bn: "Abdullah আয়েশাকে জিজ্ঞেস করে: “What is ___ name?”" },
+          prompt: { en: "Abdullah asks Yusuf: “What is ___ name?”", bn: "Abdullah আয়েশাকে জিজ্ঞেস করে: “What is ___ name?”" },
           options: options(["you"], ["yours"], ["your"]),
           englishOptions: true,
           correctOptionId: "c",

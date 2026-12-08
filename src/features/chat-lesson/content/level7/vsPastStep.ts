@@ -29,8 +29,8 @@ export const VS_PAST_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "I finished it yesterday.\nWe visited Cox's Bazar last year.\nMina saw that film two days ago.",
-          bn: "আমি এটি গতকাল শেষ করেছি।\nআমরা গত বছর কক্সবাজার গিয়েছিলাম।\nআয়শা দুই দিন আগে সিনেমাটি দেখেছে।",
+          en: "I finished it yesterday.\nWe visited Cox's Bazar last year.\nMina saw that book two days ago.",
+          bn: "আমি এটি গতকাল শেষ করেছি।\nআমরা গত বছর কক্সবাজার গিয়েছিলাম।\nআয়শা দুই দিন আগে লাইব্রেরিটি দেখেছে।",
           glosses: [
             { text: "finished", bn: "শেষ করেছি", focus: true },
             { text: "visited", bn: "গিয়েছিলাম", focus: true },
@@ -84,9 +84,9 @@ export const VS_PAST_STEP: ChatLessonStep = {
           id: "q-vsf-3",
           prompt: { en: "Which sentence is correct?", bn: "কোন বাক্যটি সঠিক?" },
           options: options(
-            ["We have seen that film last week."],
-            ["We saw that film last week."],
-            ["We have saw that film last week."],
+            ["We have seen that book last week."],
+            ["We saw that book last week."],
+            ["We have saw that book last week."],
           ),
           englishOptions: true,
           correctOptionId: "b",
@@ -95,8 +95,8 @@ export const VS_PAST_STEP: ChatLessonStep = {
             bn: "Last week সময় বন্ধ করে। কোন tense মানায়?",
           },
           explanation: {
-            en: "Last week is a finished time: We saw that film.",
-            bn: "Last week শেষ হওয়া সময়: We saw that film।",
+            en: "Last week is a finished time: We saw that book.",
+            bn: "Last week শেষ হওয়া সময়: We saw that book।",
           },
           praise: PRAISE.wellDone,
         },

@@ -10,8 +10,8 @@ export const PAST_CONT_STEP: ChatLessonStep = {
   intro: {
     title: { en: "Why Past Continuous?", bn: "Past Continuous কেন?" },
     text: {
-      en: "Good stories have a background: At eight last night, I was watching TV. Past Simple says what finished. Past Continuous paints what was going on at that moment. Learn was and were + -ing, then the when and while trick.",
-      bn: "ভালো গল্পের একটি পটভূমি থাকে: At eight last night, I was watching TV। Past Simple বলে কী শেষ হয়েছে। Past Continuous আঁকে সেই মুহূর্তে কী চলছিল। was আর were + -ing শিখুন, তারপর when আর while-এর কৌশল।",
+      en: "Good stories have a background: At eight last night, I was reading the newspaper. Past Simple says what finished. Past Continuous paints what was going on at that moment. Learn was and were + -ing, then the when and while trick.",
+      bn: "ভালো গল্পের একটি পটভূমি থাকে: At eight last night, I was reading the newspaper। Past Simple বলে কী শেষ হয়েছে। Past Continuous আঁকে সেই মুহূর্তে কী চলছিল। was আর were + -ing শিখুন, তারপর when আর while-এর কৌশল।",
     },
   },
   chunks: [
@@ -20,8 +20,8 @@ export const PAST_CONT_STEP: ChatLessonStep = {
       title: { en: "What is Past Continuous?", bn: "Past Continuous কী?" },
       messages: [
         {
-          en: "Abdullah asks Aisha: “What were you doing at eight last night?” Aisha: “I was watching TV.”",
-          bn: "আবদুল্লাহ আয়েশাকে জিজ্ঞেস করল: “গত রাত আটটায় কী করছিলে?” Aisha: “I was watching TV।”",
+          en: "Abdullah asks Yusuf: “What were you doing at eight last night?” Aisha: “I was reading the newspaper.”",
+          bn: "আবদুল্লাহ আয়েশাকে জিজ্ঞেস করল: “গত রাত আটটায় কী করছিলে?” Aisha: “I was reading the newspaper।”",
         },
         {
           en: "**Past Continuous** shows an action **in progress** at a **past moment**: at eight last night, at four o'clock, when you called.",
@@ -29,8 +29,8 @@ export const PAST_CONT_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "I was watching TV at eight last night.\nRafi was playing cricket at four.\nIt was raining in Dhaka.",
-          bn: "গত রাত আটটায় আমি টিভি দেখছিলাম।\nচারটায় আবদুল্লাহ ক্রিকেট খেলছিল।\nঢাকায় বৃষ্টি হচ্ছিল।",
+          en: "I was reading the newspaper at eight last night.\nRafi was playing cricket at four.\nIt was raining in Dhaka.",
+          bn: "গত রাত আটটায় আমি খবরের কাগজ পড়ছিলাম।\nচারটায় আবদুল্লাহ ক্রিকেট খেলছিল।\nঢাকায় বৃষ্টি হচ্ছিল।",
           glosses: [
             { text: "was watching", bn: "দেখছিলাম", focus: true },
             { text: "was playing", bn: "খেলছিল", focus: true },
@@ -72,7 +72,7 @@ export const PAST_CONT_STEP: ChatLessonStep = {
         },
         {
           id: "q-pcw2-2",
-          prompt: { en: "I ___ TV at eight last night.", bn: "গত রাত আটটায় আমি টিভি দেখছিলাম: I ___ TV at eight last night." },
+          prompt: { en: "I ___ the newspaper at eight last night.", bn: "গত রাত আটটায় আমি খবরের কাগজ পড়ছিলাম: I ___ the newspaper at eight last night." },
           options: options(["am watching"], ["was watching"], ["watch"]),
           englishOptions: true,
           correctOptionId: "b",
@@ -228,7 +228,7 @@ export const PAST_CONT_STEP: ChatLessonStep = {
         },
         {
           id: "q-pcww-2",
-          prompt: { en: "While Aisha ___ TV, the phone rang.", bn: "আয়শা যখন টিভি দেখছিল তখন ফোন বাজল: While Aisha ___ TV, the phone rang." },
+          prompt: { en: "While Aisha ___ the newspaper, the phone rang.", bn: "আয়শা যখন খবরের কাগজ পড়ছিল তখন ফোন বাজল: While Aisha ___ the newspaper, the phone rang." },
           options: options(["was watching"], ["watch"], ["is watching"]),
           englishOptions: true,
           correctOptionId: "a",
@@ -315,7 +315,7 @@ export const PAST_CONT_STEP: ChatLessonStep = {
           options: options(
             ["I was sleeping when Abdullah called."],
             ["It raining when we left home."],
-            ["We were watching TV."],
+            ["We were reading the newspaper."],
           ),
           englishOptions: true,
           correctOptionId: "b",

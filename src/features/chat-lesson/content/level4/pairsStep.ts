@@ -146,7 +146,7 @@ export const PAIRS_STEP: ChatLessonStep = {
               ["good at", "Aisha is good at English."],
               ["interested in", "Abdullah is interested in cricket."],
               ["depend on", "Children depend on their parents."],
-              ["afraid of", "She is afraid of dogs."],
+              ["afraid of", "She is afraid of snakes."],
               ["wait for", "We wait for the bus."],
             ],
           ),

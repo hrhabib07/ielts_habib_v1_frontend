@@ -76,7 +76,7 @@ export const BANGLA_TRAPS: readonly BanglaTrapDef[] = [
   {
     id: "since-for",
     label: { en: "since vs for", bn: "since vs for" },
-    wrongForms: ["for 2019", "since two years", "for monday"],
+    wrongForms: ["for 2019", "since two years", "since two hours", "for monday"],
     correctHint: {
       en: "for + period (two years). since + starting point (2019).",
       bn: "for + সময়কাল (two years)। since + শুরুর সময় (2019)।",

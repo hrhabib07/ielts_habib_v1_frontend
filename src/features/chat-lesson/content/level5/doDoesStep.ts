@@ -20,7 +20,7 @@ export const DO_DOES_STEP: ChatLessonStep = {
       title: { en: "Ask with Do", bn: "Do দিয়ে প্রশ্ন" },
       messages: [
         {
-          en: "Abdullah asks Aisha: “You play cricket?” Aisha: “In English, start with **Do**: Do you play cricket?”",
+          en: "Abdullah asks Yusuf: “You play cricket?” Aisha: “In English, start with **Do**: Do you play cricket?”",
           bn: "আবদুল্লাহ আয়েশাকে জিজ্ঞেস করল: “You play cricket?” আয়শা: “ইংরেজিতে **Do** দিয়ে শুরু করো: Do you play cricket?”",
         },
         {
@@ -293,7 +293,7 @@ export const DO_DOES_STEP: ChatLessonStep = {
         },
         {
           id: "q-dr-3",
-          prompt: { en: "They ___ watch TV in the afternoon.", bn: "তারা বিকেলে টিভি দেখে না: They ___ watch TV." },
+          prompt: { en: "They ___ read the newspaper in the afternoon.", bn: "তারা বিকেলে খবরের কাগজ পড়ে না: They ___ read the newspaper." },
           options: options(["don't"], ["doesn't"], ["isn't"]),
           englishOptions: true,
           correctOptionId: "a",
