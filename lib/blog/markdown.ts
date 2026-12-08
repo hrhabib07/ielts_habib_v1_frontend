@@ -34,7 +34,9 @@ function renderTable(rows: string[]): string {
       .split("|")
       .map((c) => c.trim());
 
-  const header = parseRow(rows[0]);
+  const headerSource = rows[0];
+  if (!headerSource) return rows.map((r) => `<p>${inline(r)}</p>`).join("");
+  const header = parseRow(headerSource);
   const bodyRows = rows.slice(2).map(parseRow);
   const thead = `<thead><tr>${header.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead>`;
   const tbody = `<tbody>${bodyRows
@@ -51,6 +53,7 @@ export function markdownBlockToHtml(md: string): string {
 
   while (i < lines.length) {
     const line = lines[i];
+    if (line === undefined) break;
 
     if (!line.trim()) {
       i += 1;
@@ -59,8 +62,10 @@ export function markdownBlockToHtml(md: string): string {
 
     if (line.trim().startsWith("|")) {
       const tableLines: string[] = [];
-      while (i < lines.length && lines[i].trim().startsWith("|")) {
-        tableLines.push(lines[i]);
+      while (i < lines.length) {
+        const row = lines[i];
+        if (row === undefined || !row.trim().startsWith("|")) break;
+        tableLines.push(row);
         i += 1;
       }
       out.push(renderTable(tableLines));
@@ -71,9 +76,11 @@ export function markdownBlockToHtml(md: string): string {
     if (ulMatch) {
       const items: string[] = [];
       while (i < lines.length) {
-        const m = lines[i].match(/^[-*] (.+)$/);
-        if (!m) break;
-        items.push(`<li>${inline(m[1])}</li>`);
+        const row = lines[i];
+        const m = row?.match(/^[-*] (.+)$/);
+        const item = m?.[1];
+        if (!m || item === undefined) break;
+        items.push(`<li>${inline(item)}</li>`);
         i += 1;
       }
       out.push(`<ul>${items.join("")}</ul>`);
@@ -84,9 +91,11 @@ export function markdownBlockToHtml(md: string): string {
     if (olMatch) {
       const items: string[] = [];
       while (i < lines.length) {
-        const m = lines[i].match(/^\d+\. (.+)$/);
-        if (!m) break;
-        items.push(`<li>${inline(m[1])}</li>`);
+        const row = lines[i];
+        const m = row?.match(/^\d+\. (.+)$/);
+        const item = m?.[1];
+        if (!m || item === undefined) break;
+        items.push(`<li>${inline(item)}</li>`);
         i += 1;
       }
       out.push(`<ol>${items.join("")}</ol>`);
@@ -101,15 +110,19 @@ export function markdownBlockToHtml(md: string): string {
 
     const para: string[] = [line];
     i += 1;
-    while (
-      i < lines.length &&
-      lines[i].trim() &&
-      !lines[i].startsWith("#") &&
-      !lines[i].trim().startsWith("|") &&
-      !lines[i].match(/^[-*] /) &&
-      !lines[i].match(/^\d+\. /)
-    ) {
-      para.push(lines[i]);
+    while (i < lines.length) {
+      const row = lines[i];
+      if (
+        row === undefined ||
+        !row.trim() ||
+        row.startsWith("#") ||
+        row.trim().startsWith("|") ||
+        /^[-*] /.test(row) ||
+        /^\d+\. /.test(row)
+      ) {
+        break;
+      }
+      para.push(row);
       i += 1;
     }
     out.push(`<p>${inline(para.join(" "))}</p>`);

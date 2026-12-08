@@ -61,6 +61,7 @@ export function TestLandingHowItWorks() {
     PUBLIC_LEVEL_ROADMAP.find((level) => level.number === activeNumber) ??
     PUBLIC_LEVEL_ROADMAP[0];
   const isBn = locale === "bn";
+  if (!active) return null;
   const title = isBn ? active.title.bn : active.title.en;
   const learn = isBn ? active.learn.bn : active.learn.en;
   const accessLabel = active.access === "free" ? copy.levelPathFreeBadge : copy.levelPathPaidBadge;

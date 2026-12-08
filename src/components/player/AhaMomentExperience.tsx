@@ -256,7 +256,7 @@ function ChoiceGame({
       <AhaFrame
         eyebrow="মজার অনুশীলন"
         title={title}
-        instruction=িনিজে করে নিয়মটি বুঝে ফেলেছ।"
+        instruction="আপনি নিজে করে নিয়মটি বুঝে ফেলেছেন।"
         progress="সম্পন্ন"
       >
         <SuccessPanel title={completeTitle} body={completeBody} onReplay={reset} />
@@ -435,12 +435,12 @@ function TimeSliderGame({
       <AhaFrame
         eyebrow="মজার অনুশীলন"
         title="সময় বদলালে be verb বদলায়"
-        instruction=িএকই বাক্যকে তিনটি সময়ে নিয়ে গিয়েছ।"
+        instruction="আপনি একই বাক্যকে তিনটি সময়ে নিয়ে গিয়েছেন।"
         progress="সম্পন্ন"
       >
         <SuccessPanel
           title="সময়ের শক্তি খুলে গেছে"
-          body="এখনিগতকাল, এখন এবং আগামীকাল নিয়ে সহজ বাক্য বলতে পারবে।"
+          body="এখন আপনি গতকাল, এখন এবং আগামীকাল নিয়ে সহজ বাক্য বলতে পারবেন।"
           onReplay={reset}
         />
       </AhaFrame>
@@ -558,7 +558,7 @@ export function AhaMomentExperience({
         title="ছোট শব্দের টুলবক্স"
         instruction="ছবির ইঙ্গিত আর বাক্যটি দেখুন। তারপর সঠিক ছোট শব্দে ট্যাপ করুন।"
         completeTitle="ছোট শব্দের শক্তি খুলে গেছে"
-        completeBody=িa, an, in, on, at এবং to দিয়ে বাক্যকে পরিষ্কার করতে পারবে।"
+        completeBody="আপনি a, an, in, on, at এবং to দিয়ে বাক্যকে পরিষ্কার করতে পারবেন।"
         onComplete={onComplete}
         onReplayStart={onReplayStart}
       />
