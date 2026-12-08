@@ -277,7 +277,7 @@ function QuestionFeedback({
     result.explanationBn ??
     (result.correct
       ? "ঠিক আছে। এই উত্তরটা মিলেছে।"
-      : "এই উত্তরটা মিলেনি। আবার দেখো। সঠিক ইংরেজি বাক্য এখনো তোমাকেই লিখতে হবে।");
+      : "এই উত্তরটা মিলেনি। আবার দেখুন। সঠিক ইংরেজি বাক্য এখনো আপনাকেই লিখতে হবে।");
 
   return (
     <div
@@ -905,7 +905,7 @@ export function EvalQuestionRunner({
       currentCheck.explanationBn ??
       (currentCheck.correct
         ? "ঠিক আছে। এই উত্তরটা মিলেছে।"
-        : "এই উত্তরটা মিলেনি। আবার দেখো।");
+        : "এই উত্তরটা মিলেনি। আবার দেখুন।");
     speakPlayerLine(line, "bn-BD");
   }, [questionId, currentCheck]);
 

@@ -36,7 +36,7 @@ let inflightStats: Promise<number> | null = null;
 let cachedLearnerPhotos: SocialProofPhoto[] | null = null;
 let inflightPhotos: Promise<SocialProofPhoto[]> | null = null;
 
-async function loadRegisteredStudentCount(): Promise<number> {
+export async function loadRegisteredStudentCount(): Promise<number> {
   if (cachedRegisteredStudents != null) {
     return resolvePlayersPlayingCount(cachedRegisteredStudents);
   }

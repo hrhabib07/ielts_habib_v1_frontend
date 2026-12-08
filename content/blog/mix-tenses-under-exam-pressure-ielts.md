@@ -4,7 +4,7 @@ title: Mix Tenses Under Exam Pressure for IELTS (Level 9 Boss)
 description: Learn to switch between tenses accurately in IELTS Speaking and Writing, even under time pressure. A practical checklist and common error fixes.
 h1: How to Mix Tenses Under Exam Pressure in IELTS
 publishedAt: 2026-12-13
-updatedAt: 2026-12-13
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - mixed tenses IELTS
@@ -20,7 +20,7 @@ takeaways:
 
 You know the rules in class. Then the exam starts, the timer runs, and a sentence like "Yesterday I go to the market and I have bought vegetables" appears on your paper. Under pressure, your brain stops tracking time. The fix is not more rules. It is a short, repeatable process.
 
-GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 9 is the Mixed Tense Boss. Levels 11-21 are paid and focus on Band 7 sentence structure. You can test yourself at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 9 is the Mixed Tense Boss. Levels 11-21 are paid and focus on Band 7 sentence structure. Play a little at [/play](/play).
 
 ## Is mixing tenses a mistake?
 
@@ -128,4 +128,11 @@ Band 7 allows some errors, but they should not be frequent or confusing. Aim for
 
 ## Your next step
 
-Face the Mixed Tense Boss on the free path, then repeat it until you can name the time anchor before each verb. Begin at [/play](/play).
+Face the Mixed Tense Boss on the free path, then repeat it until you can name the time anchor before each verb. Play a little at [/play](/play).
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

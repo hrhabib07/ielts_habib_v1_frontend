@@ -4,7 +4,7 @@ title: Relative Clauses for IELTS Writing: Who, Which, That and Where
 description: Use defining and non-defining relative clauses in IELTS Writing with correct pronouns and commas. Fix common mistakes and add Band 7 detail with Gamlish.
 h1: Relative Clauses in IELTS Writing: Add Detail Without Making Errors
 publishedAt: 2026-12-25
-updatedAt: 2026-12-25
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - relative clauses IELTS
@@ -20,7 +20,7 @@ takeaways:
 
 Relative clauses let you add detail to a noun without starting a new sentence. They are among the most useful tools for Band 7 Writing, because they produce natural complex sentences: *Cities that invest in public transport often have cleaner air.* They are also a classic source of small errors with pronouns, commas and repeated words.
 
-This article covers Level 17 of **GAMLISH - The Game of English**. Levels 1-10 are free and give you a grammar base. Levels 11-21 are paid and train Band 7 sentence structure with repeated build and repair tasks. Gamlish is not a full IELTS course and does not promise a band score, but it gives focused practice on patterns like this one. Start at [/play](/play).
+This article covers Level 17 of **GAMLISH - The Game of English**. Levels 1-10 are free and give you a grammar base. Levels 11-21 are paid and train Band 7 sentence structure with repeated build and repair tasks. Gamlish is not a full IELTS course and does not promise a band score, but it gives focused practice on patterns like this one. Play a little at [/play](/play).
 
 ## What is a relative clause?
 
@@ -141,3 +141,10 @@ No. It supports practice only, and your result depends on your complete preparat
 ## Your next step
 
 Take two short sentences from your last essay and combine them using a relative clause. Decide if commas are needed, and check that no pronoun is repeated. Then continue structured practice at [/play](/play), reaching Level 17 after the free levels.
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

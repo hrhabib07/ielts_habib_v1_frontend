@@ -4,7 +4,7 @@ title: "IELTS Tenses You Need: Simple Present, Past, Future"
 description: "Learn Present, Past and Future Simple for IELTS. Fix \"he go\", \"did you went\" and \"I will went\" with easy rules, examples and a short practice."
 h1: "IELTS Tenses You Actually Need: The Simple Tense Engine"
 publishedAt: 2026-12-09
-updatedAt: 2026-12-09
+updatedAt: 2026-12-08
 readingMinutes: 5
 keywords:
   - IELTS tenses for beginners
@@ -16,7 +16,7 @@ keywords:
 takeaways:
   - Levels 1-10 are free through the tense foundation.
   - Levels 11-21 are paid Band 7 sentence structure.
-  - Start free practice on /play.
+  - Play a little: Levels 1-10 free on /play.
 ---
 You look at the list of twelve English tenses and feel scared. Which ones do you really need for IELTS? Where do you start?
 
@@ -166,10 +166,11 @@ Yes. Levels 1-10 are free. The paywall comes after Level 10 graduation.
 
 ## Your next step
 
-Three simple tenses will carry you further than you expect. Build them first, then add the rest. Try Levels 1-10 free on Gamlish at [gamlish.com/play](/play).
+Three simple tenses will carry you further than you expect. Build them first, then add the rest. Play a little: [Levels 1-10 free](/play).
 
-GAMLISH - The Game of English
-Free IELTS grammar path for beginners.
-Levels 1-10 free (through Tense).
-Levels 11-21 paid (Band 7 sentence structure).
-Learn a little → play → next idea.
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

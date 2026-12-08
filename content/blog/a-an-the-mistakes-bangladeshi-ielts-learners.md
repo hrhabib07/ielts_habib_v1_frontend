@@ -4,7 +4,7 @@ title: "A, An, The Mistakes Bangladeshi IELTS Learners Make"
 description: "Why Bangladeshi learners drop or misuse a, an and the in IELTS, with clear rules, Bangla transfer examples and a short practice you can check yourself."
 h1: A / An / The Mistakes Bangladeshi IELTS Learners Make
 publishedAt: 2026-12-07
-updatedAt: 2026-12-07
+updatedAt: 2026-12-08
 readingMinutes: 5
 keywords:
   - a an the mistakes Bangladeshi students
@@ -16,7 +16,7 @@ keywords:
 takeaways:
   - Levels 1-10 are free through the tense foundation.
   - Levels 11-21 are paid Band 7 sentence structure.
-  - Start free practice on /play.
+  - Play a little: Levels 1-10 free on /play.
 ---
 You write "I have book" or "She is engineer", and your teacher circles the sentence again. You know the words. You just forget the tiny word before the noun.
 
@@ -145,10 +145,11 @@ Yes. Levels 1-10 are free. The paywall comes after Level 10 graduation.
 
 ## Your next step
 
-Articles are a habit, not a secret. You build the habit with short notes and quick practice. Try Levels 1-10 free on Gamlish at [gamlish.com/play](/play).
+Articles are a habit, not a secret. You build the habit with short notes and quick practice. Play a little: [Levels 1-10 free](/play).
 
-GAMLISH - The Game of English
-Free IELTS grammar path for beginners.
-Levels 1-10 free (through Tense).
-Levels 11-21 paid (Band 7 sentence structure).
-Learn a little → play → next idea.
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

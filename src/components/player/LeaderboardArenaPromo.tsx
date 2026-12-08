@@ -63,7 +63,7 @@ function LeaderboardArenaPromoView({ className }: { className?: string }) {
           {rank != null ? (
             <span className="inline-flex items-center gap-0.5 text-amber-800 dark:text-amber-200">
               <Zap className="h-3 w-3" />
-              {bn ? `তোমার র‍্যাঙ্ক #${rank}` : `Your rank #${rank}`}
+              {bn ? `আপনার র‍্যাঙ্ক #${rank}` : `Your rank #${rank}`}
             </span>
           ) : (
             <span>{bn ? "র‍্যাঙ্কে উঠো" : "Climb the ranks"}</span>
@@ -80,7 +80,7 @@ function LeaderboardArenaPromoView({ className }: { className?: string }) {
         </span>
       </span>
       <span className="shrink-0 text-xs font-black text-amber-800 transition group-hover:translate-x-0.5 dark:text-amber-200">
-        {bn ? "দেখো" : "Open"}
+        {bn ? "দেখুন" : "Open"}
       </span>
     </Link>
   );

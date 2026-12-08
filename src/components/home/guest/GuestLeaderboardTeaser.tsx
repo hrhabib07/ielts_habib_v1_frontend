@@ -56,7 +56,7 @@ function GuestLeaderboardTeaserView() {
           </h2>
           <p className="mt-2 text-sm font-medium text-muted-foreground">
             {bn
-              ? `${total.toLocaleString("en-US")} জন খেলোয়াড় ইতিমধ্যে খেলছে। জয়েন করলেই তোমার নাম এখানে উঠবে।`
+              ? `${total.toLocaleString("en-US")} জন খেলোয়াড় ইতিমধ্যে খেলছে। জয়েন করলেই আপনার নাম এখানে উঠবে।`
               : `${total.toLocaleString("en-US")} players are already climbing. Join to put your name on the board.`}
           </p>
         </div>
@@ -100,7 +100,7 @@ function GuestLeaderboardTeaserView() {
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-bold text-foreground">
-                {bn ? "তোমার জায়গা খালি আছে" : "Your seat is empty"}
+                {bn ? "আপনার জায়গা খালি আছে" : "Your seat is empty"}
               </span>
               <span className="block text-[11px] text-muted-foreground">
                 {bn
@@ -120,14 +120,14 @@ function GuestLeaderboardTeaserView() {
             )}
           >
             <Zap className="h-4 w-4 text-amber-300 transition group-hover:scale-110" />
-            {bn ? "গেম খেলে জয়েন করো" : "Play · join the race"}
+            {bn ? "গেম খেলে জয়েন করুন" : "Play · join the race"}
           </Link>
           <Link
             href="/leaderboard"
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-transparent px-4 py-2.5 text-sm font-bold text-sky-500 underline-offset-4 transition hover:bg-sky-400/10 hover:text-sky-400 hover:underline dark:text-sky-400 dark:hover:text-sky-300"
           >
             <Trophy className="h-4 w-4" />
-            {bn ? "পুরো লিডারবোর্ড দেখো" : "See full leaderboard"}
+            {bn ? "পুরো লিডারবোর্ড দেখুন" : "See full leaderboard"}
           </Link>
         </div>
       </div>

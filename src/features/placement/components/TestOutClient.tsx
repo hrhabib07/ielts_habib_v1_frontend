@@ -92,11 +92,11 @@ export function TestOutClient({ level }: { level: SourceLevelNumber }) {
               {bn ? "লেভেল শুরুর আগে" : "Before you start the level"}
             </p>
             <h1 className={cn(face, "text-2xl font-black text-slate-900")}>
-              {bn ? `Level ${level} · জানলে স্কিপ করো` : `Level ${level} · skip if you already know it`}
+              {bn ? `Level ${level} · জানলে স্কিপ করুন` : `Level ${level} · skip if you already know it`}
             </h1>
             <p className={cn(face, "text-sm font-semibold leading-relaxed text-slate-600")}>
               {bn
-                ? "এটা পরীক্ষা নয়, শুধু চেক। 10টি প্রশ্ন · পাস 8/10। পাস করলে এই লেভেল স্কিপ করতে পারবে, পরে চাইলে আবার খেলতেও পারবে। এখনো না জানলে একদম ঠিক আছে · নোট ও গেম দিয়ে শান্তভাবে শিখবে।"
+                ? "এটা পরীক্ষা নয়, শুধু চেক। 10টি প্রশ্ন · পাস 8/10। পাস করলে এই লেভেল স্কিপ করতে পারবেন, পরে চাইলে আবার খেলতেও পারবেন। এখনো না জানলে একদম ঠিক আছে · নোট ও গেম দিয়ে শান্তভাবে শিখুন।"
                 : "This is a friendly check, not a punishment. 10 questions · pass 8/10. Pass to skip this level (you can replay later). Not ready yet? That is completely fine · learn calmly with the notes and games."}
             </p>
             <ul className="space-y-2 rounded-2xl border-2 border-b-4 border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700">
@@ -111,7 +111,7 @@ export function TestOutClient({ level }: { level: SourceLevelNumber }) {
                 {bn ? "টেস্ট শুরু" : "Start test-out"}
               </button>
               <Link href={playHref} className={GAME_SECONDARY_BTN}>
-                {bn ? "টেস্ট ছাড়া লেভেল খেলো" : "Skip test · play the level"}
+                {bn ? "টেস্ট ছাড়া লেভেল খেলুন" : "Skip test · play the level"}
               </Link>
             </div>
           </section>
@@ -147,19 +147,19 @@ export function TestOutClient({ level }: { level: SourceLevelNumber }) {
             <p className={cn(face, "text-sm font-semibold leading-relaxed text-slate-600")}>
               {score.passed
                 ? bn
-                  ? "তুমি এই লেভেলের মূল ধারণা দেখাতে পেরেছ। চাইলে পরে রিপ্লে করতে পারবে।"
+                  ? "আপনি এই লেভেলের মূল ধারণা দেখাতে পেরেছেন। চাইলে পরে রিপ্লে করতে পারবেন।"
                   : "You showed the core ideas of this level. You can still replay it later if you want."
                 : bn
-                  ? "এটা ব্যর্থতা নয়। নোট পড়ো, গেম খেলো, তারপর আবার চেষ্টা করতে পারবে। শেখাই আসল জয়।"
+                  ? "এটা ব্যর্থতা নয়। নোট পড়ুন, গেম খেলুন, তারপর আবার চেষ্টা করতে পারবেন। শেখাই আসল জয়।"
                   : "This is not failure. Read the notes, play the games, then try again. Learning is the real win."}
             </p>
             <Link href={score.passed ? "/player" : playHref} className={GAME_PRIMARY_BTN}>
               {score.passed
                 ? bn
-                  ? "লেভেল ম্যাপে ফিরে যাও"
+                  ? "লেভেল ম্যাপে ফিরে যান"
                   : "Back to map"
                 : bn
-                  ? "লেভেল দিয়ে শিখতে যাও"
+                  ? "লেভেল দিয়ে শিখতে যান"
                   : "Learn this level"}
             </Link>
           </section>

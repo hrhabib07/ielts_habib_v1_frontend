@@ -4,7 +4,7 @@ title: Gamlish vs YouTube Grammar for IELTS Beginners
 description: YouTube grammar videos are free and useful, but beginners often stall. Compare YouTube with Gamlish's 21 linear levels, short notes, and games, and pick what fits.
 h1: Gamlish vs YouTube Grammar for IELTS Beginners
 publishedAt: 2026-12-18
-updatedAt: 2026-12-18
+updatedAt: 2026-12-08
 readingMinutes: 7
 keywords:
   - Gamlish vs YouTube
@@ -146,8 +146,15 @@ Because Levels 1-10 are free, the test costs nothing.
 
 If you are a beginner who watches a lot but still makes the same mistakes, a fixed path with built-in practice may be what is missing.
 
-Try Level 1 at [/play](/play).
+Play a little: [Level 1](/play).
 
 ## Summary
 
 YouTube is excellent for explanation and bad at structure and forced practice. Gamlish is built the opposite way: a fixed path of 21 levels, short notes, games, then the next level. Use YouTube to understand, use Gamlish to practise, and do not expect either one to guarantee a band score on its own.
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

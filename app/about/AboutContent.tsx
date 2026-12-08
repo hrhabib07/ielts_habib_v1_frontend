@@ -1,405 +1,353 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  BookOpen,
-  CheckCircle2,
-  GraduationCap,
-  MessageSquareQuote,
-  Rocket,
-  Sparkles,
-  Target,
-  Users,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import type { ReactNode } from "react";
+import { LANDING_FONT_VARIABLES } from "@/src/components/home/test-landing/landing-fonts";
+import { TestLandingLogoMark } from "@/src/components/home/test-landing/TestLandingBrand";
+import { AboutNav } from "@/src/components/about/AboutNav";
+import { GuestLandingLocaleProvider } from "@/src/components/home/guest/GuestLandingLocale";
 import { useUiLocale } from "@/src/contexts/UiLocaleContext";
-import { ABOUT_PAGE_COPY } from "@/src/lib/about-page-copy";
-import { TEST_LANDING_PRIMARY_HREF } from "@/src/lib/test-landing-copy";
-import { FounderAvatar } from "@/src/components/shared/FounderAvatar";
-import { LANDING_CTA_CLASS } from "@/src/components/home/guest/guest-landing-theme";
+import {
+  ABOUT_FOUNDER_IMAGE_URL,
+  ABOUT_PAGE_COPY,
+  ABOUT_PLAY_HREF,
+} from "@/src/lib/about-page-copy";
 import { cn } from "@/lib/utils";
 
-const STEP_ICONS = [BookOpen, Target, CheckCircle2, Sparkles] as const;
-const AUDIENCE_ICONS = [GraduationCap, Rocket, Users] as const;
+const TestLandingFooter = dynamic(() =>
+  import("@/src/components/home/test-landing/TestLandingFooter").then(
+    (m) => m.TestLandingFooter,
+  ),
+);
 
-export function AboutContent() {
+const HOW_ICONS = [
+  // Gamepad
+  <svg key="game" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-[26px]"><rect x="2" y="6" width="20" height="12" rx="4" /><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" /></svg>,
+  // Steps
+  <svg key="steps" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-[26px]"><path d="M4 18h5v-5h5V8h6" /><path d="M17 5l3 3-3 3" /></svg>,
+  // Review loop
+  <svg key="loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-[26px]"><path d="M20 12a8 8 0 10-3 6.2" /><path d="M20 5v7h-7" /></svg>,
+] as const;
+
+function AboutGoldCta({
+  href,
+  children,
+  className,
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "lv2-btn-gold inline-flex touch-manipulation items-center justify-center gap-2.5 rounded-2xl px-8 py-[17px] text-center text-xl font-bold leading-snug transition-[transform,box-shadow,filter] duration-150",
+        "hover:-translate-y-0.5 motion-reduce:transform-none",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lv2-gold",
+        "max-[560px]:w-full",
+        className,
+      )}
+    >
+      {children}
+    </Link>
+  );
+}
+
+function LevelPath({ ariaLabel }: { ariaLabel: string }) {
+  const rows: { levels: number[]; reverse?: boolean; connect?: "r1" | "r2" }[] = [
+    { levels: [1, 2, 3, 4, 5, 6, 7], connect: "r1" },
+    { levels: [8, 9, 10, 11, 12, 13, 14], reverse: true, connect: "r2" },
+    { levels: [15, 16, 17, 18, 19, 20, 21] },
+  ];
+
+  return (
+    <div
+      className="mx-auto mt-[34px] max-w-[760px] rounded-3xl bg-lv2-navy px-[14px] py-[22px] sm:px-[26px] sm:py-[30px]"
+      role="img"
+      aria-label={ariaLabel}
+    >
+      {rows.map((row) => (
+        <div
+          key={row.levels.join("-")}
+          className={cn(
+            "relative flex items-center justify-between py-2.5",
+            row.reverse && "flex-row-reverse",
+            row.connect === "r1" &&
+              "after:absolute after:bottom-[-10px] after:right-[15px] after:h-[calc(50%+10px)] after:w-1 after:rounded after:bg-white/30 sm:after:right-[19px]",
+            row.connect === "r2" &&
+              "after:absolute after:bottom-[-10px] after:left-[15px] after:h-[calc(50%+10px)] after:w-1 after:rounded after:bg-white/30 sm:after:left-[19px]",
+          )}
+        >
+          <span
+            className="pointer-events-none absolute inset-x-[15px] top-1/2 h-1 -translate-y-1/2 rounded bg-white/30 sm:inset-x-[19px]"
+            aria-hidden
+          />
+          {row.levels.map((n) => {
+            const isGold = n >= 11;
+            const isFirst = n === 1;
+            const isLast = n === 21;
+            return (
+              <span
+                key={n}
+                className={cn(
+                  "relative z-[1] grid size-[34px] place-items-center rounded-full border-2 text-[13px] font-bold sm:size-[42px] sm:text-[15px]",
+                  isGold
+                    ? "border-[#F7CD70] text-[#F7CD70]"
+                    : "border-lv2-cyan text-[#B8E4F8]",
+                  isFirst && "border-lv2-cyan bg-lv2-cyan text-lv2-navy-deep",
+                  isLast &&
+                    "border-lv2-gold bg-lv2-gold text-lv2-navy-deep shadow-[0_0_0_6px_rgba(242,181,58,0.25)]",
+                  !isFirst && !isLast && "bg-[#1A2D55]",
+                )}
+              >
+                {n}
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function AboutSurface() {
   const { locale } = useUiLocale();
   const copy = ABOUT_PAGE_COPY[locale];
 
   return (
-    <main
+    <div
       className={cn(
-        "relative isolate overflow-x-hidden",
-        locale === "bn" && "font-bengali",
+        LANDING_FONT_VARIABLES,
+        "landing-v2 relative isolate overflow-x-clip bg-white text-[color:var(--lv2-navy)]",
       )}
       lang={locale === "bn" ? "bn" : "en"}
     >
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[28rem] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(56,189,248,0.14),transparent_60%)]"
-        aria-hidden
-      />
+      <AboutNav />
 
-      <div className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6 md:pt-14">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="mb-8 -ml-2 gap-2 text-muted-foreground"
-          asChild
+      <main>
+        {/* 1. WHY hero */}
+        <section
+          id="why"
+          className="lv2-hero-bg relative overflow-hidden pb-24 pt-10 text-white sm:pb-28 sm:pt-16"
         >
-          <Link href="/">
-            <ArrowLeft className="h-4 w-4" aria-hidden />
-            {copy.back}
-          </Link>
-        </Button>
+          <div className="mx-auto grid w-full max-w-[1080px] grid-cols-1 items-center gap-10 px-5 min-[861px]:grid-cols-[1.15fr_0.85fr] min-[861px]:gap-14">
+            <div>
+              <span className="mb-[18px] inline-flex rounded-full border border-[rgba(242,181,58,0.4)] bg-[rgba(242,181,58,0.12)] px-4 py-1.5 text-[15.5px] font-semibold text-[#F7CD70]">
+                {copy.heroLabel}
+              </span>
+              <h1 className="max-w-[20ch] text-[clamp(36px,5.2vw,60px)] font-bold leading-[1.25]">
+                {copy.heroHeadline}
+                <span
+                  className="mt-[18px] block h-[5px] w-[84px] rounded bg-lv2-gold"
+                  aria-hidden
+                />
+              </h1>
+              <p className="mt-5 max-w-[600px] text-[clamp(19px,2vw,22px)] font-semibold leading-relaxed text-[#EAF1FA]">
+                {copy.heroSub}
+              </p>
+              <div className="mt-[30px]">
+                <AboutGoldCta href={ABOUT_PLAY_HREF}>{copy.ctaPlay}</AboutGoldCta>
+              </div>
+            </div>
 
-        {/* Hero / H1 */}
-        <header className="space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-700 dark:text-sky-300">
-            Gamlish
-          </p>
-          <h1 className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-[2.75rem] md:leading-[1.15]">
-            {copy.h1}
-          </h1>
-          <p className="max-w-2xl text-pretty text-lg font-medium leading-relaxed text-foreground/90 sm:text-xl">
-            {copy.lead}
-          </p>
-          {copy.story.map((para) => (
-            <p
-              key={para.slice(0, 48)}
-              className="max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground"
-            >
-              {para}
+            <figure className="mx-auto w-full max-w-[360px] rounded-[28px] border border-[rgba(242,181,58,0.35)] bg-white/[0.06] p-4 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.6)] min-[861px]:mx-0 min-[861px]:max-w-none">
+              <div className="relative grid aspect-square place-items-center overflow-hidden rounded-[20px] bg-gradient-to-br from-lv2-navy-mid to-lv2-navy-card text-[64px] font-extrabold text-lv2-cyan-light">
+                <span aria-hidden>HR</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={ABOUT_FOUNDER_IMAGE_URL}
+                  alt={copy.founderImageAlt}
+                  width={600}
+                  height={600}
+                  className="absolute inset-0 size-full object-cover"
+                  onError={(event) => {
+                    event.currentTarget.remove();
+                  }}
+                />
+              </div>
+              <figcaption className="px-1.5 pb-1 pt-3.5 text-center text-[17px] font-bold leading-[1.55] text-white">
+                {copy.photoCaption}
+              </figcaption>
+            </figure>
+          </div>
+
+          <svg
+            className="pointer-events-none absolute inset-x-0 bottom-[-2px] h-[110px] w-full"
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            aria-hidden
+          >
+            <path
+              d="M0,70 C240,120 480,20 760,52 C1040,84 1220,30 1440,58 L1440,120 L0,120 Z"
+              fill="#fff"
+            />
+            <path
+              d="M0,60 C260,104 500,14 770,44 C1040,74 1230,22 1440,48"
+              fill="none"
+              stroke="#F2B53A"
+              strokeOpacity="0.6"
+              strokeWidth="2"
+            />
+          </svg>
+        </section>
+
+        {/* 2. WHY story */}
+        <section id="story" className="bg-white px-5 py-[60px] min-[861px]:py-[84px]">
+          <div className="mx-auto w-full max-w-[1080px]">
+            <span className="mb-3 inline-block text-[13px] font-bold tracking-[0.14em] text-[color:var(--lv2-gold-ink)]">
+              {copy.storyEyebrow}
+            </span>
+            <h2 className="mb-4 max-w-[820px] text-[clamp(28px,4.2vw,42px)] font-bold text-lv2-navy">
+              {copy.storyHeading}
+            </h2>
+            <p className="max-w-[760px] border-l-4 border-lv2-gold pl-[18px] text-lg font-semibold leading-[1.9] text-[#1E2B45] sm:pl-6 sm:text-xl">
+              {copy.storyBody}
             </p>
-          ))}
-        </header>
-
-        {/* Hesitation moment */}
-        <aside
-          className="mt-10 rounded-2xl border border-sky-500/20 bg-sky-500/[0.06] p-5 sm:p-6"
-          aria-label={copy.hesitationPrompt}
-        >
-          <p className="text-sm text-muted-foreground">{copy.hesitationPrompt}</p>
-          <p className="mt-2 font-bengali text-lg font-semibold text-foreground">
-            &ldquo;{copy.hesitationBangla}&rdquo;
-          </p>
-          <p className="mt-3 font-mono text-sm font-medium text-sky-800 dark:text-sky-200">
-            {copy.hesitationOptions}
-          </p>
-        </aside>
-
-        <p className="mt-8 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
-          {copy.storyClose}
-        </p>
-
-        {/* What is Gamlish */}
-        <section className="mt-14 space-y-4" aria-labelledby="about-what">
-          <h2
-            id="about-what"
-            className="text-2xl font-semibold tracking-tight text-foreground"
-          >
-            {copy.whatTitle}
-          </h2>
-          {copy.whatBody.map((para) => (
-            <p
-              key={para.slice(0, 40)}
-              className="text-pretty text-base leading-relaxed text-muted-foreground"
-            >
-              {para}
-            </p>
-          ))}
-        </section>
-
-        {/* Method + camps */}
-        <section className="mt-14 space-y-5" aria-labelledby="about-method">
-          <h2
-            id="about-method"
-            className="text-2xl font-semibold tracking-tight text-foreground"
-          >
-            {copy.methodTitle}
-          </h2>
-          <p className="text-pretty text-base leading-relaxed text-muted-foreground">
-            {copy.methodIntro}
-          </p>
-          <p className="rounded-xl border border-border/70 bg-muted/30 px-4 py-3 text-sm leading-relaxed text-foreground/85">
-            {copy.methodExperienceNote}
-          </p>
-          <ol className="space-y-4">
-            {copy.camps.map((camp, i) => (
-              <li
-                key={camp.title}
-                className="rounded-2xl border border-border/80 bg-card/40 p-4 sm:p-5"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 text-xs font-bold text-sky-700 dark:text-sky-300">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="min-w-0 space-y-1.5">
-                    <Link
-                      href={camp.href}
-                      className="text-base font-semibold text-sky-700 underline-offset-4 hover:underline dark:text-sky-300"
-                    >
-                      {camp.title}
-                    </Link>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {camp.body}
-                    </p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* Why different */}
-        <section className="mt-14 space-y-4" aria-labelledby="about-diff">
-          <h2
-            id="about-diff"
-            className="text-2xl font-semibold tracking-tight text-foreground"
-          >
-            {copy.methodDiffTitle}
-          </h2>
-          <p className="text-pretty text-base leading-relaxed text-muted-foreground">
-            {copy.methodDiffBody}
-          </p>
-        </section>
-
-        {/* Comparison */}
-        <section className="mt-10" aria-labelledby="about-compare">
-          <h3
-            id="about-compare"
-            className="mb-4 text-lg font-semibold text-foreground"
-          >
-            {copy.comparisonTitle}
-          </h3>
-          <div className="overflow-x-auto rounded-2xl border border-border/80">
-            <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-border bg-muted/40">
-                  <th className="px-3 py-3 font-semibold text-foreground sm:px-4">
-                    {copy.comparisonHeaders.feature}
-                  </th>
-                  <th className="px-3 py-3 font-semibold text-muted-foreground sm:px-4">
-                    {copy.comparisonHeaders.traditional}
-                  </th>
-                  <th className="px-3 py-3 font-semibold text-muted-foreground sm:px-4">
-                    {copy.comparisonHeaders.apps}
-                  </th>
-                  <th className="px-3 py-3 font-semibold text-sky-700 dark:text-sky-300 sm:px-4">
-                    {copy.comparisonHeaders.gamlish}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {copy.comparisonRows.map((row) => (
-                  <tr
-                    key={row.feature}
-                    className="border-b border-border/70 last:border-0"
-                  >
-                    <th
-                      scope="row"
-                      className="px-3 py-3 align-top font-semibold text-foreground sm:px-4"
-                    >
-                      {row.feature}
-                    </th>
-                    <td className="px-3 py-3 align-top text-muted-foreground sm:px-4">
-                      {row.traditional}
-                    </td>
-                    <td className="px-3 py-3 align-top text-muted-foreground sm:px-4">
-                      {row.apps}
-                    </td>
-                    <td className="px-3 py-3 align-top font-medium text-foreground sm:px-4">
-                      {row.gamlish}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </section>
 
-        {/* Mission cycle */}
-        <section className="mt-14 space-y-5" aria-labelledby="about-cycle">
-          <h2
-            id="about-cycle"
-            className="text-2xl font-semibold tracking-tight text-foreground"
-          >
-            {copy.missionCycleTitle}
-          </h2>
-          <p className="text-pretty text-base leading-relaxed text-muted-foreground">
-            {copy.missionCycleIntro}
-          </p>
-          <ol className="grid gap-3 sm:grid-cols-2">
-            {copy.missionSteps.map((step, i) => {
-              const Icon = STEP_ICONS[i] ?? Sparkles;
-              return (
-                <li
-                  key={step.title}
-                  className="rounded-2xl border border-border/80 bg-card/30 p-4"
-                >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/12 text-sky-700 dark:text-sky-300">
-                    <Icon className="h-4 w-4" aria-hidden />
-                  </span>
-                  <h3 className="mt-3 text-base font-semibold text-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                    {step.body}
-                  </p>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        {/* Audience */}
-        <section className="mt-14 space-y-5" aria-labelledby="about-audience">
-          <h2
-            id="about-audience"
-            className="text-2xl font-semibold tracking-tight text-foreground"
-          >
-            {copy.audienceTitle}
-          </h2>
-          <ul className="space-y-3">
-            {copy.audience.map((item, i) => {
-              const Icon = AUDIENCE_ICONS[i] ?? Users;
-              return (
-                <li
-                  key={item.title}
-                  className="flex gap-3 rounded-2xl border border-border/70 p-4"
-                >
-                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground/80">
-                    <Icon className="h-4 w-4" aria-hidden />
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-foreground">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {item.body}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        {/* Vision */}
-        <section className="mt-14 space-y-4" aria-labelledby="about-vision">
-          <h2
-            id="about-vision"
-            className="text-2xl font-semibold tracking-tight text-foreground"
-          >
-            {copy.visionTitle}
-          </h2>
-          {copy.visionBody.map((para) => (
-            <p
-              key={para.slice(0, 40)}
-              className="text-pretty text-base leading-relaxed text-muted-foreground"
-            >
-              {para}
-            </p>
-          ))}
-        </section>
-
-        {/* Founder E-E-A-T */}
+        {/* 3. HOW */}
         <section
-          className="mt-14 rounded-2xl border border-border/80 bg-muted/25 p-5 sm:p-7"
-          aria-labelledby="about-founder"
+          id="how"
+          className="bg-[radial-gradient(900px_420px_at_100%_0%,rgba(69,194,231,0.14),transparent_60%),var(--lv2-navy-deep)] px-5 py-[60px] text-white min-[861px]:py-[84px]"
         >
-          <div className="flex items-start gap-4">
-            <FounderAvatar size={56} className="rounded-2xl" />
-            <div className="min-w-0">
-              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-sky-700 dark:text-sky-300">
-                <MessageSquareQuote className="h-3.5 w-3.5" aria-hidden />
-                {copy.founderTitle}
-              </p>
-              <h2 id="about-founder" className="sr-only">
-                {copy.founderTitle}
-              </h2>
-              {copy.founderQuote.map((para) => (
-                <p
-                  key={para.slice(0, 36)}
-                  className="mt-3 text-sm leading-relaxed text-foreground/90 sm:text-[15px]"
+          <div className="mx-auto w-full max-w-[1080px]">
+            <span className="mb-3 inline-block text-[13px] font-bold tracking-[0.14em] text-[#F7CD70]">
+              {copy.howEyebrow}
+            </span>
+            <h2 className="mb-4 max-w-[820px] text-[clamp(28px,4.2vw,42px)] font-bold text-white">
+              {copy.howHeading}
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-5 min-[861px]:grid-cols-3">
+              {copy.howCards.map((card, index) => (
+                <article
+                  key={card.title}
+                  className="rounded-3xl border border-white/15 bg-[#1A2D55] p-7"
                 >
-                  {para}
-                </p>
+                  <div className="mb-3.5 grid size-[50px] place-items-center rounded-[14px] bg-[rgba(242,181,58,0.18)] text-[#F7CD70]">
+                    {HOW_ICONS[index]}
+                  </div>
+                  <h3 className="mb-2 text-[22px] font-bold text-white">{card.title}</h3>
+                  <p className="text-[17.5px] font-semibold leading-[1.7] text-[color:var(--lv2-on-dark)]">
+                    {card.body}
+                  </p>
+                </article>
               ))}
-              <p className="mt-5 text-sm font-semibold text-foreground">
-                - {copy.founderName}
-              </p>
-              <p className="text-sm text-muted-foreground">{copy.founderRole}</p>
-              <p className="text-sm text-muted-foreground">
-                {copy.founderLocation}
-              </p>
             </div>
           </div>
         </section>
 
-        {/* CTA */}
+        {/* 4. WHAT */}
         <section
-          className="mt-12 rounded-[1.75rem] border border-sky-500/25 bg-gradient-to-br from-sky-500/10 via-transparent to-blue-600/10 px-6 py-10 text-center sm:px-10"
-          aria-labelledby="about-cta"
+          id="what"
+          className="bg-white px-5 py-[60px] text-center min-[861px]:py-[84px]"
         >
-          <h2
-            id="about-cta"
-            className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-          >
-            {copy.ctaTitle}
-          </h2>
-          <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
-            {copy.ctaBody}
-          </p>
-          <div className="mt-6 flex justify-center">
-            <Button
-              size="lg"
-              className={cn(
-                "h-12 min-w-[12rem] rounded-2xl text-sm font-bold",
-                LANDING_CTA_CLASS,
-              )}
-              asChild
-            >
-              <Link href={TEST_LANDING_PRIMARY_HREF}>{copy.ctaPrimary}</Link>
-            </Button>
+          <div className="mx-auto w-full max-w-[1080px]">
+            <span className="mb-3 inline-block text-[13px] font-bold tracking-[0.14em] text-[color:var(--lv2-gold-ink)]">
+              {copy.whatEyebrow}
+            </span>
+            <h2 className="mx-auto mb-4 max-w-[820px] text-[clamp(28px,4.2vw,42px)] font-bold text-lv2-navy">
+              {copy.whatHeading}
+            </h2>
+            <LevelPath ariaLabel={copy.pathAria} />
+            <div className="mx-auto mt-[22px] grid max-w-[760px] grid-cols-1 gap-[18px] text-left min-[861px]:grid-cols-2">
+              <div className="rounded-2xl border-2 border-lv2-cyan bg-white px-[22px] py-5 shadow-lv2-card">
+                <b className="mb-1 block text-xl font-bold text-lv2-navy">
+                  {copy.levelFreeLabel}
+                </b>
+                <p className="text-[17px] font-semibold leading-[1.7] text-[color:var(--lv2-muted)]">
+                  {copy.levelFreeBody}
+                </p>
+              </div>
+              <div className="rounded-2xl border-2 border-lv2-gold bg-[#FFF6E2] px-[22px] py-5 shadow-lv2-card">
+                <b className="mb-1 block text-xl font-bold text-lv2-navy">
+                  {copy.levelPaidLabel}
+                </b>
+                <p className="text-[17px] font-semibold leading-[1.7] text-[color:var(--lv2-muted)]">
+                  {copy.levelPaidBody}
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section className="mt-16 space-y-4" aria-labelledby="about-faq">
-          <h2
-            id="about-faq"
-            className="text-2xl font-semibold tracking-tight text-foreground"
-          >
-            {copy.faqTitle}
-          </h2>
-          <div className="divide-y divide-border/80 rounded-2xl border border-border/80">
-            {copy.faq.map((item) => (
-              <details
-                key={item.question}
-                className="group px-4 py-1 open:bg-muted/20 sm:px-5"
+        {/* 5. PROOF */}
+        <section
+          id="proof"
+          className="bg-gradient-to-b from-[#FFF6E2] to-white px-5 py-[60px] text-center min-[861px]:py-[84px]"
+        >
+          <div className="mx-auto w-full max-w-[1080px]">
+            <h2 className="mx-auto mb-4 max-w-[820px] text-[clamp(28px,4.2vw,42px)] font-bold text-lv2-navy">
+              {copy.proofHeading}
+            </h2>
+            <blockquote className="relative mx-auto mt-2 max-w-[820px] rounded-3xl border-t-[5px] border-lv2-gold bg-lv2-navy px-[22px] pb-7 pt-9 text-left text-[clamp(19px,2.2vw,22px)] font-semibold leading-[1.9] text-[color:var(--lv2-on-dark)] shadow-[0_24px_50px_-26px_rgba(15,24,46,0.6)] sm:px-9 sm:pb-9 sm:pt-10">
+              <span
+                className="absolute left-7 top-[-6px] font-[family-name:var(--font-landing-poppins)] text-[90px] leading-none text-[#F7CD70]"
+                aria-hidden
               >
-                <summary className="cursor-pointer list-none py-4 text-left text-base font-semibold text-foreground marker:content-none [&::-webkit-details-marker]:hidden">
-                  <span className="flex items-start justify-between gap-3">
-                    {item.question}
-                    <span
-                      className="mt-0.5 shrink-0 text-muted-foreground transition group-open:rotate-45"
-                      aria-hidden
-                    >
-                      +
-                    </span>
-                  </span>
-                </summary>
-                <p className="pb-4 text-sm leading-relaxed text-muted-foreground">
-                  {item.answer}
-                </p>
-              </details>
+                “
+              </span>
+              {copy.proofStory}
+            </blockquote>
+          </div>
+        </section>
+
+        {/* 6. WHO */}
+        <section id="who" className="bg-white px-5 pb-[60px] pt-6 min-[861px]:pb-[84px]">
+          <div className="mx-auto grid w-full max-w-[1080px] grid-cols-1 gap-5 min-[861px]:grid-cols-3">
+            {copy.whoCards.map((text) => (
+              <div
+                key={text}
+                className="flex flex-col gap-3.5 rounded-3xl border border-lv2-border border-t-4 border-t-lv2-gold bg-white p-[26px] text-[19px] font-bold leading-[1.7] text-lv2-navy shadow-lv2-card"
+              >
+                <span className="grid size-[38px] place-items-center rounded-xl bg-lv2-cyan-50 text-lv2-cyan-ink">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                    className="size-[22px]"
+                  >
+                    <path d="M5 12l5 5L20 7" />
+                  </svg>
+                </span>
+                <span>{text}</span>
+              </div>
             ))}
           </div>
         </section>
 
-        <p className="mt-12 text-xs leading-relaxed text-muted-foreground">
-          {copy.disclaimer}
-        </p>
-      </div>
-    </main>
+        {/* 7. CLOSE */}
+        <section className="px-5 pb-20 pt-[72px]">
+          <div className="mx-auto w-full max-w-[1080px]">
+            <div className="lv2-final-bg relative overflow-hidden rounded-[32px] px-5 py-11 text-center text-white sm:px-7 sm:py-[60px]">
+              <TestLandingLogoMark className="mx-auto mb-4 h-16 w-16" />
+              <h2 className="mx-auto mb-[26px] max-w-[760px] text-[clamp(30px,4.6vw,48px)] font-bold text-white">
+                {copy.closeHeading}
+              </h2>
+              <AboutGoldCta href={ABOUT_PLAY_HREF}>{copy.ctaPlay}</AboutGoldCta>
+              <p className="mt-5 text-[21px] font-bold text-[#F7CD70]">
+                {copy.tagline}
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <TestLandingFooter stickyCtaClearance={false} />
+    </div>
+  );
+}
+
+export function AboutContent() {
+  return (
+    <GuestLandingLocaleProvider>
+      <AboutSurface />
+    </GuestLandingLocaleProvider>
   );
 }

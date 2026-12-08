@@ -9,6 +9,7 @@ import {
   type BlogPost,
 } from "@/lib/blog-data";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { BlogBrandFooter } from "@/src/components/blog/BlogBrandFooter";
 import { BlogPostJsonLd } from "@/src/components/seo/BlogJsonLd";
 
 /** Revalidate so scheduled posts go live on publishedAt without redeploying. */
@@ -118,27 +119,7 @@ function BlogArticle({ post }: Readonly<{ post: BlogPost }>) {
           ))}
         </ul>
       </section>
-      <footer className="mt-12 border-t border-border pt-8 text-sm text-muted-foreground">
-        <p>
-          Start free Levels 1-10 on{" "}
-          <Link href="/register?next=/player" className="text-primary underline-offset-4 hover:underline">
-            Gamlish Play
-          </Link>
-          {" · "}
-          <Link href="/pricing" className="text-primary underline-offset-4 hover:underline">
-            Pricing
-          </Link>
-          {" · "}
-          <Link href="/about" className="text-primary underline-offset-4 hover:underline">
-            About
-          </Link>
-          {" · "}
-          <Link href="/blog" className="text-primary underline-offset-4 hover:underline">
-            More articles
-          </Link>
-          .
-        </p>
-      </footer>
+      <BlogBrandFooter />
     </article>
   );
 }

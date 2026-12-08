@@ -4,7 +4,7 @@ title: Modals for IELTS Writing Task 2: Should, Could, May and Must
 description: Use modal verbs accurately in IELTS Writing Task 2 for opinions, advice and predictions. Includes a table, Bangla-speaker errors and model sentences.
 h1: Modals for IELTS Writing Task 2
 publishedAt: 2026-12-19
-updatedAt: 2026-12-19
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - modal verbs IELTS
@@ -20,7 +20,7 @@ takeaways:
 
 Compare two Task 2 sentences. "Government must ban all cars." "Governments should consider limiting cars in city centres." Both state an opinion, but the second sounds more precise, more academic and easier to defend. The difference is mostly the modal verb and how it is used.
 
-GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Level 11 starts the paid Band 7 sentence structure path with modals. Warm up on the free levels at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Level 11 starts the paid Band 7 sentence structure path with modals. Play a little on the free levels at [/play](/play).
 
 ## Why do modals matter in Task 2?
 
@@ -154,3 +154,10 @@ Enough to be natural and accurate. A handful of varied modals is better than rep
 ## Your next step
 
 Review your last Task 2 essay, highlight each claim, and decide if it needs a modal. Then build your base on the free levels at [/play](/play).
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

@@ -161,7 +161,7 @@ function PracticePanel({
     return (
       <p className="py-10 text-center text-sm text-white/50">
         {locale === "bn"
-          ? "আগে লেভেল থেকে Verb Pack আনলক করো।"
+          ? "আগে লেভেল থেকে Verb Pack আনলক করুন।"
           : "Unlock a Verb Pack from a mission first."}
       </p>
     );
@@ -260,11 +260,11 @@ export function VerbBagView() {
             Verb Bag
           </p>
           <h1 className="mt-3 text-3xl font-black tracking-tight">
-            {locale === "bn" ? "তোমার Verb সংগ্রহ" : "Your verb collection"}
+            {locale === "bn" ? "আপনার Verb সংগ্রহ" : "Your verb collection"}
           </h1>
           <p className="mt-2 text-sm text-white/60">
             {locale === "bn"
-              ? "লেভেল থেকে আনলক করা verb কার্ড। প্র্যাকটিস করো, দুর্বল জায়গা ঠিক করো।"
+              ? "লেভেল থেকে আনলক করা verb কার্ড। প্র্যাকটিস করুন, দুর্বল জায়গা ঠিক করুন।"
               : "Cards unlocked from mission Verb Packs. Practice anytime and fix weak spots."}
           </p>
         </header>

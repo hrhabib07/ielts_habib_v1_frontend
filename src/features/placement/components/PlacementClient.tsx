@@ -65,7 +65,7 @@ function PlacementResultView({
     <section className={cn(GAME_CARD, "space-y-5 p-5 sm:p-6")}>
       <header className="space-y-2 text-center sm:text-left">
         <p className={cn(face, GAME_EYEBROW)}>
-          {lang === "bn" ? "তোমার রেজাল্ট" : "Your result"}
+          {lang === "bn" ? "আপনার রেজাল্ট" : "Your result"}
         </p>
         <h1 className={cn(face, "text-2xl font-black leading-snug text-slate-900 sm:text-3xl")}>
           {lang === "bn" ? path.summaryBn : path.summaryEn}
@@ -114,7 +114,7 @@ function PlacementResultView({
         ) : (
           <p className={cn(face, "mt-2 text-sm font-semibold text-slate-600")}>
             {lang === "bn"
-              ? "Level 1-9 শক্ত। চাইলে Advanced চেক দিতে পারো।"
+              ? "Level 1-9 শক্ত। চাইলে Advanced চেক দিতে পারেন।"
               : "Levels 1-9 look strong. You can take the optional Advanced check."}
           </p>
         )}
@@ -125,10 +125,10 @@ function PlacementResultView({
         >
           {showAllLevels
             ? lang === "bn"
-              ? "সব লেভেল লুকাও"
+              ? "সব লেভেল লুকান"
               : "Hide all levels"
             : lang === "bn"
-              ? "9টি লেভেলের স্কোর দেখো"
+              ? "9টি লেভেলের স্কোর দেখুন"
               : "See all 9 level scores"}
         </button>
         {showAllLevels ? (
@@ -163,11 +163,11 @@ function PlacementResultView({
           </p>
           <p className={cn(face, "mt-1 text-sm font-semibold leading-relaxed text-slate-600")}>
             {lang === "bn"
-              ? "বেসিক ভালো গেছে। চাইলে Advanced চেক দাও (10টি প্রশ্ন)। বাধ্যতামূলক নয়।"
+              ? "বেসিক ভালো গেছে। চাইলে Advanced চেক দিন (10টি প্রশ্ন)। বাধ্যতামূলক নয়।"
               : "Basics look good. Take an optional Advanced check (10 questions) if you want."}
           </p>
           <Link href="/placement/advanced" className={cn(GAME_PRIMARY_BTN, "mt-4")}>
-            {lang === "bn" ? "Advanced চেক শুরু করো" : "Start Advanced check"}
+            {lang === "bn" ? "Advanced চেক শুরু করুন" : "Start Advanced check"}
           </Link>
           <p className={cn(face, "mt-2 text-center text-xs font-semibold text-slate-500")}>
             {lang === "bn"
@@ -179,11 +179,11 @@ function PlacementResultView({
 
       <div className="rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-4">
         <p className={cn(face, "text-sm font-black text-slate-900")}>
-          {lang === "bn" ? "পথ সেভ করে ফ্রি লেভেল খেলো" : "Save your path and play free levels"}
+          {lang === "bn" ? "পথ সেভ করে ফ্রি লেভেল খেলুন" : "Save your path and play free levels"}
         </p>
         <p className={cn(face, "mt-1 text-sm font-semibold leading-relaxed text-slate-600")}>
           {lang === "bn"
-            ? "লগইন শুধু পথ রাখতে। আগ্রহ না থাকলে স্কিপ করতে পারো।"
+            ? "লগইন শুধু পথ রাখতে। আগ্রহ না থাকলে স্কিপ করতে পারেন।"
             : "Login only keeps this path. Skip it if you are not interested."}
         </p>
 
@@ -204,14 +204,14 @@ function PlacementResultView({
                 : saving
                   ? "…"
                   : lang === "bn"
-                    ? "অ্যাকাউন্টে সেভ করো"
+                    ? "অ্যাকাউন্টে সেভ করুন"
                     : "Save to my account"}
             </button>
             <Link
               href="/player"
               className={cn(advancedOk || !saved ? GAME_SECONDARY_BTN : GAME_PRIMARY_BTN)}
             >
-              {lang === "bn" ? `Level ${startLevel} এ যাও` : `Go to Level ${startLevel}`}
+              {lang === "bn" ? `Level ${startLevel} এ যান` : `Go to Level ${startLevel}`}
             </Link>
           </div>
         ) : (
@@ -223,7 +223,7 @@ function PlacementResultView({
               {lang === "bn" ? "Google দিয়ে সেভ করে শুরু" : "Save with Google and start"}
             </a>
             <Link href="/register?next=/player" className={GAME_SECONDARY_BTN}>
-              {lang === "bn" ? "অ্যাকাউন্ট খুলে খেলো" : "Create account to play"}
+              {lang === "bn" ? "অ্যাকাউন্ট খুলে খেলুন" : "Create account to play"}
             </Link>
           </div>
         )}
@@ -340,18 +340,18 @@ export function PlacementClient() {
         {screen === "intro" ? (
           <section className={cn(GAME_CARD, "space-y-4 p-5 sm:p-6")}>
             <p className={cn(face, GAME_EYEBROW)}>
-              {lang === "bn" ? "লেভেল খুঁজে বের করো" : "Find your English level"}
+              {lang === "bn" ? "লেভেল খুঁজে বের করুন" : "Find your English level"}
             </p>
             <h1 className={cn(face, "text-3xl font-black text-slate-900")}>
-              {lang === "bn" ? "তোমার English লেভেল খুঁজে বের করো" : "Find your English level"}
+              {lang === "bn" ? "আপনার English লেভেল খুঁজে বের করুন" : "Find your English level"}
             </h1>
             <p className={cn(face, "text-sm font-semibold leading-relaxed text-slate-600")}>
               {lang === "bn"
-                ? "প্রায় 20টি প্রশ্ন · প্রতি লেভেলে 2টি। শেষে তোমার পথ দেখাব।"
+                ? "প্রায় 20টি প্রশ্ন · প্রতি লেভেলে 2টি। শেষে আপনার পথ দেখাব।"
                 : "About 20 short questions · 2 per level. At the end we show your path."}
             </p>
             <button type="button" onClick={start} className={GAME_PRIMARY_BTN}>
-              {lang === "bn" ? "শুরু করো" : "Start"}
+              {lang === "bn" ? "শুরু করুন" : "Start"}
             </button>
           </section>
         ) : null}

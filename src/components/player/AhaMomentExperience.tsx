@@ -70,7 +70,7 @@ const BE_VERB_ROUNDS: ChoiceRound[] = [
     sentenceEnd: "happy.",
     options: ["are", "is", "am"],
     answer: "is",
-    hintBn: '"She" একজনকে বোঝায়। একজনের সঠিক be verb খুঁজে দেখো।',
+    hintBn: '"She" একজনকে বোঝায়। একজনের সঠিক be verb খুঁজে দেখুন।',
     successBn: 'She-এর বন্ধু হলো "is"।',
   },
   {
@@ -81,7 +81,7 @@ const BE_VERB_ROUNDS: ChoiceRound[] = [
     sentenceEnd: "friends.",
     options: ["am", "are", "is"],
     answer: "are",
-    hintBn: '"They" একাধিক মানুষকে বোঝায়। একাধিক মানুষের be verb খুঁজে দেখো।',
+    hintBn: '"They" একাধিক মানুষকে বোঝায়। একাধিক মানুষের be verb খুঁজে দেখুন।',
     successBn: 'They-এর বন্ধু হলো "are"।',
   },
 ];
@@ -106,7 +106,7 @@ const SMALL_WORD_ROUNDS: ChoiceRound[] = [
     sentenceEnd: "the bag.",
     options: ["on", "in", "at"],
     answer: "in",
-    hintBn: "আপেলটি ব্যাগের ভিতরে আছে। ভিতর বোঝানোর শব্দটি খুঁজে দেখো।",
+    hintBn: "আপেলটি ব্যাগের ভিতরে আছে। ভিতর বোঝানোর শব্দটি খুঁজে দেখুন।",
     successBn: 'ভিতরে বোঝাতে "in"।',
   },
   {
@@ -117,7 +117,7 @@ const SMALL_WORD_ROUNDS: ChoiceRound[] = [
     sentenceEnd: "the table.",
     options: ["at", "in", "on"],
     answer: "on",
-    hintBn: "বইটি টেবিলের উপরে আছে। উপর বোঝানোর শব্দটি খুঁজে দেখো।",
+    hintBn: "বইটি টেবিলের উপরে আছে। উপর বোঝানোর শব্দটি খুঁজে দেখুন।",
     successBn: 'কোনো কিছুর উপরে বোঝাতে "on"।',
   },
   {
@@ -128,7 +128,7 @@ const SMALL_WORD_ROUNDS: ChoiceRound[] = [
     sentenceEnd: "school.",
     options: ["to", "at", "on"],
     answer: "at",
-    hintBn: "তারা স্কুলে অবস্থান করছে। কোনো জায়গায় থাকা বোঝানোর শব্দটি খুঁজে দেখো।",
+    hintBn: "তারা স্কুলে অবস্থান করছে। কোনো জায়গায় থাকা বোঝানোর শব্দটি খুঁজে দেখুন।",
     successBn: 'কোনো জায়গায় অবস্থান বোঝাতে এখানে "at"।',
   },
   {
@@ -139,7 +139,7 @@ const SMALL_WORD_ROUNDS: ChoiceRound[] = [
     sentenceEnd: "school.",
     options: ["at", "in", "to"],
     answer: "to",
-    hintBn: "আমরা স্কুলের দিকে যাচ্ছি। দিকে যাওয়া বোঝানোর শব্দটি খুঁজে দেখো।",
+    hintBn: "আমরা স্কুলের দিকে যাচ্ছি। দিকে যাওয়া বোঝানোর শব্দটি খুঁজে দেখুন।",
     successBn: 'কোনো জায়গার দিকে যাওয়া বোঝাতে "to"।',
   },
 ];
@@ -256,7 +256,7 @@ function ChoiceGame({
       <AhaFrame
         eyebrow="মজার অনুশীলন"
         title={title}
-        instruction="তুমি নিজে করে নিয়মটি বুঝে ফেলেছ।"
+        instruction=িনিজে করে নিয়মটি বুঝে ফেলেছ।"
         progress="সম্পন্ন"
       >
         <SuccessPanel title={completeTitle} body={completeBody} onReplay={reset} />
@@ -316,7 +316,7 @@ function ChoiceGame({
         </div>
 
         <div>
-          <p className="mb-2 text-center text-sm font-bold text-foreground">সঠিক শব্দে ট্যাপ করো</p>
+          <p className="mb-2 text-center text-sm font-bold text-foreground">সঠিক শব্দে ট্যাপ করুন</p>
           <div className="grid grid-cols-3 gap-2">
             {round.options.map((option) => {
               const wrong = wrongChoice === option && !isCorrect;
@@ -347,7 +347,7 @@ function ChoiceGame({
         <div aria-live="polite">
           {wrongChoice && !isCorrect ? (
             <p className="rounded-xl bg-amber-50 px-3 py-2.5 text-center text-sm font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-              আরেকবার চেষ্টা করো। {round.hintBn}
+              আরেকবার চেষ্টা করুন। {round.hintBn}
             </p>
           ) : null}
 
@@ -435,12 +435,12 @@ function TimeSliderGame({
       <AhaFrame
         eyebrow="মজার অনুশীলন"
         title="সময় বদলালে be verb বদলায়"
-        instruction="তুমি একই বাক্যকে তিনটি সময়ে নিয়ে গিয়েছ।"
+        instruction=িএকই বাক্যকে তিনটি সময়ে নিয়ে গিয়েছ।"
         progress="সম্পন্ন"
       >
         <SuccessPanel
           title="সময়ের শক্তি খুলে গেছে"
-          body="এখন তুমি গতকাল, এখন এবং আগামীকাল নিয়ে সহজ বাক্য বলতে পারবে।"
+          body="এখনিগতকাল, এখন এবং আগামীকাল নিয়ে সহজ বাক্য বলতে পারবে।"
           onReplay={reset}
         />
       </AhaFrame>
@@ -451,7 +451,7 @@ function TimeSliderGame({
     <AhaFrame
       eyebrow="মজার অনুশীলন"
       title="সময় বদলাও, বাক্য বদলাও"
-      instruction="নিচের তিনটি সময় একে একে ট্যাপ করো। বাক্যের be verb কীভাবে বদলায় তা দেখো।"
+      instruction="নিচের তিনটি সময় একে একে ট্যাপ করুন। বাক্যের be verb কীভাবে বদলায় তা দেখুন।"
       progress={`${visited.size}/3`}
     >
       <div className="space-y-5">
@@ -516,7 +516,7 @@ function TimeSliderGame({
           </Button>
         ) : (
           <p className="text-center text-sm font-semibold text-muted-foreground">
-            বাকি সময়গুলোও ট্যাপ করো
+            বাকি সময়গুলোও ট্যাপ করুন
           </p>
         )}
       </div>
@@ -539,7 +539,7 @@ export function AhaMomentExperience({
         <ChoiceGame
           rounds={BE_VERB_ROUNDS}
           title="Subject-এর সঠিক বন্ধু খুঁজে দাও"
-          instruction="বাক্যটি দেখো। তারপর am, is বা are থেকে সঠিক শব্দে ট্যাপ করো।"
+          instruction="বাক্যটি দেখুন। তারপর am, is বা are থেকে সঠিক শব্দে ট্যাপ করুন।"
           completeTitle="am, is, are শক্তি খুলে গেছে"
           completeBody="I-এর সাথে am, She-এর সাথে is এবং They-এর সাথে are বসে।"
           onComplete={onComplete}
@@ -556,9 +556,9 @@ export function AhaMomentExperience({
       <ChoiceGame
         rounds={SMALL_WORD_ROUNDS}
         title="ছোট শব্দের টুলবক্স"
-        instruction="ছবির ইঙ্গিত আর বাক্যটি দেখো। তারপর সঠিক ছোট শব্দে ট্যাপ করো।"
+        instruction="ছবির ইঙ্গিত আর বাক্যটি দেখুন। তারপর সঠিক ছোট শব্দে ট্যাপ করুন।"
         completeTitle="ছোট শব্দের শক্তি খুলে গেছে"
-        completeBody="তুমি a, an, in, on, at এবং to দিয়ে বাক্যকে পরিষ্কার করতে পারবে।"
+        completeBody=িa, an, in, on, at এবং to দিয়ে বাক্যকে পরিষ্কার করতে পারবে।"
         onComplete={onComplete}
         onReplayStart={onReplayStart}
       />

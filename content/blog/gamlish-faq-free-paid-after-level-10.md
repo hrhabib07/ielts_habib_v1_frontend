@@ -1,11 +1,11 @@
 ---
 slug: gamlish-faq-free-paid-after-level-10
 title: GAMLISH FAQ: What Is Free, What Is Paid, and What Happens After Level 10
-description: Clear answers about GAMLISH - The Game of English. Levels 1-10 are free, Levels 11-21 are paid. Price, bKash payment, certificate, Bangla support, who made it, and what it does not promise for IELTS.
+description: Clear answers about GAMLISH - The Game of English. Levels 1-10 are free. Certificate + Advanced founding prices, placement, bKash, certificate verify, and what GAMLISH does not promise for IELTS.
 h1: GAMLISH FAQ: Free, Paid, and What Happens After Level 10
 publishedAt: 2026-12-08
 updatedAt: 2026-12-08
-readingMinutes: 8
+readingMinutes: 9
 keywords:
   - GAMLISH FAQ
   - GAMLISH free levels
@@ -15,162 +15,82 @@ keywords:
   - GAMLISH Level 10
   - Tense Graduation
   - Band 7 sentence structure
-  - Who made GAMLISH
+  - MD Habibur Rahman
   - IELTS HABIB
 takeaways:
-  - GAMLISH has 21 linear levels. Levels 1-10 are free. Levels 11-21 are paid.
-  - Free levels: Levels 1-4 cover basic English, Levels 5-9 cover the tense system, and Level 10 is Tense Graduation.
-  - Paid access costs ৳590 for the first 7 days, then ৳690. Pay by bKash and admin approves your access.
-  - The certificate (৳500) unlocks after graduation and payment, and can be verified at gamlish.com/verify.
-  - GAMLISH is not a full IELTS skills course and does not guarantee Band 7.
+  - GAMLISH has 21 linear levels. Levels 1-10 are free. Levels 11-21 are Advanced (paid).
+  - After Level 10 you can take Certificate + Advanced. First 7 days after signup: ৳590, then ৳690. Certificate only: ৳500.
+  - Play all 10 free levels before you pay. Placement and test-out help you skip what you already know.
+  - Advanced Levels 11-21 are a founding pre-order shipping by 31 March 2027, with full refund if late.
+  - GAMLISH is grammar before IELTS, not a full IELTS course, and does not guarantee a band score.
 ---
 
 # GAMLISH FAQ: Free, Paid, and What Happens After Level 10
 
-This page answers the most common questions about GAMLISH - The Game of English. It covers what is free, what is paid, how to pay, the certificate, and what you get after Level 10. Each answer is short and self-contained.
+This page answers the most common questions about **GAMLISH - The Game of English**. It matches the product you see on the homepage today: Levels 1-10 free, Advanced founding after Level 10, and a clear founder profile.
 
-## What is GAMLISH?
+## What will I learn by playing Gamlish?
 
-GAMLISH - The Game of English is an English grammar practice platform for IELTS learners, built around Bangla-speaking learners. It has 21 linear levels. Each level uses the same method: short notes, then games, then the next level.
+A strong English foundation. 21 levels in total. Levels 1-10 cover basic English and the full tense system, ending with Tense Graduation. Levels 11-21 are Advanced, where you learn Band 7 style sentence building. Every level has a short note, then a practice game.
 
-## Who made GAMLISH?
+## What is free and what is paid?
 
-GAMLISH was created by Habib, the teacher behind IELTS HABIB. You can find his main site at ieltshabib.com. GAMLISH is the game-based grammar path that grew out of his IELTS teaching.
+Levels 1-10 are completely free. No payment needed. After Level 10, you can take Certificate + Advanced (Levels 11-21). Within the first 7 days of opening an account the price is ৳590, then ৳690. Certificate only is ৳500.
 
-## How many levels does GAMLISH have?
+## Can I try before I pay?
 
-GAMLISH has 21 levels. They are linear, which means you complete them in order. You do not pick random topics.
+Yes. Play all 10 free levels first. Pay only if you like it.
 
-## Is GAMLISH free?
+## My English is very weak and grammar scares me. Can I do this?
 
-Partly. Levels 1-10 are free. Levels 11-21 are paid.
+Yes. Level 1 starts from the very beginning, in small steps. Every explanation is in Bangla and English. A Quomi madrasa student from Narayanganj could not understand tense before. He played every day and can now make complex sentences.
 
-## Which levels are free?
+## I already know some English. Do I have to start from Level 1?
 
-Levels 1-10 are free. Levels 1-4 cover basic English. Levels 5-9 cover the tense system. Level 10 is Tense Graduation.
+No. Take the [placement test](/placement) first and we build a path for you. If you already know a level, take the 10-question test-out. Get 8 correct and you skip that level.
 
-## Which levels are paid?
+## YouTube and ChatGPT already exist. Why is Gamlish different?
 
-Levels 11-21 are paid. They focus on Band 7 sentence structure.
+Videos explain, but they do not make you practise. GAMLISH has a clear path. You practise every rule in a game. Mistakes come back in review so you do not repeat the same ones.
 
-## What do I learn in the free levels?
+## Is this a Spoken English or IELTS course?
 
-In Levels 1-4 you build basic English: simple, correct sentences. In Levels 5-9 you learn the tense system, including how to form and choose between past, present, and future forms, and the perfect and continuous versions. Level 10 is Tense Graduation, which checks that you can use the tenses together.
+This is the grammar foundation before IELTS, not a full IELTS course. There is no Reading, Listening, or Speaking strategy here, and no band-score guarantee. For one-to-one IELTS coaching, see [ieltshabib.com](https://www.ieltshabib.com).
 
-## What is Tense Graduation?
+## How long should I play each day?
 
-Tense Graduation is Level 10, the final stage of the free section. It is where you prove you can control the tense system before moving on. Completing it means you have finished Levels 1-10.
+A 5-minute daily mission keeps your streak alive, and one miss a week can be saved with a freeze. If you have time, play 20-30 minutes a day.
 
-## What happens after Level 10?
+## Will I get a certificate?
 
-After Level 10 you reach the paid section. Levels 11-21 move from tenses into Band 7 sentence structure. You can stop at Level 10 and keep what you learned, or continue to the paid levels.
-
-## Do I have to pay after Level 10?
-
-You only need to pay if you want to continue to Levels 11-21. The free levels stay free. There is no requirement to upgrade.
-
-## How much does the paid plan cost?
-
-The paid plan costs ৳590 for the first 7 days, then ৳690. The certificate is a separate ৳500.
+Yes. Pass Tense Graduation at Level 10 and a certificate is created in your name. After payment the official PDF unlocks, and every certificate can be checked at [gamlish.com/verify](/verify).
 
 ## How do I pay?
 
-Pay by bKash to 01612098484. After you send the payment, an admin reviews and approves it, and then your paid levels unlock. Keep your bKash transaction details until your access is approved.
+Send money to bKash **01612098484** and submit your TrxID. An admin verifies it and unlocks your account. See [Pricing](/pricing) for the current founding offer.
 
-## Is there a certificate?
+## Can I play Advanced levels now?
 
-Yes. You can earn a GAMLISH certificate after you complete graduation. The certificate unlocks after you pay the ৳500 certificate fee. Anyone can check that a certificate is real at gamlish.com/verify.
+This is a founding pre-order right now. Levels 11-21 ship by **31 March 2027**. If late, you get a full refund.
 
-## What do the paid levels teach?
+## Does it work on phone? Do I need an app?
 
-The paid levels teach Band 7 sentence structure. This means building more complex and accurate sentences, which is what IELTS Writing and Speaking reward at higher bands.
+No app needed. It runs in the browser. You can add it to your home screen ([gamlish.com/download](/download)). Reminders arrive at your preferred time, but stay off at night and during Jummah (Friday 12-2).
 
-## Why does GAMLISH start with tenses?
+## Who made GAMLISH?
 
-Tenses are the base of almost all English grammar. Complex sentences fail when tense control is weak. GAMLISH builds basic English and the tense system first, then adds sentence structure on top.
-
-## How does each level work?
-
-Each level follows the same three steps:
-
-1. Read a short note on one pattern.
-2. Play games that make you use that pattern.
-3. Move to the next level.
-
-The method is short notes, then games, then next.
-
-## How long does it take?
-
-Plan for a 5-minute daily mission plus 20-30 minutes of practice. Notes are short by design, so most of the time goes into the games. A steady daily routine works better than rare long sessions. How fast you finish depends on your starting point and how often you practise.
-
-## Can I skip levels?
-
-Levels are linear, so the intended path is in order. If you already know the basics, you can take the placement test, or a test-out on a level. A test-out is passed with 8/10. Anything you do not pass, you play normally.
-
-## Is GAMLISH in Bangla?
-
-GAMLISH is built for Bangla-speaking learners. It teaches in Bangla and English, so you can understand the idea in Bangla and then practise accurate English.
-
-## Is GAMLISH Islamic-friendly?
-
-Yes. GAMLISH is designed to be halal-friendly learning. It respects Jummah time on Friday from 12 to 2, and it keeps a quiet period at night.
-
-## Is GAMLISH a full IELTS course?
-
-No. GAMLISH is not a full IELTS skills course. It does not teach Reading strategy, Listening question types, Speaking test technique, or complete essay planning. It is focused grammar practice.
-
-## Does GAMLISH guarantee Band 7?
-
-No. GAMLISH does not guarantee Band 7 or any other score. Your result depends on your starting level, your practice, and all four IELTS skills. GAMLISH helps with grammar, which is one important part.
-
-## Is GAMLISH good for beginners?
-
-Yes. The path starts with basic English and moves in small steps. Beginners should start at Level 1, or take the placement test to find the right starting level. You can see how it feels at no cost.
-
-## Is GAMLISH good for advanced learners?
-
-It can help if your tense control is still unreliable or you want structured practice on Band 7 sentence structure. If your grammar is already strong, your time may be better spent on other IELTS skills.
-
-## Can I use GAMLISH with other IELTS resources?
-
-Yes, and you should. GAMLISH covers grammar. Use other resources for Reading, Listening, Writing tasks, and Speaking practice.
-
-## Do I need to pay to try GAMLISH?
-
-No. You can start Level 1 for free and continue through Level 10 without paying.
-
-## Will I lose my free progress if I do not upgrade?
-
-The free levels are intended to stay free. Stopping at Level 10 does not remove them.
-
-## Who should upgrade to the paid levels?
-
-Learners who finished Tense Graduation and want to move into Band 7 sentence structure. If your tense control is solid but your sentences are still simple, Levels 11-21 are the next step.
-
-## Who should not upgrade?
-
-Learners who have not yet finished the free levels, or whose main weakness is not grammar. If Reading or Listening is your problem, grammar practice will not fix it.
-
-## What is Band 7 sentence structure?
-
-It is the ability to use a range of complex sentences accurately, such as relative clauses, conditionals, and linked ideas, rather than only short simple sentences. It is a key factor in higher Writing and Speaking scores.
-
-## How is GAMLISH different from YouTube grammar videos?
-
-YouTube explains well but has no fixed path and no forced practice. GAMLISH gives a linear path with games in every level. Many learners use both: YouTube to understand, GAMLISH to practise.
+GAMLISH was built by **MD Habibur Rahman**, IELTS instructor and founder of IELTS HABIB. Read more on [About](/about) and [ieltshabib.com](https://www.ieltshabib.com). Follow [YouTube @gamlish](https://www.youtube.com/@gamlish) and [Facebook](https://www.facebook.com/gamlishapp).
 
 ## Where do I start?
 
-Start at Level 1, or take the placement test if you are not a beginner. It is free, and you can judge the method yourself before deciding anything about the paid levels.
-
-Start here: [/play](/play).
+[Play a little](/play) on Levels 1-10 free, or [find your level](/placement) first.
 
 ## Quick summary
 
-- GAMLISH - The Game of English has 21 linear levels.
-- Levels 1-4 are basic English, Levels 5-9 are the tense system, and Level 10 is Tense Graduation. All are free.
-- Levels 11-21 are paid and cover Band 7 sentence structure.
-- Paid price: ৳590 for the first 7 days, then ৳690. Certificate: ৳500.
-- Pay by bKash 01612098484. Admin approves your access.
-- Made by Habib of IELTS HABIB (ieltshabib.com).
-- GAMLISH is grammar practice, not a full IELTS skills course, and does not guarantee Band 7.
+- **GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+- Levels 1-10 free · Levels 11-21 Advanced (paid founding)
+- Method: short notes, then games, then the next level
+- Not a full IELTS course · no band score guaranteed
+- Built by MD Habibur Rahman
+
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing)

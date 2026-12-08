@@ -93,7 +93,7 @@ export function DisplayNameEditor({
     return (
       <div className={cn("w-full max-w-md space-y-2", className)}>
         <label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-          {bn ? "তোমার নাম" : "Your display name"}
+          {bn ? "আপনার নাম" : "Your display name"}
         </label>
         <div className="flex flex-wrap items-center gap-2">
           <Input

@@ -54,7 +54,7 @@ export function TestLandingHero() {
       id="top"
       className="lv2-hero-bg relative overflow-hidden pb-24 pt-10 text-white min-[861px]:pt-16"
     >
-      <TestLandingContainer className="relative grid items-center gap-11 min-[861px]:grid-cols-[1.05fr_0.95fr] min-[861px]:gap-14">
+      <TestLandingContainer className="relative grid grid-cols-1 items-center gap-11 min-[861px]:grid-cols-[1.05fr_0.95fr] min-[861px]:gap-14">
         <div>
           <TestLandingEyebrow tone="dark">{copy.eyebrow}</TestLandingEyebrow>
           <h1 className="mb-[18px] text-balance text-[clamp(40px,5.6vw,66px)] leading-[1.18]">

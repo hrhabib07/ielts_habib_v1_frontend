@@ -626,7 +626,7 @@ export function LegacyProfilePage() {
                 {ENABLE_READING
                   ? "Display name, countries, and phone. Username is permanent and cannot be changed. Tip: you can also edit your display name at the top of this page."
                   : locale === "bn"
-                    ? `${copy.profileSettingsHint} উপরে প্রোফাইল হেডারেও নাম বদলাতে পারো।`
+                    ? `${copy.profileSettingsHint} উপরে প্রোফাইল হেডারেও নাম বদলাতে পারেন।`
                     : `${copy.profileSettingsHint} You can also edit your name at the top of this page.`}
               </p>
             </div>

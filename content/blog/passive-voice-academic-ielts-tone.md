@@ -4,7 +4,7 @@ title: Passive Voice for IELTS Writing: Academic Tone Without Awkward Sentences
 description: Learn when passive voice helps IELTS Writing Task 1 and 2, how to form it correctly, and which Bangla-English transfer mistakes to fix. Practise in Gamlish.
 h1: Passive Voice in IELTS Writing: How to Sound Academic Without Sounding Stiff
 publishedAt: 2026-12-21
-updatedAt: 2026-12-21
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - passive voice IELTS
@@ -20,7 +20,7 @@ takeaways:
 
 Passive voice is one of the quickest ways to change the tone of an IELTS answer from conversational to academic. It is also one of the easiest ways to create a confusing sentence. Many candidates either avoid it completely or pile it into every line, and both choices cost marks in Grammatical Range and Accuracy and in Coherence and Cohesion.
 
-This guide covers Level 13 of **GAMLISH - The Game of English**, where passive voice is trained as a sentence-building skill, not as a rule list to memorise. Gamlish Levels 1-10 are free and build your base. Levels 11-21 are paid and focus on Band 7 style sentence structure. Gamlish is not a full IELTS course, and no tool can guarantee a band score, but structured practice on the exact patterns examiners reward can make your writing cleaner and more controlled. You can start playing at [/play](/play).
+This guide covers Level 13 of **GAMLISH - The Game of English**, where passive voice is trained as a sentence-building skill, not as a rule list to memorise. Gamlish Levels 1-10 are free and build your base. Levels 11-21 are paid and focus on Band 7 style sentence structure. Gamlish is not a full IELTS course, and no tool can guarantee a band score, but structured practice on the exact patterns examiners reward can make your writing cleaner and more controlled. Play a little at [/play](/play).
 
 ## What is passive voice, in one clear picture?
 
@@ -118,3 +118,10 @@ No. Gamlish helps you practise sentence structures that support strong writing. 
 ## Your next step
 
 Pick one paragraph from your last practice essay and highlight every verb. Convert one sentence to passive where the doer is unimportant, and make one passive sentence active where the doer matters. When you want guided repetition, open [/play](/play) and start with Level 13 once you have completed the free levels.
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

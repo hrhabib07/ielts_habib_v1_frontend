@@ -33,7 +33,7 @@ export function TestLandingPricing() {
           titleId="test-landing-pricing-title"
         />
 
-        <div className="grid items-stretch gap-7 min-[861px]:grid-cols-2">
+        <div className="grid grid-cols-1 items-stretch gap-7 min-[861px]:grid-cols-2">
           <div className="rounded-3xl bg-lv2-soft p-6 sm:p-8">
             <h3 className="mb-3.5 text-2xl sm:text-[26px]">{copy.whoTitle}</h3>
             <ul className="grid gap-3">

@@ -568,12 +568,12 @@ export const HOME_UI = {
   earlierTitle: { en: "Full map · practice anytime", bn: "ফুল ম্যাপ · যেকোনো সময় প্র্যাকটিস" },
   earlierHint: {
     en: "Your personal path is above. These levels stay open for extra practice.",
-    bn: "তোমার পার্সোনাল পাথ উপরে। এগুলো অতিরিক্ত প্র্যাকটিসের জন্য খোলা।",
+    bn: "আপনার পার্সোনাল পাথ উপরে। এগুলো অতিরিক্ত প্র্যাকটিসের জন্য খোলা।",
   },
-  pathFocusTitle: { en: "Your personal path", bn: "তোমার পার্সোনাল পাথ" },
+  pathFocusTitle: { en: "Your personal path", bn: "আপনার পার্সোনাল পাথ" },
   pathFocusHint: {
     en: "Finish these levels first. The full map below stays open for practice.",
-    bn: "আগে এই লেভেলগুলো শেষ করো। নিচের ফুল ম্যাপ প্র্যাকটিসের জন্য খোলা।",
+    bn: "আগে এই লেভেলগুলো শেষ করুন। নিচের ফুল ম্যাপ প্র্যাকটিসের জন্য খোলা।",
   },
   pathNextLabel: { en: "Next on your path", bn: "পাথে পরের ধাপ" },
   openMap: { en: "Open map", bn: "ম্যাপ খুলুন" },

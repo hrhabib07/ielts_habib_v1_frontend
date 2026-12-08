@@ -46,7 +46,7 @@ function RankClimbSheetView({
             র‍্যাঙ্ক আপ
           </p>
           <h2 className="mt-1 text-center text-xl font-black text-foreground">
-            তুমি এগোচ্ছো!
+            আপনি এগোচ্ছেন!
           </h2>
           <p className="mt-2 text-center text-sm font-medium text-muted-foreground">
             {jumped > 1
@@ -80,7 +80,7 @@ function RankClimbSheetView({
             className="mt-5 h-12 w-full rounded-2xl text-base font-black"
           >
             <Link href="/leaderboard">
-              পুরো লিডারবোর্ড দেখো
+              পুরো লিডারবোর্ড দেখুন
               <ArrowUpRight className="ml-1.5 h-4 w-4" />
             </Link>
           </Button>

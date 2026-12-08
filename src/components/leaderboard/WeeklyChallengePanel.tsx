@@ -328,7 +328,7 @@ export const WeeklyChallengePanel = forwardRef<WeeklyArenaHandle, Props>(
     if (failed) {
       return (
         <p className="mt-8 text-center text-sm text-muted-foreground">
-          Weekly board load হয়নি। আবার চেষ্টা করো।
+          Weekly board load হয়নি। আবার চেষ্টা করুন।
         </p>
       );
     }

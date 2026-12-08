@@ -4,7 +4,7 @@ title: Continuous Tenses for IELTS Speaking and Writing (Level 6)
 description: Use present, past and future continuous correctly in IELTS Speaking and Writing. Common Bangla-speaker mistakes, a clear table and a free practice path.
 h1: Continuous Tenses for IELTS Speaking and Writing
 publishedAt: 2026-12-10
-updatedAt: 2026-12-10
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - continuous tenses IELTS
@@ -20,7 +20,7 @@ takeaways:
 
 Many IELTS candidates know the word "continuous" but still write "I studying English since morning" or "People is using phones more and more". The grammar rule is small. The habit is hard to build. This guide shows you the exact patterns examiners notice, so you can fix them quickly.
 
-GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 6 is the Continuous Engine. Levels 11-21 are paid and cover Band 7 sentence structure. You can try the free levels any time at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 6 is the Continuous Engine. Levels 11-21 are paid and cover Band 7 sentence structure. Play a little on the free levels at [/play](/play).
 
 ## What do continuous tenses actually do in IELTS?
 
@@ -146,4 +146,11 @@ With short daily drills, many learners see cleaner sentences within a few weeks.
 
 ## Your next step
 
-Open the free Tense levels, reach Level 6, and drill the Continuous Engine until the be verb and the -ing form feel automatic. Start at [/play](/play).
+Open the free Tense levels, reach Level 6, and drill the Continuous Engine until the be verb and the -ing form feel automatic. Play a little at [/play](/play).
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

@@ -20,7 +20,7 @@ const BEATS: Beat[] = [
   {
     untilSec: 3,
     icon: "zap",
-    titleBn: "তোমার 50 XP সুরক্ষিত করা হচ্ছে…",
+    titleBn: "আপনার 50 XP সুরক্ষিত করা হচ্ছে…",
     titleEn: "Securing your 50 XP…",
     subBn: "ডেমোর জয় এখন প্রোফাইলে লক হচ্ছে।",
     subEn: "Your demo win is locking onto your profile.",
@@ -49,7 +49,7 @@ const BEATS: Beat[] = [
     icon: "gift",
     titleBn: "OTP এলে নিচে লিখো · সিক্রেট বোনাস খুলবে",
     titleEn: "Enter OTP below · unlock your secret bonus",
-    subBn: "কোড এসে গেলে পেস্ট করো। বক্সটা OTP দিয়ে খুলবে।",
+    subBn: "কোড এসে গেলে পেস্ট করুন। বক্সটা OTP দিয়ে খুলবে।",
     subEn: "Paste the code when it arrives. OTP opens the box.",
     progress: 100,
   },

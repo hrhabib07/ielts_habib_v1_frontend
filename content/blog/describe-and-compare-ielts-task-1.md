@@ -4,7 +4,7 @@ title: Describe and Compare Language for IELTS Task 1 Writing
 description: Learn comparatives, superlatives and describing phrases for IELTS Task 1 charts and graphs. Clear patterns, tables and common Bangla-speaker errors.
 h1: Describe and Compare Language for IELTS Task 1
 publishedAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - IELTS Task 1 comparison language
@@ -20,7 +20,7 @@ takeaways:
 
 Task 1 is not a vocabulary contest. It is a precision task. Examiners want to see that you can pick out key features and compare them clearly and accurately. Many candidates lose marks not because they misread the chart, but because they write "more higher than" or "the most highest".
 
-GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Levels 11-21 are paid and cover Band 7 sentence structure, with Level 12 focused on describing and comparing. Warm up with free levels at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Levels 11-21 are paid and cover Band 7 sentence structure, with Level 12 focused on describing and comparing. Play a little on the free levels at [/play](/play).
 
 ## What does comparison mean in Task 1?
 
@@ -157,4 +157,11 @@ Both are acceptable in Task 1. Pick one and use it consistently.
 
 ## Your next step
 
-Practise past simple and present simple on the free levels, then build your comparison toolkit. Start at [/play](/play).
+Practise past simple and present simple on the free levels, then build your comparison toolkit. Play a little at [/play](/play).
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

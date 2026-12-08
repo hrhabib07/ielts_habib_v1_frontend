@@ -4,7 +4,7 @@ title: Perfect Continuous with Since and For for IELTS (Level 8)
 description: Learn present and past perfect continuous with since and for. Fix common Bangla-speaker errors for IELTS Speaking and Writing with clear examples.
 h1: Perfect Continuous with Since and For for IELTS
 publishedAt: 2026-12-12
-updatedAt: 2026-12-12
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - perfect continuous tense IELTS
@@ -20,7 +20,7 @@ takeaways:
 
 "I am learning English since 2020." Almost every Bangla-speaking IELTS candidate has said a sentence like this. It is understandable, but an examiner will count it as a tense error. The correct form is "I have been learning English since 2020", and this guide explains why.
 
-GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 8 covers perfect continuous with since and for. Levels 11-21 are paid and build Band 7 sentence structure. Try the free path at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 8 covers perfect continuous with since and for. Levels 11-21 are paid and build Band 7 sentence structure. Play a little on the free path at [/play](/play).
 
 ## What is the perfect continuous tense?
 
@@ -144,4 +144,11 @@ Rarely. Spend your time on present and past forms first.
 
 ## Your next step
 
-Play through the free Tense levels until you clear Level 8, then say five since and for sentences aloud about your own life. Start at [/play](/play).
+Play through the free Tense levels until you clear Level 8, then say five since and for sentences aloud about your own life. Play a little at [/play](/play).
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

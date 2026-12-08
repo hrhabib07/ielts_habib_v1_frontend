@@ -4,7 +4,7 @@ title: IELTS Conditionals That Sound Band 7: Zero to Third with Examples
 description: Use first, second, third and mixed conditionals in IELTS Writing and Speaking with confidence. Fix common mistakes and build Band 7 sentences with Gamlish.
 h1: Conditionals That Sound Band 7: Using If-Sentences Accurately in IELTS
 publishedAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - IELTS conditionals
@@ -20,7 +20,7 @@ takeaways:
 
 Conditional sentences appear in almost every strong IELTS answer, because they let you express cause, result, possibility and advice in one structure. They are also a classic source of errors. A single wrong tense in an if-clause can turn a Band 7 sentence into a Band 5 one.
 
-This article covers Level 15 of **GAMLISH - The Game of English**. Levels 1-10 of Gamlish are free and build your grammar base. Levels 11-21 are paid and train Band 7 sentence structure with repeated sentence-building practice. Gamlish is not a full IELTS course and cannot guarantee any band score, but accurate control of conditionals is a realistic, learnable target. Begin at [/play](/play).
+This article covers Level 15 of **GAMLISH - The Game of English**. Levels 1-10 of Gamlish are free and build your grammar base. Levels 11-21 are paid and train Band 7 sentence structure with repeated sentence-building practice. Gamlish is not a full IELTS course and cannot guarantee any band score, but accurate control of conditionals is a realistic, learnable target. Play a little at [/play](/play).
 
 ## What are the four main conditionals?
 
@@ -127,3 +127,10 @@ No. It supports sentence practice, and results depend on your full preparation.
 ## Your next step
 
 Write five conditional sentences about one Task 2 topic, one for each of: zero, first, second, third and a version using "unless". Check that no if-clause contains will or would. Then continue structured practice at [/play](/play), moving to Level 15 after completing the free levels.
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

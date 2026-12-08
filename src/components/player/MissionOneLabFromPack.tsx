@@ -378,7 +378,7 @@ export function MissionOneLabFromPack({ pack }: { pack: MissionOneLabPack }) {
                   {pack.videoUrl ? (
                     <div className="space-y-3">
                       <p className="font-bengali text-sm font-black text-slate-800">
-                        আগে ভিডিও দেখো · {pack.videoTitle ?? "Learn"}
+                        আগে ভিডিও দেখুন · {pack.videoTitle ?? "Learn"}
                       </p>
                       <PlayerVideoEmbed
                         videoUrl={pack.videoUrl}
@@ -409,7 +409,7 @@ export function MissionOneLabFromPack({ pack }: { pack: MissionOneLabPack }) {
                     {pack.videoSoftLock && pack.videoUrl && !videoGateOpen ? (
                       <>
                         <LockKeyhole className="h-5 w-5" />
-                        আগে মজার খেলাটি শেষ করো
+                        আগে মজার খেলাটি শেষ করুন
                       </>
                     ) : (
                       <>
@@ -542,7 +542,7 @@ export function MissionOneLabFromPack({ pack }: { pack: MissionOneLabPack }) {
                       <div className="flex flex-wrap justify-center gap-2">
                         {built.length === 0 ? (
                           <p className="font-bengali text-sm font-bold text-sky-800/70">
-                            নিচের শব্দগুলো ট্যাপ করো
+                            নিচের শব্দগুলো ট্যাপ করুন
                           </p>
                         ) : (
                           built.map((tile, index) => (
@@ -637,7 +637,7 @@ export function MissionOneLabFromPack({ pack }: { pack: MissionOneLabPack }) {
                         : "bg-rose-50 text-rose-950 ring-1 ring-rose-200",
                     )}
                   >
-                    {isCorrect ? "সঠিক!" : "আবার চেষ্টা করো।"} {question.tip}
+                    {isCorrect ? "সঠিক!" : "আবার চেষ্টা করুন।"} {question.tip}
                     {wrongAttempts > 0 && !isCorrect && quest.rescue[Math.min(3, wrongAttempts - 1)] ? (
                       <p className="mt-2 text-xs font-semibold opacity-90">
                         Help: {quest.rescue[Math.min(3, wrongAttempts - 1)]}

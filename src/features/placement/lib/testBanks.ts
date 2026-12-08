@@ -92,7 +92,7 @@ export function buildPlacementScreener(): FinalTest {
 
   return {
     id: "placement-screener",
-    title: { en: "Find your English level", bn: "তোমার English লেভেল খুঁজে বের করো" },
+    title: { en: "Find your English level", bn: "আপনার English লেভেল খুঁজে বের করুন" },
     minutes: 20,
     passMark: 0,
     questionsPerAttempt: levels.length * PLACEMENT_PER_LEVEL,

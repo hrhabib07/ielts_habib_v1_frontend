@@ -27,7 +27,7 @@ export function TestLandingFaq() {
           titleId="test-landing-faq-title"
         />
 
-        <div className="mx-auto grid max-w-[820px] gap-3">
+        <div className="mx-auto grid max-w-[820px] grid-cols-1 gap-3">
           {copy.faq.map((item, index) => {
             const open = openIndex === index;
             const panelId = `test-landing-faq-panel-${index}`;

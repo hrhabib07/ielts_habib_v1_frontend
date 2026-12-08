@@ -4,7 +4,7 @@ title: Perfect Tenses Without Fear for IELTS Speaking and Writing
 description: Master present perfect, past perfect and future perfect for IELTS. Clear rules, Bangla-speaker mistakes and a free practice path through Level 7.
 h1: Perfect Tenses Without Fear for IELTS
 publishedAt: 2026-12-11
-updatedAt: 2026-12-11
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - perfect tenses IELTS
@@ -20,7 +20,7 @@ takeaways:
 
 Ask ten IELTS students which tense scares them most and many will say "perfect". The name sounds difficult, but the idea is simple: perfect tenses link two moments in time. Once you see the link, the rules stop feeling random.
 
-GAMLISH - The Game of English trains this link through short, focused practice. It is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 7 is the Perfect Engine. Levels 11-21 are paid and focus on Band 7 sentence structure. Start free at [/play](/play).
+GAMLISH - The Game of English trains this link through short, focused practice. It is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense, and Level 7 is the Perfect Engine. Levels 11-21 are paid and focus on Band 7 sentence structure. Play a little at [/play](/play).
 
 ## What is the core idea of perfect tenses?
 
@@ -142,4 +142,11 @@ No. Use them where they fit and keep them accurate. Range matters, but errors co
 
 ## Your next step
 
-Work through the free levels until you reach the Perfect Engine at Level 7. Do a short round each day and read your wrong answers aloud. Begin at [/play](/play).
+Work through the free levels until you reach the Perfect Engine at Level 7. Do a short round each day and read your wrong answers aloud. Play a little at [/play](/play).
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

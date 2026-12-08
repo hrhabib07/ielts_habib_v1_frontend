@@ -4,7 +4,7 @@ title: Why IELTS Practice Tests Fail When Your Grammar Is Weak
 description: Practice tests show your score but do not fix the grammar behind it. Learn why weak tense control caps your IELTS result and how Gamlish builds the base first.
 h1: Why IELTS Practice Tests Fail When Your Grammar Is Weak
 publishedAt: 2026-12-17
-updatedAt: 2026-12-17
+updatedAt: 2026-12-08
 readingMinutes: 7
 keywords:
   - IELTS grammar
@@ -149,8 +149,15 @@ Most students who are stuck at the same band for months answer yes.
 
 The cheapest way to find out whether grammar is your bottleneck is to start at Level 1 and see how fast you move. If Levels 1-10 feel easy, your base is probably fine and your problem is elsewhere. If they feel hard, you have found the real cause of your plateau.
 
-Start free at [/play](/play).
+Play a little at [/play](/play).
 
 ## Summary
 
 Practice tests measure. They do not teach. When grammar is weak, every test repeats the same errors and the score does not move. Build the tense system first, then move to sentence structure, then return to full tests. Gamlish gives you a short, game-based path for that grammar work: 21 levels, 10 free, with no promise of a guaranteed band, only a clear and honest method.
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

@@ -73,7 +73,7 @@ export function TestLandingGraduates() {
           titleId="test-landing-graduates-title"
         />
 
-        <ul className="lv2-hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-3.5 pt-1 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-4">
+        <ul className="lv2-hide-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-3.5 pt-1 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-4">
           {TEST_LANDING_GRADUATES.map((graduate) => (
             <li
               key={graduate.id}

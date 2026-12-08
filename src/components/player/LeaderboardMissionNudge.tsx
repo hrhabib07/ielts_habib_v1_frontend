@@ -33,12 +33,12 @@ function LeaderboardMissionNudgeView({
       </span>
       <span className="min-w-0 flex-1 text-left">
         <span className="block text-sm font-black text-foreground">
-          লিডারবোর্ডে তোমার জায়গা দেখো
+          লিডারবোর্ডে আপনার জায়গা দেখুন
         </span>
         <span className="block text-xs font-semibold text-muted-foreground">
           {rank != null
-            ? `এখন তোমার র‍্যাঙ্ক #${rank} · এগিয়ে যেতে থাকো`
-            : "অন্য খেলোয়াড়দের সাথে তুলনা করো"}
+            ? `এখন আপনার র‍্যাঙ্ক #${rank} · এগিয়ে যেতে থাকুন`
+            : "অন্য খেলোয়াড়দের সাথে তুলনা করুন"}
         </span>
       </span>
       <span className="text-xs font-black text-amber-800 dark:text-amber-200">Open</span>

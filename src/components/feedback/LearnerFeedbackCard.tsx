@@ -101,7 +101,7 @@ export function LearnerFeedbackCard({
   const stars = Math.min(5, Math.max(0, Math.round(rating)));
   const name = displayName.trim() || "Learner";
   const role = title.trim() || "লার্নার";
-  const text = body.trim() || "তোমার মতামত এখানে দেখা যাবে…";
+  const text = body.trim() || "আপনার মতামত এখানে দেখা যাবে…";
   const handle = (profileHandle || username || "").trim().toLowerCase();
   const profileHref = handle ? `/u/${encodeURIComponent(handle)}` : null;
   const atHandle = username || handle;

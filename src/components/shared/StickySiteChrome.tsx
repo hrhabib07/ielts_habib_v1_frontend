@@ -26,6 +26,11 @@ export function StickySiteChrome({
     return null;
   }
 
+  /** About embeds its own navy SiteNav (logo + links, no CTA). */
+  if (pathname === "/about") {
+    return null;
+  }
+
   const unpaidStudent =
     initialUser?.role === "STUDENT" &&
     !sessionLoading &&

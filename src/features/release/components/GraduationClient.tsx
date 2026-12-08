@@ -123,7 +123,7 @@ export function GraduationClient() {
               : "Finish the Tense Graduation Final Boss to unlock this screen."}
           </p>
           <Link href="/player/level/level-10" className={GAME_PRIMARY_BTN}>
-            {bn ? "Final Boss খেলো" : "Play Final Boss"}
+            {bn ? "Final Boss খেলুন" : "Play Final Boss"}
           </Link>
         </div>
       </main>
@@ -142,12 +142,12 @@ export function GraduationClient() {
         <section className={cn(GAME_CARD, "p-5 sm:p-6")}>
           <p className={cn(face, GAME_EYEBROW)}>Tense Graduation</p>
           <h1 className={cn(face, "mt-2 text-3xl font-black text-slate-900")}>
-            {bn ? "তোমার সার্টিফিকেট প্রস্তুত" : "Your certificate is ready"}
+            {bn ? "আপনার সার্টিফিকেট প্রস্তুত" : "Your certificate is ready"}
           </h1>
           <p className={cn(face, "mt-2 text-sm font-semibold text-slate-600")}>
             {unlocked
               ? bn
-                ? "পেমেন্ট অনুমোদিত · ফাইল ডাউনলোড করতে পারো।"
+                ? "পেমেন্ট অনুমোদিত · ফাইল ডাউনলোড করতে পারেন।"
                 : "Payment approved · you can download the official file."
               : state.pendingPayment
                 ? bn

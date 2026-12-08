@@ -15,7 +15,13 @@ export type MicroTelemetryEventName =
   | "page_exit"
   | "landing_cta_click";
 
-export type LandingCtaSource = "hero_visual" | "hero_button" | "nav" | "footer";
+export type LandingCtaSource =
+  | "hero_visual"
+  | "hero_button"
+  | "nav"
+  | "footer"
+  | "pricing"
+  | "sticky";
 
 const VIEW_DWELL_MS = 1000;
 const RAGE_WINDOW_MS = 1500;

@@ -242,21 +242,21 @@ export function CampGraduationStage({
     ? `অভিনন্দন ${outcome.displayName}!`
     : `Congratulations ${outcome.displayName}!`;
   const congratsBody = isBn
-    ? `তুমি ${campTitle} থেকে গ্র্যাজুয়েট হয়েছ। যেকোনো ব্যাজই জয়। তোমার এই মুহূর্তটা উদযাপনের যোগ্য।`
+    ? `আপনি ${campTitle} থেকে গ্র্যাজুয়েট হয়েছেন। যেকোনো ব্যাজই জয়। আপনার এই মুহূর্তটা উদযাপনের যোগ্য।`
     : `You graduated from ${campTitle}. Every badge is a win. This moment is worth celebrating.`;
 
   const headline = isBn
-    ? `${outcome.displayName}, তুমি ${campTitle} শেষ করেছ`
+    ? `${outcome.displayName}, আপনি ${campTitle} শেষ করেছেন`
     : `${outcome.displayName}, you finished ${campTitle}`;
 
   const subline = isBn
-    ? "এটা তোমার নিজের অর্জন। Master বাজে Intermediate এর পথে সাহায্য করে।"
+    ? "এটা আপনার নিজের অর্জন। Master বাজে Intermediate এর পথে সাহায্য করে।"
     : "This win is yours. A Master badge helps unlock free Intermediate later.";
 
-  const scoreLabel = isBn ? "তোমার স্কোর" : "Your score";
-  const badgeLabel = isBn ? "তোমার Graduation Badge" : "Your Graduation Badge";
-  const skillsTitle = isBn ? "এখন তুমি পারো" : "You can now";
-  const rewardTitle = isBn ? "তোমার রিওয়ার্ড" : "Your reward";
+  const scoreLabel = isBn ? "আপনার স্কোর" : "Your score";
+  const badgeLabel = isBn ? "আপনার Graduation Badge" : "Your Graduation Badge";
+  const skillsTitle = isBn ? "এখন আপনি পারেন" : "You can now";
+  const rewardTitle = isBn ? "আপনার রিওয়ার্ড" : "Your reward";
   const unlockTitle = outcome.rest
     ? isBn
       ? "গ্র্যাজুয়েশন বিরতি"
@@ -275,7 +275,7 @@ export function CampGraduationStage({
         ? "পরের ক্যাম্পে নতুন চ্যালেঞ্জ অপেক্ষা করছে। এগোও।"
         : "New challenges are waiting in the next camp. Keep going."
       : isBn
-        ? "চারটি ক্যাম্পেই Master হলে Intermediate ফ্রি পাওয়ার পথে তুমি।"
+        ? "চারটি ক্যাম্পেই Master হলে Intermediate ফ্রি পাওয়ার পথে আপনি।"
         : "Master on all four camps puts you on the free Intermediate path.";
 
   const restNote =
@@ -342,7 +342,7 @@ export function CampGraduationStage({
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             {isBn
-              ? "তোমার ফেয়ার ক্যাম্প স্কোর (অনুশীলন + লেভেল 5)"
+              ? "আপনার ফেয়ার ক্যাম্প স্কোর (অনুশীলন + লেভেল 5)"
               : "Your fair camp score (practice + Level 5)"}
           </p>
           {outcome.scoreBreakdown ? (

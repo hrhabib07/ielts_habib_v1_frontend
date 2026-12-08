@@ -145,7 +145,7 @@ export function MissionOneVideoSoftLock({ unlocked, onUnlocked }: Props) {
                   Word Order শক্তি খুলে গেছে
                 </h3>
                 <p className="mt-2 font-bengali text-sm leading-relaxed text-slate-600">
-                  এখন practice শুরু করতে পারো। Subject → Verb → Object।
+                  এখন practice শুরু করতে পারেন। Subject → Verb → Object।
                 </p>
               </div>
               <Button type="button" variant="outline" className="gap-2" onClick={replay}>
@@ -217,7 +217,7 @@ export function MissionOneVideoSoftLock({ unlocked, onUnlocked }: Props) {
       {!unlocked ? (
         <div className="flex items-center justify-center gap-2 rounded-2xl bg-slate-900/90 px-4 py-3 font-bengali text-sm font-black text-white">
           <LockKeyhole className="h-4 w-4" aria-hidden />
-          আগে মজার খেলাটি শেষ করো
+          আগে মজার খেলাটি শেষ করুন
           <ArrowRight className="h-4 w-4 opacity-50" aria-hidden />
         </div>
       ) : null}

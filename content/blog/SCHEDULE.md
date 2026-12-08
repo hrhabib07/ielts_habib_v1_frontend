@@ -3,8 +3,9 @@
 Timezone: Asia/Dhaka. Posts go live automatically when `publishedAt` ≤ today.
 Deploy once. No daily code changes. Blog routes revalidate every 5 minutes.
 
-CTA for all posts: `/play`
-Offer: Levels 1-10 free · Levels 11-21 paid
+CTA for all posts: Play a little · `/play`
+Offer: Levels 1-10 free · Levels 11-21 Advanced (paid)
+Brand: GAMLISH - The Game of English · MD Habibur Rahman
 
 | Date | Slug |
 |---|---|

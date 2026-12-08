@@ -47,17 +47,17 @@ export function LearnerStoryInviteModal({
             বোনাস চ্যালেঞ্জ
           </p>
           <h2 className="mt-1 text-center text-xl font-black text-foreground">
-            তুমি ইতিমধ্যে {missionsCompleted}টি মিশন শেষ করেছো
+            আপনি ইতিমধ্যে {missionsCompleted}টি মিশন শেষ করেছেন
           </h2>
           <p className="mt-2 text-center text-sm font-medium leading-relaxed text-muted-foreground">
             দারুণ খেলছো!{" "}
             {willCross ? (
               <>
-                এই বোনাস কমপ্লিট করে তোমার XP{" "}
+                এই বোনাস কমপ্লিট করে আপনার XP{" "}
                 <span className="font-black tabular-nums text-amber-700 dark:text-amber-300">
                   {milestone}
                 </span>{" "}
-                পার করো!
+                পার করুন!
               </>
             ) : (
               <>
@@ -98,7 +98,7 @@ export function LearnerStoryInviteModal({
           >
             <Link href="/feedback">
               <Sparkles className="mr-2 h-4 w-4" />
-              <span>বোনাস চ্যালেঞ্জ আনলক করো</span>
+              <span>বোনাস চ্যালেঞ্জ আনলক করুন</span>
               <span className="ml-1.5 font-black text-amber-950/90">
                 (+{rewardXp} XP)
               </span>

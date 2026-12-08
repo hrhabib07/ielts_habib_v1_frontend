@@ -118,7 +118,7 @@ export function GuestLandingHero() {
                   asChild
                 >
                   <Link href="/placement">
-                    {locale === "bn" ? "আগে placement খেলো" : "Try placement first"}
+                    {locale === "bn" ? "আগে placement খেলুন" : "Try placement first"}
                   </Link>
                 </Button>
                 <p className="text-xs font-medium text-foreground/65">

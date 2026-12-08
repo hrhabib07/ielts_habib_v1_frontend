@@ -26,12 +26,23 @@ const SOCIAL_ICONS: Record<GamlishSocialId, ComponentType<{ className?: string }
 const LINK_CLASS =
   "rounded transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lv2-cyan";
 
-export function TestLandingFooter() {
+export function TestLandingFooter({
+  /** When false, drop the mobile sticky-CTA clearance (About has no sticky bar). */
+  stickyCtaClearance = true,
+}: {
+  stickyCtaClearance?: boolean;
+} = {}) {
   const { copy } = useTestLandingCopy();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-lv2-navy-deep pb-28 pt-[52px] text-base text-[#A9BCD6] min-[861px]:pb-10">
+    <footer
+      className={
+        stickyCtaClearance
+          ? "bg-lv2-navy-deep pb-28 pt-[52px] text-base text-[#A9BCD6] min-[861px]:pb-10"
+          : "bg-lv2-navy-deep pb-10 pt-[52px] text-base text-[#A9BCD6]"
+      }
+    >
       <TestLandingContainer>
         <div className="grid grid-cols-2 gap-7 min-[861px]:grid-cols-[1.4fr_1fr_1fr] min-[861px]:gap-9">
           <div className="col-span-2 min-[861px]:col-span-1">

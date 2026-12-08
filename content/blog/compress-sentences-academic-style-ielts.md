@@ -4,7 +4,7 @@ title: Compress Sentences and Write Academic Style for IELTS Writing
 description: Learn sentence compression and academic style for IELTS: nominalisation, participle phrases, hedging and formal word choice. Practise Levels 19-20 with Gamlish.
 h1: How to Compress Sentences and Write in Academic Style for IELTS
 publishedAt: 2026-12-27
-updatedAt: 2026-12-27
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - academic style IELTS writing
@@ -24,7 +24,7 @@ By the time you reach advanced IELTS preparation, your sentences are usually cor
 
 *Widespread use of public transport in cities has helped reduce pollution.*
 
-Same idea, fewer words, more academic. That change is called **compression**, and it is the focus of Levels 19 and 20 of **GAMLISH - The Game of English**: Advanced Compression and Academic Style. Gamlish Levels 1-10 are free and build your base. Levels 11-21 are paid and train Band 7 sentence structure through repeated build and repair practice. Gamlish is not a full IELTS course and cannot guarantee a score. It focuses on sentence control, one important part of Writing. Start at [/play](/play).
+Same idea, fewer words, more academic. That change is called **compression**, and it is the focus of Levels 19 and 20 of **GAMLISH - The Game of English**: Advanced Compression and Academic Style. Gamlish Levels 1-10 are free and build your base. Levels 11-21 are paid and train Band 7 sentence structure through repeated build and repair practice. Gamlish is not a full IELTS course and cannot guarantee a score. It focuses on sentence control, one important part of Writing. Play a little at [/play](/play).
 
 ## What does compression mean in practice?
 
@@ -150,3 +150,10 @@ No. It supports sentence practice only, and your result depends on your full pre
 ## Your next step
 
 Choose one body paragraph from your last essay. Compress two sentences using a participle phrase or nominalisation, and soften one overstatement with a hedge. Read it aloud to check it stays clear. Then continue structured practice at [/play](/play), reaching Levels 19 and 20 after the free levels.
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

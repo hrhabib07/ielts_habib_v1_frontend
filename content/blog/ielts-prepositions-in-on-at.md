@@ -16,7 +16,7 @@ keywords:
 takeaways:
   - Levels 1-10 are free through the tense foundation.
   - Levels 11-21 are paid Band 7 sentence structure.
-  - Start free practice on /play.
+  - Play a little: Levels 1-10 free on /play.
 ---
 "Is it in Friday or on Friday?" You pause, you guess, and sometimes you guess wrong. This small doubt slows down your Speaking and creates small errors in your Writing.
 
@@ -141,10 +141,11 @@ Yes. Levels 1-10 are free. The paywall comes after Level 10 graduation.
 
 ## Your next step
 
-You do not need to memorize a hundred rules. You need the in, on, at pattern and a few fixed pairs. Try Levels 1-10 free on Gamlish at [gamlish.com/play](/play).
+You do not need to memorize a hundred rules. You need the in, on, at pattern and a few fixed pairs. Play a little: [Levels 1-10 free](/play).
 
-GAMLISH - The Game of English
-Free IELTS grammar path for beginners.
-Levels 1-10 free (through Tense).
-Levels 11-21 paid (Band 7 sentence structure).
-Learn a little → play → next idea.
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

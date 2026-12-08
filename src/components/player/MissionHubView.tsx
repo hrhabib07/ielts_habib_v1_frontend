@@ -286,11 +286,11 @@ export function MissionHubView({ slug }: { slug: string }) {
           <Award className="h-5 w-5 shrink-0 text-amber-600" />
           <span className="min-w-0 flex-1 text-left">
             <span className="block text-sm font-bold">
-              {locale === "bn" ? "সার্টিফিকেট ক্লেইম করো" : "Claim your certificate"}
+              {locale === "bn" ? "সার্টিফিকেট ক্লেইম করুন" : "Claim your certificate"}
             </span>
             <span className="block text-xs text-muted-foreground">
               {locale === "bn"
-                ? "Fundamental English শেষ। এখন অফিসিয়াল সার্টিফিকেটের জন্য আবেদন করো।"
+                ? "Fundamental English শেষ। এখন অফিসিয়াল সার্টিফিকেটের জন্য আবেদন করুন।"
                 : "Fundamental English is complete. Apply for your official certificate."}
             </span>
           </span>

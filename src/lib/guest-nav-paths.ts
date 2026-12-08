@@ -42,7 +42,7 @@ export function shouldShowGuestPaidProof(
   hasUser: boolean,
 ): boolean {
   if (hasUser) return false;
-  if (pathname === "/") return false;
+  if (pathname === "/" || pathname === "/test-landing") return false;
   if (pathname.startsWith("/dashboard")) return false;
   return true;
 }

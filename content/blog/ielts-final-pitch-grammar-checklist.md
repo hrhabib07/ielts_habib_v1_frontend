@@ -4,7 +4,7 @@ title: IELTS Final Pitch Grammar Checklist: Last-Week Review for Writing
 description: A practical last-week grammar checklist for IELTS Writing and Speaking: tenses, agreement, articles, sentence structure and proofreading. Final Pitch with Gamlish.
 h1: The IELTS Final Pitch Grammar Checklist: What to Review Before Test Day
 publishedAt: 2026-12-28
-updatedAt: 2026-12-28
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - IELTS grammar checklist
@@ -143,4 +143,11 @@ No. Your result depends on many factors, including your preparation and performa
 
 ## Your next step
 
-Write down your five most common errors today. Fix them in one old essay, then do one timed essay with the proofreading routine. When you want structured, repeated practice, open [/play](/play) and finish with Level 21 after completing the earlier levels.
+Write down your five most common errors today. Fix them in one old essay, then do one timed essay with the proofreading routine. When you want structured practice, [play a little](/play) and finish with Level 21 after completing the earlier levels.
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

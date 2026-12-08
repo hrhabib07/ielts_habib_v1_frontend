@@ -4,7 +4,7 @@ title: Band 7 Sentence Structure After Tenses (Levels 11-21)
 description: What to learn after tenses for IELTS Band 7 grammar range. An overview of sentence structure skills for Writing and Speaking, free versus paid.
 h1: Band 7 Sentence Structure After Tenses: What Comes Next
 publishedAt: 2026-12-16
-updatedAt: 2026-12-16
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - IELTS band 7 grammar
@@ -132,4 +132,11 @@ Go back to the free path first. Sentence structure sits on top of tense accuracy
 
 ## Your next step
 
-Finish the free Tense levels, then preview what Levels 11-21 offer. Start or continue at [/play](/play).
+Finish the free Tense levels, then preview what Levels 11-21 offer. Play a little at [/play](/play).
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

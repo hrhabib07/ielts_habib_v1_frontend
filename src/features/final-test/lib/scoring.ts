@@ -118,6 +118,15 @@ export function gradeFor(score: number, max: number, passMark: number): Grade {
   return "notYet";
 }
 
+/** Keep "None of these / them" as the last choice (option D) after shuffle. */
+const PIN_LAST_CHOICE = new Set(["None of these", "None of them"]);
+
+function shuffleChoiceEns(options: readonly string[], rand: () => number): string[] {
+  const pinned = options.filter((en) => PIN_LAST_CHOICE.has(en));
+  const rest = options.filter((en) => !PIN_LAST_CHOICE.has(en));
+  return [...shuffled(rest, rand), ...pinned];
+}
+
 function shuffled<T>(items: readonly T[], rand: () => number = Math.random): T[] {
   const out = [...items];
   for (let i = out.length - 1; i > 0; i -= 1) {
@@ -239,7 +248,7 @@ export function newAttempt(test: FinalTest, now: number, attemptIndex = 0): Fina
   const rand = mulberry32(seedFrom(`${test.id}:opts:${attemptIndex}:${now}`));
   for (const question of selected) {
     if (question.kind === "choice") {
-      optionOrder[question.id] = shuffled(question.options.map(choiceEn), rand);
+      optionOrder[question.id] = shuffleChoiceEns(question.options.map(choiceEn), rand);
     } else if (question.kind === "arrange") {
       optionOrder[question.id] = shuffled(question.options, rand);
     }

@@ -4,7 +4,7 @@ title: "IELTS Grammar for Beginners: Where to Start (Free Path)"
 description: "Lost with IELTS grammar? Follow a simple order: sentences, words, tenses, then Band 7 structures. See the free Levels 1-10 and paid Levels 11-21."
 h1: "IELTS Grammar for Beginners: Where to Start if You Feel Lost"
 publishedAt: 2026-12-03
-updatedAt: 2026-12-03
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - IELTS grammar for beginners
@@ -16,7 +16,7 @@ keywords:
 takeaways:
   - Levels 1-10 are free through the tense foundation.
   - Levels 11-21 are paid Band 7 sentence structure.
-  - Start free practice on /play.
+  - Play a little: Levels 1-10 free on /play.
 ---
 You open an IELTS grammar book. Page one has twelve rules. Page two has twelve more. You close the book and feel more lost than before.
 
@@ -202,10 +202,11 @@ Yes. The path starts with the move from Bangla word order (SOV) to English word 
 
 Do not try to learn all of IELTS grammar at once. Learn a little, play, then move to the next idea.
 
-Try Levels 1-10 free: start Level 1 on Gamlish at [gamlish.com/play](/play).
+Play a little: start [Level 1 free](/play).
 
-GAMLISH - The Game of English
-Free IELTS grammar path for beginners.
-Levels 1-10 free (through Tense).
-Levels 11-21 paid (Band 7 sentence structure).
-Learn a little → play → next idea.
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

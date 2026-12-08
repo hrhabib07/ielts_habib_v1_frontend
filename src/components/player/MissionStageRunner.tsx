@@ -563,7 +563,7 @@ export function MissionStageRunner({ content }: { content: PlayerStageContent })
               ) : showAhaMoment && !ahaMomentComplete ? (
                 <>
                   <LockKeyhole className="h-4 w-4" />
-                  আগে মজার খেলাটি শেষ করো
+                  আগে মজার খেলাটি শেষ করুন
                 </>
               ) : (
                 <>

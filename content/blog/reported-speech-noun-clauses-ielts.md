@@ -4,7 +4,7 @@ title: Reported Speech and Noun Clauses for IELTS Writing and Speaking
 description: Learn reported speech and noun clauses for IELTS: backshift, reporting verbs, that-clauses and indirect questions. Fix common mistakes and practise with Gamlish.
 h1: Reported Speech and Noun Clauses in IELTS: Report Ideas Accurately
 publishedAt: 2026-12-26
-updatedAt: 2026-12-26
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - reported speech IELTS
@@ -148,4 +148,11 @@ No. It provides practice on sentence structures, and your band depends on your f
 
 ## Your next step
 
-Rewrite three direct questions as indirect ones, for example *Why do people migrate?* becomes *I want to understand why people migrate.* Then write two Task 2 sentences using different reporting verbs. Continue structured practice at [/play](/play), reaching Level 18 after the free levels.
+Rewrite three direct questions as indirect ones, for example *Why do people migrate?* becomes *I want to understand why people migrate.* Then write two Task 2 sentences using different reporting verbs. Continue structured practice: [play a little](/play), reaching Level 18 after the free levels.
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

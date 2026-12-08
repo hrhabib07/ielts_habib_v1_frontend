@@ -4,7 +4,7 @@ title: "Nouns, Pronouns and Am/Is/Are for IELTS Beginners"
 description: "Learn nouns, pronouns and am/is/are with Bangla transfer examples. Fix \"I student\" and \"They is\" mistakes with easy practice for IELTS beginners."
 h1: "Nouns, Pronouns, and Am/Is/Are for IELTS Beginners"
 publishedAt: 2026-12-06
-updatedAt: 2026-12-06
+updatedAt: 2026-12-08
 readingMinutes: 5
 keywords:
   - am is are for IELTS beginners
@@ -16,7 +16,7 @@ keywords:
 takeaways:
   - Levels 1-10 are free through the tense foundation.
   - Levels 11-21 are paid Band 7 sentence structure.
-  - Start free practice on /play.
+  - Play a little: Levels 1-10 free on /play.
 ---
 You write "My friends is helpful" or "I student", and you are not sure why it looks wrong. These small mistakes show up in almost every beginner answer. They are also easy to fix.
 
@@ -153,10 +153,11 @@ Yes. Levels 1-10 are free. The paywall comes after Level 10 graduation.
 
 ## Your next step
 
-Small words carry big weight. Fix these basics once, and your sentences stop breaking in the middle. Try Levels 1-10 free on Gamlish at [gamlish.com/play](/play).
+Small words carry big weight. Fix these basics once, and your sentences stop breaking in the middle. Play a little: [Levels 1-10 free](/play).
 
-GAMLISH - The Game of English
-Free IELTS grammar path for beginners.
-Levels 1-10 free (through Tense).
-Levels 11-21 paid (Band 7 sentence structure).
-Learn a little → play → next idea.
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

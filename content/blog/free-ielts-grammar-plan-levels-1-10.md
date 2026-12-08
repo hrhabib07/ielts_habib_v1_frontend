@@ -4,7 +4,7 @@ title: "Free IELTS Grammar Plan: Levels 1-10 in 14-30 Days"
 description: "A simple 14-day and 30-day plan to finish the free IELTS grammar path: sentences, words, articles, prepositions and all the tenses. Levels 1-10 are free."
 h1: "Free IELTS Grammar Plan: Levels 1-10 in 14-30 Days"
 publishedAt: 2026-12-04
-updatedAt: 2026-12-04
+updatedAt: 2026-12-08
 readingMinutes: 5
 keywords:
   - free IELTS grammar plan
@@ -16,7 +16,7 @@ keywords:
 takeaways:
   - Levels 1-10 are free through the tense foundation.
   - Levels 11-21 are paid Band 7 sentence structure.
-  - Start free practice on /play.
+  - Play a little: Levels 1-10 free on /play.
 ---
 You want to start IELTS grammar, but "study every day" is not a plan. You do not know what to do on day one, or what to do on day ten.
 
@@ -115,7 +115,7 @@ You do not have to decide about the paid levels now. First finish the free path 
 
 ## Where do I begin?
 
-Begin with Day 1 of whichever plan you picked. Start Level 1 today. Try Levels 1-10 free on Gamlish at [gamlish.com/play](/play).
+Begin with Day 1 of whichever plan you picked. Start Level 1 today. Play a little: [Levels 1-10 free](/play).
 
 ## FAQ
 
@@ -134,8 +134,9 @@ No. Levels 1-10 are free. Payment starts at Level 11.
 **Should I do two levels in one day?**
 You can, but short daily sessions usually work better. Do not rush levels you have not understood.
 
-GAMLISH - The Game of English
-Free IELTS grammar path for beginners.
-Levels 1-10 free (through Tense).
-Levels 11-21 paid (Band 7 sentence structure).
-Learn a little → play → next idea.
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

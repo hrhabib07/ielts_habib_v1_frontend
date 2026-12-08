@@ -1792,6 +1792,8 @@
    Font variables come from next/font in landing-fonts.ts.
    ========================================================= */
 .landing-v2 {
+  /* Keep marketing surface light even when the app shell is .dark */
+  color-scheme: light;
   --lv2-navy: #0f182e;
   --lv2-navy-deep: #0b1a31;
   --lv2-navy-card: #16264a;
@@ -1801,7 +1803,10 @@
   --lv2-cyan-50: #eaf7fd;
   --lv2-cyan-ink: #1677a6;
   --lv2-gold: #f2b53a;
-  --lv2-muted: #4a5873;
+  --lv2-gold-ink: #8a5a00;
+  --lv2-muted: #334155;
+  --lv2-on-dark: #eef3fb;
+  --lv2-on-dark-soft: #d7e3f4;
   --lv2-border: #e3eaf3;
   --lv2-soft: #f4f8fc;
   font-family: var(--font-landing-poppins, "Poppins"), var(--font-landing-atma, "Atma"),
@@ -1810,7 +1815,14 @@
   font-weight: 500;
   line-height: 1.7;
   color: var(--lv2-navy);
+  background-color: #fff;
   -webkit-text-size-adjust: 100%;
+}
+
+.landing-v2 h1,
+.landing-v2 h2,
+.landing-v2 h3 {
+  color: inherit;
 }
 
 @media (min-width: 640px) {
@@ -1847,6 +1859,14 @@ html:has(.landing-v2) {
     inset 0 -3px 0 rgba(0, 0, 0, 0.12);
 }
 
+.landing-v2 .lv2-btn-gold {
+  background: linear-gradient(180deg, #f7cd70, var(--lv2-gold));
+  color: var(--lv2-navy-deep);
+  box-shadow:
+    0 12px 26px -12px rgba(242, 181, 58, 0.9),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+}
+
 .landing-v2 .lv2-hide-scrollbar {
   scrollbar-width: none;
 }
@@ -1869,6 +1889,6 @@ html:has(.landing-v2) {
 
 .landing-v2 .lv2-final-bg {
   background:
-    radial-gradient(700px 300px at 50% 0%, rgba(69, 194, 231, 0.28), transparent 70%),
+    radial-gradient(700px 300px at 50% 0%, rgba(242, 181, 58, 0.2), transparent 70%),
     linear-gradient(135deg, var(--lv2-navy), var(--lv2-navy-mid));
 }

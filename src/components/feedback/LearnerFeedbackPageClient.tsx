@@ -35,7 +35,7 @@ function extractApiMessage(err: unknown): string {
     if (data?.message) return data.message;
   }
   if (err instanceof Error) return err.message;
-  return "সাবমিট করা যায়নি। আবার চেষ্টা করো।";
+  return "সাবমিট করা যায়নি। আবার চেষ্টা করুন।";
 }
 
 export function LearnerFeedbackPageClient() {
@@ -153,10 +153,10 @@ export function LearnerFeedbackPageClient() {
             Gamlish Feedback
           </p>
           <h1 className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">
-            তোমার অভিজ্ঞতা শেয়ার করো
+            আপনার অভিজ্ঞতা শেয়ার করুন
           </h1>
           <p className="text-sm font-medium leading-relaxed text-muted-foreground">
-            নাম আসবে তোমার প্রোফাইল থেকে। শুধু টাইটেল, রেটিং, আর তোমার প্রিয় জিনিসটা লেখো।
+            নাম আসবে আপনার প্রোফাইল থেকে। শুধু টাইটেল, রেটিং, আর আপনার প্রিয় জিনিসটা লিখুন।
           </p>
         </header>
 
@@ -194,7 +194,7 @@ export function LearnerFeedbackPageClient() {
               এই ফর্ম শুধু ফুল জার্নি পেইড লার্নারদের জন্য।
             </p>
             <Button asChild className="mt-4 rounded-xl font-black">
-              <Link href="/checkout">ফুল জার্নি আনলক করো</Link>
+              <Link href="/checkout">ফুল জার্নি আনলক করুন</Link>
             </Button>
           </div>
         ) : null}
@@ -202,7 +202,7 @@ export function LearnerFeedbackPageClient() {
         {hasPaidAccess && !eligible && !existing ? (
           <div className="rounded-2xl border border-border bg-card p-5 text-center">
             <p className="text-sm font-bold text-foreground">
-              Mission 3 শেষ করলে তুমি এখানে স্টোরি দিতে পারবে।
+              Mission 3 শেষ করলে আপনি এখানে স্টোরি দিতে পারবেন।
             </p>
             <Button asChild className="mt-4 rounded-xl font-black">
               <Link href="/player">ম্যাপে ফিরে যাও</Link>
@@ -213,7 +213,7 @@ export function LearnerFeedbackPageClient() {
         {existing ? (
           <div className="space-y-3">
             <p className="text-center text-sm font-bold text-emerald-700 dark:text-emerald-300">
-              ধন্যবাদ! তোমার ফিডব্যাক জমা হয়েছে। এটা আর এডিট করা যাবে না।
+              ধন্যবাদ! আপনার ফিডব্যাক জমা হয়েছে। এটা আর এডিট করা যাবে না।
             </p>
             {awardedXp != null && awardedXp > 0 ? (
               <p className="text-center text-sm font-black text-sky-700">
@@ -233,7 +233,7 @@ export function LearnerFeedbackPageClient() {
             />
             <div className="rounded-2xl border border-sky-400/25 bg-sky-500/5 px-4 py-3">
               <p className="mb-2 text-xs font-bold text-sky-900 dark:text-sky-100">
-                কার্ডে যে নাম দেখাচ্ছে, সেটা ঠিক করতে পারো (username লক থাকবে)
+                কার্ডে যে নাম দেখাচ্ছে, সেটা ঠিক করতে পারেন (username লক থাকবে)
               </p>
               <DisplayNameEditor
                 initialName={displayName}
@@ -271,7 +271,7 @@ export function LearnerFeedbackPageClient() {
               </label>
               <p className="mt-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
                 {titleChosen
-                  ? "ঠিক আছে · চাইলে অন্যটা বেছে নিতে পারো"
+                  ? "ঠিক আছে · চাইলে অন্যটা বেছে নিতে পারেন"
                   : "একটি বেছে নাও (ডিফল্ট কিছুই সিলেক্টেড নেই)"}
               </p>
               <div
@@ -353,7 +353,7 @@ export function LearnerFeedbackPageClient() {
             <div>
               <div className="flex items-center justify-between gap-2">
                 <label className="text-xs font-bold text-muted-foreground">
-                  Gamlish-এর কোন জিনিসটা তোমার সবচেয়ে ভালো লেগেছে?
+                  Gamlish-এর কোন জিনিসটা আপনার সবচেয়ে ভালো লেগেছে?
                 </label>
                 <span className="font-sans text-[11px] font-bold tabular-nums text-muted-foreground">
                   {body.trim().length}/{LEARNER_FEEDBACK_MAX_BODY}

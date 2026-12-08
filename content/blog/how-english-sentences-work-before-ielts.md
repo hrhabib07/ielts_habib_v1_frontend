@@ -4,7 +4,7 @@ title: How English Sentences Work Before IELTS (Level 1)
 description: "Learn the English sentence machine: subject, verb, object, word order. See how Bangla SOV becomes English SVO, with easy practice for IELTS beginners."
 h1: How English Sentences Work Before IELTS
 publishedAt: 2026-12-05
-updatedAt: 2026-12-05
+updatedAt: 2026-12-08
 readingMinutes: 5
 keywords:
   - how English sentences work
@@ -16,7 +16,7 @@ keywords:
 takeaways:
   - Levels 1-10 are free through the tense foundation.
   - Levels 11-21 are paid Band 7 sentence structure.
-  - Start free practice on /play.
+  - Play a little: Levels 1-10 free on /play.
 ---
 You know many English words. But when you write a sentence, the words come out in the wrong order and it feels like a puzzle. You are not alone. This is the first problem for most IELTS beginners.
 
@@ -117,7 +117,7 @@ Now write three sentences about your own day, using Subject, Verb, Object. Read 
 
 Level 2 is **Meet the Words**. You fill the machine with nouns, pronouns, am/is/are and agreement. Read our guide on [nouns, pronouns and am/is/are](/blog/nouns-pronouns-am-is-are-ielts-beginners) next.
 
-If you want the full path first, see [IELTS grammar for beginners: where to start](/blog/play-for-beginners-where-to-start).
+If you want the full path first, see [IELTS grammar for beginners: where to start](/blog/ielts-grammar-for-beginners-where-to-start).
 
 ## FAQ
 
@@ -138,10 +138,11 @@ No one can promise that. Level 1 builds the sentence base that IELTS Writing and
 
 ## Your next step
 
-Your sentences do not need to be fancy yet. They need to be in the right order. Start Level 1 free on Gamlish at [gamlish.com/play](/play).
+Your sentences do not need to be fancy yet. They need to be in the right order. Play a little: start [Level 1 free](/play).
 
-GAMLISH - The Game of English
-Free IELTS grammar path for beginners.
-Levels 1-10 free (through Tense).
-Levels 11-21 paid (Band 7 sentence structure).
-Learn a little → play → next idea.
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

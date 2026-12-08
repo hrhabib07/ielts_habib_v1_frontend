@@ -33,7 +33,7 @@ export function Footer({ initialUser = null }: FooterProps) {
     return null;
   }
 
-  if (pathname === "/" || pathname === "/test-landing") {
+  if (pathname === "/" || pathname === "/test-landing" || pathname === "/about") {
     return null;
   }
 

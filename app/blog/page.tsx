@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedBlogPosts } from "@/lib/blog-data";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { BlogBrandFooter } from "@/src/components/blog/BlogBrandFooter";
 import { BlogIndexJsonLd } from "@/src/components/seo/BlogJsonLd";
 
 const blogUrl = `${GAMLISH_CANONICAL_ORIGIN}/blog`;
@@ -75,27 +76,7 @@ export default function BlogIndexPage() {
             </li>
           ))}
         </ul>
-        <footer className="mt-12 text-sm text-muted-foreground">
-          <p>
-            Also explore{" "}
-            <Link href="/register?next=/player" className="text-primary underline-offset-4 hover:underline">
-              Play free
-            </Link>
-            {" · "}
-            <Link href="/about" className="text-primary underline-offset-4 hover:underline">
-              About
-            </Link>
-            {" · "}
-            <Link href="/pricing" className="text-primary underline-offset-4 hover:underline">
-              Pricing
-            </Link>
-            {" · "}
-            <Link href="/directory" className="text-primary underline-offset-4 hover:underline">
-              Directory
-            </Link>
-            .
-          </p>
-        </footer>
+        <BlogBrandFooter compact />
       </main>
     </>
   );

@@ -14,15 +14,25 @@ const OPTIONS: { code: UiLocale; label: string; native: string }[] = [
 export function UiLanguageToggle({
   className,
   variant = "auto",
+  tone = "light",
 }: {
   className?: string;
+  /** dark: for navy bars. */
+  tone?: "light" | "dark";
   /** auto: icon on small screens, segmented Bn/En on sm+. icon: always icon menu. segmented: always Bn|En. */
   variant?: "auto" | "icon" | "segmented";
 }) {
   const { locale, setLocale } = useUiLocale();
 
   if (variant === "segmented") {
-    return <SegmentedToggle className={className} locale={locale} setLocale={setLocale} />;
+    return (
+      <SegmentedToggle
+        className={className}
+        locale={locale}
+        setLocale={setLocale}
+        tone={tone}
+      />
+    );
   }
 
   if (variant === "icon") {
@@ -49,24 +59,34 @@ function SegmentedToggle({
   className,
   locale,
   setLocale,
+  tone = "light",
 }: {
   className?: string;
   locale: UiLocale;
   setLocale: (locale: UiLocale) => void;
+  tone?: "light" | "dark";
 }) {
+  const dark = tone === "dark";
   const buttonClass = (code: UiLocale, active: boolean) =>
     cn(
       "rounded-full px-3 py-1.5 transition-colors",
       active
-        ? "bg-accent text-white shadow-sm"
-        : "text-foreground/70 hover:text-foreground",
+        ? dark
+          ? "bg-[#45C2E7] text-[#0B1A31] shadow-sm"
+          : "bg-accent text-white shadow-sm"
+        : dark
+          ? "text-[#C9D6EA] hover:text-white"
+          : "text-foreground/70 hover:text-foreground",
       code === "bn" && "font-bengali",
     );
 
   return (
     <div
       className={cn(
-        "inline-flex h-9 shrink-0 items-center rounded-full border border-border/50 bg-muted/40 p-0.5 text-xs font-semibold leading-none",
+        "inline-flex h-9 shrink-0 items-center rounded-full border p-0.5 text-xs font-semibold leading-none",
+        dark
+          ? "border-white/15 bg-white/5"
+          : "border-border/50 bg-muted/40",
         className,
       )}
       role="group"

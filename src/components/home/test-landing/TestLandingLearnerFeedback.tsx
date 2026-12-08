@@ -63,7 +63,7 @@ export function TestLandingLearnerFeedback() {
           tone="dark"
         />
 
-        <ul className="grid gap-5 min-[861px]:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-5 min-[861px]:grid-cols-2">
           {items.map((item) => {
             const stars = Math.max(0, Math.min(5, Math.round(item.rating)));
             const levels = Math.min(

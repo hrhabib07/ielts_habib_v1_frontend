@@ -5,7 +5,7 @@ import { Facebook, Instagram, Youtube } from "lucide-react";
 import { GAMLISH_SOCIAL_LINKS, type GamlishSocialId } from "@/src/lib/social";
 import { cn } from "@/lib/utils";
 
-function TikTokIcon({ className }: { className?: string }) {
+export function TikTokIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"

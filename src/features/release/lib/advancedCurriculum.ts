@@ -106,7 +106,7 @@ export const ADVANCED_CURRICULUM: readonly AdvancedLevelPreview[] = [
 
 export const ADVANCED_PATH_INTRO: Bilingual = {
   en: "If you take Certificate + Advanced Founding, you reserve Levels 11-21. This is the Band 7 sentence-power path after Tense Graduation.",
-  bn: "Certificate + Advanced Founding নিলে তুমি Level 11-21 রিজার্ভ করো। Tense Graduation-এর পর এটিই Band 7 sentence-power পথ।",
+  bn: "Certificate + Advanced Founding নিলে আপনি Level 11-21 রিজার্ভ করেন। Tense Graduation-এর পর এটিই Band 7 sentence-power পথ।",
 };
 
 export const ADVANCED_PATH_NOTE: Bilingual = {

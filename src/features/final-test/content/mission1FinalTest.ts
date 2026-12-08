@@ -135,13 +135,17 @@ const QUESTIONS: FinalTestQuestion[] = [
     prompt: { en: "Which word is wrong?", bn: "কোন শব্দটি ভুল?" },
     sentence: "Many student learn English at this centre.",
     options: [
-      o("Many", "অনেক"),
       o("student", "ছাত্র / ছাত্রী"),
       o("learn", "শেখে"),
       o("centre", "কেন্দ্র"),
+      /** Pinned as option D in the runner · trap if the sentence looks fine. */
+      o("None of these", "এগুলোর কোনোটাই নয়"),
     ],
     answer: "student",
-    why: { en: "After many, use the Plural: students.", bn: "many-এর পরে Plural: students।" },
+    why: {
+      en: "After many, use the Plural: students. The other words are fine, so None of these is wrong.",
+      bn: "many-এর পরে Plural: students। বাকি শব্দগুলো ঠিক, তাই None of these ভুল।",
+    },
   },
   {
     id: "c1",

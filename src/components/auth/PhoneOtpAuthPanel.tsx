@@ -76,7 +76,7 @@ const COPY = {
     phoneLabel: "মোবাইল নম্বর",
     phonePlaceholder: "01XXXXXXXXX",
     sendOtp: "OTP পাঠান",
-    sendOtpSaveXp: "আমার XP সেভ করো",
+    sendOtpSaveXp: "আমার XP সেভ করুন",
     sendOtpSaveXpHint: "মোবাইলে OTP যাবে",
     sending: "পাঠানো হচ্ছে…",
     otpLabel: "SMS কোড",

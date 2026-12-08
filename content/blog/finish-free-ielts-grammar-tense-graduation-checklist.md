@@ -4,7 +4,7 @@ title: Finish Free IELTS Grammar Tense Levels: Graduation Checklist
 description: Use this checklist to know when you have truly mastered tenses in Levels 1-10 and what to do next for IELTS Writing and Speaking accuracy.
 h1: Finish the Free IELTS Grammar Tense Levels: Your Graduation Checklist
 publishedAt: 2026-12-14
-updatedAt: 2026-12-14
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - free IELTS grammar course
@@ -20,7 +20,7 @@ takeaways:
 
 Clearing a level feels good. But the real question is simple: can you now write and speak with clean tenses when nobody is helping you? This checklist helps you answer honestly before you move on.
 
-GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Levels 11-21 are paid and focus on Band 7 sentence structure. You can reach Level 10 for free at [/play](/play).
+GAMLISH - The Game of English is a grammar engine for IELTS Writing and Speaking, not a full IELTS course. Levels 1-10 are free through Tense. Levels 11-21 are paid and focus on Band 7 sentence structure. Reach Level 10 free: [play a little](/play).
 
 ## What does "finishing the free levels" actually mean?
 
@@ -129,4 +129,11 @@ Yes. Replaying weak levels is one of the best uses of your time.
 
 ## Your next step
 
-Check yourself against the ten points above, replay any weak level, then go for Level 10 at [/play](/play).
+Check yourself against the ten points above, replay any weak level, then go for Level 10: [play a little](/play).
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)

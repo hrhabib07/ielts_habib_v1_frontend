@@ -2,20 +2,19 @@ import { FOUNDER_PROFILE } from "@/src/lib/founder-profile";
 import { BRAND } from "@/src/lib/constants";
 import { getAppOrigin } from "@/src/lib/api-base-url";
 import { GAMLISH_SOCIAL_LINKS } from "@/src/lib/social";
-import { ABOUT_PAGE_COPY, ABOUT_SEO } from "@/src/lib/about-page-copy";
+import { ABOUT_SEO } from "@/src/lib/about-page-copy";
 import { FOUNDER_SITE_URL } from "@/src/lib/seo/gamlish-public-facts";
 
 type JsonLdRecord = { [key: string]: unknown };
 
 /**
- * EducationalOrganization + AboutPage + FAQPage JSON-LD for /about.
- * Uses EN FAQ for crawl clarity; on-page FAQ remains locale-aware.
+ * EducationalOrganization + AboutPage JSON-LD for /about.
+ * FAQ lives on the homepage; this page is the founder story (Why → How → What).
  */
 export function AboutJsonLd() {
   const origin = getAppOrigin();
   const aboutUrl = `${origin}/about`;
   const logoUrl = `${origin}${BRAND.logoUrl}`;
-  const faq = ABOUT_PAGE_COPY.en.faq;
 
   const graph: JsonLdRecord[] = [
     {
@@ -41,7 +40,11 @@ export function AboutJsonLd() {
         sameAs: [FOUNDER_SITE_URL, "https://habib.gamlish.com"],
         worksFor: [
           { "@type": "Organization", name: "IELTS HABIB", url: FOUNDER_SITE_URL },
-          { "@type": "Organization", name: "GAMLISH - The Game of English", url: origin },
+          {
+            "@type": "Organization",
+            name: "GAMLISH - The Game of English",
+            url: origin,
+          },
         ],
         knowsAbout: [
           "IELTS Instruction",
@@ -72,18 +75,6 @@ export function AboutJsonLd() {
         name: "GAMLISH - The Game of English",
         url: origin,
       },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${aboutUrl}/#faq`,
-      mainEntity: faq.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.answer,
-        },
-      })),
     },
     {
       "@type": "BreadcrumbList",

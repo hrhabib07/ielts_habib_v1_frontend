@@ -4,7 +4,7 @@ title: Gerunds and Infinitives in IELTS: Verb Pattern Mistakes to Fix Fast
 description: Master gerunds and infinitives for IELTS Writing and Speaking. Learn verb patterns, common Bangla-English mistakes and a simple checklist. Practise in Gamlish.
 h1: Gerunds and Infinitives in IELTS: Fix the Verb Pattern Mistakes That Cost Marks
 publishedAt: 2026-12-22
-updatedAt: 2026-12-22
+updatedAt: 2026-12-08
 readingMinutes: 8
 keywords:
   - gerunds and infinitives IELTS
@@ -20,7 +20,7 @@ takeaways:
 
 "I look forward to meet you." "She suggested to go by train." "He avoids to speak in public." These sentences are easy to understand, but each one carries a verb pattern error. In IELTS, repeated small errors like these can hold back your Grammatical Range and Accuracy score, even when your ideas are strong.
 
-This article covers Level 14 of **GAMLISH - The Game of English**, the Verb Patterns level. Gamlish Levels 1-10 are free and build your foundations. Levels 11-21 are paid and train Band 7 sentence structure through repeated sentence-building tasks. Gamlish is not a complete IELTS course and cannot promise a particular band, but focused practice on patterns like these can make your accuracy more consistent. Start at [/play](/play).
+This article covers Level 14 of **GAMLISH - The Game of English**, the Verb Patterns level. Gamlish Levels 1-10 are free and build your foundations. Levels 11-21 are paid and train Band 7 sentence structure through repeated sentence-building tasks. Gamlish is not a complete IELTS course and cannot promise a particular band, but focused practice on patterns like these can make your accuracy more consistent. Play a little at [/play](/play).
 
 ## What is the difference between a gerund and an infinitive?
 
@@ -138,4 +138,11 @@ No. Gamlish supports sentence-level practice, but your band depends on all four 
 
 ## Your next step
 
-Take your last Writing answer and underline every verb followed by another verb. Check each against the groups above. Fix any wrong pattern and write the corrected sentence in a notebook. When you want structured practice, go to [/play](/play) and continue to Level 14 after the free levels.
+Take your last Writing answer and underline every verb followed by another verb. Check each against the groups above. Fix any wrong pattern and write the corrected sentence in a notebook. When you want structured practice, [play a little](/play) and continue to Level 14 after the free levels.
+
+**GAMLISH - The Game of English** · গেইম খেলুন, ইংরেজি শিখুন!
+Levels 1-10 free · Levels 11-21 Advanced (paid).
+Short notes, then games, then the next level.
+Not a full IELTS course. No band score is guaranteed.
+Built by MD Habibur Rahman (Founder & ESL Instructor, Gamlish).
+[Play a little](/play) · [Find your level](/placement) · [About](/about) · [Pricing](/pricing) · [FAQ](/blog/gamlish-faq-free-paid-after-level-10)
