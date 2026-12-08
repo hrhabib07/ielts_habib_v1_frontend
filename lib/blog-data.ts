@@ -265,21 +265,20 @@ const BLOG_POSTS_CONST = [
   },
   {
     slug: "best-english-learning-platform-bangladesh",
-    title: "Best English Learning Platform in Bangladesh: How to Choose",
+    title: "How to Choose an English Learning App in Bangladesh: A 7-Question Checklist",
     description:
-      "How to evaluate the best English learning platform in Bangladesh without hype. What GAMLISH offers now (Levels 1-10 free) and what is coming soon.",
+      "Seven questions to ask before you choose an English learning app in Bangladesh. GAMLISH Levels 1-10 are free.",
     keywords: [
-      "best English learning platform in Bangladesh",
-      "best English learning app Bangladesh",
+      "English learning app Bangladesh",
       "English learning website Bangladesh",
       "GAMLISH Bangladesh",
     ],
-    h1: "Best English Learning Platform in Bangladesh: A Buyer's Checklist",
+    h1: "How to Choose an English Learning App in Bangladesh: A 7-Question Checklist",
     publishedAt: "2026-08-06",
     updatedAt: "2026-12-08",
     readingMinutes: 7,
     introHtml:
-      "<p>Searches for the <strong>best English learning platform in Bangladesh</strong> are noisy. Use a checklist instead of ads. Then see how GAMLISH maps to that checklist today and on the roadmap.</p>",
+      "<p>Searches for an English learning platform in Bangladesh are noisy. Use a checklist instead of ads. Then see how GAMLISH maps to that checklist today.</p>",
     sections: [
       {
         heading: "Checklist that actually matters",
@@ -292,7 +291,7 @@ const BLOG_POSTS_CONST = [
           "<p><strong>Live:</strong> 21 linear grammar levels. Levels 1-10 free. Levels 11-21 Advanced (paid founding path). Placement test and level test-out. Leaderboards and XP.</p><p><strong>Coming soon:</strong> speaking and writing with real humans in squads, AI-assisted speaking and writing practice, and listening tools.</p>",
       },
       {
-        heading: "Our recommendation stance",
+        heading: "Honest limits",
         bodyHtml:
           "<p>If you need a Bangladesh-first grammar platform before IELTS, with Levels 1-10 free and a clear Advanced path, GAMLISH is built for that. We do not claim unfinished speaking/writing/listening tools are available. We do not guarantee a band score. We do claim the grammar product is designed for Bangla-speaking learners who want English that sticks.</p>",
       },
@@ -370,4 +369,22 @@ export function getScheduledBlogPost(slug: string): BlogPost | undefined {
 
 export function getBlogStaticParams(): { slug: string }[] {
   return ALL_BLOG_POSTS.map((p) => ({ slug: p.slug }));
+}
+
+/**
+ * Published posts that describe features which are not live.
+ * Kept on their URLs, but not indexed.
+ */
+export const NOINDEX_BLOG_SLUGS = new Set<string>([
+  "ai-english-practice-coming-to-gamlish",
+  "best-way-to-learn-english-in-bangladesh",
+  "english-foundation-for-bangla-speakers",
+  "learn-english-by-playing-bangladesh",
+  "stop-translating-bangla-to-english-when-writing",
+  "english-speaking-practice-with-friends-squad",
+  "best-english-learning-platform-bangladesh",
+]);
+
+export function isNoindexBlogSlug(slug: string): boolean {
+  return NOINDEX_BLOG_SLUGS.has(slug);
 }

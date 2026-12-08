@@ -3,7 +3,7 @@ import { PLAY_A_LITTLE } from "@/src/lib/play-cta";
 
 /** Welcome, mini-lesson, value, name and Bhaiya/Apu screens. */
 export const GUEST_UI = {
-  welcomeTitle: { en: "Welcome to Gamlish", bn: "গেমলিশে স্বাগতম" },
+  welcomeTitle: { en: "Welcome to GAMLISH", bn: "GAMLISH-এ স্বাগতম" },
   welcomeTag: { en: "The Game of English", bn: "ইংরেজি শেখার গেইম" },
   welcomeLevel: { en: "Level 1", bn: "লেভেল 1" },
   welcomeLine: (topic: Bilingual): Bilingual => ({

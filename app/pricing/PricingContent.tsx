@@ -183,18 +183,18 @@ export function PricingContent({
             </p>
             <h1 className="mt-2 text-2xl font-black sm:text-3xl">
               {bn
-                ? "Levels 1-10 ফ্রি · সার্টিফিকেট Level 10-এর পর"
-                : "Levels 1-10 free · certificate after Level 10"}
+                ? "লেভেল 1-10 ফ্রি। সার্টিফিকেট Level 10-এর পর"
+                : "Levels 1-10 are free. Certificate after Level 10"}
             </h1>
             <p className="mt-3 text-sm font-semibold leading-relaxed text-sky-900/80">
               {bn
-                ? "Levels 1-10 ফ্রি। Tense Graduation পাস করার পর 7 দিনের মধ্যে Certificate + Advanced ৳590, তারপর ৳690। শুধু সার্টিফিকেট ৳500। bKash 01612098484। 31 March 2027-এর মধ্যে Advanced না পেলে পূর্ণ রিফান্ড।"
-                : "Levels 1-10 are free. After the Tense Graduation Certificate, Advanced is ৳590 within 7 days, then ৳690. Certificate only ৳500. Pay by bKash 01612098484. If Advanced is late past 31 March 2027, you get a full refund."}
+                ? "লেভেল 1-10 ফ্রি, কোনো পেমেন্ট লাগে না। লেভেল 10-এর পর Certificate + Advanced (লেভেল 11-21, প্রি-অর্ডার, ৩১ মার্চ ২০২৭-এর মধ্যে ডেলিভারি, দেরি হলে পুরো টাকা ফেরত) অ্যাকাউন্ট খোলার ৭ দিনের মধ্যে ৳590, তারপর ৳690। শুধু সার্টিফিকেট ৳500। bKash 01612098484। অ্যাডমিন পেমেন্ট অনুমোদন করেন।"
+                : "Levels 1-10 are free, no payment needed. After Level 10, Certificate + Advanced (Levels 11-21, pre-order, delivery by 31 March 2027, full refund if late) is ৳590 within 7 days of account creation, then ৳690. Certificate only ৳500. Pay by bKash 01612098484. An admin approves the payment."}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild className={cn("rounded-xl", LANDING_CTA_CLASS)}>
-                <Link href={isLoggedIn ? "/player" : `/register?next=${encodeURIComponent("/placement")}`}>
-                  {bn ? "ফ্রি শুরু করো" : "Start free"}
+                <Link href={isLoggedIn ? "/player" : "/play"}>
+                  {bn ? "GAMLISH-এ ফ্রি লেভেল খেলুন" : "Play the free levels on GAMLISH"}
                 </Link>
               </Button>
               <Button asChild variant="outline" className="rounded-xl border-sky-300 bg-white">

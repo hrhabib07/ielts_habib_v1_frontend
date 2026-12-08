@@ -15,10 +15,7 @@ import {
 import { useRegisteredPlayerCount } from "@/src/components/home/test-landing/useRegisteredPlayerCount";
 import { useTestLandingCopy } from "@/src/components/home/test-landing/useTestLandingCopy";
 import { playersPlayingProofParts } from "@/src/lib/monthly-offer-copy";
-import {
-  TEST_LANDING_PRIMARY_HREF,
-  TEST_LANDING_REGISTER_HREF,
-} from "@/src/lib/test-landing-copy";
+import { TEST_LANDING_REGISTER_HREF } from "@/src/lib/test-landing-copy";
 import { TEST_LANDING_PLAYING_NOW_FALLBACK } from "@/src/lib/test-landing-playing-now";
 
 const AVATAR_TONES = [
@@ -86,7 +83,7 @@ export function TestLandingHero() {
 
           <div className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
             <TestLandingLink
-              href={TEST_LANDING_PRIMARY_HREF}
+              href="/play"
               variant="primary"
               size="lg"
               source="hero_button"

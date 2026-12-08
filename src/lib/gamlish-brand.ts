@@ -12,7 +12,7 @@ export const GAMLISH_BRAND = {
   playCta: PLAY_A_LITTLE,
   metaTitle: "GAMLISH - The Game of English: Grammar Before IELTS, Levels 1-10 Free",
   metaDescription:
-    "Fix your English grammar before IELTS. 21 game levels in Bangla and English. Levels 1-10 (basic English + full tense system) are free. Made by IELTS instructor Md Habibur Rahman.",
+    "Fix your English grammar before IELTS: 21 game levels in Bangla and English. Levels 1-10 are free. Made by IELTS instructor Md Habibur Rahman.",
   footerBlurb:
-    "GAMLISH - The Game of English · বাংলা ও ইংরেজিতে 21টি গেইম লেভেল। লেভেল 1-10 ফ্রি।",
+    "GAMLISH - The Game of English. বাংলা ও ইংরেজিতে 21টি গেইম লেভেল। লেভেল 1-10 ফ্রি।",
 } as const;

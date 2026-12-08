@@ -30,8 +30,8 @@ export default function BlogIndexPage() {
             English learning guides for Bangladesh
           </h1>
           <p className="mt-4 text-muted-foreground">
-            Practical articles for Bangla-speaking learners. Free IELTS grammar
-            path: Levels 1-10. Band 7 sentence structure: Levels 11-21.
+            Practical articles for Bangla-speaking learners. Levels 1-10 are free.
+            Advanced Levels 11-21 are a pre-order: delivery by 31 March 2027, full refund if late.
           </p>
         </header>
         <ul className="space-y-8">

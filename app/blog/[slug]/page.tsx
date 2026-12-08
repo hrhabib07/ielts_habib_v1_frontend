@@ -6,6 +6,7 @@ import {
   getBlogStaticParams,
   getScheduledBlogPost,
   isBlogSlug,
+  isNoindexBlogSlug,
   type BlogPost,
 } from "@/lib/blog-data";
 import { BlogBrandFooter } from "@/src/components/blog/BlogBrandFooter";
@@ -15,6 +16,16 @@ import { buildMetadata, innerPageTitle } from "@/src/lib/seo/build-metadata";
 /** Revalidate so scheduled posts go live on publishedAt without redeploying. */
 export const revalidate = 300;
 export const dynamicParams = false;
+
+const FAQ_HEADING_IDS: Record<string, string> = {
+  "Can I skip levels?": "skip-levels",
+  "Who made GAMLISH?": "who-made-gamlish",
+  "Is GAMLISH Islamic-friendly?": "islamic-friendly",
+};
+
+function faqHeadingId(heading: string): string | undefined {
+  return FAQ_HEADING_IDS[heading];
+}
 
 const PROSE =
   "prose prose-blue max-w-none text-slate-700 dark:prose-invert dark:text-slate-300 prose-headings:font-semibold prose-headings:text-foreground prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground";
@@ -54,6 +65,7 @@ export async function generateMetadata({
     locale: "en_US",
     publishedTime: post.publishedAt,
     modifiedTime: post.updatedAt,
+    noindex: isNoindexBlogSlug(post.slug),
   });
 }
 
@@ -91,7 +103,7 @@ function BlogArticle({ post }: Readonly<{ post: BlogPost }>) {
       </header>
       <div className="space-y-10">
         {post.sections.map((section, index) => (
-          <section key={`${section.heading}-${index}`}>
+          <section key={`${section.heading}-${index}`} id={faqHeadingId(section.heading)}>
             <h2 className="text-xl font-semibold tracking-tight text-foreground">
               {section.heading}
             </h2>

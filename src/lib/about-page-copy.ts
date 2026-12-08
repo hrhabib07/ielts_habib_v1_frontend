@@ -43,7 +43,7 @@ export interface AboutPageCopy {
 export const ABOUT_SEO = {
   title: "About GAMLISH: Why IELTS Instructor Md Habibur Rahman Built It",
   description:
-    "GAMLISH - The Game of English was built by IELTS instructor Md Habibur Rahman to fix basic grammar before IELTS. 21 game levels in Bangla and English. Levels 1-10 are free.",
+    "IELTS instructor Md Habibur Rahman built GAMLISH - The Game of English after seeing capable students held back by weak basics. 21 levels, Levels 1-10 free.",
   h1: "কেন আমি GAMLISH বানিয়েছি",
 } as const;
 
@@ -116,7 +116,7 @@ export const ABOUT_PAGE_COPY: Record<UiLocale, AboutPageCopy> = {
     heroLabel: "Why I built GAMLISH",
     heroHeadline: "No one else's dream will stop because of a weak base.",
     heroSub:
-      "I believe every capable student deserves the band they have earned. The problem is not talent. It is the foundation.",
+      "I believe a good band is not only for English-medium students. When the basics are solid, Bangla-medium students can also reach their IELTS goals.",
     photoCaption: "Md Habibur Rahman (Habib), IELTS Instructor, Founder",
     ctaPlay: "Play free levels on GAMLISH",
     storyEyebrow: "WHY",
@@ -148,7 +148,7 @@ export const ABOUT_PAGE_COPY: Record<UiLocale, AboutPageCopy> = {
     levelPaidBody: "Advanced: Band 7 style sentence building.",
     proofHeading: "Those who played, changed",
     proofStory:
-      "A Qawmi madrasa student from Narayanganj could not understand tense before. He did not enjoy reading, but he played GAMLISH every day like a racing game. Now he can handle tense, reported speech and complex sentences.",
+      "A Qawmi madrasa student from Narayanganj could not understand tense before. Reading did not feel enjoyable, but GAMLISH was played every day like a racing game. Now tense, reported speech and complex sentences are within reach.",
     whoCards: [
       "You want to fix the basics before IELTS.",
       "You fear grammar or keep quitting.",

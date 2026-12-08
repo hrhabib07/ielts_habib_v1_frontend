@@ -17,7 +17,7 @@ export const metadata: Metadata = buildMetadata({
 const FAQ = [
   {
     q: "What free IELTS tools does Gamlish offer?",
-    a: "Gamlish currently offers a free IELTS Listening Spelling Practice tool at /tools/listening-spelling. No login is required. More listening, speaking, and writing practice is coming soon.",
+    a: "GAMLISH offers a free IELTS Listening Spelling Practice tool at /tools/listening-spelling. No login is required. No AI speaking or writing feature is live.",
   },
   {
     q: "Who is the IELTS Listening Spelling tool for?",

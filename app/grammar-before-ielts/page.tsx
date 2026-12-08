@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { JsonLdScript } from "@/src/components/seo/JsonLdScript";
 import { buildMetadata } from "@/src/lib/seo/build-metadata";
+import { courseFreeNode } from "@/src/lib/seo/schema-nodes";
 
 const pageUrl = `${GAMLISH_CANONICAL_ORIGIN}/grammar-before-ielts`;
 
@@ -53,6 +55,7 @@ export default function GrammarBeforeIeltsPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <JsonLdScript nodes={[courseFreeNode()]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -89,7 +92,7 @@ export default function GrammarBeforeIeltsPage() {
           Essential grammar mapped to GAMLISH Levels 1-21
         </h2>
         <p className="text-sm text-slate-600">
-          Levels 1-10 are free. Levels 11-21 are paid Advanced.
+          Levels 1-10 are free. Levels 11-21 are the paid Advanced path: pre-order, delivery by 31 March 2027, full refund if late.
         </p>
         <div className="overflow-x-auto rounded-2xl border border-slate-200">
           <table className="w-full min-w-[28rem] border-collapse text-left text-sm">
