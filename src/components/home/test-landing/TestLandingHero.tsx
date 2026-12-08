@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { Gamepad2, ShieldCheck } from "lucide-react";
 import { TestLandingCtas } from "@/src/components/home/test-landing/TestLandingCtas";
 import { TestLandingHeroCompareVisual } from "@/src/components/home/test-landing/TestLandingHeroCompareVisual";
@@ -11,34 +10,6 @@ import {
   LANDING_EYEBROW_CLASS,
 } from "@/src/components/home/guest/guest-landing-theme";
 import { cn } from "@/lib/utils";
-
-function renderWithAccents(
-  line: string,
-  accents: readonly string[],
-): ReactNode {
-  if (!accents.length) return line;
-
-  let bestIndex = -1;
-  let bestAccent = "";
-  for (const accent of accents) {
-    if (!accent) continue;
-    const i = line.indexOf(accent);
-    if (i !== -1 && (bestIndex === -1 || i < bestIndex)) {
-      bestIndex = i;
-      bestAccent = accent;
-    }
-  }
-
-  if (bestIndex === -1 || !bestAccent) return line;
-
-  return (
-    <>
-      {line.slice(0, bestIndex)}
-      <span className={LANDING_ACCENT_WORD_CLASS}>{bestAccent}</span>
-      {renderWithAccents(line.slice(bestIndex + bestAccent.length), accents)}
-    </>
-  );
-}
 
 export function TestLandingHero() {
   const { copy } = useTestLandingCopy();
@@ -64,18 +35,24 @@ export function TestLandingHero() {
 
           <h1
             className={cn(
-              "landing-rise landing-rise-2 mx-auto mt-3 max-w-xl text-balance sm:mt-4 text-[clamp(2.05rem,6.4vw,3.35rem)] font-bold tracking-[-0.03em] text-foreground lg:mx-0",
+              "landing-rise landing-rise-2 mx-auto mt-3 max-w-xl text-balance leading-[1.18] sm:mt-4 text-[clamp(2.05rem,6.4vw,3.35rem)] font-bold tracking-[-0.03em] text-foreground lg:mx-0",
             )}
           >
-            <span className="block leading-[1.18]">
-              {renderWithAccents(copy.headlineLine1, copy.accentWords)}
-            </span>
-            <span className="mt-1.5 block leading-[1.2]">
-              {renderWithAccents(copy.headlineLine2, copy.accentWords)}
-            </span>
+            {copy.headlineLine1}
           </h1>
 
-          <p className="landing-rise landing-rise-3 mx-auto mt-3 max-w-xl text-pretty text-lg font-medium leading-relaxed text-foreground/90 sm:mt-4 sm:text-xl lg:mx-0">
+          {copy.headlineLine2 ? (
+            <p
+              className={cn(
+                "landing-rise landing-rise-2 mx-auto mt-2 max-w-xl text-balance text-lg font-bold tracking-tight sm:text-xl lg:mx-0",
+                LANDING_ACCENT_WORD_CLASS,
+              )}
+            >
+              {copy.headlineLine2}
+            </p>
+          ) : null}
+
+          <p className="landing-rise landing-rise-3 mx-auto mt-3 max-w-xl text-pretty text-base font-medium leading-relaxed text-foreground/80 sm:mt-3.5 sm:text-lg lg:mx-0">
             {copy.subheadline}
           </p>
 

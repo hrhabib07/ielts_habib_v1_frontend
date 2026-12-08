@@ -120,7 +120,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     headlineLine1: "IELTS-এর আগে গ্রামার ঠিক করুন",
     headlineLine2: "গেইম খেলুন, ইংরেজি শিখুন!",
     accentWords: ["গেইম", "ইংরেজি"],
-    subheadline: "লেভেল 1-10 সম্পূর্ণ ফ্রি। বাংলা ও ইংরেজিতে, গেইম খেলে শিখুন।",
+    subheadline: "লেভেল 1-10 সম্পূর্ণ ফ্রি। বাংলা ও ইংরেজিতে।",
     proofLine:
       "শিক্ষার্থীরা ইতিমধ্যে এই গেইম খেলা শুরু করেছে। আপনিও এখনই শুরু করুন।",
     priceWas: "ফ্রি",
@@ -251,7 +251,7 @@ export const TEST_LANDING_COPY: Record<GuestLandingLocale, TestLandingCopy> = {
     headlineLine1: "Fix grammar before IELTS",
     headlineLine2: "Play games, learn English!",
     accentWords: ["Play games", "English"],
-    subheadline: "Levels 1-10 free. Learn in Bangla and English by playing games.",
+    subheadline: "Levels 1-10 free. In Bangla and English.",
     proofLine: "Students have already started playing this game. Start now.",
     priceWas: "Free",
     priceNow: "Paid",
