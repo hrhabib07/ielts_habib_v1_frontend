@@ -1,34 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { buildMetadata } from "@/src/lib/seo/build-metadata";
 
 const pageUrl = `${GAMLISH_CANONICAL_ORIGIN}/grammar-before-ielts`;
 
-export const metadata: Metadata = {
-  title: {
-    absolute:
-      "Grammar Before IELTS: The Essential Grammar Base (Free Levels 1-10)",
-  },
+export const metadata: Metadata = buildMetadata({
+  title: "Grammar Before IELTS: Levels 1-10 Free - GAMLISH",
   description:
-    "Weak basics hold back IELTS Writing and Speaking scores. Build grammar before IELTS with GAMLISH free Levels 1-10, then Advanced Levels 11-21.",
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    title: "Grammar Before IELTS: The Essential Grammar Base (Free Levels 1-10)",
-    description:
-      "Fix tenses, articles and sentence structure before IELTS skills practice. Levels 1-10 free on GAMLISH.",
-    url: pageUrl,
-    type: "website",
-    siteName: "GAMLISH - The Game of English",
-    locale: "bn_BD",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Grammar Before IELTS: Free Levels 1-10 on GAMLISH",
-    description:
-      "Build the grammar base IELTS tests every time. Levels 1-10 free.",
-  },
-  robots: { index: true, follow: true },
-};
+    "How to learn grammar before IELTS: sentence building, articles, prepositions and all tenses, in Bangla and English. Levels 1-10 are free. No band guarantee.",
+  path: "/grammar-before-ielts",
+});
 
 const LEVELS: readonly { n: number; name: string; focus: string }[] = [
   { n: 1, name: "Sentence Machine", focus: "Word order, subject, verb, object" },

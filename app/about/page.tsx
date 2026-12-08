@@ -1,30 +1,15 @@
 import type { Metadata } from "next";
 import { AboutContent } from "./AboutContent";
 import { AboutJsonLd } from "@/src/components/about/AboutJsonLd";
-import { ABOUT_SEO } from "@/src/lib/about-page-copy";
-import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { buildMetadata } from "@/src/lib/seo/build-metadata";
 
-const aboutUrl = `${GAMLISH_CANONICAL_ORIGIN}/about`;
-
-export const metadata: Metadata = {
-  title: { absolute: ABOUT_SEO.title },
-  description: ABOUT_SEO.description,
-  alternates: { canonical: aboutUrl },
-  openGraph: {
-    title: ABOUT_SEO.title,
-    description: ABOUT_SEO.description,
-    url: aboutUrl,
-    type: "website",
-    siteName: "Gamlish",
-    locale: "bn_BD",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: ABOUT_SEO.title,
-    description: ABOUT_SEO.description,
-  },
-  robots: { index: true, follow: true },
-};
+// TODO: Designer About build
+export const metadata: Metadata = buildMetadata({
+  title: "About GAMLISH: Why IELTS Instructor Md Habibur Rahman Built It - GAMLISH",
+  description:
+    "IELTS instructor Md Habibur Rahman built GAMLISH - The Game of English after seeing capable students held back by weak basics. 21 levels, Levels 1-10 free.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

@@ -1,32 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { buildMetadata } from "@/src/lib/seo/build-metadata";
 import { GAMLISH_PUBLIC_FACTS } from "@/src/lib/seo/gamlish-public-facts";
 
 const pageUrl = `${GAMLISH_CANONICAL_ORIGIN}/tools`;
 const pageDescription =
-  "Free Gamlish tools for English and IELTS practice. Start with IELTS Listening Spelling: hear, hold, type. No login required.";
+  "Free IELTS Listening Spelling Practice on GAMLISH. Hear a word, hold it, then type it. No login.";
 
-export const metadata: Metadata = {
-  title: { absolute: "Free English & IELTS Tools | Gamlish" },
+export const metadata: Metadata = buildMetadata({
+  title: "Free English Tools - GAMLISH",
   description: pageDescription,
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    title: "Free English & IELTS Tools | Gamlish",
-    description:
-      "Free practice tools from Gamlish. Live now: IELTS Listening Spelling trainer for form-fill spelling.",
-    url: pageUrl,
-    type: "website",
-    siteName: "Gamlish",
-  },
-  twitter: {
-    card: "summary",
-    title: "Free English & IELTS Tools | Gamlish",
-    description:
-      "Free practice tools from Gamlish. Live now: IELTS Listening Spelling trainer.",
-  },
-  robots: { index: true, follow: true },
-};
+  path: "/tools",
+});
 
 const FAQ = [
   {

@@ -4,6 +4,7 @@ import "./self-hosted-fonts.css";
 import "./globals.css";
 import { SITE_URL } from "@/lib/gamlish-canonical";
 import { GAMLISH_BRAND } from "@/src/lib/gamlish-brand";
+import { OG_SITE_NAME } from "@/src/lib/seo/build-metadata";
 import { GAMLISH_PUBLIC_FACTS } from "@/src/lib/seo/gamlish-public-facts";
 import { ThemeProvider } from "@/src/components/shared/ThemeProvider";
 import { UiLocaleProvider } from "@/src/contexts/UiLocaleContext";
@@ -24,10 +25,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: GAMLISH_BRAND.metaTitle,
-    template: "%s | Gamlish",
+    template: "%s - GAMLISH",
   },
   description: GAMLISH_BRAND.metaDescription,
-  applicationName: GAMLISH_BRAND.name,
+  applicationName: GAMLISH_BRAND.fullName,
   authors: [
     {
       name: GAMLISH_PUBLIC_FACTS.founder.name,
@@ -35,31 +36,14 @@ export const metadata: Metadata = {
     },
   ],
   creator: GAMLISH_PUBLIC_FACTS.founder.name,
-  publisher: GAMLISH_BRAND.name,
+  publisher: OG_SITE_NAME,
   category: "education",
-  alternates: {
-    canonical: SITE_URL,
-  },
   openGraph: {
-    type: "website",
+    siteName: OG_SITE_NAME,
     locale: "bn_BD",
-    alternateLocale: ["en_US"],
-    url: SITE_URL,
-    siteName: GAMLISH_BRAND.name,
-    title: GAMLISH_BRAND.metaTitle,
-    description: GAMLISH_BRAND.metaDescription,
-    images: [
-      {
-        url: "/brand/gamlish-logo.png",
-        alt: "Gamlish logo",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: GAMLISH_BRAND.metaTitle,
-    description: GAMLISH_BRAND.metaDescription,
-    images: ["/brand/gamlish-logo.png"],
   },
   robots: {
     index: true,

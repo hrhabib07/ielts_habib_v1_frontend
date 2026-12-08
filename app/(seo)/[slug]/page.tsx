@@ -7,6 +7,8 @@ import {
   gamlishCanonicalUrlForSlug,
   gamlishDirectoryCanonicalUrl,
 } from "@/lib/gamlish-canonical";
+import { buildMetadata, innerPageTitle } from "@/src/lib/seo/build-metadata";
+import { PROGRAM_PAGE_META } from "@/lib/program-page-meta";
 import {
   getProgramSeoPage,
   getProgramSeoStaticParams,
@@ -38,29 +40,16 @@ export async function generateMetadata({
   if (!entry) {
     return {};
   }
-  const canonical = gamlishCanonicalUrlForSlug(slug);
-  const keywords = [...entry.keywords];
+  const override = PROGRAM_PAGE_META[slug];
   const isBangla = entry.lang === "bn";
-  return {
-    title: { absolute: entry.title },
-    description: entry.description,
-    keywords,
-    alternates: { canonical },
-    openGraph: {
-      title: entry.title,
-      description: entry.description,
-      url: canonical,
-      siteName: "Gamlish",
-      type: "article",
-      locale: isBangla ? "bn_BD" : "en",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: entry.title,
-      description: entry.description,
-    },
-    robots: { index: true, follow: true },
-  };
+  return buildMetadata({
+    title: override?.title ?? innerPageTitle(entry.title),
+    description: override?.description ?? entry.description,
+    path: `/${slug}`,
+    keywords: entry.keywords,
+    locale: isBangla ? "bn_BD" : "en_US",
+    noindex: override?.noindex === true,
+  });
 }
 
 function SeoArticleBody({ page }: Readonly<{ page: ProgramSeoPage }>) {

@@ -1,37 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedBlogPosts } from "@/lib/blog-data";
-import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
 import { BlogBrandFooter } from "@/src/components/blog/BlogBrandFooter";
 import { BlogIndexJsonLd } from "@/src/components/seo/BlogJsonLd";
-
-const blogUrl = `${GAMLISH_CANONICAL_ORIGIN}/blog`;
+import { buildMetadata } from "@/src/lib/seo/build-metadata";
 
 /** Revalidate so scheduled posts appear on their publishedAt without a redeploy. */
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Blog",
+export const metadata: Metadata = buildMetadata({
+  title: "Blog - GAMLISH",
   description:
-    "Gamlish blog for Bangladeshi English learners: IELTS grammar path, Foundations guides, and practice systems.",
-  alternates: { canonical: blogUrl },
-  openGraph: {
-    title: "Gamlish Blog",
-    description:
-      "Guides for Bangla-speaking learners: free IELTS grammar Levels 1-10, Foundations, and Band 7 sentence structure.",
-    url: blogUrl,
-    type: "website",
-    siteName: "Gamlish",
-    locale: "bn_BD",
-  },
-  twitter: {
-    card: "summary",
-    title: "Gamlish Blog",
-    description:
-      "Guides for Bangla-speaking learners: free IELTS grammar Levels 1-10 and Foundations.",
-  },
-  robots: { index: true, follow: true },
-};
+    "Guides for Bangla-speaking learners: grammar before IELTS, free Levels 1-10, and how GAMLISH works.",
+  path: "/blog",
+});
 
 export default function BlogIndexPage() {
   const posts = getPublishedBlogPosts();

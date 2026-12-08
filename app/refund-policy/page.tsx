@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { buildMetadata } from "@/src/lib/seo/build-metadata";
 
-const path = "/refund-policy";
-const url = `${GAMLISH_CANONICAL_ORIGIN}${path}`;
-
-export const metadata: Metadata = {
-  title: { absolute: "Refund Policy | Gamlish" },
+export const metadata: Metadata = buildMetadata({
+  title: "Refund Policy - GAMLISH",
   description:
-    "Short Gamlish refund policy for certificate and founding pre-order payments via bKash.",
-  alternates: { canonical: url },
-  robots: { index: true, follow: true },
-};
+    "Refund policy for the GAMLISH certificate and the Advanced Levels 11-21 pre-order. Pay by bKash. Full refund if delivery is late.",
+  path: "/refund-policy",
+});
 
 export default function RefundPolicyPage() {
   return (

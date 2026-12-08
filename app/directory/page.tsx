@@ -1,35 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedBlogPosts } from "@/lib/blog-data";
-import { PROGRAM_SEO_PAGES } from "@/lib/seo-data";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
-
-const directoryUrl = `${GAMLISH_CANONICAL_ORIGIN}/directory`;
+import { PROGRAM_SEO_PAGES } from "@/lib/seo-data";
+import { buildMetadata } from "@/src/lib/seo/build-metadata";
 
 /** Keep directory blog links in sync with the auto-publish schedule. */
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Site directory",
-  description:
-    "Public directory of Gamlish landing pages, coming-soon skill pages, and blog guides for English learners in Bangladesh.",
-  robots: { index: true, follow: true },
-  alternates: { canonical: directoryUrl },
-  openGraph: {
-    title: "Site directory | Gamlish",
-    description:
-      "Public directory of Gamlish landing pages, coming-soon skill pages, and blog guides for English learners in Bangladesh.",
-    url: directoryUrl,
-    type: "website",
-    siteName: "Gamlish",
-  },
-  twitter: {
-    card: "summary",
-    title: "Site directory | Gamlish",
-    description:
-      "Public directory of Gamlish landing pages, coming-soon skill pages, and blog guides for English learners in Bangladesh.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Site Directory - GAMLISH",
+  description: "Directory of public GAMLISH pages.",
+  path: "/directory",
+  noindex: true,
+});
 
 export default function DirectoryPage() {
   const origin = GAMLISH_CANONICAL_ORIGIN;

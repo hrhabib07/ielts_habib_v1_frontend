@@ -8,9 +8,9 @@ import {
   isBlogSlug,
   type BlogPost,
 } from "@/lib/blog-data";
-import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
 import { BlogBrandFooter } from "@/src/components/blog/BlogBrandFooter";
 import { BlogPostJsonLd } from "@/src/components/seo/BlogJsonLd";
+import { buildMetadata, innerPageTitle } from "@/src/lib/seo/build-metadata";
 
 /** Revalidate so scheduled posts go live on publishedAt without redeploying. */
 export const revalidate = 300;
@@ -34,36 +34,27 @@ export async function generateMetadata({
   if (!post) {
     const scheduled = getScheduledBlogPost(slug);
     if (scheduled) {
-      return {
-        title: scheduled.title,
-        robots: { index: false, follow: false },
-      };
+      return buildMetadata({
+        title: innerPageTitle(scheduled.title),
+        description: scheduled.description,
+        path: `/blog/${scheduled.slug}`,
+        noindex: true,
+        type: "article",
+        locale: "en_US",
+      });
     }
     return {};
   }
-  const canonical = `${GAMLISH_CANONICAL_ORIGIN}/blog/${post.slug}`;
-  return {
-    title: post.title,
+  return buildMetadata({
+    title: innerPageTitle(post.title),
     description: post.description,
-    keywords: [...post.keywords],
-    alternates: { canonical },
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      url: canonical,
-      type: "article",
-      siteName: "Gamlish",
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt,
-      locale: "en_US",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-    },
-    robots: { index: true, follow: true },
-  };
+    path: `/blog/${post.slug}`,
+    keywords: post.keywords,
+    type: "article",
+    locale: "en_US",
+    publishedTime: post.publishedAt,
+    modifiedTime: post.updatedAt,
+  });
 }
 
 function BlogArticle({ post }: Readonly<{ post: BlogPost }>) {

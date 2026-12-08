@@ -1,26 +1,17 @@
 import type { Metadata } from "next";
 import { ListeningSpellingApp } from "@/src/components/listening-spelling/ListeningSpellingApp";
 import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { buildMetadata } from "@/src/lib/seo/build-metadata";
 
 const pageUrl = `${GAMLISH_CANONICAL_ORIGIN}/tools/listening-spelling`;
 const description =
-  "Free IELTS Listening spelling practice for Bangladeshi students. Hear, hold, type, and fix the spelling errors that cost Listening marks. No login.";
+  "Free IELTS Listening spelling practice. Hear, hold, and type the words that cost marks on form fills. No login. Notes in Bangla and English.";
 
-export const metadata: Metadata = {
-  title: { absolute: "IELTS Listening Spelling Practice (Bangla) | Gamlish" },
+export const metadata: Metadata = buildMetadata({
+  title: "Free IELTS Listening Spelling Practice (Bangla) - GAMLISH",
   description,
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    title: "IELTS Listening Spelling Practice (Bangla) | Gamlish",
-    description:
-      "Hear · hold · type. Free spelling trainer for IELTS Listening form fills.",
-    url: pageUrl,
-    type: "website",
-    siteName: "Gamlish",
-    locale: "bn_BD",
-  },
-  robots: { index: true, follow: true },
-};
+  path: "/tools/listening-spelling",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

@@ -1,31 +1,14 @@
 ﻿import type { Metadata } from "next";
 import { FoundingMembersWallContent } from "@/src/components/founding-member/FoundingMembersWallContent";
-import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { buildMetadata } from "@/src/lib/seo/build-metadata";
 
-const wallUrl = `${GAMLISH_CANONICAL_ORIGIN}/founding-members`;
-
-export const metadata: Metadata = {
-  title: "Founders' Wall",
+export const metadata: Metadata = buildMetadata({
+  title: "Founders Wall - GAMLISH",
   description:
-    "Gamlish Founders' Wall: 100 Founder seats were offered; 40 Founding Members filled them. Permanent badge, number, and Wall place.",
-  alternates: { canonical: wallUrl },
-  openGraph: {
-    title: "Founders' Wall | Gamlish",
-    description:
-      "Meet Gamlish Founding Members. 100 seats offered; 40 claimed. Permanent Founder numbers and badges.",
-    url: wallUrl,
-    type: "website",
-    siteName: "Gamlish",
-    locale: "bn_BD",
-  },
-  twitter: {
-    card: "summary",
-    title: "Founders' Wall | Gamlish",
-    description:
-      "Meet Gamlish Founding Members. 100 seats offered; 40 claimed. Permanent Founder numbers and badges.",
-  },
-  robots: { index: true, follow: true },
-};
+    "Wall for learners who joined GAMLISH early. This page is not part of the public product story.",
+  path: "/founding-members",
+  noindex: true,
+});
 
 export default function FoundingMembersPage() {
   return (

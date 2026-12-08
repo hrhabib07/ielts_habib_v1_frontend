@@ -3,31 +3,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ArrowLeft } from "lucide-react";
-import { GAMLISH_CANONICAL_ORIGIN } from "@/lib/gamlish-canonical";
+import { buildMetadata } from "@/src/lib/seo/build-metadata";
 
-const termsUrl = `${GAMLISH_CANONICAL_ORIGIN}/terms`;
-
-export const metadata: Metadata = {
-  title: "Terms & policies",
+export const metadata: Metadata = buildMetadata({
+  title: "Terms and Policies - GAMLISH",
   description:
-    "Gamlish terms of use and privacy summary for learners using the gamified English platform.",
-  alternates: { canonical: termsUrl },
-  openGraph: {
-    title: "Terms & policies | Gamlish",
-    description:
-      "Gamlish terms of use and privacy summary for learners using the gamified English platform.",
-    url: termsUrl,
-    type: "website",
-    siteName: "Gamlish",
-  },
-  twitter: {
-    card: "summary",
-    title: "Terms & policies | Gamlish",
-    description:
-      "Gamlish terms of use and privacy summary for learners using the gamified English platform.",
-  },
-  robots: { index: true, follow: true },
-};
+    "GAMLISH terms of use for learners on the gamified English grammar platform.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
