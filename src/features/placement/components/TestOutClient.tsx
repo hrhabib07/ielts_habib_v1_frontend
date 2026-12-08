@@ -2,8 +2,15 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, CheckCircle2, RotateCcw, X } from "lucide-react";
 import { TestRunner } from "@/src/features/final-test/components/TestRunner";
-import { useLessonLanguage } from "@/src/features/chat-lesson/hooks/useLessonLanguage";
+import {
+  LanguageSwitch,
+} from "@/src/features/chat-lesson/components/LessonChrome";
+import {
+  setLessonLanguage,
+  useLessonLanguage,
+} from "@/src/features/chat-lesson/hooks/useLessonLanguage";
 import { LANG_FACE } from "@/src/features/chat-lesson/lib/uiCopy";
 import { newAttempt, scoreAttempt } from "@/src/features/final-test/lib/scoring";
 import type { FinalTestAttempt } from "@/src/features/final-test/types";
@@ -24,23 +31,38 @@ import { cn } from "@/lib/utils";
 
 type Screen = "intro" | "test" | "result";
 
-export function TestOutClient({ level }: { level: SourceLevelNumber }) {
+export function TestOutClient({
+  level,
+  autoStart = false,
+}: {
+  level: SourceLevelNumber;
+  autoStart?: boolean;
+}) {
   const lang = useLessonLanguage();
   const face = LANG_FACE[lang];
   const bn = lang === "bn";
   const { isAuthenticated } = useAuth();
   const test = useMemo(() => buildTestOut(level), [level]);
-  const [screen, setScreen] = useState<Screen>("intro");
-  const [attempt, setAttempt] = useState<FinalTestAttempt | null>(null);
+  const [screen, setScreen] = useState<Screen>(autoStart ? "test" : "intro");
+  const [attempt, setAttempt] = useState<FinalTestAttempt | null>(() =>
+    autoStart ? newAttempt(test, Date.now(), Date.now() % 1000) : null,
+  );
   const [score, setScore] = useState<{ score: number; max: number; passed: boolean } | null>(null);
+
+  const playHref = level === 1 ? "/player/mission-1" : levelBaseHref(`level-${level}`);
+  const mapHref = "/player";
+  const questionCount = test.questionsPerAttempt ?? test.questions.length;
+  const passCount = Math.ceil(test.passMark * questionCount);
 
   if (!RELEASE_V2_UI_ENABLED) {
     return (
       <main className={cn(GAME_PAGE, "px-4 py-16")}>
         <div className={cn(GAME_CARD, "mx-auto max-w-md p-6 text-center")}>
-          <h1 className={cn(face, "text-2xl font-black text-slate-900")}>Test-out is opening soon</h1>
-          <Link href="/player" className={cn(GAME_SECONDARY_BTN, "mt-6")}>
-            Back
+          <h1 className={cn(face, "text-2xl font-black text-slate-900")}>
+            {bn ? "Test-out শীঘ্রই খুলবে" : "Test-out is opening soon"}
+          </h1>
+          <Link href={mapHref} className={cn(GAME_SECONDARY_BTN, "mt-6")}>
+            {bn ? "লেভেল ম্যাপে ফিরে যান" : "Back to levels"}
           </Link>
         </div>
       </main>
@@ -81,90 +103,190 @@ export function TestOutClient({ level }: { level: SourceLevelNumber }) {
     }
   }
 
-  const playHref = level === 1 ? "/player/mission-1" : levelBaseHref(`level-${level}`);
-
   return (
-    <main className={cn(GAME_PAGE, "px-4 py-8")}>
-      <div className="mx-auto max-w-2xl">
-        {screen === "intro" ? (
-          <section className={cn(GAME_CARD, "space-y-4 p-5 sm:p-6")}>
-            <p className={cn(face, GAME_EYEBROW)}>
-              {bn ? "লেভেল শুরুর আগে" : "Before you start the level"}
+    <div className="fixed inset-0 z-40 flex flex-col bg-slate-50 bg-gradient-to-b from-accent/[0.06] via-slate-50 to-slate-50">
+      <header className="shrink-0 border-b border-slate-200/80 bg-white">
+        <div className="mx-auto flex w-full max-w-2xl items-center gap-3 px-4 py-3">
+          <Link
+            href={screen === "intro" ? playHref : mapHref}
+            aria-label={bn ? "বন্ধ করুন" : "Close"}
+            className="flex size-9 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+          >
+            <X className="size-5" aria-hidden />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <p className={cn(face, "truncate text-xs font-bold text-slate-500")}>
+              {bn ? `Level ${level} · Test-out` : `Level ${level} · Test-out`}
             </p>
-            <h1 className={cn(face, "text-2xl font-black text-slate-900")}>
-              {bn ? `Level ${level} · জানলে স্কিপ করুন` : `Level ${level} · skip if you already know it`}
-            </h1>
-            <p className={cn(face, "text-sm font-semibold leading-relaxed text-slate-600")}>
-              {bn
-                ? "এটা পরীক্ষা নয়, শুধু চেক। 10টি প্রশ্ন · পাস 8/10। পাস করলে এই লেভেল স্কিপ করতে পারবেন, পরে চাইলে আবার খেলতেও পারবেন। এখনো না জানলে একদম ঠিক আছে · নোট ও গেম দিয়ে শান্তভাবে শিখুন।"
-                : "This is a friendly check, not a punishment. 10 questions · pass 8/10. Pass to skip this level (you can replay later). Not ready yet? That is completely fine · learn calmly with the notes and games."}
+            <p className={cn(face, "truncate text-sm font-black text-slate-900")}>
+              {bn ? "এই টপিকগুলো আগেই জানেন?" : "Already know these topics?"}
             </p>
-            <ul className="space-y-2 rounded-2xl border-2 border-b-4 border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700">
-              <li className={face}>{bn ? "· ভুল হলে চিন্তা নেই" : "· Mistakes are okay"}</li>
-              <li className={face}>
-                {bn ? "· লক্ষ্য: সত্যি বোঝা, শুধু পাস নয়" : "· Goal: real understanding, not only passing"}
-              </li>
-              <li className={face}>{bn ? "· সম্মানজনক, শান্ত টোন" : "· Respectful, calm tone"}</li>
-            </ul>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <button type="button" onClick={start} className={GAME_PRIMARY_BTN}>
-                {bn ? "টেস্ট শুরু" : "Start test-out"}
-              </button>
-              <Link href={playHref} className={GAME_SECONDARY_BTN}>
-                {bn ? "টেস্ট ছাড়া লেভেল খেলুন" : "Skip test · play the level"}
+          </div>
+          <LanguageSwitch lang={lang} onChange={setLessonLanguage} />
+        </div>
+      </header>
+
+      <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:py-8">
+        <div className={cn("mx-auto w-full", screen === "test" ? "max-w-2xl" : "max-w-md")}>
+          {screen === "intro" ? (
+            <section className={cn(GAME_CARD, "space-y-5 p-5 sm:p-6")}>
+              <div>
+                <p className={cn(face, GAME_EYEBROW)}>
+                  {bn ? "লেভেল শুরুর আগে" : "Before this level"}
+                </p>
+                <h1 className={cn(face, "mt-2 text-[1.55rem] font-black leading-tight text-slate-900")}>
+                  {bn
+                    ? `Level ${level}: এই টপিকগুলো আগেই জানেন?`
+                    : `Level ${level}: already know these topics?`}
+                </h1>
+                <p className={cn(face, "mt-2 text-sm font-semibold leading-relaxed text-slate-600")}>
+                  {bn
+                    ? `${questionCount}টি ছোট প্রশ্ন। ${passCount}টি ঠিক হলে এই লেভেল স্কিপ করতে পারবেন। ব্যর্থ হলে কোনো সমস্যা নেই · শুধু লেভেল খেলুন।`
+                    : `${questionCount} short questions. Get ${passCount} right to skip this level. If not, no problem · just play the level.`}
+                </p>
+              </div>
+
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {[
+                  { value: String(questionCount), label: bn ? "প্রশ্ন" : "Questions" },
+                  { value: `${passCount}+`, label: bn ? "পাসের জন্য" : "To pass" },
+                  { value: bn ? "স্কিপ" : "Skip", label: bn ? "পাস হলে" : "If you pass" },
+                ].map((chip) => (
+                  <li
+                    key={chip.label}
+                    className="rounded-2xl bg-slate-50 px-3 py-3 text-center ring-1 ring-slate-200"
+                  >
+                    <p className="text-lg font-black tabular-nums text-slate-900">{chip.value}</p>
+                    <p className={cn(face, "mt-1 text-[11px] font-bold text-slate-500")}>
+                      {chip.label}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="space-y-3">
+                <button type="button" onClick={start} className={cn(GAME_PRIMARY_BTN, face)}>
+                  {bn ? "চেক শুরু করুন" : "Start the check"}
+                  <ArrowRight className="size-5" aria-hidden />
+                </button>
+                <Link href={playHref} className={cn(GAME_SECONDARY_BTN, face)}>
+                  {bn ? "না, লেভেল দিয়ে শিখব" : "No, learn this level"}
+                </Link>
+              </div>
+
+              <p className={cn(face, "text-center text-xs font-medium text-slate-500")}>
+                {bn
+                  ? "পরে চাইলে এই লেভেল আবার খেলতে পারবেন।"
+                  : "You can still replay this level later."}
+              </p>
+            </section>
+          ) : null}
+
+          {screen === "test" && attempt ? (
+            <TestRunner
+              test={test}
+              attempt={attempt}
+              official
+              lang={lang}
+              onAnswersChange={(answers) => setAttempt({ ...attempt, answers })}
+              onSubmit={(answers, timedOut) => finish(answers, timedOut)}
+            />
+          ) : null}
+
+          {screen === "result" && score ? (
+            <section className="space-y-4">
+              <div
+                className={cn(
+                  GAME_CARD,
+                  "overflow-hidden border-b-[6px] p-6 text-center",
+                  score.passed
+                    ? "border-emerald-600 bg-emerald-50"
+                    : "border-amber-500 bg-amber-50",
+                )}
+              >
+                <p
+                  className={cn(
+                    face,
+                    "text-[11px] font-black uppercase tracking-[0.16em]",
+                    score.passed ? "text-emerald-700" : "text-amber-700",
+                  )}
+                >
+                  {bn ? `Level ${level} test-out` : `Level ${level} test-out`}
+                </p>
+                <p
+                  className={cn(
+                    "mt-2 text-6xl font-black tabular-nums leading-none",
+                    score.passed ? "text-emerald-800" : "text-amber-800",
+                  )}
+                >
+                  {score.score}
+                  <span className="text-3xl opacity-60">/{score.max}</span>
+                </p>
+                <p
+                  className={cn(
+                    face,
+                    "mt-2 text-sm font-bold",
+                    score.passed ? "text-emerald-700" : "text-amber-700",
+                  )}
+                >
+                  {bn ? `পাস ${passCount}/${questionCount}` : `Pass ${passCount}/${questionCount}`}
+                </p>
+                <div className="mx-auto mt-4 flex max-w-xs items-center justify-center gap-2 rounded-2xl bg-white px-3 py-2.5 ring-1 ring-black/5">
+                  {score.passed ? (
+                    <CheckCircle2 className="size-5 shrink-0 text-emerald-600" aria-hidden />
+                  ) : (
+                    <RotateCcw className="size-5 shrink-0 text-amber-600" aria-hidden />
+                  )}
+                  <h1 className={cn(face, "text-lg font-black leading-snug text-slate-900")}>
+                    {score.passed
+                      ? bn
+                        ? `Level ${level} স্কিপ আনলক`
+                        : `Level ${level} skip unlocked`
+                      : bn
+                        ? "এই লেভেল এখন খেলুন"
+                        : "Play this level for now"}
+                  </h1>
+                </div>
+                <p className={cn(face, "mx-auto mt-3 max-w-sm text-sm font-semibold leading-relaxed text-slate-600")}>
+                  {score.passed
+                    ? bn
+                      ? "আপনি এই লেভেলের মূল ধারণা দেখাতে পেরেছেন। চাইলে পরে আবার খেলতে পারবেন।"
+                      : "You showed the core ideas of this level. You can still replay it later."
+                    : bn
+                      ? "এটা ব্যর্থতা নয়। নোট পড়ুন, গেইম খেলুন, তারপর আবার চেষ্টা করতে পারবেন।"
+                      : "This is not a failure. Read the notes, play the games, then try again."}
+                </p>
+              </div>
+              <Link
+                href={score.passed ? mapHref : playHref}
+                className={cn(GAME_PRIMARY_BTN, face)}
+              >
+                {score.passed
+                  ? bn
+                    ? "লেভেল ম্যাপে ফিরে যান"
+                    : "Back to the level map"
+                  : bn
+                    ? "লেভেল দিয়ে শিখতে যান"
+                    : "Learn this level"}
+                <ArrowRight className="size-5" aria-hidden />
               </Link>
-            </div>
-          </section>
-        ) : null}
-
-        {screen === "test" && attempt ? (
-          <TestRunner
-            test={test}
-            attempt={attempt}
-            official
-            lang={lang}
-            onAnswersChange={(answers) => setAttempt({ ...attempt, answers })}
-            onSubmit={(answers, timedOut) => finish(answers, timedOut)}
-          />
-        ) : null}
-
-        {screen === "result" && score ? (
-          <section className={cn(GAME_CARD, "space-y-4 p-5 sm:p-6")}>
-            <h1 className={cn(face, "text-2xl font-black text-slate-900")}>
-              {score.passed
-                ? bn
-                  ? `দারুণ · Level ${level} স্কিপ আনলক`
-                  : `Well done · Level ${level} skip unlocked`
-                : bn
-                  ? "এখনো না · একসাথে শিখি"
-                  : "Not yet · let's learn it together"}
-            </h1>
-            <p className={cn(face, "text-sm font-semibold text-slate-600")}>
-              {bn
-                ? `স্কোর: ${score.score}/${score.max} (দরকার 8/10)`
-                : `Score: ${score.score}/${score.max} (need 8/10)`}
-            </p>
-            <p className={cn(face, "text-sm font-semibold leading-relaxed text-slate-600")}>
-              {score.passed
-                ? bn
-                  ? "আপনি এই লেভেলের মূল ধারণা দেখাতে পেরেছেন। চাইলে পরে রিপ্লে করতে পারবেন।"
-                  : "You showed the core ideas of this level. You can still replay it later if you want."
-                : bn
-                  ? "এটা ব্যর্থতা নয়। নোট পড়ুন, গেম খেলুন, তারপর আবার চেষ্টা করতে পারবেন। শেখাই আসল জয়।"
-                  : "This is not failure. Read the notes, play the games, then try again. Learning is the real win."}
-            </p>
-            <Link href={score.passed ? "/player" : playHref} className={GAME_PRIMARY_BTN}>
-              {score.passed
-                ? bn
-                  ? "লেভেল ম্যাপে ফিরে যান"
-                  : "Back to map"
-                : bn
-                  ? "লেভেল দিয়ে শিখতে যান"
-                  : "Learn this level"}
-            </Link>
-          </section>
-        ) : null}
-      </div>
-    </main>
+              {score.passed ? (
+                <Link href={playHref} className={cn(GAME_SECONDARY_BTN, face)}>
+                  {bn ? "তবুও এই লেভেল খেলুন" : "Still play this level"}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={start}
+                  className={cn(GAME_SECONDARY_BTN, face)}
+                >
+                  {bn ? "আবার চেষ্টা করুন" : "Try again"}
+                </button>
+              )}
+            </section>
+          ) : null}
+        </div>
+      </main>
+    </div>
   );
 }

@@ -11,7 +11,7 @@ export function AppShellFallback() {
       <Suspense fallback={null}>
         <DocumentScrollGuard />
       </Suspense>
-      <div className="flex min-h-dvh flex-col overflow-x-hidden">
+      <div className="flex min-h-dvh flex-col overflow-x-clip">
         <div className="sticky top-0 z-50 w-full shrink-0">
           <div
             className="h-14 border-b border-border/50 bg-background/95 sm:h-16"

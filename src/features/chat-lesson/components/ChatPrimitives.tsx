@@ -12,6 +12,7 @@ import {
   groupGlossUnits,
   parseRichText,
   tokenizeRichText,
+  wordCount,
   type RichToken,
 } from "@/src/features/chat-lesson/lib/format";
 import { messageSpeech, type SpeechLang } from "@/src/features/chat-lesson/lib/speechText";
@@ -459,6 +460,21 @@ const BODY_TEXT: Record<LessonLanguage, string> = {
   bn: "text-[16px] leading-[1.75]",
 };
 
+function exampleLines(text: string): string[] {
+  return text.split("\n").map((line) => line.trim()).filter((line) => line.length > 0);
+}
+
+/** Word index where each example line starts, so karaoke still matches the full spoken paragraph. */
+function lineStartIndexes(lines: string[]): number[] {
+  const starts: number[] = [];
+  let cursor = 0;
+  for (const line of lines) {
+    starts.push(cursor);
+    cursor += wordCount(line);
+  }
+  return starts;
+}
+
 export function GuideMessageBubble({
   speechId,
   message,
@@ -471,30 +487,63 @@ export function GuideMessageBubble({
   const variant = message.variant ?? "plain";
 
   if (variant === "example") {
+    const showMeaning = lang === "bn" && message.bn.trim() !== message.en.trim();
+    const enLines = exampleLines(message.en);
+    const bnLines = showMeaning ? exampleLines(message.bn) : [];
+    const paired = showMeaning && enLines.length > 0 && enLines.length === bnLines.length;
+    const starts = paired ? lineStartIndexes(enLines) : [];
+
     return (
       <div className={cn("min-w-0 rounded-2xl rounded-tl-md border py-3 pl-4 pr-2.5 shadow-sm", BUBBLE_TONE.example)}>
         <div className="flex items-center justify-between gap-2 pr-1.5">
           <BubbleTag variant="example" lang={lang} />
-          {message.glosses?.length ? (
-            <span className={cn(LANG_FACE[lang], "mb-1.5 text-[11px] font-semibold text-accent/70")}>
-              {pick(UI.tapWord, lang)}
-            </span>
-          ) : null}
-        </div>
-        <div className="flex items-start gap-2">
-          <p className={cn(EN_FACE, "min-w-0 flex-1 whitespace-pre-line text-lg font-bold leading-snug text-slate-900")}>
-            <SpokenText text={message.en} speechId={`${speechId}-en`} glosses={message.glosses} />
-          </p>
-          <SpeakButton id={`${speechId}-en`} text={messageSpeech(message, "en")} lang="en" />
-        </div>
-        {lang === "bn" ? (
-          <div className="mt-1.5 flex items-start gap-2">
-            <p className={cn(BN_FACE, "min-w-0 flex-1 whitespace-pre-line text-[15px] leading-relaxed text-slate-600")}>
-              <SpokenText text={message.bn} speechId={`${speechId}-bn`} />
-            </p>
-            <SpeakButton id={`${speechId}-bn`} text={messageSpeech(message, "bn")} lang="bn" />
+          <div className="mb-1.5 flex items-center gap-2">
+            {message.glosses?.length ? (
+              <span className={cn(LANG_FACE[lang], "text-[11px] font-semibold text-accent/70")}>
+                {pick(UI.tapWord, lang)}
+              </span>
+            ) : null}
+            {paired ? (
+              <SpeakButton id={`${speechId}-en`} text={messageSpeech(message, "en")} lang="en" />
+            ) : null}
           </div>
-        ) : null}
+        </div>
+        {paired ? (
+          <div className="space-y-2.5 pr-1.5">
+            {enLines.map((line, i) => (
+              <div key={`${speechId}-line-${i}`}>
+                <p className={cn(EN_FACE, "text-lg font-bold leading-snug text-slate-900")}>
+                  <SpokenText
+                    text={line}
+                    speechId={`${speechId}-en`}
+                    startIndex={starts[i] ?? 0}
+                    glosses={message.glosses}
+                  />
+                </p>
+                <p className={cn(BN_FACE, "mt-0.5 text-[14.5px] leading-relaxed text-slate-500")}>
+                  <RichText text={bnLines[i] ?? ""} />
+                </p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div className="flex items-start gap-2">
+              <p className={cn(EN_FACE, "min-w-0 flex-1 whitespace-pre-line text-lg font-bold leading-snug text-slate-900")}>
+                <SpokenText text={message.en} speechId={`${speechId}-en`} glosses={message.glosses} />
+              </p>
+              <SpeakButton id={`${speechId}-en`} text={messageSpeech(message, "en")} lang="en" />
+            </div>
+            {showMeaning ? (
+              <div className="mt-1.5 flex items-start gap-2">
+                <p className={cn(BN_FACE, "min-w-0 flex-1 whitespace-pre-line text-[15px] leading-relaxed text-slate-600")}>
+                  <SpokenText text={message.bn} speechId={`${speechId}-bn`} />
+                </p>
+                <SpeakButton id={`${speechId}-bn`} text={messageSpeech(message, "bn")} lang="bn" />
+              </div>
+            ) : null}
+          </>
+        )}
         {message.items ? <TermList items={message.items} lang={lang} /> : null}
         {message.table ? <LessonTableView table={message.table} lang={lang} /> : null}
       </div>

@@ -12,7 +12,10 @@ import { FinalTestStoreProvider, type FinalTestStore } from "@/src/features/fina
 import type { FinalTestResult } from "@/src/features/final-test/types";
 import { LearnerProvider, type LearnerActions, type LearnerProgress } from "@/src/features/learner/LearnerContext";
 import { LEARNER_UI } from "@/src/features/learner/lib/copy";
-import { learnerProgressOf } from "@/src/features/learner/lib/learnerProgress";
+import {
+  learnerProgressOf,
+  readLocalTestOutSkipped,
+} from "@/src/features/learner/lib/learnerProgress";
 import { toLearner } from "@/src/features/learner/lib/fromApi";
 import { readMissionState, writeMissionState } from "@/src/features/learner/lib/stateCache";
 import type { Learner } from "@/src/features/learner/lib/personalize";
@@ -40,8 +43,10 @@ import {
   type ChatMissionProfileInput,
   type ChatMissionState,
 } from "@/src/lib/api/chatMission";
+import { getReleaseState } from "@/src/lib/api/release";
 import { PERSON_GAME_ID, PERSON_TASTE_ID } from "@/src/features/learner/lib/offer";
 import { UNLOCK_HREF } from "@/src/features/learner/lib/routes";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 import { cn } from "@/lib/utils";
 
 export { MISSION_BASE, missionHref } from "@/src/features/learner/lib/routes";
@@ -411,7 +416,28 @@ export function MissionShell({
     };
   }, [enabled, patch, answerSaver]);
 
-  const progress = useMemo<LearnerProgress | null>(() => (enabled ? learnerProgressOf(enabled) : null), [enabled]);
+  const [skippedLevels, setSkippedLevels] = useState<ReadonlySet<number>>(() => new Set());
+
+  useEffect(() => {
+    const local = readLocalTestOutSkipped();
+    setSkippedLevels(new Set(local));
+    if (!RELEASE_V2_UI_ENABLED) return;
+    let cancelled = false;
+    void getReleaseState()
+      .then((release) => {
+        if (cancelled) return;
+        setSkippedLevels(new Set([...local, ...release.path.skippedLevels]));
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const progress = useMemo<LearnerProgress | null>(
+    () => (enabled ? learnerProgressOf(enabled, { skippedLevels }) : null),
+    [enabled, skippedLevels],
+  );
 
   const actions = useMemo<LearnerActions>(() => ({ uploadPhoto, saveProfile: async (input) => void (await saveProfile(input)) }), [
     uploadPhoto,

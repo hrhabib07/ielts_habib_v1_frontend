@@ -41,6 +41,7 @@ export function LearnerEditForm({
   // Sign-up only asks the English name; the Bangla one starts as a copy of it until the learner adds it.
   const [nicknameBn, setNicknameBn] = useState(learner.nicknameBn === learner.nicknameEn ? "" : learner.nicknameBn);
   const [addressAs, setAddressAs] = useState<AddressAs | null>(learner.addressAs);
+  const [addressConfirmed, setAddressConfirmed] = useState(Boolean(learner.addressAs));
   const [place, setPlace] = useState(learner.district ?? (learner.country ? OUTSIDE : NOT_SET));
   const [country, setCountry] = useState(learner.country ?? "");
   const [saving, setSaving] = useState(false);
@@ -53,16 +54,22 @@ export function LearnerEditForm({
   const validEn = NAME_EN_PATTERN.test(nicknameEn.trim());
   const validBn = !nicknameBn.trim() || NAME_BN_PATTERN.test(nicknameBn.trim());
   const validPlace = place !== OUTSIDE || country.trim().length >= 2;
+  const addressDirty = addressAs !== learner.addressAs;
+  const validAddress = Boolean(addressAs) && (!addressDirty || addressConfirmed);
 
   const save = async () => {
-    if (!validEn || !validBn || !validPlace || saving) return;
+    if (!validEn || !validBn || !validPlace || !addressAs || saving) return;
+    if (addressDirty && !addressConfirmed) {
+      setError(pick(LEARNER_UI.callMeConfirmNeeded, lang));
+      return;
+    }
     setSaving(true);
     setError(null);
     try {
       await actions.saveProfile({
         nicknameEn: nicknameEn.trim(),
         nicknameBn: nicknameBn.trim() || nicknameEn.trim(),
-        ...(addressAs ? { addressAs } : {}),
+        addressAs,
         district: place === OUTSIDE || place === NOT_SET ? null : place,
         country: place === OUTSIDE ? country.trim() : null,
       });
@@ -88,12 +95,17 @@ export function LearnerEditForm({
       </label>
       <div>
         <span className={cn(face, "text-xs font-bold text-slate-500")}>{pick(LEARNER_UI.callMeLabel, lang)}</span>
+        <p className={cn(face, "mt-0.5 text-[11px] font-semibold text-slate-500")}>{pick(LEARNER_UI.callMeRequired, lang)}</p>
         <div className="mt-1 grid grid-cols-2 gap-2">
           {(["bhaiya", "apu"] as const).map((value) => (
             <button
               key={value}
               type="button"
-              onClick={() => setAddressAs(value)}
+              onClick={() => {
+                setAddressAs(value);
+                setAddressConfirmed(value === learner.addressAs);
+                setError(null);
+              }}
               className={cn(
                 face,
                 "h-10 rounded-xl border-2 text-sm font-bold transition-colors",
@@ -104,6 +116,20 @@ export function LearnerEditForm({
             </button>
           ))}
         </div>
+        {addressDirty || !learner.addressAs ? (
+          <label className={cn(face, "mt-2 flex cursor-pointer items-start gap-2 rounded-xl bg-slate-50 p-2.5 ring-1 ring-slate-200")}>
+            <input
+              type="checkbox"
+              checked={addressConfirmed}
+              onChange={(e) => {
+                setAddressConfirmed(e.target.checked);
+                setError(null);
+              }}
+              className="mt-0.5 size-4 shrink-0 rounded border-slate-300 text-orange-500 focus:ring-orange-400"
+            />
+            <span className="text-xs font-semibold leading-snug text-slate-700">{pick(LEARNER_UI.callMeConfirm, lang)}</span>
+          </label>
+        ) : null}
       </div>
       <label className="block">
         <span className={cn(face, "text-xs font-bold text-slate-500")}>{pick(LEARNER_UI.districtLabel, lang)}</span>
@@ -140,7 +166,7 @@ export function LearnerEditForm({
         <button
           type="button"
           onClick={() => void save()}
-          disabled={!validEn || !validBn || !validPlace || saving}
+          disabled={!validEn || !validBn || !validPlace || !validAddress || saving}
           className={cn(face, "h-11 rounded-xl border-b-4 border-orange-600 bg-orange-500 text-sm font-extrabold text-white disabled:opacity-50")}
         >
           {pick(saving ? LEARNER_UI.saving : LEARNER_UI.save, lang)}

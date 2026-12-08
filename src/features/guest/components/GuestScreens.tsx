@@ -808,52 +808,102 @@ export function NameStep({
   );
 }
 
-/** Asked once on the map after the first games, never at sign-up. */
+/**
+ * Mandatory before lessons/games: Bhaiya (male) or Apu (female), with a truth confirmation.
+ * No skip. Learners can still change later from profile edit.
+ */
 export function AddressPrompt({
   lang,
   name,
   onPick,
-  onSkip,
 }: {
   lang: LessonLanguage;
   name: string;
   onPick: (addressAs: "bhaiya" | "apu") => Promise<void>;
-  onSkip: () => void;
 }) {
   const face = LANG_FACE[lang];
+  const [selected, setSelected] = useState<"bhaiya" | "apu" | null>(null);
+  const [confirmed, setConfirmed] = useState(false);
   const [saving, setSaving] = useState(false);
-  const choose = async (addressAs: "bhaiya" | "apu") => {
+  const [error, setError] = useState<string | null>(null);
+
+  const save = async () => {
+    if (!selected) {
+      setError(pick(GUEST_UI.addressPickNeeded, lang));
+      return;
+    }
+    if (!confirmed) {
+      setError(pick(GUEST_UI.addressConfirmNeeded, lang));
+      return;
+    }
     setSaving(true);
+    setError(null);
     try {
-      await onPick(addressAs);
+      await onPick(selected);
     } catch {
       setSaving(false);
+      setError(pick(GUEST_UI.saveFailed, lang));
     }
   };
+
   return (
-    <div className="fixed inset-0 z-[55] flex items-end justify-center bg-slate-900/40 p-4 sm:items-center" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-900/55 p-4 sm:items-center" role="dialog" aria-modal="true">
       <motion.div
-        className="w-full max-w-sm rounded-3xl bg-white p-5 text-center shadow-2xl"
+        className="w-full max-w-sm rounded-3xl bg-white p-5 text-left shadow-2xl"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 320, damping: 30 }}
       >
         <p className={cn(face, "text-lg font-black text-slate-900")}>{pick(GUEST_UI.addressQuestion(name), lang)}</p>
+        <p className={cn(face, "mt-2 text-sm font-semibold leading-snug text-slate-600")}>
+          {pick(GUEST_UI.addressWhy, lang)}
+        </p>
         <div className="mt-4 grid grid-cols-2 gap-2">
           {(["bhaiya", "apu"] as const).map((option) => (
             <button
               key={option}
               type="button"
               disabled={saving}
-              onClick={() => void choose(option)}
-              className={cn(face, SECONDARY, "h-13 text-lg")}
+              onClick={() => {
+                setSelected(option);
+                setError(null);
+              }}
+              className={cn(
+                face,
+                "flex h-auto min-h-13 flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-b-4 px-2 py-2.5 text-base font-bold transition-all active:translate-y-0.5 active:border-b-2",
+                selected === option
+                  ? "border-orange-500 bg-orange-50 text-orange-800"
+                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
+              )}
             >
-              {pick(GUEST_UI[option], lang)}
+              <span className="text-lg font-black">{pick(GUEST_UI[option], lang)}</span>
+              <span className="text-[11px] font-semibold leading-tight text-slate-500">
+                {pick(option === "bhaiya" ? GUEST_UI.addressBhaiyaHint : GUEST_UI.addressApuHint, lang)}
+              </span>
             </button>
           ))}
         </div>
-        <button type="button" onClick={onSkip} disabled={saving} className={cn(face, "mt-3 text-sm font-semibold text-slate-500")}>
-          {pick(GUEST_UI.justName, lang)}
+        <label className={cn(face, "mt-4 flex cursor-pointer items-start gap-2.5 rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200")}>
+          <input
+            type="checkbox"
+            checked={confirmed}
+            disabled={saving}
+            onChange={(e) => {
+              setConfirmed(e.target.checked);
+              setError(null);
+            }}
+            className="mt-1 size-4 shrink-0 rounded border-slate-300 text-orange-500 focus:ring-orange-400"
+          />
+          <span className="text-sm font-semibold leading-snug text-slate-700">{pick(GUEST_UI.addressConfirm, lang)}</span>
+        </label>
+        {error ? <p className={cn(face, "mt-2 text-xs font-semibold text-rose-600")}>{error}</p> : null}
+        <button
+          type="button"
+          disabled={saving}
+          onClick={() => void save()}
+          className={cn(face, PRIMARY, "mt-4")}
+        >
+          {pick(saving ? GUEST_UI.saving : GUEST_UI.addressSave, lang)}
         </button>
       </motion.div>
     </div>

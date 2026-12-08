@@ -21,7 +21,7 @@ export const A_AN_STEP: ChatLessonStep = {
       messages: [
         {
           en: "Abdullah texts Yusuf: “I have bike.” Yusuf replies: “A bike? Which bike? 😄”",
-          bn: "Abdullah আয়েশাকে লিখল: “I have bike।” আয়শা উত্তর দিল: “A bike? কোন বাইক? 😄”",
+          bn: "আবদুল্লাহ ইউসুফকে লিখল: “I have bike।” ইউসুফ উত্তর দিল: “A bike? কোন বাইক? 😄”",
         },
         {
           en: "English wants a tiny word before most Nouns. These tiny words are called **articles**: **a**, **an**, **the**.",
@@ -29,8 +29,8 @@ export const A_AN_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Abdullah has a bike.\nMina eats an apple.",
-          bn: "আবদুল্লাহর একটি বাইক আছে।\nআয়শা একটি আপেল খায়।",
+          en: "Abdullah has a bike.\nYusuf eats an apple.",
+          bn: "আবদুল্লাহর একটি বাইক আছে।\nইউসুফ একটি আপেল খায়।",
           glosses: [
             { text: "a", bn: "একটি", focus: true },
             { text: "bike", bn: "বাইক" },
@@ -87,8 +87,8 @@ export const A_AN_STEP: ChatLessonStep = {
       title: { en: "A or An?", bn: "A নাকি An?" },
       messages: [
         {
-          en: "Aisha: “Is it a apple or an apple?” Abdullah: “Say it out loud. Your mouth decides!”",
-          bn: "আয়শা: “a apple নাকি an apple?” Abdullah: “জোরে বলে দেখো। তোমার মুখই ঠিক করে দেবে!”",
+          en: "Yusuf: “Is it a apple or an apple?” Abdullah: “Say it out loud. Your mouth decides!”",
+          bn: "ইউসুফ: “a apple নাকি an apple?” আবদুল্লাহ: “জোরে বলে দেখুন। আপনার মুখই ঠিক করে দেবে!”",
         },
         {
           en: "The rule is about **sound**, not spelling. **Vowel sound** (a, e, i, o, u sounds) → **an**. **Consonant sound** → **a**.",

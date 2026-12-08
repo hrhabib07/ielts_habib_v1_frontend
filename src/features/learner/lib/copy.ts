@@ -84,6 +84,18 @@ export const LEARNER_UI = {
   nameEnLabel: { en: "Nickname (English)", bn: "ডাকনাম (ইংরেজি)" },
   nameBnLabel: { en: "Nickname (Bangla)", bn: "ডাকনাম (বাংলা)" },
   callMeLabel: { en: "Call me", bn: "আমাকে ডাকবেন" },
+  callMeRequired: {
+    en: "Choose Bhaiya (male) or Apu (female). Examples stay with your group.",
+    bn: "ভাইয়া (ছেলে) বা আপু (মেয়ে) বেছে নিন। উদাহরণ আপনার গ্রুপের মতো থাকবে।",
+  },
+  callMeConfirm: {
+    en: "I confirm this is true information.",
+    bn: "আমি নিশ্চিত করছি এটি সত্য তথ্য।",
+  },
+  callMeConfirmNeeded: {
+    en: "Tick the confirmation to save Bhaiya or Apu.",
+    bn: "ভাইয়া বা আপু সেভ করতে নিশ্চিতকরণে টিক দিন।",
+  },
   districtLabel: { en: "District", bn: "জেলা" },
   countryLabel: { en: "Country", bn: "দেশ" },
 
@@ -567,8 +579,8 @@ export const HOME_UI = {
   upcomingTitle: { en: "Later levels", bn: "পরের লেভেল" },
   earlierTitle: { en: "Full map · practice anytime", bn: "ফুল ম্যাপ · যেকোনো সময় প্র্যাকটিস" },
   earlierHint: {
-    en: "Your personal path is above. These levels stay open for extra practice.",
-    bn: "আপনার পার্সোনাল পাথ উপরে। এগুলো অতিরিক্ত প্র্যাকটিসের জন্য খোলা।",
+    en: "These levels stay open for extra practice.",
+    bn: "এই লেভেলগুলো অতিরিক্ত প্র্যাকটিসের জন্য খোলা।",
   },
   pathFocusTitle: { en: "Your personal path", bn: "আপনার পার্সোনাল পাথ" },
   pathFocusHint: {

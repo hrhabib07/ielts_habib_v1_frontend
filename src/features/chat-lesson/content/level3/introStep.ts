@@ -23,7 +23,7 @@ export const LEVEL3_INTRO_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "Abdullah has a bike.\nThe bike is red.\nThis bike is fast.\nMy bike is old.",
-          bn: "Abdullah has a bike.\nThe bike is red.\nThis bike is fast.\nMy bike is old.",
+          bn: "আবদুল্লাহর একটি বাইক আছে।\nসেই বাইকটি লাল।\nএই বাইকটি দ্রুত।\nআমার বাইকটি পুরনো।",
           glosses: [
             { text: "a", bn: "একটি", focus: true },
             { text: "The", bn: "সেই / ওই (জানা)", focus: true },

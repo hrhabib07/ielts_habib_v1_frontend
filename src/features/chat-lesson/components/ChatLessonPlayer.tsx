@@ -80,6 +80,8 @@ type ScreenProps = {
   /** Finish Continue when there is no `nextPlayHref` / `backHref` (guest taste → game). */
   onContinue?: () => void;
   onComplete?: (score: number, max: number) => void;
+  /** Optional test-out / skip link under the note CTA. */
+  skipHref?: string | null;
 };
 
 export function ChatLessonPlayer({ audio, ...screen }: ScreenProps & { audio?: StepAudio }) {
@@ -103,6 +105,7 @@ function ChatLessonScreen({
   onOpenPlayHref,
   onContinue,
   onComplete,
+  skipHref,
 }: ScreenProps) {
   const router = useRouter();
   const { state, chunk, activeQuestion, totals, chunkScore, actions } = useChatLesson(step);
@@ -246,6 +249,8 @@ function ChatLessonScreen({
       : phase.name === "ready" && hasQuestions
         ? pick(UI.noteReady, lang)
         : null;
+  const showSkip =
+    Boolean(skipHref) && (phase.name === "reading" || phase.name === "ready");
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -420,7 +425,17 @@ function ChatLessonScreen({
         </div>
       </main>
 
-      {flagMode ? <FlagModeBar lang={lang} /> : <ActionTray action={trayAction} note={trayNote} lang={lang} />}
+      {flagMode ? (
+        <FlagModeBar lang={lang} />
+      ) : (
+        <ActionTray
+          action={trayAction}
+          note={trayNote}
+          lang={lang}
+          secondaryHref={showSkip ? skipHref : null}
+          secondaryLabel={showSkip ? pick(UI.trayKnowTopics, lang) : null}
+        />
+      )}
 
       <LearnerProfileHost />
       <AnimatePresence>

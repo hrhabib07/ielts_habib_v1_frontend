@@ -12,7 +12,7 @@ const TYPED_BANK: readonly {
     id: "typed-morning",
     prompt: {
       en: "Type one correct Present Simple sentence about your morning.",
-      bn: "তোমার সকাল নিয়ে একটি সঠিক Present Simple বাক্য লেখো।",
+      bn: "আপনার সকাল নিয়ে একটি সঠিক Present Simple বাক্য লিখুন।",
     },
     modelAnswer: "I drink tea in the morning.",
     selfCheck: {
@@ -24,7 +24,7 @@ const TYPED_BANK: readonly {
     id: "typed-study",
     prompt: {
       en: "Type one sentence with because about your study.",
-      bn: "পড়াশোনা নিয়ে because দিয়ে একটি বাক্য লেখো।",
+      bn: "পড়াশোনা নিয়ে because দিয়ে একটি বাক্য লিখুন।",
     },
     modelAnswer: "I revise grammar because I want Band 7.",
     selfCheck: {
@@ -36,7 +36,7 @@ const TYPED_BANK: readonly {
     id: "typed-compare",
     prompt: {
       en: "Type one comparative sentence (more / -er than).",
-      bn: "একটি comparative বাক্য লেখো (more / -er than)।",
+      bn: "একটি comparative বাক্য লিখুন (more / -er than)।",
     },
     modelAnswer: "Reading is easier than writing for me.",
     selfCheck: {
@@ -52,7 +52,7 @@ const NEW_BANK: readonly DailyMissionItem[] = [
     id: "new-articles-1",
     prompt: {
       en: "Pick the correct article: ___ honest answer helps in IELTS.",
-      bn: "সঠিক article বেছে নাও: ___ honest answer helps in IELTS.",
+      bn: "সঠিক article বেছে নিন: ___ honest answer helps in IELTS.",
     },
     options: ["A", "An", "The"],
     answer: "An",
@@ -66,7 +66,7 @@ const NEW_BANK: readonly DailyMissionItem[] = [
     id: "new-agree-1",
     prompt: {
       en: "Choose the correct verb: She ___ English every night.",
-      bn: "সঠিক verb বেছে নাও: She ___ English every night.",
+      bn: "সঠিক verb বেছে নিন: She ___ English every night.",
     },
     options: ["study", "studies", "studying"],
     answer: "studies",
@@ -80,7 +80,7 @@ const NEW_BANK: readonly DailyMissionItem[] = [
     id: "new-prep-1",
     prompt: {
       en: "Choose: I have lived here ___ 2022.",
-      bn: "বেছে নাও: I have lived here ___ 2022.",
+      bn: "বেছে নিন: I have lived here ___ 2022.",
     },
     options: ["for", "since", "from"],
     answer: "since",
@@ -106,40 +106,55 @@ function reviewFromMistake(m: {
   return {
     kind: "review",
     mistakeId: m.id,
-    prompt: { en: m.promptEn || "Fix this mistake", bn: m.promptBn || "এই ভুল ঠিক করো" },
+    prompt: { en: m.promptEn || "Fix this mistake", bn: m.promptBn || "এই ভুল ঠিক করুন" },
     options: options.length >= 2 ? options : undefined,
     answer: m.correctAnswer,
     why: {
       en: m.whyEn || "Remember the correct form and try again tomorrow.",
-      bn: m.whyBn || "সঠিক রূপ মনে রাখো এবং কাল আবার চেষ্টা করো।",
+      bn: m.whyBn || "সঠিক রূপ মনে রাখুন এবং কাল আবার চেষ্টা করুন।",
     },
   };
 }
 
-/** Builds today's ~5 minute mission: up to 3 due mistakes, 1 new, 1 typed. */
+function promptKey(prompt: { en: string }): string {
+  return prompt.en.trim().toLowerCase();
+}
+
+/** Builds today's mission: saved mistakes first, then different practice items, then one typed sentence. */
 export function buildDailyMission(levelHint = 1): DailyMission {
   const dateKey = dhakaDateKey();
   const due = dueMistakes(3);
   const fallback = recentMistakes(3);
   const reviewSource = due.length > 0 ? due : fallback;
-  const reviews = reviewSource.slice(0, 3).map(reviewFromMistake);
+  const seen = new Set<string>();
+  const items: DailyMissionItem[] = [];
 
-  const newItem = NEW_BANK[(levelHint + dateKey.length) % NEW_BANK.length]!;
-  const typed = TYPED_BANK[(levelHint + dateKey.charCodeAt(8) || 0) % TYPED_BANK.length]!;
+  for (const review of reviewSource.slice(0, 3).map(reviewFromMistake)) {
+    const key = promptKey(review.prompt);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    items.push(review);
+  }
 
-  const items: DailyMissionItem[] = [...reviews];
-  while (items.length < 3) {
-    if (newItem.kind !== "new") break;
+  const newIndex = (levelHint + dateKey.length) % NEW_BANK.length;
+  const typed = TYPED_BANK[(levelHint + (dateKey.charCodeAt(8) || 0)) % TYPED_BANK.length]!;
+
+  for (let offset = 0; offset < NEW_BANK.length && items.length < 4; offset += 1) {
+    const candidate = NEW_BANK[(newIndex + offset) % NEW_BANK.length];
+    if (!candidate || candidate.kind !== "new") continue;
+    const key = promptKey(candidate.prompt);
+    if (seen.has(key)) continue;
+    seen.add(key);
     items.push({
       kind: "new",
-      id: `${newItem.id}-pad-${items.length}`,
-      prompt: newItem.prompt,
-      options: newItem.options,
-      answer: newItem.answer,
-      why: newItem.why,
+      id: offset === 0 ? candidate.id : `${candidate.id}-fill-${offset}`,
+      prompt: candidate.prompt,
+      options: candidate.options,
+      answer: candidate.answer,
+      why: candidate.why,
     });
   }
-  if (newItem.kind === "new") items.push(newItem);
+
   items.push({
     kind: "typed",
     id: typed.id,

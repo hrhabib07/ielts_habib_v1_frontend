@@ -226,12 +226,13 @@
     @apply border-border outline-ring/50;
   }
   html {
-    overflow-x: hidden;
+    /* clip keeps sticky headers working; hidden on html+body breaks position:sticky */
+    overflow-x: clip;
     scroll-behavior: auto;
   }
   body {
     @apply bg-background text-foreground;
-    overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100dvh;
     -webkit-overflow-scrolling: touch;
   }
@@ -1888,4 +1889,46 @@ html:has(.landing-v2) {
   background:
     radial-gradient(700px 300px at 50% 0%, rgba(242, 181, 58, 0.2), transparent 70%),
     linear-gradient(135deg, var(--lv2-navy), var(--lv2-navy-mid));
+}
+
+/* About page: unlayered so these beat Tailwind @layer utilities on .landing-v2 nodes */
+.about-nav {
+  background-color: #0b1a31 !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(11, 26, 49, 0.35);
+}
+
+.about-nav a,
+.about-nav button {
+  color: #ffffff !important;
+}
+
+.about-nav a:hover,
+.about-nav button:hover {
+  color: #80c8f2 !important;
+}
+
+.about-nav .about-nav-brand strong {
+  color: #fff !important;
+}
+
+.about-nav .about-nav-brand span span {
+  color: #80c8f2 !important;
+}
+
+.about-how {
+  background:
+    radial-gradient(900px 400px at 100% 0%, rgba(69, 194, 231, 0.16), transparent 60%),
+    #0b1a31;
+  color: #fff;
+}
+
+.about-how h2,
+.about-how h3 {
+  color: #fff !important;
+}
+
+.about-how p {
+  color: #eef3fb !important;
 }

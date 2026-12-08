@@ -120,12 +120,14 @@ function AboutSurface() {
     <div
       className={cn(
         LANDING_FONT_VARIABLES,
-        "landing-v2 relative isolate overflow-x-clip bg-white text-[color:var(--lv2-navy)]",
+        "landing-v2 relative isolate bg-white text-[color:var(--lv2-navy)]",
       )}
       lang={locale === "bn" ? "bn" : "en"}
     >
+      {/* Nav must sit outside overflow-x-clip or position:sticky cannot stick. */}
       <AboutNav />
 
+      <div className="overflow-x-clip">
       <main>
         {/* 1. WHY hero */}
         <section
@@ -209,15 +211,12 @@ function AboutSurface() {
         </section>
 
         {/* 3. HOW */}
-        <section
-          id="how"
-          className="bg-[radial-gradient(900px_420px_at_100%_0%,rgba(69,194,231,0.14),transparent_60%),var(--lv2-navy-deep)] px-5 py-[60px] text-white min-[861px]:py-[84px]"
-        >
+        <section id="how" className="about-how px-5 py-[60px] min-[861px]:py-[84px]">
           <div className="mx-auto w-full max-w-[1080px]">
             <span className="mb-3 inline-block text-[13px] font-bold tracking-[0.14em] text-[#F7CD70]">
               {copy.howEyebrow}
             </span>
-            <h2 className="mb-4 max-w-[820px] text-[clamp(28px,4.2vw,42px)] font-bold text-white">
+            <h2 className="mb-4 max-w-[820px] text-[clamp(28px,4.2vw,42px)] font-bold">
               {copy.howHeading}
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-5 min-[861px]:grid-cols-3">
@@ -229,8 +228,8 @@ function AboutSurface() {
                   <div className="mb-3.5 grid size-[50px] place-items-center rounded-[14px] bg-[rgba(242,181,58,0.18)] text-[#F7CD70]">
                     {HOW_ICONS[index]}
                   </div>
-                  <h3 className="mb-2 text-[22px] font-bold text-white">{card.title}</h3>
-                  <p className="text-[17.5px] font-semibold leading-[1.7] text-[color:var(--lv2-on-dark)]">
+                  <h3 className="mb-2 text-[22px] font-bold">{card.title}</h3>
+                  <p className="text-[17.5px] font-semibold leading-[1.7]">
                     {card.body}
                   </p>
                 </article>
@@ -340,6 +339,7 @@ function AboutSurface() {
       </main>
 
       <TestLandingFooter stickyCtaClearance={false} />
+      </div>
     </div>
   );
 }

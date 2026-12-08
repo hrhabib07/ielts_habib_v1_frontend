@@ -1051,7 +1051,7 @@ function LevelMapScreen({
         {testOutHref ? (
           <div className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-950">
             <p className={cn(face, "text-sm font-black")}>
-              {lang === "bn" ? "এই লেভেল আগে থেকে জানো?" : "Already know this level?"}
+              {lang === "bn" ? "এই লেভেল আগে থেকে জানেন?" : "Already know this level?"}
             </p>
             <p className={cn(face, "mt-1 text-xs font-semibold text-emerald-900/80")}>
               {lang === "bn"

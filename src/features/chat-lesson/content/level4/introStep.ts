@@ -23,7 +23,7 @@ export const LEVEL4_INTRO_STEP: ChatLessonStep = {
         {
           variant: "example",
           en: "Abdullah lives in Dhaka.\nHe goes to school on Friday.\nMina waits at the bus stop.",
-          bn: "Abdullah lives in Dhaka.\nHe goes to school on Friday.\nMina waits at the bus stop.",
+          bn: "আবদুল্লাহ ঢাকায় থাকে।\nসে শুক্রবার স্কুলে যায়।\nমিনা বাস স্টপে অপেক্ষা করে।",
           glosses: [
             { text: "in", bn: "-এ / -য় (ভেতরে)", focus: true },
             { text: "to", bn: "-এ / -র দিকে", focus: true },

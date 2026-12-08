@@ -35,7 +35,6 @@ import {
 import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 const PHOTO_PROMPT_DELAY_MS = 2800;
-const ADDRESS_PROMPT_DELAY_MS = 1600;
 const MAX_PHOTO_PROMPTS = 2;
 
 function Redirect({ href }: { href: string }) {
@@ -203,23 +202,15 @@ function MapScreen({ ctx, levelId }: { ctx: MissionShellContext; levelId: Playab
   const { level, summaries } = useMemo(() => entry.builtIn(entry.stepHref), [entry]);
   const celebrateStepId = completed && summaries[completed] ? completed : null;
   const [promptOpen, setPromptOpen] = useState(false);
-  const [addressOpen, setAddressOpen] = useState(false);
 
   const learnerData = ctx.state.learner;
-  const gamesDone = Object.keys(ctx.state.results).some((id) => id.startsWith(entry.playgroundPrefix));
-  const wantsAddress = Boolean(learnerData) && learnerData?.addressAs === null && gamesDone;
+  const needsAddress = Boolean(learnerData) && learnerData?.addressAs === null;
   const wantsPhoto =
-    !wantsAddress &&
+    !needsAddress &&
     Boolean(celebrateStepId && PLAYGROUNDS[celebrateStepId]) &&
     Boolean(learnerData) &&
     !learnerData?.photoUrl &&
     (learnerData?.photoPromptCount ?? 0) < MAX_PHOTO_PROMPTS;
-
-  useEffect(() => {
-    if (!wantsAddress) return;
-    const timer = window.setTimeout(() => setAddressOpen(true), ADDRESS_PROMPT_DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [wantsAddress]);
 
   useEffect(() => {
     if (!wantsPhoto) return;
@@ -228,6 +219,17 @@ function MapScreen({ ctx, levelId }: { ctx: MissionShellContext; levelId: Playab
   }, [wantsPhoto]);
 
   if (!ctx.learner) return <NameGate ctx={ctx} />;
+  if (needsAddress) {
+    return (
+      <AddressPrompt
+        lang={lang}
+        name={ctx.learner.nicknameEn}
+        onPick={async (addressAs) => {
+          await ctx.saveProfile({ addressAs });
+        }}
+      />
+    );
+  }
 
   return (
     <>
@@ -240,17 +242,6 @@ function MapScreen({ ctx, levelId }: { ctx: MissionShellContext; levelId: Playab
         testOutHref={RELEASE_V2_UI_ENABLED ? `/player/level/${levelId}/test-out` : undefined}
       />
       <LearnerProfileHost />
-      {addressOpen ? (
-        <AddressPrompt
-          lang={lang}
-          name={ctx.learner.nicknameEn}
-          onPick={async (addressAs) => {
-            await ctx.saveProfile({ addressAs });
-            setAddressOpen(false);
-          }}
-          onSkip={() => setAddressOpen(false)}
-        />
-      ) : null}
       {promptOpen ? (
         <PhotoPrompt
           learner={ctx.learner}
@@ -285,7 +276,19 @@ function StepScreen({
   const replayOn = search.get("replay") === "1";
   const finalTestStore = useLevelFinalTestStore(ctx, entry.finalTest.id);
 
+  const lang = useLessonLanguage();
   if (!ctx.learner) return <NameGate ctx={ctx} />;
+  if (!ctx.learner.addressAs) {
+    return (
+      <AddressPrompt
+        lang={lang}
+        name={ctx.learner.nicknameEn}
+        onPick={async (addressAs) => {
+          await ctx.saveProfile({ addressAs });
+        }}
+      />
+    );
+  }
 
   const playground = PLAYGROUNDS[stepId];
   if (playground?.playground.id.startsWith(entry.playgroundPrefix)) {

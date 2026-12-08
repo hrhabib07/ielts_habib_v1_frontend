@@ -11,13 +11,12 @@ import type { Bilingual } from "@/src/features/chat-lesson/types";
 import { LearnerAvatarButton } from "@/src/features/learner/components/LearnerAvatar";
 import { LearnerProfileHost } from "@/src/features/learner/components/LearnerProfileCard";
 import { LearnerProvider, type LearnerActions } from "@/src/features/learner/LearnerContext";
-import { learnerProgressOf } from "@/src/features/learner/lib/learnerProgress";
+import {
+  learnerProgressFromLevel,
+  readLocalTestOutSkipped,
+} from "@/src/features/learner/lib/learnerProgress";
 import { resizePhoto } from "@/src/features/learner/lib/resizePhoto";
 import { NextLevelSoon } from "@/src/features/learner/components/NextLevelSoon";
-import { FinisherCountdown } from "@/src/features/release/components/FinisherCountdown";
-import { HabitHomePanel } from "@/src/features/habit/components/HabitHomePanel";
-import { PushRemindBanner } from "@/src/features/release/components/PushRemindBanner";
-
 import { HOME_UI } from "@/src/features/learner/lib/copy";
 import { toLearner } from "@/src/features/learner/lib/fromApi";
 import {
@@ -50,6 +49,7 @@ import {
   LEVEL_TWO_TOPICS,
   type LevelTopic,
 } from "@/src/features/learner/lib/levels";
+import { AddressPrompt } from "@/src/features/guest/components/GuestScreens";
 import { personalizeText, type Learner } from "@/src/features/learner/lib/personalize";
 import { isBeforeLevel2 } from "@/src/features/learner/lib/offer";
 import {
@@ -299,7 +299,6 @@ export function LevelsHome({ state }: { state: EnabledState }) {
   const [saved, setSaved] = useState<ChatMissionLearner | null>(null);
   const learnerData = saved ?? state.learner;
   const learner = useMemo(() => toLearner(learnerData), [learnerData]);
-  const progress = useMemo(() => learnerProgressOf(state), [state]);
   const actions = useMemo<LearnerActions>(
     () => ({
       saveProfile: async (input) => setSaved(await saveChatMissionProfile(input)),
@@ -308,21 +307,34 @@ export function LevelsHome({ state }: { state: EnabledState }) {
     [],
   );
 
-  if (!learner) return <LevelsHomeView state={state} learner={null} />;
   return (
-    <LearnerProvider learner={learner} actions={actions} progress={progress}>
-      <LevelsHomeView state={state} learner={learner} />
-      <LearnerProfileHost />
-    </LearnerProvider>
+    <LevelsHomeView
+      state={state}
+      learner={learner}
+      actions={learner ? actions : null}
+    />
   );
 }
 
-function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Learner | null }) {
+function LevelsHomeView({
+  state,
+  learner,
+  actions,
+}: {
+  state: EnabledState;
+  learner: Learner | null;
+  actions: LearnerActions | null;
+}) {
   const lang = useLessonLanguage();
   const face = LANG_FACE[lang];
   const reduceMotion = useReducedMotion();
   const releaseOn = RELEASE_V2_UI_ENABLED && Boolean(state.releaseFreeGame);
   const [release, setRelease] = useState<ReleaseState | null>(null);
+  const [localSkipped, setLocalSkipped] = useState<number[]>([]);
+
+  useEffect(() => {
+    setLocalSkipped(readLocalTestOutSkipped());
+  }, []);
 
   useEffect(() => {
     if (!releaseOn) return;
@@ -363,10 +375,11 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
     };
   }, [releaseOn]);
 
-  const skipped = useMemo(
-    () => new Set<number>(release?.path.skippedLevels ?? []),
-    [release?.path.skippedLevels],
-  );
+  const skipped = useMemo(() => {
+    const next = new Set<number>(release?.path.skippedLevels ?? []);
+    for (const level of localSkipped) next.add(level);
+    return next;
+  }, [release?.path.skippedLevels, localSkipped]);
   const levels = homeLevels(state, skipped);
   const openLevels = levels.filter((level) => level.open);
   const pathFocus =
@@ -379,6 +392,7 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
       : null) ??
     openLevels[openLevels.length - 1] ??
     levels[0]!;
+  const progress = useMemo(() => learnerProgressFromLevel(state, active), [state, active]);
   const earlier = openLevels.filter((level) => level.number < active.number);
   const { done, next } = active.progress;
   const total = active.topics.length;
@@ -408,7 +422,7 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
       ? {}
       : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { ...RISE, delay } };
 
-  return (
+  const content = (
     <div className="min-h-[calc(100dvh-4rem)] bg-gradient-to-b from-sky-50 via-white to-white">
       <div className="mx-auto w-full max-w-md px-4 pb-16 pt-5">
         <motion.header className="flex items-start gap-3" {...enter(0)}>
@@ -427,36 +441,6 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
           </div>
         </motion.header>
 
-        {release?.finisher.started ? (
-          <motion.div className="mt-4" {...enter(0.03)}>
-            <FinisherCountdown
-              finisher={release.finisher}
-              foundingPriceBdt={release.pricing.foundingNowBdt}
-              lang={lang}
-              onExtended={setRelease}
-            />
-          </motion.div>
-        ) : null}
-
-        <PushRemindBanner enabled={releaseOn && Boolean(release?.finisher.started)} />
-
-        <HabitHomePanel enabled={releaseOn} />
-
-        {state.legacyCampAccess ? (
-          <motion.div className="mt-4" {...enter(0.035)}>
-            <Link
-              href="/player/missions/mission-01-word-order"
-              className={cn(
-                face,
-                "flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 shadow-sm",
-              )}
-            >
-              <span>{lang === "bn" ? "আগের ক্যাম্প ম্যাপ খুলো" : "Open your previous camp map"}</span>
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </motion.div>
-        ) : null}
-
         {releaseOn && !release?.path.placement ? (
           <motion.div className="mt-4" {...enter(0.04)}>
             <Link
@@ -469,25 +453,6 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
               <span>{lang === "bn" ? "প্লেসমেন্ট দিয়ে পথ ছোট করো" : "Take placement to shorten your path"}</span>
               <ArrowRight className="size-4" aria-hidden />
             </Link>
-          </motion.div>
-        ) : null}
-
-        {releaseOn && release?.path.placement ? (
-          <motion.div
-            className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3"
-            {...enter(0.045)}
-          >
-            <p className={cn(face, "text-sm font-black text-sky-950")}>
-              {pick(HOME_UI.pathFocusTitle, lang)}
-            </p>
-            <p className={cn(face, "mt-1 text-xs font-semibold text-sky-900/80")}>
-              {pick(HOME_UI.pathFocusHint, lang)}
-            </p>
-            <p className={cn(face, "mt-2 text-xs font-bold text-sky-800")}>
-              {lang === "bn"
-                ? `পাথ: লেভেল ${release.path.pathLevels.join(", ")} · Level 10`
-                : `Path: Levels ${release.path.pathLevels.join(", ")} · then Level 10`}
-            </p>
           </motion.div>
         ) : null}
 
@@ -588,7 +553,7 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
               )}
             >
               {lang === "bn"
-                ? `Level ${active.number} test-out · জানলে স্কিপ`
+                ? `Level ${active.number} test-out · আগেই জানেন?`
                 : `Already know Level ${active.number}? Test out`}
             </Link>
           ) : null}
@@ -702,11 +667,33 @@ function LevelsHomeView({ state, learner }: { state: EnabledState; learner: Lear
         {releaseOn ? (
           <p className="mt-3 text-center text-xs font-semibold text-slate-400">
             <Link href="/download" className="underline">
-              {lang === "bn" ? "হোমে অ্যাপ যোগ করো" : "Add Gamlish to Home Screen"}
+              {lang === "bn" ? "হোমে অ্যাপ যোগ করুন" : "Add Gamlish to Home Screen"}
             </Link>
           </p>
         ) : null}
       </div>
     </div>
+  );
+
+  if (!learner || !actions) return content;
+  if (!learner.addressAs) {
+    return (
+      <LearnerProvider learner={learner} actions={actions} progress={progress}>
+        <AddressPrompt
+          lang={lang}
+          name={learner.nicknameEn}
+          onPick={async (addressAs) => {
+            await actions.saveProfile({ addressAs });
+          }}
+        />
+        <LearnerProfileHost />
+      </LearnerProvider>
+    );
+  }
+  return (
+    <LearnerProvider learner={learner} actions={actions} progress={progress}>
+      {content}
+      <LearnerProfileHost />
+    </LearnerProvider>
   );
 }

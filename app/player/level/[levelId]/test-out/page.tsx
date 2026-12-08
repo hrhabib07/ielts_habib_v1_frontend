@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import { TestOutClient } from "@/src/features/placement/components/TestOutClient";
 import type { SourceLevelNumber } from "@/src/features/final-test/lib/reuseFromLevels";
 
-type Props = { params: Promise<{ levelId: string }> };
+type Props = {
+  params: Promise<{ levelId: string }>;
+  searchParams: Promise<{ start?: string }>;
+};
 
 function parseLevel(levelId: string): SourceLevelNumber | null {
   const match = /^level-([1-9])$/.exec(levelId);
@@ -20,9 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function TestOutPage({ params }: Props) {
+export default async function TestOutPage({ params, searchParams }: Props) {
   const { levelId } = await params;
+  const { start } = await searchParams;
   const level = parseLevel(levelId);
   if (!level) notFound();
-  return <TestOutClient level={level} />;
+  return <TestOutClient level={level} autoStart={start === "1"} />;
 }

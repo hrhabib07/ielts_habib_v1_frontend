@@ -8,6 +8,7 @@ import type { ChatLessonState } from "@/src/features/chat-lesson/lib/chatLessonR
 import { seedLessonAfterChunk } from "@/src/features/chat-lesson/lib/lessonResume";
 import type { ChatLessonStep } from "@/src/features/chat-lesson/types";
 import { useLearner } from "@/src/features/learner/LearnerContext";
+import { GenderGate } from "@/src/features/learner/components/GenderGate";
 import {
   allInterleaveRoundsDone,
   interleaveAfterChunk,
@@ -21,6 +22,7 @@ import {
 } from "@/src/features/learner/lib/interleaveProgress";
 import { nextAfterContent } from "@/src/features/learner/lib/nextContent";
 import { personalizeDeep } from "@/src/features/learner/lib/personalize";
+import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 /** Plays one lesson for the current learner and saves the score to the mission store. */
 export function LabStepPlayer({
@@ -101,16 +103,21 @@ export function LabStepPlayer({
     [personal, step.id],
   );
 
+  const skipHref = RELEASE_V2_UI_ENABLED ? `${levelHref}/test-out` : null;
+
   return (
-    <ChatLessonPlayer
-      step={personal}
-      audio={audio}
-      backHref={levelHref}
-      nextPlayHref={nextPlayHref}
-      playAfterChunk={playAfterChunk}
-      replayAfterChunk={replayAfterChunk}
-      onLeaveChunkForPlay={onLeaveChunkForPlay}
-      onComplete={handleComplete}
-    />
+    <GenderGate>
+      <ChatLessonPlayer
+        step={personal}
+        audio={audio}
+        backHref={levelHref}
+        nextPlayHref={nextPlayHref}
+        playAfterChunk={playAfterChunk}
+        replayAfterChunk={replayAfterChunk}
+        onLeaveChunkForPlay={onLeaveChunkForPlay}
+        onComplete={handleComplete}
+        skipHref={skipHref}
+      />
+    </GenderGate>
   );
 }

@@ -27,7 +27,7 @@ export async function AppShellWithAuth({
         <DocumentScrollGuard />
       </Suspense>
       <ScholarshipAppShell initialUser={initialUser}>
-        <div className="flex min-h-dvh flex-col overflow-x-hidden">
+        <div className="flex min-h-dvh flex-col overflow-x-clip">
           <StickySiteChrome initialUser={initialUser} />
           <div
             className="site-scroll-document w-full min-w-0 flex-1"

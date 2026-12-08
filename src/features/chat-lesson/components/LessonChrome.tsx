@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Languages, RotateCcw, Star, X } from "lucide-react";
 import { EN_FACE } from "@/src/features/chat-lesson/components/ChatPrimitives";
@@ -8,6 +10,8 @@ import { formatPoints } from "@/src/features/chat-lesson/lib/format";
 import {
   LANG_FACE,
   localizeLabel,
+  pick,
+  UI,
   type LessonLanguage,
 } from "@/src/features/chat-lesson/lib/uiCopy";
 import { cn } from "@/lib/utils";
@@ -167,11 +171,37 @@ export function ActionTray({
   action,
   note,
   lang,
+  secondaryHref,
+  secondaryLabel,
 }: {
   action: TrayAction;
   note?: string | null;
   lang: LessonLanguage;
+  /** Small skip link under the primary CTA (e.g. test-out). */
+  secondaryHref?: string | null;
+  secondaryLabel?: string | null;
 }) {
+  const router = useRouter();
+  const [confirmSkip, setConfirmSkip] = useState(false);
+
+  useEffect(() => {
+    if (!confirmSkip) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setConfirmSkip(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [confirmSkip]);
+
+  function startCheck() {
+    if (!secondaryHref) return;
+    const href = secondaryHref.includes("?")
+      ? `${secondaryHref}&start=1`
+      : `${secondaryHref}?start=1`;
+    setConfirmSkip(false);
+    router.push(href);
+  }
+
   return (
     <div className="shrink-0 border-t border-slate-200/80 bg-white pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-3">
       <div className="mx-auto w-full max-w-2xl px-4">
@@ -195,7 +225,66 @@ export function ActionTray({
         >
           {action.label}
         </button>
+        {secondaryHref && secondaryLabel ? (
+          <button
+            type="button"
+            onClick={() => setConfirmSkip(true)}
+            className={cn(
+              LANG_FACE[lang],
+              "mt-2.5 block w-full py-1.5 text-center text-sm font-bold text-slate-500 underline-offset-2 transition-colors hover:text-accent hover:underline",
+            )}
+          >
+            {secondaryLabel}
+          </button>
+        ) : null}
       </div>
+
+      {confirmSkip ? (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/45 p-4 sm:items-center">
+          <button
+            type="button"
+            aria-label={pick(UI.skipConfirmNo, lang)}
+            className="absolute inset-0 cursor-default"
+            onClick={() => setConfirmSkip(false)}
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="skip-confirm-title"
+            className="relative w-full max-w-sm rounded-[1.75rem] border-2 border-b-[5px] border-slate-200 bg-white p-5 shadow-xl"
+          >
+            <h2
+              id="skip-confirm-title"
+              className={cn(LANG_FACE[lang], "text-xl font-black leading-snug text-slate-900")}
+            >
+              {pick(UI.skipConfirmTitle, lang)}
+            </h2>
+            <p className={cn(LANG_FACE[lang], "mt-2 text-sm font-semibold leading-relaxed text-slate-600")}>
+              {pick(UI.skipConfirmBody, lang)}
+            </p>
+            <button
+              type="button"
+              onClick={startCheck}
+              className={cn(
+                LANG_FACE[lang],
+                "mt-5 flex h-12 w-full items-center justify-center rounded-2xl border-b-4 border-primary bg-accent text-base font-extrabold text-white",
+              )}
+            >
+              {pick(UI.skipConfirmYes, lang)}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmSkip(false)}
+              className={cn(
+                LANG_FACE[lang],
+                "mt-2 flex h-11 w-full items-center justify-center rounded-2xl text-sm font-bold text-slate-500",
+              )}
+            >
+              {pick(UI.skipConfirmNo, lang)}
+            </button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

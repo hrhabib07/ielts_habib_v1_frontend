@@ -151,11 +151,35 @@ export const GUEST_UI = {
   saveFailed: { en: "Could not save. Please try again.", bn: "সেভ হয়নি। আবার চেষ্টা করুন।" },
 
   addressQuestion: (name: string): Bilingual => ({
-    en: `${name}, should we call you Bhaiya or Apu?`,
-    bn: `${name}, আপনাকে ভাইয়া ডাকব, নাকি আপু?`,
+    en: `${name}, before we start: should Gamlish call you Bhaiya or Apu?`,
+    bn: `${name}, শুরু করার আগে: Gamlish আপনাকে ভাইয়া ডাকবে, নাকি আপু?`,
   }),
+  addressWhy: {
+    en: "This keeps every example with your group. Boys see boys (brother, male friends). Girls see girls (sister, female friends). No mixed boy-girl story lines.",
+    bn: "এতে সব উদাহরণ আপনার গ্রুপের মতো থাকে। ছেলেরা দেখবে ছেলে (ভাই, পুরুষ বন্ধু)। মেয়েরা দেখবে মেয়ে (বোন, নারী বন্ধু)। ছেলে-মেয়ে মেশানো গল্প থাকবে না।",
+  },
+  addressBhaiyaHint: {
+    en: "Choose Bhaiya if you are male.",
+    bn: "আপনি ছেলে/পুরুষ হলে ভাইয়া বেছে নিন।",
+  },
+  addressApuHint: {
+    en: "Choose Apu if you are female.",
+    bn: "আপনি মেয়ে/নারী হলে আপু বেছে নিন।",
+  },
+  addressConfirm: {
+    en: "I confirm this is true. Gamlish may call me this way and show matching examples.",
+    bn: "আমি নিশ্চিত করছি এটি সত্য। Gamlish আমাকে এভাবে ডাকতে পারে এবং মিল রাখা উদাহরণ দেখাতে পারে।",
+  },
+  addressConfirmNeeded: {
+    en: "Please tick the confirmation before saving.",
+    bn: "সেভের আগে নিশ্চিতকরণে টিক দিন।",
+  },
+  addressPickNeeded: {
+    en: "Please choose Bhaiya or Apu.",
+    bn: "ভাইয়া বা আপু বেছে নিন।",
+  },
+  addressSave: { en: "Confirm and start", bn: "নিশ্চিত করে শুরু করুন" },
   bhaiya: { en: "Bhaiya", bn: "ভাইয়া" },
   apu: { en: "Apu", bn: "আপু" },
-  justName: { en: "Just my name", bn: "শুধু নাম ধরে" },
   placeNotSet: { en: "Not set", bn: "দেওয়া হয়নি" },
 } as const;

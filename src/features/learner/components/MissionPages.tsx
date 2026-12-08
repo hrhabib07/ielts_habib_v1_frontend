@@ -28,7 +28,6 @@ import { logConversionFunnelEvent } from "@/src/lib/api/conversionFunnel";
 import { RELEASE_V2_UI_ENABLED } from "@/src/lib/platform-config";
 
 const PHOTO_PROMPT_DELAY_MS = 2800;
-const ADDRESS_PROMPT_DELAY_MS = 1600;
 const MAX_PHOTO_PROMPTS = 2;
 /** Soft offer again after these playground celebrations (Subject guest resume or Number). */
 const REMINDER_GAME_IDS = new Set(["level-1-playground-subject", "level-1-playground-number"]);
@@ -59,6 +58,22 @@ function NameGate({ ctx }: { ctx: MissionShellContext }) {
   );
 }
 
+/** Bhaiya/Apu must be set before any lesson or game. */
+function AddressGate({ ctx }: { ctx: MissionShellContext }) {
+  const lang = useLessonLanguage();
+  const learner = ctx.learner;
+  if (!learner) return null;
+  return (
+    <AddressPrompt
+      lang={lang}
+      name={learner.nicknameEn}
+      onPick={async (addressAs) => {
+        await ctx.saveProfile({ addressAs });
+      }}
+    />
+  );
+}
+
 function MapScreen({ ctx }: { ctx: MissionShellContext }) {
   const params = useSearchParams();
   const lang = useLessonLanguage();
@@ -66,7 +81,6 @@ function MapScreen({ ctx }: { ctx: MissionShellContext }) {
   const { level, summaries } = useMemo(() => builtInLevel(missionHref), []);
   const celebrateStepId = completed && summaries[completed] ? completed : null;
   const [promptOpen, setPromptOpen] = useState(false);
-  const [addressOpen, setAddressOpen] = useState(false);
   const [offer, setOffer] = useState<"welcome" | "reminder" | null>(null);
   const [welcomeSeen, setWelcomeSeen] = useState(() => readFlag(DEVICE_FLAGS.welcomeOfferSeen));
   const [offerClosed, setOfferClosed] = useState(false);
@@ -83,11 +97,10 @@ function MapScreen({ ctx }: { ctx: MissionShellContext }) {
   const wantsWelcome = canOffer && !welcomeSeen && !wantsReminder;
   /** Other prompts wait until the offer has been shown and closed. */
   const offerBusy = offer !== null || wantsWelcome || wantsReminder;
-  const gamesDone = Object.keys(ctx.state.results).some((id) => PLAYGROUNDS[id]);
-  const wantsAddress = Boolean(learnerData) && learnerData?.addressAs === null && gamesDone && !offerBusy;
+  const needsAddress = Boolean(learnerData) && learnerData?.addressAs === null;
   const wantsPhoto =
     !offerBusy &&
-    !wantsAddress &&
+    !needsAddress &&
     Boolean(celebrateStepId && PLAYGROUNDS[celebrateStepId]) &&
     Boolean(learnerData) &&
     !learnerData?.photoUrl &&
@@ -126,12 +139,6 @@ function MapScreen({ ctx }: { ctx: MissionShellContext }) {
   }, [hasPaidAccess]);
 
   useEffect(() => {
-    if (!wantsAddress || readFlag(DEVICE_FLAGS.addressSkipped)) return;
-    const timer = window.setTimeout(() => setAddressOpen(true), ADDRESS_PROMPT_DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [wantsAddress]);
-
-  useEffect(() => {
     if (!wantsPhoto) return;
     const timer = window.setTimeout(() => setPromptOpen(true), PHOTO_PROMPT_DELAY_MS);
     return () => window.clearTimeout(timer);
@@ -145,6 +152,7 @@ function MapScreen({ ctx }: { ctx: MissionShellContext }) {
   }, [knownLearner, resumeStepId, clearResume, router]);
 
   if (!ctx.learner) return <NameGate ctx={ctx} />;
+  if (needsAddress) return <AddressGate ctx={ctx} />;
   if (resumeStepId) return null;
 
   return (
@@ -159,20 +167,6 @@ function MapScreen({ ctx }: { ctx: MissionShellContext }) {
         testOutHref={RELEASE_V2_UI_ENABLED ? "/player/level/level-1/test-out" : undefined}
       />
       <LearnerProfileHost />
-      {addressOpen ? (
-        <AddressPrompt
-          lang={lang}
-          name={ctx.learner.nicknameEn}
-          onPick={async (addressAs) => {
-            await ctx.saveProfile({ addressAs });
-            setAddressOpen(false);
-          }}
-          onSkip={() => {
-            writeFlag(DEVICE_FLAGS.addressSkipped, true);
-            setAddressOpen(false);
-          }}
-        />
-      ) : null}
       {offer ? (
         <OfferSheet
           payment={ctx.state.payment}
@@ -265,6 +259,7 @@ function StepScreen({ ctx, stepId }: { ctx: MissionShellContext; stepId: string 
   const taste = tasteOnArrival && !ctx.state.hasPaidAccess && !personFullyFree;
 
   if (!ctx.learner) return <NameGate ctx={ctx} />;
+  if (!ctx.learner.addressAs) return <AddressGate ctx={ctx} />;
   if (justWon) return <PaywallScreen ctx={ctx} won />;
 
   const playground = PLAYGROUNDS[stepId];
@@ -325,6 +320,7 @@ function StepScreen({ ctx, stepId }: { ctx: MissionShellContext; stepId: string 
 function NotesScreen({ ctx }: { ctx: MissionShellContext }) {
   const { isPaywalled } = useMissionStore();
   if (!ctx.learner) return <NameGate ctx={ctx} />;
+  if (!ctx.learner.addressAs) return <AddressGate ctx={ctx} />;
   return <NotesLibrary backHref={MISSION_BASE} isLocked={isPaywalled} unlockHref={UNLOCK_HREF} />;
 }
 

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMissionStore } from "@/src/features/chat-lesson/hooks/useMissionStore";
 import { useLearner } from "@/src/features/learner/LearnerContext";
+import { GenderGate } from "@/src/features/learner/components/GenderGate";
 import {
   allInterleaveRoundsDone,
   interleaveLinksForStep,
@@ -210,25 +211,27 @@ export function LabPlaygroundPlayer({
   if (playground.rounds.length === 0) return <GameLoading />;
 
   return (
-    <PlaygroundPlayer
-      playground={playground}
-      audio={entry.audio}
-      backHref={interleave ? stepHref(interleave.returnStepId) : levelHref}
-      onComplete={handleComplete}
-      onAnswerEvent={handleAnswerEvent}
-      onContinue={handleContinue}
-      autoStart={Boolean(interleave)}
-      skipFinishScreen={Boolean(interleave)}
-      nextBridge={
-        next
-          ? {
-              title: next.title,
-              topicsDone: next.topicsDone,
-              topicsTotal: next.topicsTotal,
-            }
-          : null
-      }
-      resume={resume}
-    />
+    <GenderGate>
+      <PlaygroundPlayer
+        playground={playground}
+        audio={entry.audio}
+        backHref={interleave ? stepHref(interleave.returnStepId) : levelHref}
+        onComplete={handleComplete}
+        onAnswerEvent={handleAnswerEvent}
+        onContinue={handleContinue}
+        autoStart={Boolean(interleave)}
+        skipFinishScreen={Boolean(interleave)}
+        nextBridge={
+          next
+            ? {
+                title: next.title,
+                topicsDone: next.topicsDone,
+                topicsTotal: next.topicsTotal,
+              }
+            : null
+        }
+        resume={resume}
+      />
+    </GenderGate>
   );
 }

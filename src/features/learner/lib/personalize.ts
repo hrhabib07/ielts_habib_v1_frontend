@@ -2,10 +2,10 @@ import { dropName } from "@/src/features/chat-lesson/lib/speechText";
 import type { Bilingual } from "@/src/features/chat-lesson/types";
 import {
   alignFriendFamilyNode,
-  alignFriendFamilyText,
   contentGenderFromAddress,
-  genderizeText,
-  isPronounGenderDrillNode,
+  genderizeMany,
+  isPronounGenderDrillText,
+  type ContentGender,
 } from "@/src/features/learner/lib/genderizeContent";
 
 export type AddressAs = "bhaiya" | "apu";
@@ -61,46 +61,111 @@ const fill = (text: string, name: string) => {
 export function personalizeText(text: Bilingual, learner: Learner): Bilingual {
   const name = callName(learner);
   const gender = contentGenderFromAddress(learner.addressAs);
-  return {
-    ...text,
-    en: genderizeText(fill(text.en, name.en), gender),
-    bn: genderizeText(fill(text.bn, name.bn), gender),
-  };
-}
-
-function isBilingual(value: object): value is Bilingual {
-  return typeof (value as Bilingual).en === "string" && typeof (value as Bilingual).bn === "string";
+  const [en, bn] = genderizeMany([fill(text.en, name.en), fill(text.bn, name.bn)], gender);
+  return { ...text, en: en ?? text.en, bn: bn ?? text.bn };
 }
 
 /**
  * Fills every `{name}` in a lesson, playground or test. `{ en, bn }` pairs get the name in their own
  * language; any other string gets the English form.
  */
+function fillTree(node: unknown, spokenEn: string, spokenBn: string): unknown {
+  if (typeof node === "string") return fill(node, spokenEn);
+  if (Array.isArray(node)) return node.map((child) => fillTree(child, spokenEn, spokenBn));
+  if (!node || typeof node !== "object") return node;
+  const rec = node as Record<string, unknown>;
+  const bilingual = typeof rec.en === "string" && typeof rec.bn === "string";
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(rec)) {
+    if (bilingual && key === "en" && typeof value === "string") out[key] = fill(value, spokenEn);
+    else if (bilingual && key === "bn" && typeof value === "string") out[key] = fill(value, spokenBn);
+    else out[key] = fillTree(value, spokenEn, spokenBn);
+  }
+  return out;
+}
+
+function readExampleStrings(node: unknown, into: string[], key?: string): void {
+  if (key === "id") return;
+  if (typeof node === "string") {
+    into.push(node);
+    return;
+  }
+  if (Array.isArray(node)) {
+    for (const child of node) readExampleStrings(child, into);
+    return;
+  }
+  if (node && typeof node === "object") {
+    for (const [childKey, child] of Object.entries(node as Record<string, unknown>)) {
+      readExampleStrings(child, into, childKey);
+    }
+  }
+}
+
+function writeExampleStrings(node: unknown, next: string[], cursor: { i: number }, key?: string): unknown {
+  if (key === "id") return node;
+  if (typeof node === "string") return next[cursor.i++] ?? node;
+  if (Array.isArray(node)) return node.map((child) => writeExampleStrings(child, next, cursor));
+  if (node && typeof node === "object") {
+    return Object.fromEntries(
+      Object.entries(node as Record<string, unknown>).map(([childKey, child]) => [
+        childKey,
+        writeExampleStrings(child, next, cursor, childKey),
+      ]),
+    );
+  }
+  return node;
+}
+
+const SPLIT_LISTS = ["chunks", "rounds", "items", "questions"] as const;
+
+function stringsOf(node: unknown): string[] {
+  const strings: string[] = [];
+  readExampleStrings(node, strings);
+  return strings;
+}
+
+function applyPlan(node: unknown, gender: ContentGender | null, frozen: boolean): unknown {
+  if (!gender || frozen) return alignFriendFamilyNode(node, gender);
+  const planned = genderizeMany(stringsOf(node), gender);
+  return alignFriendFamilyNode(writeExampleStrings(node, planned, { i: 0 }), gender);
+}
+
+/** One chat stays one scene, but a He/She line inside it keeps its own names. */
+function shareMessages(messages: unknown[], gender: ContentGender | null): unknown[] {
+  const groups = messages.map((message) => {
+    const strings = stringsOf(message);
+    return { message, strings, frozen: strings.some((text) => isPronounGenderDrillText(text)) };
+  });
+  if (!gender) return groups.map((group) => alignFriendFamilyNode(group.message, gender));
+  const live = groups.flatMap((group) => (group.frozen ? [] : group.strings));
+  const planned = genderizeMany(live, gender);
+  let cursor = 0;
+  return groups.map((group) => {
+    if (group.frozen) return alignFriendFamilyNode(group.message, gender);
+    const slice = planned.slice(cursor, cursor + group.strings.length);
+    cursor += group.strings.length;
+    return alignFriendFamilyNode(writeExampleStrings(group.message, slice, { i: 0 }), gender);
+  });
+}
+
+function genderizeNode(node: unknown, gender: ContentGender | null): unknown {
+  if (typeof node === "string") return applyPlan(node, gender, isPronounGenderDrillText(node));
+  if (Array.isArray(node)) return node.map((child) => genderizeNode(child, gender));
+  if (!node || typeof node !== "object") return node;
+  const rec = node as Record<string, unknown>;
+  const splits = SPLIT_LISTS.some((key) => Array.isArray(rec[key]));
+  if (!splits) return applyPlan(node, gender, stringsOf(node).some((text) => isPronounGenderDrillText(text)));
+  const out: Record<string, unknown> = {};
+  for (const [key, child] of Object.entries(rec)) {
+    out[key] = key === "messages" && Array.isArray(child) ? shareMessages(child, gender) : genderizeNode(child, gender);
+  }
+  return out;
+}
+
 export function personalizeDeep<T>(value: T, learner: Learner): T {
   const name = callName(learner);
   const gender = contentGenderFromAddress(learner.addressAs);
-  const paint = (raw: string, spokenName: string) => genderizeText(fill(raw, spokenName), gender);
-  /** Name fill + friend/family only. Keeps he/she drills from swapping Aisha→Yusuf. */
-  const paintDrill = (raw: string, spokenName: string) => alignFriendFamilyText(fill(raw, spokenName), gender);
-
-  const walk = (node: unknown, drill = false): unknown => {
-    if (typeof node === "string") return (drill ? paintDrill : paint)(node, name.en);
-    if (Array.isArray(node)) return node.map((child) => walk(child, drill));
-    if (node && typeof node === "object") {
-      const localDrill = drill || isPronounGenderDrillNode(node);
-      const apply = localDrill ? paintDrill : paint;
-      const entries = Object.entries(node).map(([key, child]) => [key, walk(child, localDrill)] as const);
-      const out = Object.fromEntries(entries) as Record<string, unknown>;
-      if (isBilingual(node)) {
-        out.en = apply(node.en, name.en);
-        out.bn = apply(node.bn, name.bn);
-      }
-      // Same-gender friend/sibling mirror stays scoped to this object only.
-      return alignFriendFamilyNode(out, gender);
-    }
-    return node;
-  };
-  return walk(value) as T;
+  return genderizeNode(fillTree(value, name.en, name.bn), gender) as T;
 }
 
 /** "Correct!" becomes "Correct, Rahim Bhaiya!" (the name goes before the final punctuation). */
