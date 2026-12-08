@@ -127,12 +127,12 @@ const QUESTIONS: FinalTestQuestion[] = [
     kind: "choice",
     prompt: WHICH_CORRECT,
     options: [
-      "Karim has lived here since five years.",
-      "Karim has lived here for five years.",
-      "Karim has lived here from five years.",
-      "Karim has lived here during five years.",
+      "Abdullah has lived here since five years.",
+      "Abdullah has lived here for five years.",
+      "Abdullah has lived here from five years.",
+      "Abdullah has lived here during five years.",
     ],
-    answer: "Karim has lived here for five years.",
+    answer: "Abdullah has lived here for five years.",
     why: { en: "A length takes for.", bn: "দৈর্ঘ্যে for।" },
   },
   {

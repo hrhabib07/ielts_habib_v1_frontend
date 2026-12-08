@@ -21,7 +21,7 @@
     "en|You are my best helper.": "/audio/chat-lesson/level-1-playground-person/0dbe868ea7e07c23.mp3",
     "en|Pick one word for the coloured part.": "/audio/chat-lesson/level-1-playground-person/3adface46c633c57.mp3",
     "en|A boy is He. A girl is She. A thing is It. Many are They.": "/audio/chat-lesson/level-1-playground-person/92cc2d7d726fc4d0.mp3",
-    "en|Rahim is my cousin.": "/audio/chat-lesson/level-1-playground-person/209b2725143e50f0.mp3",
+    "en|Yusuf is my cousin.": "/audio/chat-lesson/level-1-playground-person/209b2725143e50f0.mp3",
     "en|He is my cousin.": "/audio/chat-lesson/level-1-playground-person/2e1e3d29022cfc9e.mp3",
     "en|My aunt is a nurse.": "/audio/chat-lesson/level-1-playground-person/6727a41ff574f50c.mp3",
     "en|She is a nurse.": "/audio/chat-lesson/level-1-playground-person/67f164e57e1fc67e.mp3",
@@ -100,7 +100,7 @@
     "bn|তুমি আমার সবচেয়ে ভালো সাহায্যকারী।": "/audio/chat-lesson/level-1-playground-person/0f17f5bd2316ca36.mp3",
     "bn|রঙিন অংশের জন্য একটি শব্দ বেছে নিন।": "/audio/chat-lesson/level-1-playground-person/5780365b60381c78.mp3",
     "bn|ছেলে হলে He, মেয়ে হলে She, জিনিস হলে It, অনেক হলে They।": "/audio/chat-lesson/level-1-playground-person/03fa6ef5b7822d57.mp3",
-    "bn|রহিম আমার কাজিন।": "/audio/chat-lesson/level-1-playground-person/4681b39a3c9b096c.mp3",
+    "bn|ইউসুফ আমার কাজিন।": "/audio/chat-lesson/level-1-playground-person/4681b39a3c9b096c.mp3",
     "bn|আমার খালা একজন নার্স।": "/audio/chat-lesson/level-1-playground-person/d7628418cd6bfd7f.mp3",
     "bn|বাসটি দেরি করছে।": "/audio/chat-lesson/level-1-playground-person/3b36961a6a10903f.mp3",
     "bn|মিনা ও সাদিয়া সহপাঠী।": "/audio/chat-lesson/level-1-playground-person/d4ab7f5dc0eb5c58.mp3",
@@ -698,7 +698,7 @@
         14
       ]
     ],
-    "en|Rahim is my cousin.": [
+    "en|Yusuf is my cousin.": [
       [
         31,
         531,
@@ -2751,7 +2751,7 @@
         11
       ]
     ],
-    "bn|রহিম আমার কাজিন।": [
+    "bn|ইউসুফ আমার কাজিন।": [
       [
         173,
         585,

@@ -29,7 +29,7 @@ export const PAIRS_STEP: ChatLessonStep = {
         },
         {
           variant: "example",
-          en: "Abdullah goes to school by rickshaw.\nMina comes by bus.\nWe go to Sylhet by train.\nKarim goes to the bazar on foot.",
+          en: "Abdullah goes to school by rickshaw.\nMina comes by bus.\nWe go to Sylhet by train.\nAbdur Rahman goes to the bazar on foot.",
           bn: "আবদুল্লাহ রিকশায় স্কুলে যায়।\nআয়শা বাসে আসে।\nআমরা ট্রেনে সিলেট যাই।\nইউসুফ হেঁটে বাজারে যায়।",
           glosses: [
             { text: "by", bn: "-এ করে (যানবাহনে)", focus: true },

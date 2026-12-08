@@ -53,7 +53,7 @@ A pronoun takes the place of a noun, so you do not repeat the same word again an
 | we | you and others | We are friends. |
 | they | more than one person or thing | They are students. |
 
-There are also object pronouns such as me, him, her, us and them: "Rahim helps me." Start with the subject pronouns in the table. They matter most at this level.
+There are also object pronouns such as me, him, her, us and them: "Yusuf helps me." Start with the subject pronouns in the table. They matter most at this level.
 
 ## How do I use am, is and are?
 

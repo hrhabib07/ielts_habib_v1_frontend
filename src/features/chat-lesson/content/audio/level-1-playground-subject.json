@@ -40,7 +40,7 @@
     "en|Tap the last word of the Subject.": "/audio/chat-lesson/level-1-playground-subject/b337a0e0a7975413.mp3",
     "en|A Subject can be many words. Take all of them.": "/audio/chat-lesson/level-1-playground-subject/48804751abe7e134.mp3",
     "en|My little brother goes to school.": "/audio/chat-lesson/level-1-playground-subject/fc6898d9a505e054.mp3",
-    "en|Rahim and Karim play football.": "/audio/chat-lesson/level-1-playground-subject/c6e2f3b5f57df7ab.mp3",
+    "en|Yusuf and Abdullah play football.": "/audio/chat-lesson/level-1-playground-subject/c6e2f3b5f57df7ab.mp3",
     "en|The girl in the red dress reads.": "/audio/chat-lesson/level-1-playground-subject/3c42ec5232e13fe3.mp3",
     "en|My mother and I cook dinner.": "/audio/chat-lesson/level-1-playground-subject/697e9e66444470b8.mp3",
     "en|The tea stall near our school opens early.": "/audio/chat-lesson/level-1-playground-subject/f4cf0ce1350c72f9.mp3",
@@ -115,7 +115,7 @@
     "bn|Subject-এর শেষ শব্দে ট্যাপ করুন।": "/audio/chat-lesson/level-1-playground-subject/b637f9c4c5e20a49.mp3",
     "bn|Subject অনেকগুলো শব্দেরও হতে পারে। সবগুলো নিন।": "/audio/chat-lesson/level-1-playground-subject/6e236c1082fe2024.mp3",
     "bn|আমার ছোট ভাই স্কুলে যায়।": "/audio/chat-lesson/level-1-playground-subject/8d4ab1acba43d51e.mp3",
-    "bn|রহিম ও করিম ফুটবল খেলে।": "/audio/chat-lesson/level-1-playground-subject/c15139997c5ec935.mp3",
+    "bn|ইউসুফ ও আবদুল্লাহ ফুটবল খেলে।": "/audio/chat-lesson/level-1-playground-subject/c15139997c5ec935.mp3",
     "bn|লাল জামা পরা মেয়েটি পড়ে।": "/audio/chat-lesson/level-1-playground-subject/bf53bb800684f59f.mp3",
     "bn|আমার মা ও আমি রাতের খাবার রান্না করি।": "/audio/chat-lesson/level-1-playground-subject/2be3ed00ba46b70f.mp3",
     "bn|আমাদের স্কুলের পাশের চায়ের দোকানটি সকাল সকাল খোলে।": "/audio/chat-lesson/level-1-playground-subject/a4f80f09aad9dff8.mp3",
@@ -1107,7 +1107,7 @@
         5
       ]
     ],
-    "en|Rahim and Karim play football.": [
+    "en|Yusuf and Abdullah play football.": [
       [
         72,
         406,
@@ -3152,7 +3152,7 @@
         4
       ]
     ],
-    "bn|রহিম ও করিম ফুটবল খেলে।": [
+    "bn|ইউসুফ ও আবদুল্লাহ ফুটবল খেলে।": [
       [
         93,
         559,

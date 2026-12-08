@@ -59,7 +59,8 @@ const TO_FEMALE_EN: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bSakib\b/g, "Aisha"],
   [/\bRafi\b/g, "Maryam"],
   [/\bTanvir\b/g, "Fatima"],
-  [/\bKarim\b/g, "Aisha"],
+  [/\bAbdur Rahman\b/g, "Aisha"],
+  [/\bAbdulrahman\b/g, "Aisha"],
 ];
 
 const TO_FEMALE_BN: ReadonlyArray<readonly [RegExp, string]> = [
@@ -74,12 +75,12 @@ const TO_FEMALE_BN: ReadonlyArray<readonly [RegExp, string]> = [
   [/সাকিব/g, "আয়শা"],
   [/রাফি/g, "মারিয়াম"],
   [/তানভীর/g, "ফাতিমা"],
-  [/করিম/g, "আয়শা"],
+  [/আবদুর রহমান/g, "আয়শা"],
 ];
 
-const MALE_EN = /\b(Abdullah|Yusuf|Ibrahim|Hamza|Bilal|Omar|Zayd|Hasan|Sakib|Rafi|Tanvir|Karim)\b/;
+const MALE_EN = /\b(Abdullah|Yusuf|Yousuf|Ibrahim|Hamza|Bilal|Omar|Zayd|Hasan|Sakib|Rafi|Tanvir|Abdulrahman|Abdur Rahman)\b/;
 const FEMALE_EN = /\b(Aisha|Ayesha|Maryam|Fatima|Sumaiya|Khadija|Hafsa|Zainab|Mina|Rina|Ruqayyah)\b/;
-const MALE_BN = /(আবদুল্লাহ|ইউসুফ|ইব্রাহিম|হামজা|বিলাল|ওমর|জায়েদ|হাসান|সাকিব|রাফি|তানভীর|করিম)/;
+const MALE_BN = /(আবদুল্লাহ|ইউসুফ|ইব্রাহিম|হামজা|বিলাল|ওমর|জায়েদ|হাসান|সাকিব|রাফি|তানভীর|আবদুর রহমান)/;
 const FEMALE_BN = /(আয়শা|আয়েশা|মারিয়াম|মেরিয়াম|ফাতিমা|সুমাইয়া|খাদিজা|হাফসা|জাইনাব|মিনা|রিনা|রুকাইয়া)/;
 
 function hasBothGenders(text: string): boolean {

@@ -17,8 +17,9 @@ export const NAME_FEMALE_PRIMARY = "Aisha";
 /** Extra male names when a second or third person is needed. */
 export const NAMES_MALE = [
   "Abdullah",
-  "Abdulrahman",
+  "Abdur Rahman",
   "Yusuf",
+  "Yousuf",
   "Ibrahim",
   "Omar",
   "Hamza",

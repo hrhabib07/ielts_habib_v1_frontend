@@ -30,7 +30,7 @@ A basic English sentence follows this order: **Subject, Verb, Object**. This is 
 - **Verb:** the action or state.
 - **Object:** who or what receives the action.
 
-Example: **Rahim** (subject) **reads** (verb) **books** (object).
+Example: **Yusuf** (subject) **reads** (verb) **books** (object).
 
 Bangla usually puts the verb last: Subject, Object, Verb (SOV). So "আমি ভাত খাই" becomes "I rice eat" if you translate word by word. The English version is "I eat rice".
 

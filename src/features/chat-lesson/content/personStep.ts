@@ -82,7 +82,7 @@ export const PERSON_STEP: ChatLessonStep = {
         {
           variant: "remember",
           en: "**I** = the speaker\n**You** = the person being spoken to\n**Ibrahim** = the person being talked about",
-          bn: "I = যে কথা বলছে\nYou = যাকে উদ্দেশ্য করে কথা বলা হচ্ছে\nRahim = যার সম্পর্কে কথা বলা হচ্ছে",
+          bn: "I = যে কথা বলছে\nYou = যাকে উদ্দেশ্য করে কথা বলা হচ্ছে\nIbrahim = যার সম্পর্কে কথা বলা হচ্ছে",
         },
       ],
       questions: [
